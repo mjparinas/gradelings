@@ -37,6 +37,11 @@ export const WHATS_NEW: NewsDay[] = [
         title: "A kinder message when a sync doesn't go through",
         body: "If progress can't upload, the Account page now explains that it is safe and will upload on the next try. It also suggests freeing up space, leaving private browsing, or closing and reopening the app.",
       },
+      {
+        kind: "fixed",
+        title: "Fewer unexpected stops",
+        body: "We made the app steadier when something goes wrong behind the scenes, so a hiccup shows a friendly screen with a way to try again rather than stopping.",
+      },
     ],
   },
   {
