@@ -15,8 +15,21 @@ vi.mock("@/lib/localdb", () => ({
 }));
 
 import { useStore } from "@/lib/store";
+import { recordLockedInterest } from "@/lib/lockedInterest";
 import { ReportCardsPage } from "./ReportCards";
-import { StakeLines } from "./MembersOnly";
+import { LockedInterestLines, StakeLines } from "./MembersOnly";
+
+const flagOverrides = vi.hoisted(() => ({} as Record<string, boolean>));
+vi.mock("@/lib/remoteFlags", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/remoteFlags")>();
+  return {
+    ...actual,
+    useFlag: (k: string) => {
+      const value = actual.useFlag(k as never);
+      return k in flagOverrides ? flagOverrides[k] : value;
+    },
+  };
+});
 
 const DAY = 86_400_000;
 const kid = (id: string, name: string): Profile => ({ id, name, avatar: "ollie", colour: "#fff", grade: "3", framework: "ca-bc", createdAt: 1, updatedAt: 1 });
@@ -30,6 +43,8 @@ beforeAll(async () => {
   math = allUnitRefs("3", "ca-bc").filter((r) => r.course.subject === "math");
 });
 beforeEach(() => {
+  localStorage.clear();
+  for (const k of Object.keys(flagOverrides)) delete flagOverrides[k];
   useStore.setState({
     profiles: [kid("a", "Ava"), kid("b", "Ben")],
     settings: {},
@@ -46,6 +61,14 @@ describe("StakeLines", () => {
     expect(screen.queryByText(/Ben has/)).toBeNull();
   });
 
+  it("shows goal-gradient copy when goal-gradient-stakes is on", () => {
+    flagOverrides["goal-gradient-stakes"] = true;
+    render(<StakeLines />);
+    expect(
+      screen.getByText(`Ava is 2 right answers from Proficient in ${math[FREE_UNITS_PER_COURSE].unit.title}, which locks when the trial ends.`, { exact: false }),
+    ).toBeInTheDocument();
+  });
+
   it("says the units are waiting once the trial has ended", () => {
     useStore.setState({ family: { plan: "trial", trialEndsAt: 0, updatedAt: 1 } });
     render(<StakeLines />);
@@ -55,6 +78,22 @@ describe("StakeLines", () => {
   it("shows nothing to members", () => {
     useStore.setState({ family: { plan: "premium", trialEndsAt: 0, updatedAt: 1 } });
     const { container } = render(<StakeLines />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("LockedInterestLines", () => {
+  it("stays hidden when the flag is off, and shows the remembered tap when on", () => {
+    recordLockedInterest("a", "Fractions");
+    const { container, rerender } = render(<LockedInterestLines />);
+    expect(container).toBeEmptyDOMElement();
+
+    flagOverrides["locked-interest"] = true;
+    rerender(<LockedInterestLines />);
+    expect(screen.getByText("Ava tried to open Fractions today.")).toBeInTheDocument();
+
+    useStore.setState({ family: { plan: "premium", trialEndsAt: 0, updatedAt: 1 } });
+    rerender(<LockedInterestLines />);
     expect(container).toBeEmptyDOMElement();
   });
 });

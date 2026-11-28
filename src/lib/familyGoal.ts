@@ -49,3 +49,14 @@ export function weekProgress(d: Pick<Derived, "days">, goalDays: number, now: nu
   const days = dots.filter((x) => x.practised).length;
   return { days, goal: goalDays, met: days >= goalDays, dots };
 }
+
+/** Show the one-tap weekly rhythm prompt on Overview during a child's first week (flag `week1-rhythm`). */
+export const RHYTHM_WINDOW_DAYS = 7;
+export const RHYTHM_CHOICES = [2, 3, 4, 5] as const;
+
+export function showWeek1Rhythm(createdAt: number | undefined, weeklyGoalDays: number | undefined, now = Date.now()): boolean {
+  if (weeklyGoalDays) return false;
+  if (!createdAt || createdAt <= 0) return false;
+  const age = now - createdAt;
+  return age >= 0 && age <= RHYTHM_WINDOW_DAYS * 86_400_000;
+}
