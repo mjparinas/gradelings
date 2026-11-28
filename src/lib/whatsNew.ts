@@ -25,12 +25,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 export const WHATS_NEW: NewsDay[] = [
   {
     day: "2026-11-27",
-    headline: "A kinder message when syncing hits a snag",
+    headline: "Clearer messages when progress can't upload",
     items: [
       {
         kind: "fixed",
-        title: "Clearer help when progress can't sync",
-        body: "If syncing ever stalls, Gradelings now explains what happened in plain words instead of an error. Your child's progress is safe on the device, and the message says what to try, such as freeing up some space or leaving a private browsing window.",
+        title: "Syncing no longer breaks when your device is low on space",
+        body: "Fixed a problem where progress syncing could fail with an error when a device ran low on storage, the app was sent to the background, or a private tab was in use.",
+      },
+      {
+        kind: "new",
+        title: "A kinder message when a sync doesn't go through",
+        body: "If progress can't upload, the Account page now explains that it is safe and will upload on the next try. It also suggests freeing up space, leaving private browsing, or closing and reopening the app.",
       },
       {
         kind: "fixed",
