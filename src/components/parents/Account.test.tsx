@@ -124,6 +124,8 @@ describe("AccountPage signed out", () => {
     await userEvent.click(screen.getByRole("button", { name: "Create account & sync" }));
     await waitFor(() => expect(screen.getByRole("region", { name: "Add your child" })).toBeInTheDocument());
     expect(screen.getByRole("heading", { name: "While you wait, add your child" })).toBeInTheDocument();
+    // A form inside a form is invalid HTML: the child's button would submit the sign-up form.
+    expect(document.querySelectorAll("form form")).toHaveLength(0);
     unmount();
   });
 
