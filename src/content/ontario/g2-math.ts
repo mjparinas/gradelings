@@ -401,10 +401,11 @@ function howLong(opts?: GenerateOptions): Question[] {
   const unitFor = (): Question => {
     const items = [
       { act: "blink your eyes", unit: "seconds" },
-      { act: "tie your shoe", unit: "seconds" },
+      { act: "snap your fingers", unit: "seconds" },
       { act: "eat a snack", unit: "minutes" },
       { act: "brush your teeth", unit: "minutes" },
       { act: "walk to school", unit: "minutes" },
+      { act: "tie your shoe", unit: "minutes" },
       { act: "watch a movie", unit: "hours" },
       { act: "sleep at night", unit: "hours" },
       { act: "play at the park all afternoon", unit: "hours" },

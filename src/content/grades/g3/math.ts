@@ -1888,7 +1888,7 @@ const UNIT_SETS: Record<
       { name: "a swimming pool", emoji: "🏊" },
       { name: "a soccer field", emoji: "⚽" },
       { name: "a school bus", emoji: "🚌" },
-      { name: "a train", emoji: "🚆" },
+      { name: "a classroom", emoji: "🏫" },
       { name: "a hallway", emoji: "🚪" },
     ],
     hint: "Use centimetres for short things and metres for long things. 1 metre is 100 centimetres.",
