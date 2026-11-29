@@ -2190,22 +2190,22 @@ const UNIT_CHOICES = [
     hint: "Capacity is how much a container holds. A bathtub holds a lot of water, so use a big capacity unit.",
   },
   {
-    thing: "a spoonful of medicine",
+    thing: "the capacity of a teaspoon",
     right: "millilitres (mL)",
     wrong: ["litres (L)", "metres (m)", "kilograms (kg)"],
-    hint: "A spoon holds a tiny amount of liquid, so use a small capacity unit.",
+    hint: "Capacity is how much a container holds. A teaspoon holds a tiny amount, so use a small capacity unit.",
   },
   {
-    thing: "the volume of a shoebox",
+    thing: "the volume of a juice box",
     right: "cubic centimetres (cm³)",
     wrong: ["cubic metres (m³)", "square centimetres (cm²)", "centimetres (cm)"],
-    hint: "Volume is measured in cubic units. A shoebox is small enough for centimetre cubes.",
+    hint: "Volume is measured in cubic units. A juice box is small enough for centimetre cubes.",
   },
   {
-    thing: "the volume of a shipping container",
+    thing: "the volume of a classroom",
     right: "cubic metres (m³)",
     wrong: ["cubic centimetres (cm³)", "square metres (m²)", "millilitres (mL)"],
-    hint: "Volume is measured in cubic units. A shipping container is huge, so use metre cubes.",
+    hint: "Volume is measured in cubic units. A classroom is huge, so use metre cubes.",
   },
 ];
 

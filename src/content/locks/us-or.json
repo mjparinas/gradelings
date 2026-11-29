@@ -197,7 +197,7 @@
       "graphs text=6da2cb2f09 std=baec85504a q=b0662d01c6",
       "wa-g2-money text=330f9311bb std=65f604b6c2 q=e4d5e40c47",
       "wa-g2-clock text=bdea641461 std=c06a6f0c46 q=1d2a0c05f1",
-      "wa-g2-inches-feet text=7b4c0db007 std=babb15b61c q=a1644f171a",
+      "wa-g2-inches-feet text=7b4c0db007 std=babb15b61c q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=d87a866375 q=70d6e124dc",
       "wa-g2-add-1000 text=842b8739c0 std=837c54e4af q=629b08d48f",
       "wa-g2-data text=b3e74dbcdd std=1e20a9cd1f q=26bb73cac0"
@@ -260,7 +260,7 @@
       "area-and-perimeter-3 text=582456883a std=b6d72c9e69 q=7795bd1723",
       "mb-polygons text=7e887af0b4 std=9d0b92aceb q=678e5f603a",
       "time text=b4e7404035 std=6553f30923 q=150c2972a2",
-      "measuring text=46348de0e3 std=fe0932f1f2 q=62d407b771",
+      "measuring text=46348de0e3 std=fe0932f1f2 q=0982f99a7e",
       "wa-g3-times-tens text=07c0951092 std=1380dd0555 q=062d38da85",
       "wa-g3-two-step text=7b9287746b std=05b1ee966d q=2025f14040",
       "wa-g3-scaled-graphs text=1d69d1621c std=8cead9a751 q=01f5ae2e8a"
@@ -487,7 +487,7 @@
       "equations text=5c61d003c6 std=f5906c733e q=16e4656f8c",
       "patterns-and-graphs text=dab33ccdd4 std=ebb23ac24a q=dfa60e317e",
       "perimeter-and-area text=44afdbe788 std=296e135a54 q=a0bb87355d",
-      "volume-and-capacity text=5ad359431d std=cdf261bb22 q=fbbcd2e637",
+      "volume-and-capacity text=5ad359431d std=cdf261bb22 q=278593f280",
       "data-6 text=169dca7ba6 std=d4eb4d435d q=a070ba02d3",
       "wa-g6-fraction-division text=000030a9c8 std=bd5da7cfc8 q=f29cd90cb8",
       "wa-g6-statistics text=cd7b87a122 std=755feb10e0 q=f4a73c2198",

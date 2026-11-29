@@ -295,9 +295,9 @@ function lengthPerimeter(opts?: GenerateOptions): Question[] {
       ["the length of a classroom", "metres", ["millimetres", "kilograms"]],
       ["the width of a fingernail", "millimetres", ["metres", "kilometres"]],
       ["the length of a pencil", "centimetres", ["kilometres", "metres"]],
-      ["the height of a door", "metres", ["millimetres", "litres"]],
+      ["the height of a classroom door", "metres", ["millimetres", "litres"]],
       ["the thickness of a coin", "millimetres", ["metres", "centimetres"]],
-      ["the length of your foot", "centimetres", ["millimetres", "metres"]],
+      ["the length of a new crayon", "centimetres", ["millimetres", "metres"]],
     ];
     const [what, right, wrong] = pick(items);
     return textChoice(`Which unit is best for measuring ${what}?`, right, wrong, "Pick a unit that gives a number that is not too big and not too small.");
