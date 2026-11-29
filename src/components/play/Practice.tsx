@@ -242,7 +242,7 @@ export function UnitList({ subject, grade }: { subject: SubjectId; grade?: Grade
   const meta = getSubjectMeta(subject);
   const assigned = new Set(useClasswork().map((a) => a.ref.key));
   const [selected, setSelected] = useState<string | null>(null);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState<string | null>(null);
   const nextUp = course?.units.find((u) => !d.units[unitKey(course.grade, subject, u.id)]);
   const say = nextUp ? `Pick a lesson! I think “${nextUp.title}” would be fun.` : "You've tried them all! Keep growing every one.";
   useBuddySays(course ? say : "", Boolean(settings?.autoRead));
@@ -252,7 +252,7 @@ export function UnitList({ subject, grade }: { subject: SubjectId; grade?: Grade
     if (!course) return;
     const key = unitKey(course.grade, subject, id);
     const ref = { key, course, unit: course.units.find((u) => u.id === id)! };
-    if (!allowed(ref) && !assigned.has(key)) return setLocked(true);
+    if (!allowed(ref) && !assigned.has(key)) return setLocked(ref.unit.title);
     // Little kids go straight in (after a first look at how it works, when the unit has a lesson);
     // older kids see their level and the Challenge option first.
     if (band === "little") go(ref.unit.lesson && !d.units[key] ? "/lesson" : "/session", ref.unit.lesson && !d.units[key] ? { scope: key } : { mode: "practice", scope: key });
@@ -323,9 +323,9 @@ export function UnitList({ subject, grade }: { subject: SubjectId; grade?: Grade
         })}
       </div>
 
-      <UnitDialog unitKey={selected} onClose={() => setSelected(null)} onLocked={() => setLocked(true)} />
+      <UnitDialog unitKey={selected} onClose={() => setSelected(null)} onLocked={() => setLocked("Challenge")} />
 
-      <MembershipLock open={locked} onClose={() => setLocked(false)} />
+      <MembershipLock open={Boolean(locked)} item={locked ?? undefined} onClose={() => setLocked(null)} />
     </Page>
   );
 }

@@ -109,7 +109,7 @@ export function StoryLibrary() {
   const family = useStore((s) => s.family);
   const { stories: raw, failed, retry } = useStories();
   const stories = useLocalized(raw);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState<string | null>(null);
   const little = band === "little";
   const line = little ? "Pick a story! I'll read it with you." : "Pick a story. These ones are just right for you!";
   useBuddySays(stories ? line : "", little && Boolean(settings?.autoRead));
@@ -156,7 +156,7 @@ export function StoryLibrary() {
                   <li key={s.id}>
                     <button
                       type="button"
-                      onClick={() => (open ? go(`/stories/${s.id}`) : setLocked(true))}
+                      onClick={() => (open ? go(`/stories/${s.id}`) : setLocked(s.title))}
                       className="btn relative h-full min-h-36 w-full flex-col items-center justify-center gap-1 p-3 text-center"
                       style={{ "--btn-bg": "#fff", "--btn-edge": TINT.dark } as CSSProperties}
                       data-story={s.id}
@@ -180,7 +180,7 @@ export function StoryLibrary() {
           </section>
         ) : null,
       )}
-      <MembershipLock open={locked} onClose={() => setLocked(false)} />
+      <MembershipLock open={Boolean(locked)} item={locked ?? undefined} onClose={() => setLocked(null)} />
     </Page>
   );
 }

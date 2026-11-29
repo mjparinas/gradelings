@@ -11,7 +11,7 @@ import { query, run } from "@/server/db";
 import { sendEmail } from "@/server/email";
 import { inviteLink } from "@/lib/referral";
 import { ensureReferralCode } from "@/server/referral";
-import { classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
+import { classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndedEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
 import { sendDigest } from "@/server/alerts";
 import { runAutomations } from "@/server/automations";
 import { runFeatureSeries, type SeriesRun } from "@/server/featureSeries";
@@ -30,7 +30,7 @@ import { goalName } from "@/lib/goalPlanText";
 import { canUse, TRIAL_NOTICE_DAYS, TRIAL_RECAP_DAYS_LEFT } from "@/lib/plan";
 import { getFamilyRow, toFamilyInfo } from "@/server/family";
 import { familiesWithPush, sendPush, subscriptionsOf } from "@/server/push";
-import { childMessage, daysBetween, homeworkWaiting, PUSH_GAP_DAYS, reminderMessage, weeklyMessage } from "@/lib/pushMessages";
+import { cheerMessage, cheerStreak, childMessage, daysBetween, homeworkWaiting, PUSH_GAP_DAYS, reminderMessage, weeklyMessage } from "@/lib/pushMessages";
 import { atHomeIdea, atHomeLine, factsWeekLine, storiesLine, storiesThisWeek } from "@/lib/weeklyExtras";
 import { derive } from "@/lib/derive";
 import { unitLevel } from "@/lib/proficiency";
@@ -58,7 +58,7 @@ const WEEKLY_CATCH_UP_DAYS = 2;
 /** After this many runs in one day that still left work undone, the admins are told. */
 export const STUCK_AFTER_RUNS = 4;
 
-export const PHASES = ["cleanup", "recaps", "trial-notices", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
+export const PHASES = ["cleanup", "recaps", "trial-notices", "trial-ended", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export interface DailyState {
@@ -101,6 +101,7 @@ export async function dailyFinished(now = Date.now()): Promise<boolean> {
 export interface DailyResult {
   trialNotices: number;
   trialRecaps: number;
+  trialEnded: number;
   weekly: number;
   pushes: number;
   reminders: number;
@@ -152,6 +153,7 @@ export async function runDaily(opts: DailyOptions): Promise<DailyResult> {
   const result: DailyResult = {
     trialNotices: 0,
     trialRecaps: 0,
+    trialEnded: 0,
     weekly: 0,
     pushes: 0,
     reminders: 0,
@@ -203,6 +205,7 @@ const PHASE_RUNNERS: Record<Phase, (ctx: Ctx) => Promise<boolean>> = {
   cleanup,
   recaps: trialRecaps,
   "trial-notices": trialNotices,
+  "trial-ended": trialEndedEmails,
   reminders: practiceReminders,
   weekly: weeklyReports,
   push: pushNotifications,
@@ -365,6 +368,34 @@ async function trialNotices(ctx: Ctx): Promise<boolean> {
   return true;
 }
 
+// Trial ended within the last 7 days, not subscribed, not told yet, flag `trial-ended-email` on, and a child practised.
+async function trialEndedEmails(ctx: Ctx): Promise<boolean> {
+  const { now, origin, result } = ctx;
+  const ended = await query<{ id: string; email: string; family_id: string; country: string | null }>(
+    `SELECT p.id, p.email, p.family_id, f.country FROM parents p JOIN families f ON f.id = p.family_id
+     WHERE p.family_role = 'owner' AND p.email_verified_at IS NOT NULL AND NOT ${teacherOnly("p")} AND p.trial_ended_at IS NULL AND f.plan = 'trial'
+       AND f.subscription_status IS NULL AND COALESCE(f.access_until, 0) < ? AND f.trial_ends_at <= ? AND f.trial_ends_at >= ?`,
+    [now, now, now - 7 * DAY],
+  );
+  for (const t of ended) {
+    if (ctx.over()) return false;
+    try {
+      if (!(await isFlagOn("trial-ended-email", t.family_id))) continue;
+      const children = await trialChildren(t.family_id, now);
+      if (!children.some((c) => c.answers > 0)) continue;
+      ctx.worked++;
+      const sent = await sendEmail(trialEndedEmail(t.email, origin, children, toCountryCode(t.country)));
+      if (sent.ok) {
+        await run("UPDATE parents SET trial_ended_at = ? WHERE id = ?", [now, t.id]);
+        result.trialEnded++;
+      }
+    } catch (e) {
+      console.error("[trial ended] failed for one family", (e as Error).message);
+    }
+  }
+  return true;
+}
+
 // A child who practised in the last 30 days but not in the last 3 gets one friendly nudge to the parent.
 async function practiceReminders(ctx: Ctx): Promise<boolean> {
   const { now, origin, result } = ctx;
@@ -415,9 +446,16 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
       const names: string[] = [];
       const quiet: { name: string; daysQuiet: number }[] = [];
       const homework = new Map<string, { waiting: number; title?: string }>();
+      const cheerOn = subs.some((s) => s.kind === "parent") && (await isFlagOn("parent-cheer", familyId));
+      const cheers: { name: string; days: number }[] = [];
       const needsReports = subs.some((s) => s.kind === "parent") && (sunday || subs.some((s) => s.kind === "parent" && daysBetween(s.last_day, day) >= PUSH_GAP_DAYS.reminder));
       const classwork = subs.some((s) => s.kind === "child") ? await familyClasswork(familyId, now) : [];
       for (const id of await familyProfileIds(familyId)) {
+        if (cheerOn) {
+          const c = await loadChildData(familyId, id, 7, now);
+          const days = c && cheerStreak(c.derived.streak);
+          if (c && days) cheers.push({ name: c.profile.name, days });
+        }
         if (needsReports) {
           const r = await loadChildReport(familyId, id, 30, now);
           if (r) {
@@ -436,14 +474,19 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
       }
       for (const sub of subs) {
         let message;
+        let markDay = true;
         if (sub.kind === "parent") {
           if (sunday && daysBetween(sub.last_day, day) >= PUSH_GAP_DAYS.weekly && names.length) message = weeklyMessage(names);
           else if (!sunday && quiet.length && daysBetween(sub.last_day, day) >= PUSH_GAP_DAYS.reminder) message = reminderMessage(quiet);
+          if (!message && cheers.length) {
+            message = cheerMessage(cheers);
+            markDay = false;
+          }
         } else if (sub.profile_id && daysBetween(sub.last_day, day) >= PUSH_GAP_DAYS.child) {
           const h = homework.get(sub.profile_id);
           if (h) message = childMessage(h.waiting, h.title);
         }
-        if (message && (await sendPush(sub, message, day)) === "sent") result.pushes++;
+        if (message && (await sendPush(sub, message, day, { markDay })) === "sent") result.pushes++;
       }
     } catch (e) {
       console.error("[push] failed for one family", (e as Error).message);

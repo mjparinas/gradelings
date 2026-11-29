@@ -7,6 +7,13 @@ const st = (profileId: string, name: string, units: StudentRow["units"], lastAct
 const base = { unitName: (k: string) => k.split("/")[2], levelName: (l: number) => ["Emerging", "Developing", "Proficient", "Extending"][l], goal: {}, due: {}, appName: "Gradelings" };
 
 describe("classCsv", () => {
+  it("shows a 23:59 due date and a late-evening last-active time on the teacher's own day", () => {
+    const evening = new Date(2026, 9, 20, 23, 59).getTime();
+    const csv = classCsv({ ...base, assignments: ["3/math/counting"], due: { "3/math/counting": evening }, students: [st("a", "Ana", [u("3/math/counting", 1, 4, 0.5)], evening)] });
+    expect(csv).toContain("counting due 2026-10-20");
+    expect(csv).toContain("Ana,3,2026-10-20,");
+  });
+
   it("writes a practice note, a header per unit and one row per student", () => {
     const csv = classCsv({
       ...base,

@@ -598,3 +598,32 @@ describe("daily job that runs out of time", () => {
     expect((await cron.GET(new Request("http://localhost/api/cron/weekly/?resume=1"))).status).toBe(401);
   });
 });
+
+describe("trial-ended-email phase", () => {
+  it("sends one calm follow-up only when the flag is on and a child practised during the trial", async () => {
+    const { runDaily } = await import("@/server/dailyJob");
+    const { setFlag } = await import("@/server/flags");
+    const now = Date.now();
+    const active = await family("ended-active@example.com");
+    const quiet = await family("ended-quiet@example.com", { children: 0 });
+    await dbm.run("UPDATE families SET trial_ends_at = ? WHERE id IN (?, ?)", [now - 86_400_000, active.familyId, quiet.familyId]);
+
+    // Flag off by default: nothing sent.
+    const off = await runDaily({ origin: "http://localhost", now });
+    expect(off.trialEnded).toBe(0);
+
+    // Flag on: only the family whose child practised gets one email, once.
+    await setFlag("trial-ended-email", { enabled: true, rollout: 100 });
+    const on = await runDaily({ origin: "http://localhost", now });
+    expect(on.trialEnded).toBeGreaterThanOrEqual(1);
+    const sent = email.outbox().filter((m) => m.to === "ended-active@example.com" && m.subject.includes("trial ended"));
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toContain("Maya");
+    expect(email.outbox().filter((m) => m.to === "ended-quiet@example.com" && m.subject.includes("trial ended"))).toHaveLength(0);
+
+    // A second run does not send again to the same family.
+    await runDaily({ origin: "http://localhost", now: now + 86_400_000 });
+    expect(email.outbox().filter((m) => m.to === "ended-active@example.com" && m.subject.includes("trial ended"))).toHaveLength(1);
+    await setFlag("trial-ended-email", { enabled: false, rollout: 100 });
+  });
+});

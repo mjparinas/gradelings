@@ -20,7 +20,11 @@ export function classCsv(opts: {
     const name = unitName(k);
     header.push(`${name}: level`, `${name}: first-try accuracy`, `${name}: questions answered`, `${name}: homework`);
   }
-  const day = (t: number) => new Date(t).toISOString().slice(0, 10);
+  // Local time: a due date is saved as 23:59 on the teacher's day, which is already tomorrow in UTC for anyone west of it.
+  const day = (t: number) => {
+    const d = new Date(t);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
   const rows: Cell[][] = students.map((s) => {
     const row: Cell[] = [s.name, s.grade, s.lastActive ? day(s.lastActive) : ""];
     for (const k of assignments) {

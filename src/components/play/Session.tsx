@@ -114,7 +114,7 @@ interface Result {
   correct: boolean;
 }
 
-export function Session({ mode, scope, skill, resume = false }: { mode: Mode; scope: string; skill?: string; resume?: boolean }) {
+export function Session({ mode, scope, skill, resume = false, quick = false }: { mode: Mode; scope: string; skill?: string; resume?: boolean; quick?: boolean }) {
   const profile = useActiveProfile()!;
   const settings = useChildSettings();
   const band = useBand();
@@ -124,6 +124,7 @@ export function Session({ mode, scope, skill, resume = false }: { mode: Mode; sc
   const subjectGrades = useSubjectGrades();
   const resumeOn = useFlag("resume-lesson");
   const goalsOn = useFlag("goal-plans");
+  const quickOn = useFlag("quick-five");
   const family = useStore((s) => s.family);
   const [plan] = useState<Plan | null>(() =>
     makePlan({
@@ -139,6 +140,7 @@ export function Session({ mode, scope, skill, resume = false }: { mode: Mode; sc
       derived: derivedNow,
       allowed,
       short: settings?.shortSessions,
+      quick: quick && quickOn,
       readingLevel: matchReading ? estimateReadingLevel(derivedNow.reading ?? [], profile.grade) : undefined,
       focus: activeFocus(settings, Date.now())?.unit,
       goalUnits: goalsOn && settings?.goalPlan && family && canUse(family, "goalPlan") ? goalBoostUnits(settings?.goalPlan, (k) => unitLevel(derivedNow.units[k]), Date.now()) : undefined,
@@ -336,6 +338,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
   }
 
   function advance() {
+    settling.current = false;
     stopSpeaking();
     const nextIndex = index + 1;
     if (plan.total !== undefined && nextIndex >= plan.total) return finish();
@@ -383,8 +386,12 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
     if (settings?.autoRead || band === "little") speak(q.hint);
   }
 
+  // Quick-feedback modes (the speed run) stay on "answering" until the timer moves on, so a second tap in that gap
+  // would log the same question twice. This holds taps until `advance` runs.
+  const settling = useRef(false);
+
   function onAttempt(correct: boolean, el?: Element | null, given?: string) {
-    if (!item || answered) return;
+    if (!item || answered || settling.current) return;
     const fast = plan.feedback === "flash";
     if (correct) {
       // A hint opened first counts like a retry, unless the parent turned that off for this child.
@@ -398,6 +405,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       floatText(el ?? null, clean ? (newRun >= 3 ? `🔥 ${newRun}` : "+1 ⭐") : "✓");
       if (fast || plan.quickCorrect) {
         setFlash("good");
+        settling.current = true;
         setTimeout(() => setFlash(null), 300);
         setTimeout(advance, 280);
         return;
@@ -417,6 +425,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       record(false, 1, true);
       setFlash("bad");
       replay(stage.current, "animate-shake");
+      settling.current = true;
       setTimeout(() => setFlash(null), 300);
       setTimeout(advance, 450);
       return;
@@ -909,7 +918,7 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
         )}
 
         <div className="mt-2 flex w-full flex-col gap-3 sm:flex-row">
-          <button type="button" className="btn btn-soft min-h-16 flex-1 text-xl" onClick={() => go("/session", { mode: plan.mode, scope: plan.scope, ...(plan.skill ? { skill: plan.skill } : {}), r: Date.now() }, true)}>
+          <button type="button" className="btn btn-soft min-h-16 flex-1 text-xl" onClick={() => go("/session", { mode: plan.mode, scope: plan.scope, ...(plan.skill ? { skill: plan.skill } : {}), ...(plan.title === "Just 5" ? { quick: "1" } : {}), r: Date.now() }, true)}>
             ↻ Play again
           </button>
           <button type="button" className="btn btn-good min-h-16 flex-1 text-xl" onClick={() => go(unit ? `/practice/${unit.course.subject}` : factSet ? "/facts" : "/")}>

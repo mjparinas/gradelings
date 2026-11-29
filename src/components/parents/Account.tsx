@@ -64,7 +64,8 @@ export function AuthForm({ onDone, initialMode = "signup" }: { onDone: () => voi
     }
   };
   return (
-    <form onSubmit={submit} className="flex max-w-md flex-col gap-3">
+    <div className="flex max-w-md flex-col gap-3">
+    <form onSubmit={submit} className="flex flex-col gap-3">
       <div className="flex gap-2">
         {(["signin", "signup"] as const).map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`rounded-xl px-3 py-2 text-sm font-semibold ${mode === m ? "bg-[#253047] text-white" : "bg-paper"}`}>
@@ -93,7 +94,6 @@ export function AuthForm({ onDone, initialMode = "signup" }: { onDone: () => voi
       </label>
       )}
       {notice && <p role="status" className="rounded-xl bg-[#e8f7f0] p-3 font-semibold">{notice}</p>}
-      {signedUp && noChild && <FirstChild inline />}
       {(error || googleError) && <p className="font-semibold text-nudge-dark">{error || googleError}</p>}
       {mode === "signup" && invited && (
         <p className="rounded-xl bg-[#e8f7f0] p-3 font-semibold">🎁 A friend invited you. When you confirm your email, they get a free month. Thank you!</p>
@@ -131,6 +131,8 @@ export function AuthForm({ onDone, initialMode = "signup" }: { onDone: () => voi
       )}
       <p className="text-sm text-ink-soft">Your children&apos;s progress from this device is uploaded and merged with anything already in your account.</p>
     </form>
+    {signedUp && noChild && <FirstChild inline />}
+    </div>
   );
 }
 

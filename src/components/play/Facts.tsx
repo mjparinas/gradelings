@@ -84,7 +84,7 @@ export function FactsPicker() {
           </div>
         </>
       )}
-      <MembershipLock open={locked} onClose={() => setLocked(false)} />
+      <MembershipLock open={locked} item="Math Facts" onClose={() => setLocked(false)} />
     </Page>
   );
 }
