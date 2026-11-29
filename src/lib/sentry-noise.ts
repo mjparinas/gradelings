@@ -5,10 +5,16 @@ import type { ErrorEvent } from "@sentry/nextjs";
 
 /**
  * Errors from scripts other apps put in the page (Zalo's in-app browser, zaloJSV2), and a device
- * whose storage is full: the browser cannot write to IndexedDB or localStorage, which nothing we
- * ship can fix. The app keeps working from memory and syncs again once there is room.
+ * whose storage is full or cancels a write: the browser cannot save to IndexedDB or localStorage,
+ * which nothing we ship can fix. The app keeps working from memory and syncs again later.
  */
-export const IGNORE_ERRORS = [/\bzaloJSV2\b/, /QuotaExceededError/, /Encountered disk full/, /FILE_ERROR_NO_SPACE/];
+export const IGNORE_ERRORS = [
+  /\bzaloJSV2\b/,
+  /QuotaExceededError/,
+  /Encountered disk full/,
+  /FILE_ERROR_NO_SPACE/,
+  /AbortError: The device's storage cancelled a save/i,
+];
 
 /**
  * A build file that came back as an HTML page (a school web filter or captive portal answering a
