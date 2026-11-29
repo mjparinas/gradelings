@@ -251,6 +251,23 @@ describe("Session answer flow", () => {
     }
   });
 
+  it("speed run: a second tap before the next question is ignored, not logged as another answer", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      h.plan = makePlan({ mode: "speed", feedback: "flash", retries: false, total: undefined, timeLimit: 60 });
+      start();
+      await click("No");
+      await click("Yes");
+      expect(answers()).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(500);
+      expect(screen.getByText("Question number 2")).toBeInTheDocument();
+      await click("Yes");
+      expect(answers()).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("stopping early asks first, and Stop with fewer than 3 answers goes home", async () => {
     start();
     await click("Stop");
