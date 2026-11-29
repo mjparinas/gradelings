@@ -2,7 +2,7 @@ import { getUnitRef, practiceUnitRefs, unitKey, type SubjectGrades, type UnitRef
 import { hashSeed, pick, sample, shuffle, withSeed } from "@/content/random";
 import { getSubjectMeta } from "@/content/subjects";
 import type { AgeBand, FrameworkId, GradeId, Lesson, Question, SubjectId } from "@/content/types";
-import { pickNext, winUnits, type PickOptions } from "@/lib/adaptive";
+import { pickNext, WARM_START_QUESTIONS, winUnits, type PickOptions } from "@/lib/adaptive";
 import { FACTS_PER_ROUND, FACTS_UNIT_ID, factQuestion, factSetsFor, getFactSet, pickFact } from "@/lib/facts";
 import type { Derived } from "@/lib/derive";
 import { dayKey, type Mode } from "@/lib/model";
@@ -95,6 +95,8 @@ export interface PlanInput {
   focus?: string;
   /** Units up next in a parent's goal plan, picked more often in Adventure. */
   goalUnits?: readonly string[];
+  /** Open non-timed sessions with up to two gentler or familiar confidence-building questions. */
+  warmStart?: boolean;
 }
 
 /** How many questions "Just 5" asks. */
@@ -127,18 +129,27 @@ export function makePlan(input: PlanInput): Plan | null {
       while (qs.length < 10) qs = [...qs, ...ref.unit.generate({ difficulty })];
       qs = qs.slice(0, 10);
     }
+    const items = qs.map((question) => ({ question, diff: difficulty }));
+    if (!challenge && !skill && input.warmStart && difficulty > 1 && items.length > WARM_START_QUESTIONS) {
+      const warmDiff = (difficulty - 1) as 1 | 2;
+      const warmPool = generateFor(ref, warmDiff, input.readingLevel);
+      const laterPrompts = new Set(items.slice(WARM_START_QUESTIONS).map((it) => it.question.prompt));
+      const warm = warmPool.filter((q) => !laterPrompts.has(q.prompt)).slice(0, WARM_START_QUESTIONS);
+      for (let i = 0; i < warm.length; i++) items[i] = { question: warm[i], diff: warmDiff };
+    }
     return {
       mode,
       scope,
       title: challenge ? `${ref.unit.title} Challenge` : skill ? skill.title : ref.unit.title,
       icon: challenge ? "🛡️" : ref.unit.emoji,
-      total: qs.length,
+      total: items.length,
       // Pre-K Challenges have no clock: four-year-olds can't read one, and racing it isn't the point.
       timeLimit: challenge && grade !== "pk" ? (band === "little" ? 420 : 300) : undefined,
       retries: !challenge,
       feedback: "bar",
       skill: skill?.id,
-      next: ({ index }) => (qs[index] ? { question: qs[index], unitKey: ref.key, difficulty, ...(skill ? { skill: skill.id } : {}) } : undefined),
+      next: ({ index }) =>
+        items[index] ? { question: items[index].question, unitKey: ref.key, difficulty: items[index].diff, ...(skill ? { skill: skill.id } : {}) } : undefined,
     };
   }
 
@@ -236,8 +247,8 @@ export function makePlan(input: PlanInput): Plan | null {
     retries: true,
     feedback: "bar",
     checkpoint: review || quick ? undefined : input.short ? 5 : 10,
-    next: ({ recent, derived: d }) => {
-      const p = pickNext(pickOpts(review ? "review" : "adventure", recent, d));
+    next: ({ index, recent, derived: d }) => {
+      const p = pickNext({ ...pickOpts(review ? "review" : "adventure", recent, d), warmStart: Boolean(input.warmStart && index < WARM_START_QUESTIONS) });
       if (!p) return undefined;
       const q = oneFrom(p.ref, p.difficulty, undefined, input.readingLevel);
       return q ? { question: q, unitKey: p.ref.key, difficulty: p.difficulty } : undefined;

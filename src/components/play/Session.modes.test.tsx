@@ -197,6 +197,46 @@ describe("Session summary", () => {
     for (let i = 0; i < 3; i++) wrong();
     expect(screen.getByRole("heading", { name: "Good effort!" })).toBeInTheDocument();
   });
+
+  it("celebrates a levelled-up unit with a buddy postcard, high-five tricks, a kept routine badge and a clean stop", () => {
+    const today = "2026-10-12";
+    h.unit = { key: "2/math/add", course: { subject: "math" }, unit: { title: "Adding" } };
+    h.plan = makePlan({ scope: "2/math/add", total: 1 });
+    h.settings = { routine: "morning", dailyGoalMinutes: 15 };
+    h.start = h.derived({ level: 5, units: { "2/math/add": { attempts: 7, firstTry: 6, recent: [true, true, true, true, true, true, false], challengePassed: false } } });
+    h.now = h.derived({
+      level: 5,
+      xp: 25,
+      coins: 6,
+      units: { "2/math/add": { attempts: 8, firstTry: 7, recent: [true, true, true, true, true, true, false, true], challengePassed: false } },
+      days: { [today]: { learnSeconds: 15 * 60 } },
+    });
+    start();
+    right();
+    // Buddy postcard for growing into Proficient (Tree)
+    expect(screen.getByTestId("buddy-moment")).toHaveTextContent(/Ollie.*Adding.*Tree/);
+    // Kept morning routine badge (useNow is 10:00 local time)
+    expect(screen.getByTestId("routine-kept")).toHaveTextContent("☀️ Right on cue — in the morning practice done!");
+    // Clean stopping-point message once the 15-minute daily goal is reached
+    expect(screen.getByTestId("clean-stop")).toHaveTextContent(/Great stopping point/);
+    // High-five cycles through stage-unlocked tricks (Level 5 unlocks Hop and Explorer wiggle)
+    click("✋ High-five Ollie!");
+    expect(screen.getByRole("status")).toHaveTextContent("🐾 Ollie did a Happy hop!");
+    click("✋ High-five Ollie!");
+    expect(screen.getByRole("status")).toHaveTextContent("🧭 Ollie did an Explorer wiggle!");
+  });
+
+  it("teases a started unit within 3 right answers of levelling up on the summary", () => {
+    h.unit = { key: "2/math/add", course: { subject: "math" }, unit: { title: "Adding" } };
+    h.plan = makePlan({ mode: "adventure", scope: "mix", total: 1 });
+    h.now = h.derived({
+      units: { "2/math/add": { attempts: 6, firstTry: 6, recent: Array(6).fill(true), challengePassed: false, lastT: 1 } },
+      days: {},
+    });
+    start("middle", "adventure");
+    right();
+    expect(screen.getByText("🌱 Next time: 2 right answers to grow Adding into 🌳 Tree")).toBeInTheDocument();
+  });
 });
 
 describe("Speed Run", () => {

@@ -1,4 +1,5 @@
 import type { HomeworkItem } from "./homework";
+import { getRoutine } from "./routine";
 import type { PushMessage } from "@/server/push";
 
 // What a notification says. Short, kind and about practice: no child's results, no pressure, no "you missed".
@@ -20,10 +21,12 @@ export function weeklyMessage(names: readonly string[]): PushMessage {
   return { title: "Your weekly summary is ready", body: `${who} in Gradelings, at a glance.`, url: "/parents/#/reports", tag: "weekly", badge: 0 };
 }
 
-export function reminderMessage(quiet: readonly { name: string; daysQuiet: number }[]): PushMessage {
+export function reminderMessage(quiet: readonly { name: string; daysQuiet: number; routine?: string }[]): PushMessage {
   const names = quiet.map((q) => q.name);
   const list = names.length <= 2 ? names.join(" and ") : `${names[0]} and ${names.length - 1} more`;
-  return { title: "A little practice today?", body: `${list} ${names.length === 1 ? "hasn't" : "haven't"} practised for a few days. Even 10 minutes helps.`, url: "/parents/", tag: "reminder", badge: 0 };
+  const cue = quiet.length === 1 ? getRoutine(quiet[0].routine) : undefined;
+  const step = cue ? `Maybe 10 minutes ${cue.label.toLowerCase()} today?` : "Even 10 minutes helps.";
+  return { title: "A little practice today?", body: `${list} ${names.length === 1 ? "hasn't" : "haven't"} practised for a few days. ${step}`, url: "/parents/", tag: "reminder", badge: 0 };
 }
 
 /** The unfinished homework worth a nudge: past due, or due in the next two days, or with no date at all. */

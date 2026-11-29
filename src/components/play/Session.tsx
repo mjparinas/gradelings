@@ -19,6 +19,7 @@ import { burstFrom, celebrate, floatText, replay } from "@/lib/juice";
 import { pick } from "@/content/random";
 import { getSubjectMeta } from "@/content/subjects";
 import { buddyFact, factSubjectFor } from "@/lib/buddyFacts";
+import { buddyPostcard, levelledUpUnits, pickTrick } from "@/lib/buddyMoments";
 import { nudgeFor, praiseFor } from "@/lib/feedback";
 import { streakMoment } from "@/lib/streakMoments";
 import { activeFocus } from "@/lib/focus";
@@ -26,15 +27,20 @@ import { goalBoostUnits } from "@/lib/goalPlan";
 import { canUse } from "@/lib/plan";
 import { effectiveGoal } from "@/lib/goal";
 import { dayKey, type Mode } from "@/lib/model";
+import { nextUp } from "@/lib/nextup";
+import { buildNextTime } from "@/lib/nextTime";
 import { levelInfo, nextStep, unitLevel } from "@/lib/proficiency";
+import { getRoutine, routineKeptLine } from "@/lib/routine";
 import { go } from "@/lib/router";
 import { celebrationOf } from "@/lib/shop";
 import { sounds } from "@/lib/sound";
 import { speakQuestion } from "@/lib/readaloud";
 import { speak, speakSegments, stopSpeaking } from "@/lib/speech";
+import { storiesFor } from "@/lib/stories";
 import { useChildSay } from "@/lib/say";
 import { derivedFor, useActiveProfile, useChildSettings, useDerived, useStore, useSubjectGrades } from "@/lib/store";
 import { useBand } from "../band";
+import { getCritter } from "../CritterArt";
 import { Critter, SpeechBubble, type Mood } from "../Critter";
 import { Companion } from "./Companion";
 import { BuildQuestion } from "../questions/BuildQuestion";
@@ -112,6 +118,7 @@ function formatTime(seconds: number): string {
 
 interface Result {
   correct: boolean;
+  unitKey?: string;
 }
 
 export function Session({ mode, scope, skill, resume = false, quick = false }: { mode: Mode; scope: string; skill?: string; resume?: boolean; quick?: boolean }) {
@@ -125,6 +132,7 @@ export function Session({ mode, scope, skill, resume = false, quick = false }: {
   const resumeOn = useFlag("resume-lesson");
   const goalsOn = useFlag("goal-plans");
   const quickOn = useFlag("quick-five");
+  const warmStartOn = useFlag("warm-start");
   const family = useStore((s) => s.family);
   const [plan] = useState<Plan | null>(() =>
     makePlan({
@@ -144,6 +152,7 @@ export function Session({ mode, scope, skill, resume = false, quick = false }: {
       readingLevel: matchReading ? estimateReadingLevel(derivedNow.reading ?? [], profile.grade) : undefined,
       focus: activeFocus(settings, Date.now())?.unit,
       goalUnits: goalsOn && settings?.goalPlan && family && canUse(family, "goalPlan") ? goalBoostUnits(settings?.goalPlan, (k) => unitLevel(derivedNow.units[k]), Date.now()) : undefined,
+      warmStart: warmStartOn && !resume,
     }),
   );
   if (!plan) {
@@ -306,7 +315,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
         ...(item.skill ? { skill: item.skill } : {}),
       },
     ]);
-    setResults((r) => [...r, { correct }]);
+    setResults((r) => [...r, { correct, unitKey: item.unitKey }]);
   }
 
   function logSession(list: Result[]) {
@@ -760,9 +769,12 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
   const say = useChildSay();
   const d = useDerived();
   const now = useNow();
-  const goal = effectiveGoal(useChildSettings(), d, dayKey(now)).minutes;
+  const settings = useChildSettings();
+  const goal = effectiveGoal(settings, d, dayKey(now)).minutes;
   const ahead = comingUp(d, plan, goal, now);
   const stage = useRef<HTMLDivElement>(null);
+  const buddyRef = useRef<HTMLDivElement>(null);
+  const [trickTaps, setTrickTaps] = useState(0);
   const total = results.length;
   const correct = results.filter((r) => r.correct).length;
   const ratio = total ? correct / total : 0;
@@ -780,12 +792,44 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
   const factsBefore = factSet ? factSummary(factSet, startDerived.facts).known : 0;
   const celebration = celebrationOf(profile.confetti);
   const factsOn = useFlag("buddy-facts");
-  const enabled = useChildSettings()?.enabledSubjects ?? ["math", "language", "science", "social"];
+  const routineOn = useFlag("practice-routine");
+  const buddyMomentsOn = useFlag("buddy-moments");
+  const teaserOn = useFlag("next-time-teaser");
+  const storiesOn = useFlag("story-library");
+  const enabled = settings?.enabledSubjects ?? ["math", "language", "science", "social"];
   const factSeed = `${profile.id}${dayKey(now)}${plan.scope}${total}`;
   const factSubject = unit?.course.subject ?? factSubjectFor(enabled, factSeed);
   const factText = factsOn && total > 0 && plan.mode !== "speed" && plan.mode !== "facts" && factSubject ? buddyFact(factSubject, factSeed) : undefined;
   const fact = factText && factSubject ? { text: factText, critter: getSubjectMeta(factSubject).mascot } : undefined;
   const moment = total > 0 ? streakMoment(startDerived.streak?.current ?? 0, d.streak?.current ?? 0) : undefined;
+  const keptRoutine = routineOn && total > 0 ? routineKeptLine(getRoutine(settings?.routine), now) : undefined;
+  const buddyName = getCritter(profile.companion ?? "ollie").name;
+  const sessionUnitKeys = [plan.scope, ...results.flatMap((r) => (r.unitKey ? [r.unitKey] : []))];
+  const grewUnits = buddyMomentsOn && total > 0 ? levelledUpUnits(startDerived, d, sessionUnitKeys) : [];
+  const firstGrew = grewUnits.map((g) => ({ ...g, ref: getUnitRef(g.key, profile.framework) })).find((g) => g.ref);
+  const grewInfo = firstGrew ? levelInfo(profile.framework, profile.grade, firstGrew.level) : undefined;
+  const postcard =
+    firstGrew?.ref && grewInfo
+      ? buddyPostcard(buddyName, firstGrew.ref.unit.title, `${grewInfo.icon} ${grewInfo.kidLabel}`, `${profile.id}:${firstGrew.key}:${firstGrew.level}`)
+      : undefined;
+  const todayMinutes = Math.floor((d.days[dayKey(now)]?.learnSeconds ?? 0) / 60);
+  const startedKeys = Object.keys(d.units).filter((k) => enabled.includes(k.split("/")[1] as (typeof enabled)[number]));
+  const closeNext = teaserOn && total > 0 ? nextUp(d, startedKeys) : null;
+  const closeRef = closeNext ? getUnitRef(closeNext.key, profile.framework) : undefined;
+  const closeInfo = closeNext ? levelInfo(profile.framework, profile.grade, closeNext.level) : undefined;
+  const hasStories = storiesFor(settings, storiesOn) && Object.keys(d.stories ?? {}).length < 30;
+  const nextTime =
+    teaserOn && total > 0
+      ? buildNextTime({
+          minutesToday: todayMinutes,
+          goalMinutes: goal,
+          closeUnit:
+            closeNext && closeRef && closeInfo
+              ? { title: closeRef.unit.title, questions: closeNext.questions, icon: closeInfo.icon, kidLabel: closeInfo.kidLabel }
+              : undefined,
+          hasUnreadStories: hasStories,
+        })
+      : undefined;
 
   useEffect(() => {
     if (total === 0) return;
@@ -817,8 +861,37 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
   return (
     <Page className="items-center justify-center text-center">
       <div ref={stage} className="flex w-full max-w-xl flex-col items-center gap-5">
-        <Companion mood="cheer" size={150} />
+        <div ref={buddyRef}>
+          <Companion mood="cheer" size={150} />
+        </div>
         <h1 className="animate-pop-in text-4xl font-bold sm:text-5xl">{headline}</h1>
+
+        {buddyMomentsOn && total > 0 && (
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              className="btn btn-soft min-h-14 px-5 text-lg"
+              onClick={(e) => {
+                const trick = pickTrick(d.level, trickTaps);
+                setTrickTaps((n) => n + 1);
+                sounds.pop(3);
+                burstFrom(e.currentTarget, 18);
+                replay(buddyRef.current, trick.anim);
+              }}
+            >
+              ✋ High-five {buddyName}!
+            </button>
+            {trickTaps > 0 && (
+              <p className="font-read text-base font-bold text-ink-soft" role="status">
+                {(() => {
+                  const trick = pickTrick(d.level, trickTaps - 1);
+                  const art = /^[aeiou]/i.test(trick.name) ? "an" : "a";
+                  return `${trick.icon} ${buddyName} did ${art} ${trick.name}!`;
+                })()}
+              </p>
+            )}
+          </div>
+        )}
 
         {plan.mode === "speed" ? (
           <p className="text-3xl font-bold">
@@ -847,6 +920,19 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
           <span className="rounded-full bg-[#ede9fe] px-4 py-2 text-lg font-bold text-[#6d3fd6]">+{xp} XP</span>
           <span className="rounded-full bg-[#fff4cc] px-4 py-2 text-lg font-bold text-[#7a5700]">🪙 +{coins}</span>
         </div>
+
+        {keptRoutine && (
+          <p className="rounded-full bg-good-soft px-4 py-1.5 text-base font-bold text-good-dark animate-rise-in" data-testid="routine-kept">
+            {say(keptRoutine)}
+          </p>
+        )}
+
+        {postcard && (
+          <div className="card flex w-full items-center gap-3 border-good bg-good-soft p-4 text-left animate-rise-in" style={{ animationDelay: "1.35s" }} data-testid="buddy-moment">
+            <span aria-hidden="true" className="text-4xl">💌</span>
+            <p className="font-read text-lg font-bold text-good-dark">{say(postcard)}</p>
+          </div>
+        )}
 
         {fact && (
           <div className="card flex w-full items-center gap-3 p-3 text-left animate-rise-in" style={{ animationDelay: "1.3s" }} data-testid="buddy-fact">
@@ -899,6 +985,12 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
 
         <MysteryBox answers={total} />
 
+        {nextTime?.stopLine && (
+          <p className="card w-full border-good bg-good-soft p-3 text-center font-read text-lg font-bold text-good-dark animate-rise-in" data-testid="clean-stop">
+            {say(nextTime.stopLine)}
+          </p>
+        )}
+
         {total > 0 && (
           <div className="card w-full p-4 text-left animate-rise-in" style={{ animationDelay: "1.8s" }}>
             <h2 className="mb-1 text-lg font-bold">Coming up</h2>
@@ -906,6 +998,7 @@ function Summary({ plan, results, startDerived }: { plan: Plan; results: Result[
               {ahead.map((line) => (
                 <li key={line}>{line}</li>
               ))}
+              {nextTime?.teaser && <li>{say(nextTime.teaser)}</li>}
             </ul>
           </div>
         )}

@@ -219,6 +219,17 @@ describe("Hub greeting", () => {
     show();
     expect(screen.getByText(/^Good evening, Ava!/)).toBeInTheDocument();
   });
+
+  it("greets on cue when a practice routine is set and the app opens in that window before practising", () => {
+    h.now = new Date(2026, 9, 12, 15, 30).getTime();
+    h.settings = { ...h.settings, routine: "after-snack" };
+    set({ totals: { answers: 20 } as Derived["totals"], activeDays: 4, streak: { current: 2, activeToday: false } as Derived["streak"] });
+    const { unmount } = show();
+    expect(message()).toHaveTextContent("🍎 Ready for your after-snack practice, Ava? 15 more minutes to reach today's goal.");
+    unmount();
+    show("little");
+    expect(message()).toHaveTextContent("🍎 Hi, Ava! Time to play!");
+  });
 });
 
 describe("Hub tiles", () => {

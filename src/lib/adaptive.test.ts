@@ -174,3 +174,28 @@ describe("winUnits", () => {
     expect(wins({ [a.key]: { attempts: 3, recent: [true, false, false], mastery: 0.3, lastT: NOW - 30 * DAY }, [b.key]: proficient(NOW - 9 * DAY), [c.key]: proficient(NOW - 9 * DAY) })).toEqual([]);
   });
 });
+
+describe("warmStart", () => {
+  it("boosts confident units (at least 2 attempts and 60% mastery) in Adventure and Review, never Speed Run", () => {
+    const confident = stat(2, 0.6);
+    const tooFew = stat(1, 0.9);
+    const tooWeak = stat(4, 0.59);
+    const w = (s: Partial<UnitStat> | undefined, warmStart: boolean, mode: PickOptions["mode"] = "adventure") =>
+      unitWeight(opts({ mode, warmStart, derived: derived(s ? { "2/math/a": s } : {}) }), ref("2/math/a"));
+
+    expect(w(confident, true)).toBeCloseTo(Math.max(w(confident, false), 0.8) * 4);
+    expect(w(confident, true, "review")).toBeCloseTo(Math.max(w(confident, false, "review"), 0.8) * 4);
+    expect(w(confident, true, "speed")).toBeCloseTo(w(confident, false, "speed"));
+    expect(w(tooFew, true)).toBeCloseTo(w(tooFew, false));
+    expect(w(tooWeak, true)).toBeCloseTo(w(tooWeak, false));
+    expect(w(undefined, true)).toBeCloseTo(w(undefined, false));
+  });
+
+  it("steps difficulty down by one notch on warm-start questions", () => {
+    expect([0.3, 0.5, 0.85].map((m) => difficultyFor(m, "adventure", true))).toEqual([1, 1, 2]);
+    const [a] = allUnitRefs("2", "ca-bc").filter((r) => r.course.subject === "math");
+    const only = { allowed: (r: UnitRef) => r.key === a.key, derived: derived({ [a.key]: stat(10, 0.85) }), random: () => 0 };
+    expect(pickNext(opts({ ...only, warmStart: true }))!.difficulty).toBe(2);
+    expect(pickNext(opts({ ...only, warmStart: false }))!.difficulty).toBe(3);
+  });
+});

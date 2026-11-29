@@ -14,10 +14,13 @@ describe("push messages", () => {
     expect(weeklyMessage(["Maya"]).body).toContain("Maya's week");
     expect(weeklyMessage(["Maya", "Leo"]).body).toContain("This week");
   });
-  it("words reminders kindly and without results", () => {
+  it("words reminders kindly, pairs with a chosen routine cue, and never includes results", () => {
     const m = reminderMessage([{ name: "Maya", daysQuiet: 4 }]);
     expect(m.body).toContain("hasn't practised");
+    expect(m.body).toContain("Even 10 minutes helps.");
     expect(m.body).not.toMatch(/\d+%|missed|behind/);
+    const withCue = reminderMessage([{ name: "Maya", daysQuiet: 4, routine: "after-snack" }]);
+    expect(withCue.body).toContain("Maybe 10 minutes after snack today?");
   });
   it("only nudges for unfinished homework that is due soon, late or undated", () => {
     const now = 1_000 * DAY;

@@ -1,6 +1,6 @@
 import { practiceUnitRefs, type SubjectGrades, type UnitRef } from "@/content";
 import type { FrameworkId, GradeId, SubjectId } from "@/content/types";
-import type { Derived } from "./derive";
+import type { Derived, UnitStat } from "./derive";
 import { FOCUS_BOOST } from "./focus";
 import { unitLevel } from "./proficiency";
 
@@ -9,6 +9,10 @@ import { unitLevel } from "./proficiency";
 // mix keeps hopping between subjects so it never feels repetitive.
 
 const DAY = 86_400_000;
+
+/** Number of opening questions in a session that favour familiar skills at a gentler step. */
+export const WARM_START_QUESTIONS = 2;
+export const WARM_BOOST = 4;
 
 export interface Pick {
   ref: UnitRef;
@@ -33,8 +37,14 @@ export interface PickOptions {
   focus?: string;
   /** Units up next in a parent's goal plan (`goalPlan.ts`): picked more often, like the focus unit, until Proficient. */
   goalUnits?: readonly string[];
+  /** True on the opening questions of a session so a child starts on familiar ground before harder items. */
+  warmStart?: boolean;
   now?: number;
   random?: () => number;
+}
+
+function isConfident(stat: UnitStat | undefined): boolean {
+  return Boolean(stat && stat.attempts >= 2 && stat.mastery >= 0.6);
 }
 
 export function unitWeight(opts: PickOptions, ref: UnitRef): number {
@@ -58,6 +68,7 @@ export function unitWeight(opts: PickOptions, ref: UnitRef): number {
     w = 0.15 + need * 1.6 + novelty + spaced * 0.6;
     if ((opts.focus === ref.key || opts.goalUnits?.includes(ref.key)) && unitLevel(stat) < 2) w = Math.max(w, 0.8) * FOCUS_BOOST;
   }
+  if (opts.warmStart && opts.mode !== "speed" && isConfident(stat)) w = Math.max(w, 0.8) * WARM_BOOST;
 
   const last = opts.recent.slice(-2);
   if (last.includes(ref.key)) w *= 0.08;
@@ -66,10 +77,9 @@ export function unitWeight(opts: PickOptions, ref: UnitRef): number {
   return w;
 }
 
-export function difficultyFor(mastery: number, mode: PickOptions["mode"]): 1 | 2 | 3 {
+export function difficultyFor(mastery: number, mode: PickOptions["mode"], warmStart = false): 1 | 2 | 3 {
   const base = mastery < 0.5 ? 1 : mastery < 0.8 ? 2 : 3;
-  if (mode === "review") return Math.max(1, base - 1) as 1 | 2;
-  if (mode === "speed") return Math.max(1, base - 1) as 1 | 2;
+  if (mode === "review" || mode === "speed" || warmStart) return Math.max(1, base - 1) as 1 | 2;
   return base;
 }
 
@@ -99,7 +109,7 @@ export function pickNext(opts: PickOptions): Pick | undefined {
     if (roll <= 0) break;
   }
   const ref = pool[i];
-  return { ref, difficulty: difficultyFor(opts.derived.units[ref.key]?.mastery ?? 0, opts.mode) };
+  return { ref, difficulty: difficultyFor(opts.derived.units[ref.key]?.mastery ?? 0, opts.mode, opts.warmStart) };
 }
 
 /** Units that most need practice, for parent reports and the Review screen. */
