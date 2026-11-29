@@ -24,6 +24,27 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-11-28",
+    headline: "Fixes for sign-up, speed runs and class exports",
+    items: [
+      {
+        kind: "fixed",
+        title: "Adding a child during sign-up no longer sends the form early",
+        body: "On the Account page, the button for adding a first child could submit the sign-up form by mistake. It now only does what it says.",
+      },
+      {
+        kind: "fixed",
+        title: "Speed runs no longer count a question twice",
+        body: "Tapping an answer a second time before the next question appeared could record the same question twice. Each question now counts once.",
+      },
+      {
+        kind: "teachers",
+        title: "Correct dates in the class export",
+        body: "Due dates and last-active dates in the exported class file now show the right day for your time zone. Some due dates used to appear a day late.",
+      },
+    ],
+  },
+  {
     day: "2026-11-27",
     headline: "Clearer messages when progress can't upload",
     items: [
