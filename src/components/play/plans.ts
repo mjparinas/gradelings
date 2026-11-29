@@ -2,7 +2,7 @@ import { getUnitRef, practiceUnitRefs, unitKey, type SubjectGrades, type UnitRef
 import { hashSeed, pick, sample, shuffle, withSeed } from "@/content/random";
 import { getSubjectMeta } from "@/content/subjects";
 import type { AgeBand, FrameworkId, GradeId, Lesson, Question, SubjectId } from "@/content/types";
-import { pickNext, winUnits, type PickOptions } from "@/lib/adaptive";
+import { pickNext, WARM_START_QUESTIONS, winUnits, type PickOptions } from "@/lib/adaptive";
 import { FACTS_PER_ROUND, FACTS_UNIT_ID, factQuestion, factSetsFor, getFactSet, pickFact } from "@/lib/facts";
 import type { Derived } from "@/lib/derive";
 import { dayKey, type Mode } from "@/lib/model";
@@ -95,6 +95,8 @@ export interface PlanInput {
   focus?: string;
   /** Units up next in a parent's goal plan, picked more often in Adventure. */
   goalUnits?: readonly string[];
+  /** Open non-timed sessions with up to two gentler or familiar confidence-building questions. */
+  warmStart?: boolean;
 }
 
 /** How many questions "Just 5" asks. */
@@ -127,18 +129,46 @@ export function makePlan(input: PlanInput): Plan | null {
       while (qs.length < 10) qs = [...qs, ...ref.unit.generate({ difficulty })];
       qs = qs.slice(0, 10);
     }
+    const items = qs.map((question) => ({ question, diff: difficulty }));
+    if (!challenge && !skill && input.warmStart && difficulty > 1 && items.length > WARM_START_QUESTIONS) {
+      // Gentler openers, then the usual difficulty — every prompt unique so a warm-up never
+      // repeats a question the child will see again in the same lesson (generators can collide).
+      const warmDiff = (difficulty - 1) as 1 | 2;
+      const total = items.length;
+      const used = new Set<string>();
+      const take = (diff: 1 | 2 | 3, n: number, prefer: Question[] = []) => {
+        const out: { question: Question; diff: 1 | 2 | 3 }[] = [];
+        const absorb = (pool: Question[]) => {
+          for (const q of pool) {
+            if (used.has(q.prompt)) continue;
+            used.add(q.prompt);
+            out.push({ question: q, diff });
+            if (out.length >= n) return;
+          }
+        };
+        absorb(prefer);
+        for (let tries = 0; out.length < n && tries < 8; tries++) absorb(generateFor(ref, diff, input.readingLevel));
+        return out;
+      };
+      const warm = take(warmDiff, WARM_START_QUESTIONS);
+      const later = take(difficulty, total - WARM_START_QUESTIONS, items.slice(WARM_START_QUESTIONS).map((it) => it.question));
+      if (warm.length === WARM_START_QUESTIONS && later.length === total - WARM_START_QUESTIONS) {
+        items.splice(0, total, ...warm, ...later);
+      }
+    }
     return {
       mode,
       scope,
       title: challenge ? `${ref.unit.title} Challenge` : skill ? skill.title : ref.unit.title,
       icon: challenge ? "🛡️" : ref.unit.emoji,
-      total: qs.length,
+      total: items.length,
       // Pre-K Challenges have no clock: four-year-olds can't read one, and racing it isn't the point.
       timeLimit: challenge && grade !== "pk" ? (band === "little" ? 420 : 300) : undefined,
       retries: !challenge,
       feedback: "bar",
       skill: skill?.id,
-      next: ({ index }) => (qs[index] ? { question: qs[index], unitKey: ref.key, difficulty, ...(skill ? { skill: skill.id } : {}) } : undefined),
+      next: ({ index }) =>
+        items[index] ? { question: items[index].question, unitKey: ref.key, difficulty: items[index].diff, ...(skill ? { skill: skill.id } : {}) } : undefined,
     };
   }
 
@@ -236,8 +266,8 @@ export function makePlan(input: PlanInput): Plan | null {
     retries: true,
     feedback: "bar",
     checkpoint: review || quick ? undefined : input.short ? 5 : 10,
-    next: ({ recent, derived: d }) => {
-      const p = pickNext(pickOpts(review ? "review" : "adventure", recent, d));
+    next: ({ index, recent, derived: d }) => {
+      const p = pickNext({ ...pickOpts(review ? "review" : "adventure", recent, d), warmStart: Boolean(input.warmStart && index < WARM_START_QUESTIONS) });
       if (!p) return undefined;
       const q = oneFrom(p.ref, p.difficulty, undefined, input.readingLevel);
       return q ? { question: q, unitKey: p.ref.key, difficulty: p.difficulty } : undefined;

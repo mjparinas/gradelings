@@ -217,3 +217,28 @@ describe("makePlan: Math Facts", () => {
     expect(makePlan(input({ mode: "facts", scope: "nope" }))).toBeNull();
   });
 });
+
+describe("makePlan: warmStart", () => {
+  it("opens Practice with two gentler questions before moving to the unit's full difficulty, without repeating prompts", () => {
+    const derived = withMastery(0.9);
+    const plan = makePlan(input({ mode: "practice", scope: UNIT, derived, warmStart: true }))!;
+    const asked = Array.from({ length: plan.total! }, (_, index) => plan.next({ index, recent: [], derived })!);
+    expect(asked[0].difficulty).toBe(2);
+    expect(asked[1].difficulty).toBe(2);
+    expect(asked.slice(2).every((it) => it.difficulty === 3)).toBe(true);
+    expect(new Set(asked.map((it) => it.question.prompt)).size).toBe(asked.length);
+
+    // Challenge never softens its questions.
+    const challenge = makePlan(input({ mode: "challenge", scope: UNIT, derived, warmStart: true }))!;
+    expect(challenge.next({ index: 0, recent: [], derived })?.difficulty).toBe(3);
+  });
+
+  it("opens Adventure with two gentler picks from a confident unit, then returns to full difficulty", () => {
+    const derived = derive([]);
+    derived.units[UNIT] = { attempts: 10, mastery: 0.9, lastT: Date.now() } as UnitStat;
+    const plan = makePlan(input({ mode: "adventure", derived, allowed: (r) => r.key === UNIT, warmStart: true }))!;
+    expect(plan.next({ index: 0, recent: [], derived })?.difficulty).toBe(2);
+    expect(plan.next({ index: 1, recent: [], derived })?.difficulty).toBe(2);
+    expect(plan.next({ index: 2, recent: [], derived })?.difficulty).toBe(3);
+  });
+});

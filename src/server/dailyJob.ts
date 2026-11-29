@@ -444,11 +444,12 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
       if (!(await isFlagOn("push-notifications", familyId))) continue;
       const subs = await subscriptionsOf(familyId);
       const names: string[] = [];
-      const quiet: { name: string; daysQuiet: number }[] = [];
+      const quiet: { name: string; daysQuiet: number; routine?: string }[] = [];
       const homework = new Map<string, { waiting: number; title?: string }>();
       const cheerOn = subs.some((s) => s.kind === "parent") && (await isFlagOn("parent-cheer", familyId));
       const cheers: { name: string; days: number }[] = [];
       const needsReports = subs.some((s) => s.kind === "parent") && (sunday || subs.some((s) => s.kind === "parent" && daysBetween(s.last_day, day) >= PUSH_GAP_DAYS.reminder));
+      const routineOn = needsReports && !sunday ? await isFlagOn("practice-routine", familyId) : false;
       const classwork = subs.some((s) => s.kind === "child") ? await familyClasswork(familyId, now) : [];
       for (const id of await familyProfileIds(familyId)) {
         if (cheerOn) {
@@ -457,12 +458,14 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
           if (c && days) cheers.push({ name: c.profile.name, days });
         }
         if (needsReports) {
-          const r = await loadChildReport(familyId, id, 30, now);
+          const r = await loadChildData(familyId, id, 30, now);
           if (r) {
             names.push(r.profile.name);
             const days = r.report.days;
             const last = days.findLastIndex((d) => d.answers > 0);
-            if (last >= 0 && days.length - 1 - last >= 3) quiet.push({ name: r.profile.name, daysQuiet: days.length - 1 - last });
+            if (last >= 0 && days.length - 1 - last >= 3) {
+              quiet.push({ name: r.profile.name, daysQuiet: days.length - 1 - last, routine: routineOn ? r.settings?.routine : undefined });
+            }
           }
         }
         if (subs.some((s) => s.kind === "child" && s.profile_id === id)) {

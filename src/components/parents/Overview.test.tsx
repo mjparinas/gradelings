@@ -256,6 +256,17 @@ describe("Overview", () => {
     render(<Overview />);
     expect(screen.queryByText(/^Sent:/)).not.toBeInTheDocument();
   });
+
+  it("lets a parent set and clear an optional daily practice cue", async () => {
+    render(<Overview />);
+    await userEvent.click(within(card("Ava")).getByRole("combobox", { name: "Practice cue for Ava" }));
+    fireEvent.click(screen.getByRole("option", { name: /After snack/ }));
+    expect(useStore.getState().settings.a.routine).toBe("after-snack");
+    expect(card("Ava")).toHaveTextContent("Anchoring practice to after snack helps Ava build an easy habit.");
+    await userEvent.click(within(card("Ava")).getByRole("combobox", { name: "Practice cue for Ava" }));
+    fireEvent.click(screen.getByRole("option", { name: "No set cue" }));
+    expect(useStore.getState().settings.a.routine).toBeUndefined();
+  });
 });
 
 describe("Homework on the Overview", () => {

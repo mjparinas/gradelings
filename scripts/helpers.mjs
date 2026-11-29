@@ -50,8 +50,10 @@ export async function stepOnce(page) {
   if (await vis(page.getByTestId("match-left"))) {
     const open = (side) => page.locator(`[data-testid="match-${side}"]:not([data-state="right"])`);
     for (let i = 0; i < 20 && (await open("left").count()) > 0; i++) {
+      const rCount = await open("right").count();
+      if (!rCount) break;
       await open("left").first().click({ force: true });
-      await open("right").first().click({ force: true });
+      await open("right").nth(i % rCount).click({ force: true });
       await page.waitForTimeout(150);
       const ok = page.locator("[role=status]").getByRole("button", { name: "OK", exact: true });
       if (await vis(ok)) await ok.click({ force: true });
@@ -64,8 +66,14 @@ export async function stepOnce(page) {
     return "multi";
   }
   if (await vis(page.getByTestId("highlight-word"))) {
-    await page.getByTestId("highlight-word").first().click({ force: true });
-    await page.getByRole("button", { name: /Check/ }).click({ force: true });
+    const check = page.getByRole("button", { name: /Check/ });
+    const unpressed = page.locator('[data-testid="highlight-word"][aria-pressed="false"]');
+    for (let i = 0; i < 6 && (await check.isDisabled()) && (await unpressed.count()) > 0; i++) {
+      await unpressed.first().click({ force: true });
+      await page.waitForTimeout(60);
+    }
+    if (await check.isDisabled()) await page.getByTestId("highlight-word").last().click({ force: true });
+    await check.click({ force: true });
     return "highlight";
   }
   if (await vis(page.getByTestId("bank-word"))) {

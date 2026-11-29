@@ -4,18 +4,22 @@ import { useState } from "react";
 import { SelectMenu } from "../SelectMenu";
 import { GOAL_CHOICES, NUDGE_PRESETS, activeNudge, weekProgress } from "@/lib/familyGoal";
 import { defaultChildSettings, newId, type Profile } from "@/lib/model";
+import { useFlag } from "@/lib/remoteFlags";
+import { getRoutine, ROUTINES, type RoutineId } from "@/lib/routine";
 import { useSay } from "@/lib/say";
 import { useDerived, useStore } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 
-/** A weekly "days practised" goal and a kind note, picked from a dropdown, a parent can send to a child. */
+/** A weekly "days practised" goal, an optional daily practice cue, and a kind note a parent can send. */
 export function FamilyGoal({ p }: { p: Profile }) {
   const d = useDerived(p.id);
   const now = useNow();
   const stored = useStore((s) => s.settings[p.id]);
   const update = useStore((s) => s.updateSettings);
+  const routineOn = useFlag("practice-routine");
   const s = stored ?? defaultChildSettings(p.id, false, p.grade);
   const goal = s.weeklyGoalDays;
+  const routine = getRoutine(s.routine);
   const progress = goal ? weekProgress(d, goal, now) : undefined;
   const sent = activeNudge(s.nudge, now);
   const [pick, setPick] = useState<string>(NUDGE_PRESETS[0].id);
@@ -43,6 +47,26 @@ export function FamilyGoal({ p }: { p: Profile }) {
             ))}
           </ol>
           <p className="mt-1 text-sm text-ink-soft">{progress.met ? `${p.name} reached the goal this week. 🎉` : `${progress.days} of ${progress.goal} days so far this week.`}</p>
+        </div>
+      )}
+      {routineOn && (
+        <div className="mt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold">🕰️ Practice cue</p>
+            <SelectMenu
+              label={`Practice cue for ${p.name}`}
+              hideLabel
+              block={false}
+              value={routine?.id ?? ""}
+              onChange={(next) => update(p.id, { routine: (next || undefined) as RoutineId | undefined })}
+              options={[{ value: "", label: "No set cue" }, ...ROUTINES.map((r) => ({ value: r.id, label: `${r.icon} ${r.label}` }))]}
+            />
+          </div>
+          {routine && (
+            <p className="mt-1 text-xs text-ink-soft">
+              {say(`Anchoring practice to ${routine.label.toLowerCase()} helps ${p.name} build an easy habit.`)}
+            </p>
+          )}
         </div>
       )}
       <p className="mt-3 text-sm font-semibold">💌 Send {p.name} a note</p>
