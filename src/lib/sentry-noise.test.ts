@@ -30,4 +30,10 @@ describe("Sentry noise", () => {
     expect(ignored("UnknownError: Connection is closing because of: IO error: 000003.log: FILE_ERROR_NO_SPACE (ChromeMethodBFE)")).toBe(true);
     expect(ignored("UnknownError: Connection is closing because of: IO error: corrupt")).toBe(false);
   });
+
+  it("ignores a browser-cancelled storage transaction", () => {
+    const ignored = (m: string) => IGNORE_ERRORS.some((r) => r.test(m));
+    expect(ignored("AbortError: The device's storage cancelled a save.")).toBe(true);
+    expect(ignored("AbortError: The user cancelled the request.")).toBe(false);
+  });
 });

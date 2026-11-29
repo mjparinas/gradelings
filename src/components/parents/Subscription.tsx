@@ -13,7 +13,7 @@ import { useStore } from "@/lib/store";
 import { isIosApp, isStoreApp } from "@/lib/twa";
 import { PromoBanner } from "@/components/site/PromoBanner";
 import { PageTitle, Panel } from "./common";
-import { StakeLines } from "./MembersOnly";
+import { LockedInterestLines, StakeLines } from "./MembersOnly";
 
 const noSubscribe = () => () => {};
 /**
@@ -140,6 +140,7 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
                 : "Free plan"}
           </p>
           {!inStoreApp && <StakeLines className="mt-2" />}
+          {!inStoreApp && <LockedInterestLines className="mt-2" />}
           {codeAccess && !lifetime && <p className="text-ink-soft">Free access until {longDate(family.accessUntil!)}</p>}
           {subscribed && family.subscription?.cancelAt ? (
             <p className="text-ink-soft">

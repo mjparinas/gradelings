@@ -28,6 +28,7 @@ import { YearReviewCard } from "./YearReview";
 import { ShareGradelings } from "./ShareGradelings";
 import { WhatsNewCard } from "./WhatsNew";
 import { TogetherPanel } from "./TogetherPanel";
+import { Week1Rhythm } from "./Week1Rhythm";
 import { Avatar, NoChildren, PageTitle, Panel } from "./common";
 
 function ChildCard({ p }: { p: Profile }) {
@@ -90,6 +91,7 @@ function ChildCard({ p }: { p: Profile }) {
           <dd className="text-2xl font-bold">{answers ? `${Math.round((correct / answers) * 100)}%` : "–"}</dd>
         </div>
       </dl>
+      <Week1Rhythm p={p} />
       <Homework p={p} />
       <details className="group mt-4 rounded-xl border-2 border-line">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-semibold">

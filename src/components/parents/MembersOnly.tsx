@@ -2,14 +2,16 @@
 
 import { useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { reportPaywallSeen } from "@/lib/appSignals";
+import { lockedInterestLine, readLockedInterests } from "@/lib/lockedInterest";
 import { reportUnitRefs } from "@/lib/reports";
-import { stakeFor, stakeLine, type ChildStake } from "@/lib/paywall";
+import { almostFor, goalGradientStakeLine, lockingUnits, stakeFor, stakeLine, type ChildStake } from "@/lib/paywall";
 import { canUse, upgradeOffer } from "@/lib/plan";
 import { useFlag } from "@/lib/remoteFlags";
 import { useSay } from "@/lib/say";
 import { derivedFor, useProfiles, useStore } from "@/lib/store";
 import { subjectGradesFor } from "@/lib/subjectGrades";
 import { isStoreApp } from "@/lib/twa";
+import { useNow } from "@/lib/useNow";
 
 const noSubscribe = () => () => {};
 
@@ -61,7 +63,9 @@ export function useStakes(): ChildStake[] {
       profiles.map((p) => {
         const d = derivedFor({ events, profiles: allProfiles }, p.id);
         const refs = reportUnitRefs(p.grade, p.framework, d.units, levels ? subjectGradesFor(p, settings[p.id]) : {});
-        return stakeFor(p.name, p.framework, refs.map((ref) => ({ ref, attempts: d.units[ref.key]?.attempts ?? 0 })));
+        const rows = refs.map((ref) => ({ ref, attempts: d.units[ref.key]?.attempts ?? 0 }));
+        const almost = almostFor(d.units, lockingUnits(rows, p.framework), p.framework, p.grade);
+        return stakeFor(p.name, p.framework, rows, almost);
       }),
     [events, allProfiles, settings, profiles, levels],
   );
@@ -71,16 +75,52 @@ export function useStakes(): ChildStake[] {
 export function StakeLines({ className = "" }: { className?: string }) {
   const family = useStore((s) => s.family);
   const on = useFlag("personal-paywall");
+  const goalGradient = useFlag("goal-gradient-stakes");
+  const say = useSay();
   const stakes = useStakes();
   const offer = upgradeOffer(family);
   if (!on || !offer) return null;
-  const lines = stakes.map((s) => stakeLine(s, offer)).filter((l): l is string => Boolean(l));
+  const format = goalGradient ? goalGradientStakeLine : stakeLine;
+  const lines = stakes.map((s) => format(s, offer)).filter((l): l is string => Boolean(l));
   if (!lines.length) return null;
   return (
     <ul className={`flex flex-col gap-1 font-read ${className}`} data-stakes="">
       {lines.map((l) => (
         <li key={l} className="flex gap-2">
-          <span aria-hidden="true">{offer === "trial" ? "⏳" : "🔒"}</span> {l}
+          <span aria-hidden="true">{offer === "trial" ? "⏳" : "🔒"}</span> {say(l)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * One calm, factual line per child who recently tapped a locked unit or mode on this device
+ * (flag `locked-interest`). Never shown in store apps or once the family has a paid plan.
+ */
+export function LockedInterestLines({ className = "" }: { className?: string }) {
+  const family = useStore((s) => s.family);
+  const on = useFlag("locked-interest");
+  const profiles = useProfiles();
+  const now = useNow();
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const offer = upgradeOffer(family);
+  const lines = useMemo(() => {
+    if (!on || !offer || inStoreApp) return [];
+    const map = readLockedInterests(now);
+    return profiles
+      .map((p) => {
+        const entry = map[p.id];
+        return entry ? lockedInterestLine(p.name, entry.label, entry.at, now) : null;
+      })
+      .filter((l): l is string => Boolean(l));
+  }, [on, offer, inStoreApp, profiles, now]);
+  if (!lines.length) return null;
+  return (
+    <ul className={`flex flex-col gap-1 font-read ${className}`} data-locked-interest="">
+      {lines.map((l) => (
+        <li key={l} className="flex gap-2">
+          <span aria-hidden="true">👀</span> {l}
         </li>
       ))}
     </ul>

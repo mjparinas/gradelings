@@ -347,6 +347,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
   }
 
   function advance() {
+    settling.current = false;
     stopSpeaking();
     const nextIndex = index + 1;
     if (plan.total !== undefined && nextIndex >= plan.total) return finish();
@@ -394,8 +395,12 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
     if (settings?.autoRead || band === "little") speak(q.hint);
   }
 
+  // Quick-feedback modes (the speed run) stay on "answering" until the timer moves on, so a second tap in that gap
+  // would log the same question twice. This holds taps until `advance` runs.
+  const settling = useRef(false);
+
   function onAttempt(correct: boolean, el?: Element | null, given?: string) {
-    if (!item || answered) return;
+    if (!item || answered || settling.current) return;
     const fast = plan.feedback === "flash";
     if (correct) {
       // A hint opened first counts like a retry, unless the parent turned that off for this child.
@@ -409,6 +414,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       floatText(el ?? null, clean ? (newRun >= 3 ? `🔥 ${newRun}` : "+1 ⭐") : "✓");
       if (fast || plan.quickCorrect) {
         setFlash("good");
+        settling.current = true;
         setTimeout(() => setFlash(null), 300);
         setTimeout(advance, 280);
         return;
@@ -428,6 +434,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       record(false, 1, true);
       setFlash("bad");
       replay(stage.current, "animate-shake");
+      settling.current = true;
       setTimeout(() => setFlash(null), 300);
       setTimeout(advance, 450);
       return;

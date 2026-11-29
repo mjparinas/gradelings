@@ -191,6 +191,47 @@ export function trialEndingEmail(to: string, origin: string, daysLeft: number, c
   });
 }
 
+/**
+ * Calm follow-up sent once after a free trial ends (flag `trial-ended-email`), only when a child
+ * practised during the trial. Reassures parents that progress is safe and started units reopen anytime.
+ */
+export function trialEndedEmail(to: string, origin: string, children: TrialChild[] = [], country?: CountryCode): Email {
+  const active = children.filter((c) => c.answers > 0);
+  const names = active.map((c) => c.name);
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  const lines = active.flatMap((c) => {
+    const stake = c.locking && stakeLine({ name: c.name, started: c.started ?? c.locking.length, locking: c.locking }, "free");
+    return [
+      `${c.name} practised on ${c.activeDays} ${c.activeDays === 1 ? "day" : "days"} during the trial: ${c.minutes} min and ${c.answers} questions.`,
+      ...(c.strength ? [`  Going well: ${c.strength}`] : []),
+      ...(stake ? [`  ${stake}`] : []),
+    ];
+  });
+  return layout({
+    country,
+    kind: "trial-ended",
+    to,
+    origin,
+    subject: who ? `Your ${APP_NAME} trial ended — ${who}'s progress is safe` : `Your ${APP_NAME} trial ended — your family's progress is safe`,
+    heading: "Your free trial has ended",
+    body: [
+      ...(who
+        ? [`Thanks for trying ${APP_NAME} with ${who}. Everything they practised is saved and nothing is lost.`, ...lines]
+        : [`Thanks for trying ${APP_NAME}. Everything on your family's account is saved and nothing is lost.`]),
+      KEEP_FREE,
+      `Whenever you're ready to open everything back up, the plans and prices are on our pricing page. Any payment is refunded in full within ${REFUND_DAYS} days if it isn't right for your family. There's no rush and nothing you need to do.`,
+    ],
+    hero: EMAIL_SHOTS.reports,
+    spotlight: {
+      title: "Pick up right where you left off",
+      body: "Every started unit, mode, game and full report reopens the moment you join the family plan, for up to " + MAX_CHILDREN + " children.",
+      accent: 4,
+      paid: true,
+    },
+    button: { label: "See plans and prices", url: `${origin}/pricing/` },
+  });
+}
+
 export interface WeeklyChild {
   name: string;
   minutes: number;

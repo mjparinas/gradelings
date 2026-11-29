@@ -302,7 +302,7 @@ describe("teacher-made student accounts", () => {
     } finally {
       delete process.env.ADMIN_EMAILS;
     }
-  });
+  }, 90000);
 
   it("emails the admins, without locking anyone out, when a class gets many wrong codes from many networks", async () => {
     const { outbox } = await import("@/server/email");

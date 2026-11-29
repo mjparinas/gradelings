@@ -11,7 +11,7 @@ import { query, run } from "@/server/db";
 import { sendEmail } from "@/server/email";
 import { inviteLink } from "@/lib/referral";
 import { ensureReferralCode } from "@/server/referral";
-import { classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
+import { classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndedEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
 import { sendDigest } from "@/server/alerts";
 import { runAutomations } from "@/server/automations";
 import { runFeatureSeries, type SeriesRun } from "@/server/featureSeries";
@@ -58,7 +58,7 @@ const WEEKLY_CATCH_UP_DAYS = 2;
 /** After this many runs in one day that still left work undone, the admins are told. */
 export const STUCK_AFTER_RUNS = 4;
 
-export const PHASES = ["cleanup", "recaps", "trial-notices", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
+export const PHASES = ["cleanup", "recaps", "trial-notices", "trial-ended", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export interface DailyState {
@@ -101,6 +101,7 @@ export async function dailyFinished(now = Date.now()): Promise<boolean> {
 export interface DailyResult {
   trialNotices: number;
   trialRecaps: number;
+  trialEnded: number;
   weekly: number;
   pushes: number;
   reminders: number;
@@ -152,6 +153,7 @@ export async function runDaily(opts: DailyOptions): Promise<DailyResult> {
   const result: DailyResult = {
     trialNotices: 0,
     trialRecaps: 0,
+    trialEnded: 0,
     weekly: 0,
     pushes: 0,
     reminders: 0,
@@ -203,6 +205,7 @@ const PHASE_RUNNERS: Record<Phase, (ctx: Ctx) => Promise<boolean>> = {
   cleanup,
   recaps: trialRecaps,
   "trial-notices": trialNotices,
+  "trial-ended": trialEndedEmails,
   reminders: practiceReminders,
   weekly: weeklyReports,
   push: pushNotifications,
@@ -360,6 +363,34 @@ async function trialNotices(ctx: Ctx): Promise<boolean> {
     if (sent.ok) {
       await run("UPDATE parents SET trial_notice_at = ? WHERE id = ?", [now, t.id]);
       result.trialNotices++;
+    }
+  }
+  return true;
+}
+
+// Trial ended within the last 7 days, not subscribed, not told yet, flag `trial-ended-email` on, and a child practised.
+async function trialEndedEmails(ctx: Ctx): Promise<boolean> {
+  const { now, origin, result } = ctx;
+  const ended = await query<{ id: string; email: string; family_id: string; country: string | null }>(
+    `SELECT p.id, p.email, p.family_id, f.country FROM parents p JOIN families f ON f.id = p.family_id
+     WHERE p.family_role = 'owner' AND p.email_verified_at IS NOT NULL AND NOT ${teacherOnly("p")} AND p.trial_ended_at IS NULL AND f.plan = 'trial'
+       AND f.subscription_status IS NULL AND COALESCE(f.access_until, 0) < ? AND f.trial_ends_at <= ? AND f.trial_ends_at >= ?`,
+    [now, now, now - 7 * DAY],
+  );
+  for (const t of ended) {
+    if (ctx.over()) return false;
+    try {
+      if (!(await isFlagOn("trial-ended-email", t.family_id))) continue;
+      const children = await trialChildren(t.family_id, now);
+      if (!children.some((c) => c.answers > 0)) continue;
+      ctx.worked++;
+      const sent = await sendEmail(trialEndedEmail(t.email, origin, children, toCountryCode(t.country)));
+      if (sent.ok) {
+        await run("UPDATE parents SET trial_ended_at = ? WHERE id = ?", [now, t.id]);
+        result.trialEnded++;
+      }
+    } catch (e) {
+      console.error("[trial ended] failed for one family", (e as Error).message);
     }
   }
   return true;

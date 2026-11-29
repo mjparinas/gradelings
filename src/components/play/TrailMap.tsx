@@ -33,7 +33,7 @@ export function TrailMap() {
   const courses = practiceCourses(profile.grade, profile.framework, useSubjectGrades()).filter((c) => (settings?.enabledSubjects ?? []).includes(c.subject));
   const [subject, setSubject] = useState<SubjectId | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState<string | null>(null);
 
   const course = courses.find((c) => c.subject === subject) ?? courses[0];
   if (!course) {
@@ -47,6 +47,7 @@ export function TrailMap() {
       </Page>
     );
   }
+
   const meta = getSubjectMeta(course.subject);
   const levels = course.units.map((u) => unitLevel(d.units[unitKey(course.grade, course.subject, u.id)]));
   const grown = levels.filter((l) => l >= 2).length;
@@ -57,7 +58,7 @@ export function TrailMap() {
 
   const open = (key: string) => {
     const ref = { key, course, unit: course.units.find((u) => unitKey(course.grade, course.subject, u.id) === key)! };
-    if (!allowed(ref)) return setLocked(true);
+    if (!allowed(ref)) return setLocked(ref.unit.title);
     if (little) go("/session", { mode: "practice", scope: key });
     else setSelected(key);
   };
@@ -149,8 +150,8 @@ export function TrailMap() {
         </li>
       </ol>
 
-      <UnitDialog unitKey={selected} onClose={() => setSelected(null)} onLocked={() => setLocked(true)} />
-      <MembershipLock open={locked} onClose={() => setLocked(false)} />
+      <UnitDialog unitKey={selected} onClose={() => setSelected(null)} onLocked={() => setLocked("Challenge")} />
+      <MembershipLock open={Boolean(locked)} item={locked ?? undefined} onClose={() => setLocked(null)} />
     </Page>
   );
 }
