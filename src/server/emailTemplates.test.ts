@@ -203,6 +203,19 @@ describe("conversion copy (owner, November 2026)", () => {
   it("sends a family with no practice to a first session, not an empty recap", () => {
     expect(t.trialEndingEmail("a@example.com", O, 2, []).text).toContain("Ten minutes today");
   });
+  it("trialEndedEmail is calm, reassures that progress is safe, names waiting units and localizes for US families", () => {
+    const active = [{ name: "Maya", answers: 40, activeDays: 3, minutes: 30, strength: "Fractions", started: 4, locking: ["Fractions", "Place value"] }];
+    const ca = t.trialEndedEmail("a@example.com", O, active, "CA");
+    expect(ca.subject).toBe("Your Gradelings trial ended — Maya's progress is safe");
+    expect(ca.text).toContain("Everything they practised is saved and nothing is lost.");
+    expect(ca.text).toContain("Maya has 2 started units waiting for the family plan: Fractions and Place value.");
+    expect(ca.text).toContain("See plans and prices: " + O + "/pricing/");
+    expect(ca.text).toContain("refunded in full within 14 days");
+    expect(ca.text).toContain("There's no rush");
+    const us = t.trialEndedEmail("a@example.com", O, active, "US");
+    expect(us.text).toContain("practiced");
+    expect(us.text).not.toContain("practised");
+  });
 });
 
 describe("warm week headline in the weekly email", () => {

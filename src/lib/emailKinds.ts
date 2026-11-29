@@ -9,6 +9,7 @@ export const EMAIL_KINDS = {
   "google-linked": "Google sign-in added",
   "trial-recap": "Trial recap",
   "trial-ending": "Trial ending",
+  "trial-ended": "Trial ended",
   weekly: "Weekly report",
   reminder: "Practice reminder",
   "year-review": "Year in review",

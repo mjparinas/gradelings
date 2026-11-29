@@ -2,6 +2,8 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { reportPaywallSeen } from "@/lib/appSignals";
+import { recordLockedInterest } from "@/lib/lockedInterest";
+import { useFlag } from "@/lib/remoteFlags";
 import { useStore } from "@/lib/store";
 import { SUBSCRIBE_HREF } from "@/lib/plan";
 import { isStoreApp } from "@/lib/twa";
@@ -11,12 +13,15 @@ import { Companion } from "./Companion";
 const noSubscribe = () => () => {};
 
 /** Shown when a child opens something the free plan doesn't include. Kids can't buy; a grown-up subscribes from the parent area. */
-export function MembershipLock({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MembershipLock({ open, onClose, item }: { open: boolean; onClose: () => void; item?: string }) {
   const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
   const signedIn = useStore((s) => Boolean(s.family.account));
+  const activeId = useStore((s) => s.activeId);
+  const rememberInterest = useFlag("locked-interest");
   useEffect(() => {
     if (open) reportPaywallSeen("locked-unit", signedIn);
-  }, [open, signedIn]);
+    if (open && rememberInterest && activeId && item) recordLockedInterest(activeId, item);
+  }, [open, signedIn, rememberInterest, activeId, item]);
   return (
     <Dialog open={open} title="Ask a grown-up" onClose={onClose}>
       <div className="mb-4 flex justify-center">

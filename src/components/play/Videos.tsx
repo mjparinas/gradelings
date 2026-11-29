@@ -93,7 +93,7 @@ export function Videos() {
       {playing && (
         <HelpVideoPlayer video={playing.video} library onClose={() => setPlaying(null)} onNext={() => undefined} onWatched={() => undefined} />
       )}
-      <MembershipLock open={asking} onClose={() => setAsking(false)} />
+      <MembershipLock open={asking} item="Help videos" onClose={() => setAsking(false)} />
     </Page>
   );
 }
