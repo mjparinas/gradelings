@@ -48,6 +48,16 @@ describe("report card guide page", () => {
     expect(meta.alternates?.canonical).toBe("/report-cards/bc/");
   });
 
+  it.each([
+    ["manitoba", "Manitoba report card grades: What 1–4 mean", "marks 1 to 4"],
+    ["nova-scotia", "Nova Scotia report card: What WD, DE and ND mean", "grades 1–3"],
+  ])("uses search copy specific to %s", async (slug, title, description) => {
+    const meta = await generateMetadata(props(slug));
+    expect(meta.title).toBe(title);
+    expect(meta.description).toContain(description);
+    expect(meta.alternates?.canonical).toBe(`/report-cards/${slug}/`);
+  });
+
   it("404s a province that isn't offered", async () => {
     expect(await generateMetadata(props("quebec"))).toEqual({});
     await expect(ReportCardsPage(props("quebec"))).rejects.toMatchObject({ digest: expect.stringContaining("404") });
