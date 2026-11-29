@@ -914,6 +914,25 @@ export const FEATURE_EMAILS: FeatureEmail[] = [
     alt: "The Videos area with unlocked videos",
     flag: "video-help",
   },
+  {
+    id: "practice-routine",
+    tier: "free",
+    subject: "Pick one daily cue, skip the reminders",
+    preheader: "After snack or before dinner: anchoring practice to a daily moment.",
+    title: "Practice cues: when do we practise?",
+    intro: "A habit sticks best when it follows something your family already does every day, like finishing an after-school snack or waiting for dinner.",
+    points: [
+      "Pick a cue for each child under Overview > Ways to help: morning, after school, after snack, before dinner and more.",
+      "Opening the app around that time greets your child on cue, and finishing a lesson earns a quiet celebration badge.",
+      "Never scolds or warns when a day goes differently.",
+      "Practice cues are free for every family.",
+    ],
+    dyk: "Even 10 minutes at the same point in the afternoon builds a steadier routine than one long weekend session.",
+    button: { label: "Pick a practice cue", path: "/parents/#/overview" },
+    shot: parents("#/overview", "Ways to help", "Practice cue"),
+    alt: "The Practice cue picker under Ways to help on the parent Overview",
+    flag: "practice-routine",
+  },
 ];
 
 export const FEATURE_IDS: readonly string[] = FEATURE_EMAILS.map((e) => e.id);

@@ -1,5 +1,6 @@
 import type { GoalPlan } from "./goalPlan";
 import type { PlacementResult } from "./placement";
+import type { RoutineId } from "./routine";
 import type { FrameworkId, GradeId, SubjectId } from "@/content/types";
 
 // Shared shapes for the device database, the sync API and the server.
@@ -74,6 +75,8 @@ export interface ChildSettings {
   readingTint?: ReadingTint;
   /** Days a week a parent hopes the child will practise (1 to 7). Unset means no family goal. */
   weeklyGoalDays?: number;
+  /** An optional daily practice cue (such as "after-snack", see `routine.ts`) to help anchor a habit. */
+  routine?: RoutineId;
   /** A unit a parent picked for the child to work on, optionally until a day (see `focus.ts`). */
   focus?: { unit: string; until?: string; setAt: number };
   /** A goal a parent set, turned into a week-by-week plan of units (see `goalPlan.ts`). Family plan only. */

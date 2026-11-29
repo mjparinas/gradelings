@@ -18,6 +18,7 @@ import { nextUp } from "@/lib/nextup";
 import { levelInfo, unitLevel } from "@/lib/proficiency";
 import type { FlagKey } from "@/lib/flags";
 import { useIsOn } from "@/lib/remoteFlags";
+import { getRoutine, routineGreeting } from "@/lib/routine";
 import { storiesFor } from "@/lib/stories";
 import { signOutStudent } from "@/lib/account";
 import { go } from "@/lib/router";
@@ -119,22 +120,26 @@ export function Hub() {
   const lastDay = Object.keys(d.days).filter((k) => d.days[k].answers > 0).sort().pop();
   const daysAway = lastDay ? Math.max(0, Math.round((new Date(`${today}T12:00:00`).getTime() - new Date(`${lastDay}T12:00:00`).getTime()) / 86_400_000) - 1) : 0;
   const hello = greeting(profile.name, new Date(now).getHours());
+  const routine = isOn("practice-routine") ? getRoutine(settings?.routine) : undefined;
+  const cueLine = routineGreeting(profile.name, routine, now, minutes, little);
   // Little kids get one short line: most can't read yet, and it is read aloud.
   const raw = little
     ? minutes >= goal
       ? `You did it, ${profile.name}! 🎉`
-      : `${hello} Let's play!`
+      : (cueLine ?? `${hello} Let's play!`)
     : !d.totals.answers
     ? `${hello} Tap the big button to start your first adventure!`
     : minutes >= goal
       ? `You hit today's goal! ${minutes} minutes of learning. Amazing!`
       : returning
         ? (welcomeBack(profile.name, daysAway) ?? `*Yawn* You're back, ${profile.name}! You've practised ${d.activeDays} ${d.activeDays === 1 ? "day" : "days"} so far. Let's start a new streak! 🔥`)
-        : d.streak.current > 1 && !d.streak.activeToday
-          ? d.streak.saved
-            ? `A rest-day shield kept your ${d.streak.current}-day streak safe. 🛡️ Play today to keep it going!`
-            : `Day ${d.streak.current + 1} of your streak is waiting for you! 🔥`
-          : `${hello} ${goal - minutes} more minutes to reach today's goal.`;
+        : cueLine
+          ? `${cueLine} ${goal - minutes} more minutes to reach today's goal.`
+          : d.streak.current > 1 && !d.streak.activeToday
+            ? d.streak.saved
+              ? `A rest-day shield kept your ${d.streak.current}-day streak safe. 🛡️ Play today to keep it going!`
+              : `Day ${d.streak.current + 1} of your streak is waiting for you! 🔥`
+            : `${hello} ${goal - minutes} more minutes to reach today's goal.`;
   const message = say(raw);
   useBuddySays(message, little && Boolean(settings?.autoRead));
   const mood = minutes >= goal ? "cheer" : returning ? "sleepy" : "wave";
