@@ -131,11 +131,30 @@ export function makePlan(input: PlanInput): Plan | null {
     }
     const items = qs.map((question) => ({ question, diff: difficulty }));
     if (!challenge && !skill && input.warmStart && difficulty > 1 && items.length > WARM_START_QUESTIONS) {
+      // Gentler openers, then the usual difficulty — every prompt unique so a warm-up never
+      // repeats a question the child will see again in the same lesson (generators can collide).
       const warmDiff = (difficulty - 1) as 1 | 2;
-      const warmPool = generateFor(ref, warmDiff, input.readingLevel);
-      const laterPrompts = new Set(items.slice(WARM_START_QUESTIONS).map((it) => it.question.prompt));
-      const warm = warmPool.filter((q) => !laterPrompts.has(q.prompt)).slice(0, WARM_START_QUESTIONS);
-      for (let i = 0; i < warm.length; i++) items[i] = { question: warm[i], diff: warmDiff };
+      const total = items.length;
+      const used = new Set<string>();
+      const take = (diff: 1 | 2 | 3, n: number, prefer: Question[] = []) => {
+        const out: { question: Question; diff: 1 | 2 | 3 }[] = [];
+        const absorb = (pool: Question[]) => {
+          for (const q of pool) {
+            if (used.has(q.prompt)) continue;
+            used.add(q.prompt);
+            out.push({ question: q, diff });
+            if (out.length >= n) return;
+          }
+        };
+        absorb(prefer);
+        for (let tries = 0; out.length < n && tries < 8; tries++) absorb(generateFor(ref, diff, input.readingLevel));
+        return out;
+      };
+      const warm = take(warmDiff, WARM_START_QUESTIONS);
+      const later = take(difficulty, total - WARM_START_QUESTIONS, items.slice(WARM_START_QUESTIONS).map((it) => it.question));
+      if (warm.length === WARM_START_QUESTIONS && later.length === total - WARM_START_QUESTIONS) {
+        items.splice(0, total, ...warm, ...later);
+      }
     }
     return {
       mode,
