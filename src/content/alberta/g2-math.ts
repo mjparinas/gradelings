@@ -228,7 +228,7 @@ function timeUnits(opts?: GenerateOptions): Question[] {
     const cases: [string, string, string][] = [
       ["how long it takes to brush your teeth", "minutes", "It takes a few minutes, not days."],
       ["how long it takes a bean seed to sprout", "days", "Seeds take days, not minutes."],
-      ["how long a summer holiday lasts", "weeks", "A summer holiday is many weeks."],
+      ["how long the summer holidays last", "months", "Summer holidays last about two months."],
       ["how old your grandmother is", "years", "Age is counted in years."],
       ["how long it takes to eat a snack", "minutes", "A snack takes minutes."],
       ["how long it takes a baby tooth to grow in", "months", "Teeth take months to grow in."],

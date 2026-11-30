@@ -15,6 +15,17 @@ import { ShareButton } from "@/components/site/ShareButton";
 import { pageMeta } from "@/lib/pageMeta";
 import { playHref } from "@/lib/playLink";
 
+const reportCardSearchCopy = {
+  manitoba: {
+    title: "Manitoba report card grades: What 1–4 mean",
+    description: "Learn what marks 1 to 4 mean on your child’s Manitoba report card, what each level can look like at home, and how to help your child practise.",
+  },
+  "nova-scotia": {
+    title: "Nova Scotia report card: What WD, DE and ND mean",
+    description: "Find out what WD, DE and ND mean on your child’s Nova Scotia report card in grades 1–3, with plain-language explanations and ways to help at home.",
+  },
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -25,10 +36,11 @@ export async function generateMetadata({ params }: PageProps<"/report-cards/[fra
   const f = frameworkBySlug((await params).framework);
   if (!f) return {};
   const levels = f.scoringFor("3").levels.map((l) => l.label);
+  const searchCopy = f.slug === "manitoba" || f.slug === "nova-scotia" ? reportCardSearchCopy[f.slug] : undefined;
   return pageMeta({
     // "report card" (singular) first: it's what parents type ("manitoba report card", "nova scotia report card").
-    title: [`${f.shortName} report card levels: what ${levels.join(", ")} mean`, `${f.shortName} report card: ${levels.join(", ")} explained`, `${f.shortName} report card levels explained for parents`, `${f.shortName} report card explained`],
-    description: `Decode your child's ${f.name} report card: what ${levels.join(", ")} mean in plain words, what each looks like at home, and how to help your child move up. Free.`,
+    title: searchCopy?.title ?? [`${f.shortName} report card levels: what ${levels.join(", ")} mean`, `${f.shortName} report card: ${levels.join(", ")} explained`, `${f.shortName} report card levels explained for parents`, `${f.shortName} report card explained`],
+    description: searchCopy?.description ?? `Decode your child's ${f.name} report card: what ${levels.join(", ")} mean in plain words, what each looks like at home, and how to help your child move up. Free.`,
     path: `/report-cards/${f.slug}/`,
     framework: f,
     type: "article",

@@ -449,9 +449,9 @@ const unitFact: Maker = () => {
 
 const whichUnit: Maker = () => {
   const [thing, right, wrong] = pick([
-    ["the length of a bug", "inches", ["yards", "miles"]],
-    ["the length of a playground", "yards", ["inches", "pounds"]],
-    ["the height of a tree", "feet", ["inches", "cups"]],
+    ["the length of an ant", "inches", ["yards", "miles"]],
+    ["the length of a football field", "yards", ["inches", "pounds"]],
+    ["the height of a classroom door", "feet", ["inches", "cups"]],
     ["the length of an eraser", "inches", ["yards", "feet"]],
     ["the width of a classroom", "feet", ["inches", "ounces"]],
   ] as const);
