@@ -24,6 +24,27 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-11-29",
+    headline: "A home page you can try, and clearer measurement questions",
+    items: [
+      {
+        kind: "new",
+        title: "Try a sample question on the home page",
+        body: "The practice preview at the top of the home page now works. Tap a choice to get a hint or see the right answer. The example progress report is now marked as an illustration and names the region and grade it is based on.",
+      },
+      {
+        kind: "new",
+        title: "A simpler, easier-to-scan home page",
+        body: "Plans now appear earlier on the page, and the games list shows four with a \"See more\" button for the rest. Province and state lists fold away until you open them, and the teachers section is now a short link.",
+      },
+      {
+        kind: "fixed",
+        title: "Clearer \"which unit fits best\" questions",
+        body: "Some measurement questions about choosing the best unit were hard to picture, so we reworded them to make the size of each object obvious without giving away the answer. This covers shared Grades 3 to 6 math and several provincial and state lessons on time, length and measuring.",
+      },
+    ],
+  },
+  {
     day: "2026-11-28",
     headline: "Fixes for sign-up, speed runs and class exports",
     items: [
