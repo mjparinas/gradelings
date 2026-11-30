@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FRAMEWORKS } from "@/content/frameworks";
 import { FREE_UNITS_PER_COURSE, PRICES_BY_CURRENCY, TRIAL_DAYS } from "@/lib/plan";
@@ -14,6 +14,36 @@ describe("home page", () => {
     expect(links[0].getAttribute("href")).toMatch(/^\/play\/?$/);
     expect(within(hero).queryByText("Subscribe")).toBeNull();
     expect(within(hero).getByText(/Nothing is charged when the trial ends/)).toBeInTheDocument();
+  });
+
+  it("lets visitors try a question and identifies the illustrative report", () => {
+    render(<Home />);
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    fireEvent.click(within(hero).getByRole("button", { name: "7" }));
+    expect(within(hero).getByRole("status")).toHaveTextContent("Think of 3 groups of 4");
+    fireEvent.click(within(hero).getByRole("button", { name: "12" }));
+    expect(within(hero).getByRole("status")).toHaveTextContent("You got it!");
+    expect(within(hero).getByText(/Illustrative progress/)).toHaveTextContent(FRAMEWORKS[0].region);
+  });
+
+  it("puts report proof before the catalogue and ends with the family decision", () => {
+    render(<Home />);
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings).toContain("Speaks your report card's language");
+    expect(headings.indexOf("Speaks your report card's language")).toBeLessThan(headings.indexOf("Learning games, earned with practice"));
+    expect(headings.at(-1)).toBe("See if your child likes it");
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    const pricingLink = within(hero).getByRole("link", { name: "See plans" });
+    expect(pricingLink).toHaveAttribute("href", "#pricing");
+    expect(document.getElementById("pricing")).toHaveTextContent("Simple pricing");
+  });
+
+  it("shows a short games selection with the rest available on request", () => {
+    render(<Home />);
+    const games = screen.getByRole("heading", { name: "Learning games, earned with practice" }).closest("section")!;
+    expect(within(games).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    fireEvent.click(within(games).getByRole("button", { name: "See more learning games" }));
+    expect(within(games).getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(4);
   });
 
   it("explains how it works in three steps", () => {
@@ -38,8 +68,12 @@ describe("home page", () => {
   it("offers Canadian provinces and US states, grouped, with US prices in the FAQ", () => {
     render(<Home />);
     const coverage = screen.getByRole("heading", { name: "Matched to your province or state" }).closest("section")!;
-    expect(within(coverage).getByRole("heading", { name: "Canada" })).toBeInTheDocument();
-    expect(within(coverage).getByRole("heading", { name: "United States" })).toBeInTheDocument();
+    expect(within(coverage).queryByRole("link")).toBeNull();
+    for (const button of within(coverage).getAllByRole("button")) {
+      expect(button).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(button);
+      expect(button).toHaveAttribute("aria-expanded", "true");
+    }
     // Every offered framework has a link to its curriculum page, whichever states exist.
     for (const f of FRAMEWORKS) {
       expect(within(coverage).getByRole("link", { name: f.region }).getAttribute("href"), f.region).toMatch(new RegExp(`^/curriculum/${f.slug}/?$`));

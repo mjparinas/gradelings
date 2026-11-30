@@ -1,6 +1,5 @@
-"use client";
-
 import { FRAMEWORKS } from "@/content/frameworks";
+import { gradeLabel } from "./curriculum";
 import { QuestionGallery } from "./QuestionGallery";
 
 /**
@@ -8,11 +7,14 @@ import { QuestionGallery } from "./QuestionGallery";
  * so parents see kindness (hints) and report-card language before they try it.
  */
 export function AppPreview({
+  interactive = false,
   caption = "Kids get a gentle hint when they miss, and parents see the progress in their report.",
 }: {
   caption?: string;
+  interactive?: boolean;
 }) {
-  const levels = FRAMEWORKS[0].scoringFor("3").levels;
+  const framework = FRAMEWORKS[0];
+  const levels = framework.scoringFor("3").levels;
   const rows = [
     { unit: "Multiplication facts", level: levels[2] },
     { unit: "Fractions", level: levels[1] },
@@ -20,12 +22,13 @@ export function AppPreview({
   ];
   return (
     <figure className="relative mx-auto flex w-full max-w-md flex-col gap-3">
-      <QuestionGallery />
-      <div className="card p-4" aria-hidden="true">
-        <p className="text-sm font-bold text-ink-soft">Parent report · Math</p>
+      <QuestionGallery interactive={interactive} />
+      <div className="card p-4">
+        <p className="text-sm font-bold text-ink-soft">Parent report · Math · Example</p>
+        <p className="mt-1 font-read text-sm text-ink-soft">{framework.region} · {gradeLabel(framework, "3")} · Illustrative progress</p>
         <ul className="mt-2 flex flex-col gap-2">
           {rows.map((r) => (
-            <li key={r.unit} className="flex items-center justify-between gap-2 font-read">
+            <li key={r.unit} className="flex flex-wrap items-center justify-between gap-2 font-read">
               <span>{r.unit}</span>
               <span className="rounded-full bg-paper px-3 py-0.5 text-sm font-semibold">
                 {r.level.icon} {r.level.label}
