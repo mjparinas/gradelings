@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { Critter } from "../Critter";
 import { useCarousel } from "./useCarousel";
 
 // The home page's hero preview: a few drawn questions, one per subject, each caught mid-hint.
 // Every slide sits in the same grid cell, so the card is as tall as the tallest one and never
-// changes size as it turns. It turns by itself every few seconds until someone takes over.
+// changes size as it turns. Interactive previews advance only when the visitor navigates.
 
 export type GallerySlide = {
   subject: string;
@@ -16,20 +17,22 @@ export type GallerySlide = {
   choices: string[];
   /** The choice already tried and crossed out. */
   wrong: string;
+  answer: string;
   hint: string;
 };
 
 export const SLIDES: GallerySlide[] = [
-  { subject: "Math", colour: "#4f8ef7", critter: "hoot", prompt: "What is 3 × 4?", choices: ["7", "10", "12", "14"], wrong: "7", hint: "So close! Think of 3 groups of 4. Try again." },
-  { subject: "Reading", colour: "#e9559a", critter: "ruby", prompt: "Which word rhymes with “cat”?", choices: ["dog", "hat", "cup", "sun"], wrong: "cup", hint: "Nice try! Say each one out loud. Which ends with “-at”?" },
-  { subject: "Science", colour: "#25b47e", critter: "bolt", prompt: "What do plants need to make food?", choices: ["light", "sand", "salt", "glue"], wrong: "sand", hint: "Good thinking! Leaves soak up something from the sky." },
-  { subject: "Social studies", colour: "#ff9636", critter: "juniper", prompt: "Which way does a compass needle point?", choices: ["north", "south", "east", "west"], wrong: "south", hint: "Almost! It points to the top of most maps." },
-  { subject: "Math", colour: "#4f8ef7", critter: "hoot", prompt: "Which fraction is the biggest?", choices: ["⅛", "¼", "⅓", "½"], wrong: "⅛", hint: "Good try! The more pieces you cut, the smaller each one gets." },
-  { subject: "French", colour: "#7c4fe0", critter: "ollie", prompt: "How do you say “red” in French?", choices: ["bleu", "rouge", "vert", "jaune"], wrong: "vert", hint: "Close! Vert is green. What colour is a strawberry?" },
+  { subject: "Math", colour: "#4f8ef7", critter: "hoot", prompt: "What is 3 × 4?", choices: ["7", "10", "12", "14"], wrong: "7", answer: "12", hint: "So close! Think of 3 groups of 4. Try again." },
+  { subject: "Reading", colour: "#e9559a", critter: "ruby", prompt: "Which word rhymes with “cat”?", choices: ["dog", "hat", "cup", "sun"], wrong: "cup", answer: "hat", hint: "Nice try! Say each one out loud. Which ends with “-at”?" },
+  { subject: "Science", colour: "#25b47e", critter: "bolt", prompt: "What do plants need to make food?", choices: ["light", "sand", "salt", "glue"], wrong: "sand", answer: "light", hint: "Good thinking! Leaves soak up something from the sky." },
+  { subject: "Social studies", colour: "#ff9636", critter: "juniper", prompt: "Which way does a compass needle point?", choices: ["north", "south", "east", "west"], wrong: "south", answer: "north", hint: "Almost! It points to the top of most maps." },
+  { subject: "Math", colour: "#4f8ef7", critter: "hoot", prompt: "Which fraction is the biggest?", choices: ["⅛", "¼", "⅓", "½"], wrong: "⅛", answer: "½", hint: "Good try! The more pieces you cut, the smaller each one gets." },
+  { subject: "French", colour: "#7c4fe0", critter: "ollie", prompt: "How do you say “red” in French?", choices: ["bleu", "rouge", "vert", "jaune"], wrong: "vert", answer: "rouge", hint: "Think of a strawberry. What colour is it?" },
 ];
 
-export function QuestionGallery({ slides = SLIDES }: { slides?: GallerySlide[] }) {
-  const { current, playing, go, regionProps } = useCarousel(slides.length);
+export function QuestionGallery({ slides = SLIDES, interactive = false }: { slides?: GallerySlide[]; interactive?: boolean }) {
+  const [attempts, setAttempts] = useState<Record<number, string[]>>({});
+  const { current, playing, go, regionProps } = useCarousel(slides.length, !interactive);
 
   const arrow = "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft hover:text-ink";
   const chevron = "flex size-8 items-center justify-center rounded-full border-2 border-line bg-white text-lg leading-none font-bold";
@@ -45,9 +48,12 @@ export function QuestionGallery({ slides = SLIDES }: { slides?: GallerySlide[] }
       <button type="button" className={`${arrow} left-0`} aria-label="Previous question" onClick={() => go(-1)}>
         <span className={chevron} aria-hidden="true">‹</span>
       </button>
+      {interactive && <p className="mb-3 font-read text-sm text-ink-soft">Try a question. Pick an answer below.</p>}
       <div className="grid" aria-live={playing ? "off" : "polite"}>
         {slides.map((s, i) => {
           const on = i === current;
+          const tried = attempts[i] ?? [];
+          const solved = tried.includes(s.answer);
           return (
             <div
               key={i}
@@ -68,14 +74,28 @@ export function QuestionGallery({ slides = SLIDES }: { slides?: GallerySlide[] }
                   <p className="font-read text-xl font-semibold">{s.prompt}</p>
                 </div>
               </div>
-              <ul className="mt-3 grid grid-cols-2 gap-2 font-read text-lg sm:grid-cols-4" aria-label="Choices">
+              <ul className={`mt-3 grid grid-cols-2 gap-2 font-read text-lg ${interactive ? "lg:grid-cols-4" : "sm:grid-cols-4"}`} aria-label="Choices">
                 {s.choices.map((c) => (
-                  <li key={c} className={`rounded-xl border-2 border-line py-2 text-center ${c === s.wrong ? "text-ink-soft line-through" : "bg-white"}`}>
-                    {c}
+                  <li key={c} className={interactive ? "" : `rounded-xl border-2 border-line py-2 text-center ${c === s.wrong ? "text-ink-soft line-through" : "bg-white"}`}>
+                    {interactive ? (
+                      <button
+                        type="button"
+                        aria-disabled={solved || tried.includes(c)}
+                        className={`min-h-12 w-full rounded-xl border-2 border-line px-1 py-2 text-center ${solved && c === s.answer ? "bg-[#d8f3e4] font-bold" : tried.includes(c) ? "bg-paper text-ink-soft line-through" : "bg-white hover:border-ink"}`}
+                        onClick={() => {
+                          if (solved || tried.includes(c)) return;
+                          setAttempts((previous) => ({ ...previous, [i]: [...(previous[i] ?? []), c] }));
+                        }}
+                      >
+                        {solved && c === s.answer && <span aria-hidden="true">✓ </span>}{c}
+                      </button>
+                    ) : c}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 rounded-xl bg-[#fff4cc] px-3 py-2 font-read text-[#5c4300]">💡 {s.hint}</p>
+              <p role={interactive && on ? "status" : undefined} className="mt-3 rounded-xl bg-[#fff4cc] px-3 py-2 font-read text-[#5c4300]">
+                {interactive ? solved ? "You got it! Try another question with the arrows." : tried.length > 0 ? s.hint : "Take your time. A hint will help if you need another try." : `💡 ${s.hint}`}
+              </p>
             </div>
           );
         })}

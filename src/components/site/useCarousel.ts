@@ -14,11 +14,11 @@ function reducedMotion() {
  * good once someone uses the arrows, pauses while hovered or focused, and never turns on its own
  * when motion is reduced or the tab is hidden. Spread `regionProps` on the region.
  */
-export function useCarousel(count: number) {
+export function useCarousel(count: number, autoRotate = true) {
   const [current, setCurrent] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [paused, setPaused] = useState(false);
-  const playing = !stopped && !paused;
+  const playing = autoRotate && !stopped && !paused;
 
   useEffect(() => {
     if (!playing || reducedMotion()) return;

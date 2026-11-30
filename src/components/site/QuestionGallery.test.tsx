@@ -69,3 +69,58 @@ describe("QuestionGallery", () => {
     }
   });
 });
+
+describe("interactive question preview", () => {
+  it("keeps an unanswered question still until the visitor chooses another", () => {
+    vi.useFakeTimers();
+    try {
+      render(<QuestionGallery interactive />);
+      act(() => vi.advanceTimersByTime(TURN_MS * 3));
+      expect(current()).toHaveTextContent(SLIDES[0].prompt);
+      fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+      expect(current()).toHaveTextContent(SLIDES[1].prompt);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("offers a hint after a miss, accepts a retry, and keeps the result when browsing", () => {
+    render(<QuestionGallery interactive />);
+    expect(screen.getByRole("status")).toHaveTextContent("Take your time");
+    fireEvent.click(screen.getByRole("button", { name: "7" }));
+    expect(screen.getByRole("status")).toHaveTextContent(SLIDES[0].hint);
+    expect(screen.getByRole("button", { name: "7" })).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(screen.getByRole("button", { name: "12" }));
+    expect(screen.getByRole("status")).toHaveTextContent("You got it!");
+    fireEvent.click(screen.getByRole("button", { name: "10" }));
+    expect(screen.getByRole("status")).toHaveTextContent("You got it!");
+    fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Take your time");
+    fireEvent.click(screen.getByRole("button", { name: "Previous question" }));
+    expect(screen.getByRole("status")).toHaveTextContent("You got it!");
+  });
+
+  it("stops rotating after an answer even when focus and pointer leave", () => {
+    vi.useFakeTimers();
+    try {
+      render(<QuestionGallery interactive />);
+      fireEvent.click(screen.getByRole("button", { name: "7" }));
+      fireEvent.mouseLeave(screen.getByRole("region", { name: "Sample questions" }));
+      act(() => vi.advanceTimersByTime(TURN_MS * 3));
+      expect(current()).toHaveTextContent(SLIDES[0].prompt);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("allows every example to be answered correctly", () => {
+    render(<QuestionGallery interactive />);
+    for (const slide of SLIDES) {
+      expect(slide.choices).toContain(slide.answer);
+      expect(slide.answer).not.toBe(slide.wrong);
+      fireEvent.click(screen.getByRole("button", { name: slide.answer }));
+      expect(screen.getByRole("status")).toHaveTextContent("You got it!");
+      fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+    }
+  });
+});
