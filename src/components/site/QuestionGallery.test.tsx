@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuestionGallery, SLIDES } from "./QuestionGallery";
 import { TURN_MS } from "./useCarousel";
 
+const correct = vi.fn();
+vi.mock("@/lib/sound", () => ({ sounds: { correct: (...args: unknown[]) => correct(...args) } }));
+
 const current = () => document.querySelector("[data-current]")!;
 
 describe("QuestionGallery", () => {
@@ -71,6 +74,8 @@ describe("QuestionGallery", () => {
 });
 
 describe("interactive question preview", () => {
+  beforeEach(() => correct.mockClear());
+
   it("keeps an unanswered question still until the visitor chooses another", () => {
     vi.useFakeTimers();
     try {
@@ -88,11 +93,14 @@ describe("interactive question preview", () => {
     render(<QuestionGallery interactive />);
     expect(screen.getByRole("status")).toHaveTextContent("Take your time");
     fireEvent.click(screen.getByRole("button", { name: "7" }));
+    expect(correct).not.toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent(SLIDES[0].hint);
     expect(screen.getByRole("button", { name: "7" })).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(screen.getByRole("button", { name: "12" }));
+    expect(correct).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("status")).toHaveTextContent("You got it!");
     fireEvent.click(screen.getByRole("button", { name: "10" }));
+    expect(correct).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("status")).toHaveTextContent("You got it!");
     fireEvent.click(screen.getByRole("button", { name: "Next question" }));
     expect(screen.getByRole("status")).toHaveTextContent("Take your time");
