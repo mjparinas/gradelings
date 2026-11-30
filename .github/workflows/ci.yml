@@ -314,6 +314,7 @@ jobs:
           - name: "accessibility, placement and offline"
             run:
               - "node scripts/e2e-a11y.mjs http://localhost:3000 e2e-shots/a11y"
+              - "node scripts/e2e-home.mjs http://localhost:3000 e2e-shots/home"
               - "node scripts/e2e-placement.mjs http://localhost:3000 e2e-shots/placement"
               # Starts and stops its own server on another port, so only the service worker can answer.
               - "node scripts/e2e-offline.mjs"
