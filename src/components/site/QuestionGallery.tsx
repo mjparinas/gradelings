@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sounds } from "@/lib/sound";
 import { Critter } from "../Critter";
 import { useCarousel } from "./useCarousel";
 
@@ -84,6 +85,7 @@ export function QuestionGallery({ slides = SLIDES, interactive = false }: { slid
                         className={`min-h-12 w-full rounded-xl border-2 border-line px-1 py-2 text-center ${solved && c === s.answer ? "bg-[#d8f3e4] font-bold" : tried.includes(c) ? "bg-paper text-ink-soft line-through" : "bg-white hover:border-ink"}`}
                         onClick={() => {
                           if (solved || tried.includes(c)) return;
+                          if (c === s.answer) sounds.correct();
                           setAttempts((previous) => ({ ...previous, [i]: [...(previous[i] ?? []), c] }));
                         }}
                       >
