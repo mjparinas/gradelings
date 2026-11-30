@@ -62,14 +62,43 @@ jobs:
             core.notice(`Merged pull request #${pr.number}; main is now ${merged.data.sha.slice(0, 7)}.`);
             // The repository's "Automatically delete head branches" setting deletes `staging` when the promotion pull
             // request merges (it did on November 17, 2026), so put it back from main rather than merging into nothing.
+            // staging also requires the "CI passed" check, so a direct merge of main into staging fails; open (or
+            // reuse) a pull request and turn on auto-merge so CI can green it.
             try {
               await github.rest.repos.getBranch({ owner, repo, branch: 'staging' });
-              await github.rest.repos.merge({ owner, repo, base: 'staging', head: 'main', commit_message: 'Bring main back into staging' });
             } catch (e) {
               if (e.status === 404) {
                 await github.rest.git.createRef({ owner, repo, ref: 'refs/heads/staging', sha: merged.data.sha });
                 core.warning('staging had been deleted when the promotion merged (turn off "Automatically delete head branches" in Settings > General); recreated it from main.');
-              } else {
-                core.warning(`Could not merge main back into staging: ${e.message}`);
+                return;
+              }
+              throw e;
+            }
+            const back = await github.rest.repos.compareCommitsWithBasehead({ owner, repo, basehead: 'staging...main' });
+            if (back.data.ahead_by === 0) {
+              core.notice('main and staging are already level.');
+              return;
+            }
+            const openBack = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:main`, base: 'staging' });
+            const backPr = openBack.data[0] ?? (await github.rest.pulls.create({
+              owner, repo, head: 'main', base: 'staging',
+              title: 'Bring main back into staging',
+              body: 'Follow-up after Promote staging: levels the branches again. Opened by the nightly workflow because staging requires the "CI passed" check.',
+            })).data;
+            try {
+              await github.rest.pulls.merge({ owner, repo, pull_number: backPr.number, merge_method: 'merge' });
+              core.notice(`Merged pull request #${backPr.number}; staging matches main.`);
+            } catch (e) {
+              try {
+                await github.graphql(`
+                  mutation($id: ID!) {
+                    enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: MERGE }) {
+                      pullRequest { number }
+                    }
+                  }
+                `, { id: backPr.node_id });
+                core.notice(`Opened pull request #${backPr.number} to bring main back into staging; auto-merge on once CI passes.`);
+              } catch (autoErr) {
+                core.warning(`Could not merge or auto-merge pull request #${backPr.number}: ${e.message}; auto-merge: ${autoErr.message}`);
               }
             }
