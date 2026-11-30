@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { shuffle } from "@/content/random";
 import { useDrag } from "@/lib/drag";
 import { replay } from "@/lib/juice";
@@ -19,6 +19,8 @@ export function OrderQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
   const [placed, setPlaced] = useState<string[]>([]);
   const [wrongFrom, setWrongFrom] = useState<number | null>(null);
   const slotsRef = useRef<HTMLDivElement>(null);
+  const resetTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
   const locked = isLocked(status);
   const compact = q.items.every((i) => i.label.length <= 4);
 
@@ -53,7 +55,8 @@ export function OrderQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
     // Keep the part that's right; send the rest back to try again.
     setWrongFrom(firstWrong);
     replay(slotsRef.current, "animate-shake");
-    setTimeout(() => setPlaced((p) => p.slice(0, firstWrong)), 650);
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setPlaced((p) => p.slice(0, firstWrong)), 650);
     onAttempt(false, el);
   };
 

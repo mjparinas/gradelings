@@ -161,6 +161,20 @@ describe("FillQuestion", () => {
     await click(screen.getByRole("button", { name: /check/i }));
     expect(onAttempt).toHaveBeenCalledWith(false, expect.anything());
   });
+
+  it("clears the reset timer when unmounted after a miss", async () => {
+    const { onAttempt, onSlip } = fns();
+    const { unmount } = render(<FillQuestion q={q} status="answering" {...{ onAttempt, onSlip }} />);
+    await click(bank("pet"));
+    await click(bank("cat"));
+    await click(screen.getByRole("button", { name: /check/i }));
+    expect(onAttempt).toHaveBeenCalledWith(false, expect.anything());
+    // Without clearTimeout on unmount, the 650 ms reset fires after jsdom is gone and CI fails.
+    unmount();
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    });
+  });
 });
 
 describe("TilesQuestion", () => {
@@ -175,6 +189,21 @@ describe("TilesQuestion", () => {
     await click(tile("s"));
     await click(screen.getByRole("button", { name: /check/i }));
     expect(onAttempt).toHaveBeenLastCalledWith(false, expect.anything());
+  });
+
+  it("clears the reset timer when unmounted after a miss", async () => {
+    const { onAttempt, onSlip } = fns();
+    const { unmount } = render(<TilesQuestion q={q} status="answering" {...{ onAttempt, onSlip }} />);
+    await click(tile("c"));
+    await click(tile("a"));
+    await click(tile("s"));
+    await click(screen.getByRole("button", { name: /check/i }));
+    expect(onAttempt).toHaveBeenLastCalledWith(false, expect.anything());
+    // Without clearTimeout on unmount, the 650 ms reset fires after jsdom is gone and CI fails.
+    unmount();
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    });
   });
 
   it("takes the right word, and any listed alternative", async () => {
