@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { shuffle } from "@/content/random";
 import type { TilesQuestion as Q } from "@/content/types";
 import { useDrag } from "@/lib/drag";
@@ -26,6 +26,8 @@ export function TilesQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
   const [placed, setPlaced] = useState<number[]>([]);
   const [wrongFrom, setWrongFrom] = useState<number | null>(null);
   const lineRef = useRef<HTMLDivElement>(null);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (resetTimer.current) clearTimeout(resetTimer.current); }, []);
   const locked = isLocked(status);
   const label = (id: number) => all[id].label;
   const shown = status === "revealed" ? q.tiles.map((_, i) => i) : placed;
@@ -55,7 +57,11 @@ export function TilesQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
     if (firstWrong < 0) firstWrong = Math.min(placed.length, q.tiles.length);
     setWrongFrom(firstWrong);
     replay(lineRef.current, "animate-shake");
-    setTimeout(() => setPlaced((p) => p.slice(0, firstWrong)), 650);
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => {
+      resetTimer.current = null;
+      setPlaced((p) => p.slice(0, firstWrong));
+    }, 650);
     onAttempt(false, el);
   };
 

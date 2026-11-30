@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { shuffle } from "@/content/random";
 import type { FillQuestion as Q } from "@/content/types";
 import { useDrag } from "@/lib/drag";
@@ -16,6 +16,8 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
   const [slots, setSlots] = useState<(string | null)[]>(() => Array(blanks).fill(null));
   const [wrongAt, setWrongAt] = useState<number[]>([]);
   const lineRef = useRef<HTMLParagraphElement>(null);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (resetTimer.current) clearTimeout(resetTimer.current); }, []);
   const locked = isLocked(status);
   const shown = status === "revealed" ? q.answers : slots;
   const full = slots.every((s) => s !== null);
@@ -52,7 +54,9 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
     setWrongAt(bad);
     replay(lineRef.current, "animate-shake");
     // Keep the right words; send the wrong ones back to the bank to try again.
-    setTimeout(() => {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => {
+      resetTimer.current = null;
       setSlots((s) => s.map((w, i) => (bad.includes(i) ? null : w)));
       setWrongAt([]);
     }, 650);

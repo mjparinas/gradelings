@@ -161,6 +161,21 @@ describe("FillQuestion", () => {
     await click(screen.getByRole("button", { name: /check/i }));
     expect(onAttempt).toHaveBeenCalledWith(false, expect.anything());
   });
+
+  it("clears the wrong-reset timer on unmount", () => {
+    vi.useFakeTimers();
+    try {
+      const { onAttempt, onSlip } = fns();
+      const { unmount } = render(<FillQuestion q={q} status="answering" {...{ onAttempt, onSlip }} />);
+      fireEvent.click(bank("pet"));
+      fireEvent.click(bank("cat"));
+      fireEvent.click(screen.getByRole("button", { name: /check/i }));
+      unmount();
+      expect(() => act(() => vi.advanceTimersByTime(700))).not.toThrow();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("TilesQuestion", () => {
@@ -175,6 +190,22 @@ describe("TilesQuestion", () => {
     await click(tile("s"));
     await click(screen.getByRole("button", { name: /check/i }));
     expect(onAttempt).toHaveBeenLastCalledWith(false, expect.anything());
+  });
+
+  it("clears the wrong-reset timer on unmount", () => {
+    vi.useFakeTimers();
+    try {
+      const { onAttempt, onSlip } = fns();
+      const { unmount } = render(<TilesQuestion q={q} status="answering" {...{ onAttempt, onSlip }} />);
+      fireEvent.click(tile("c"));
+      fireEvent.click(tile("a"));
+      fireEvent.click(tile("s"));
+      fireEvent.click(screen.getByRole("button", { name: /check/i }));
+      unmount();
+      expect(() => act(() => vi.advanceTimersByTime(700))).not.toThrow();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("takes the right word, and any listed alternative", async () => {
