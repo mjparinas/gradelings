@@ -1,8 +1,10 @@
 import "server-only";
 import { APP_NAME, CONTACT_EMAIL } from "@/lib/brand";
+import { EMAIL_SHOTS } from "@/lib/emailImages";
 import { query, run } from "./db";
 import { emailConfigured, sendEmail } from "./email";
 import { hasRemoteImages } from "./emailHtml";
+import { esc, layout } from "./emailLayout";
 
 // Mail people send to us, which Resend receives. The panel reads it live from Resend's receiving API, so message
 // bodies are never copied into our database; we only keep whether the admin has dealt with or answered each one.
@@ -186,7 +188,6 @@ export async function getInboxMessage(id: string): Promise<InboxMessage> {
   };
 }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 /** A received email's raw HTML, for `sanitizeEmailHtml`; its text part, escaped, when it has no HTML. */
 export async function getInboxHtml(id: string): Promise<string> {
@@ -204,16 +205,33 @@ export async function markArchived(id: string, archived: boolean): Promise<void>
   await run("INSERT INTO inbox_state (email_id, archived_at) VALUES (?, ?) ON CONFLICT (email_id) DO UPDATE SET archived_at = excluded.archived_at", [id, archived ? Date.now() : null]);
 }
 
-/** Answers a received email as a threaded reply, and marks it answered. */
-export async function replyToInbox(id: string, text: string, admin: string): Promise<boolean> {
+/** Answers a received email as a threaded reply, and marks it answered. Uses the branded layout with an app photo. */
+export async function replyToInbox(id: string, text: string, admin: string, origin: string): Promise<boolean> {
   const m = await getInboxMessage(id);
   const subject = /^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject === "(no subject)" ? APP_NAME : m.subject}`;
-  const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  const sent = await sendEmail({
+  const paras = text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const branded = layout({
+    kind: "reply",
     to: m.replyTo,
+    origin,
     subject,
+    heading: `A note from ${APP_NAME}`,
+    body: paras,
+    hero: EMAIL_SHOTS.parent,
+    spotlight: {
+      title: "Parent area, any time",
+      body: "Reports, children, settings and subscription all live under Parents. Questions? Just reply — a real person reads every message.",
+      accent: 0,
+    },
+    footnote: `Sent by the ${APP_NAME} team. Reply to this email to continue the conversation.`,
+  });
+  const sent = await sendEmail({
+    ...branded,
+    // Keep the owner's typed plain text as the text part so the reply reads naturally in plain-text clients.
     text,
-    html: `<!doctype html><html><body style="font-family:system-ui,Segoe UI,Arial,sans-serif;color:#1d2233;line-height:1.55">${paras.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</body></html>`,
     kind: "reply",
     label: subject,
     sentBy: admin,

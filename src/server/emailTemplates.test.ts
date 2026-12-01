@@ -22,7 +22,7 @@ const every = [
   t.accountDeletedEmail("a@example.com", O),
   t.inactiveClassEmail("a@example.com", O, "Room 4", "June 1"),
   t.classInviteEmail("a@example.com", O, "Room 4", "b@example.com"),
-  t.adminMessageEmail("a@example.com", O, { subject: "News", label: "n", paragraphs: ["Hi"], button: null }, "u", "admin"),
+  t.adminMessageEmail("a@example.com", O, { subject: "News", label: "n", paragraphs: ["Hi"], button: null, hero: "adventure", spotlight: { title: "Try Adventure", body: "It picks the mix.", accent: 3 } }, "u", "admin"),
   t.alertEmail("a@example.com", O, { subject: "Alert", heading: "Alert", lines: ["x"] }),
   t.paymentProblemEmail("a@example.com", O, "admin"),
   t.consentEmail("a@example.com", O, "tok"),
@@ -258,6 +258,30 @@ describe("the refreshed look (November 2026)", () => {
   it("keeps account-security and billing emails plain: no screenshot", () => {
     for (const e of [t.resetEmail("a@example.com", O, "x"), t.newSignInEmail("a@example.com", O, "iPad"), t.passwordChangedEmail("a@example.com", O), t.consentEmail("a@example.com", O, "x"), t.paymentProblemEmail("a@example.com", O, "admin")])
       expect(e.html).not.toContain("/email/shots/");
+  });
+
+  it("puts a screenshot and callout on admin-panel messages when the preset supplies them", () => {
+    const e = t.adminMessageEmail(
+      "a@example.com",
+      O,
+      {
+        subject: "Maya's trial ends soon",
+        label: "trial",
+        heading: "Keep the progress Maya has started",
+        paragraphs: ["Thanks for trying."],
+        bullets: ["Full reports", "Every unit"],
+        button: { label: "Keep everything open", path: "/parents/#/subscription" },
+        hero: "reports",
+        spotlight: { title: "What the family plan keeps open", body: "Every unit and full reports.", accent: 4, paid: true },
+      },
+      "u",
+      "admin",
+    );
+    expect(e.html).toContain(EMAIL_SHOTS.reports.path);
+    expect(e.html).toContain("Keep the progress Maya has started");
+    expect(e.html).toContain(">Family plan</span>");
+    expect(e.text).toContain("- Full reports");
+    expect(e.text).toContain("(Family plan)");
   });
 
   it("points parents to the Android app, says iPhone is coming and never links an iOS store", () => {

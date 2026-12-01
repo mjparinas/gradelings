@@ -513,12 +513,23 @@ export function classInviteEmail(to: string, origin: string, className: string, 
 
 /**
  * A message the owner sends from the admin panel. It is marketing under Canada's anti-spam law, so it always has the
- * unsubscribe link (news and tips only) and the mailing address in the footer.
+ * unsubscribe link (news and tips only) and the mailing address in the footer. Optional screenshot and callout match
+ * the scheduled emails' look.
  */
 export function adminMessageEmail(
   to: string,
   origin: string,
-  m: { subject: string; label: string; paragraphs: string[]; button: { label: string; path: string } | null },
+  m: {
+    subject: string;
+    label: string;
+    paragraphs: string[];
+    button: { label: string; path: string } | null;
+    heading?: string;
+    preheader?: string;
+    bullets?: string[];
+    hero?: keyof typeof EMAIL_SHOTS;
+    spotlight?: Spotlight;
+  },
   unsubToken: string,
   sentBy: string,
 ): Email {
@@ -531,8 +542,12 @@ export function adminMessageEmail(
       unsubscribeUrl: `${origin}/api/email/unsubscribe/?kind=updates&token=${q}`,
       unsubscribePage: `${origin}/account/unsubscribe/?kind=updates&token=${q}`,
       subject: m.subject,
-      heading: m.subject,
+      heading: m.heading?.trim() || m.subject,
+      preheader: m.preheader,
       body: m.paragraphs,
+      bullets: m.bullets,
+      hero: m.hero ? EMAIL_SHOTS[m.hero] : undefined,
+      spotlight: m.spotlight,
       button: m.button ? { label: m.button.label, url: `${origin}${m.button.path}` } : undefined,
       footnote: "You're getting this because you have an account. You can turn off news and tips any time.",
     }),

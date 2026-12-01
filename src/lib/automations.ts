@@ -1,4 +1,4 @@
-import { MESSAGE_PRESETS, messageProblem, type AdminMessage, type Segment } from "./adminEmails";
+import { messageFromPreset, messageProblem, type AdminMessage, type Segment } from "./adminEmails";
 
 // Automatic nudges: an email the daily job sends by itself to families who reach a point (gone quiet, never
 // practised...). Every one is off until the owner switches it on in the admin panel, and each has a daily cap.
@@ -43,8 +43,7 @@ export interface AutomationConfig {
 }
 
 export function defaultConfig(def: AutomationDef): AutomationConfig {
-  const p = MESSAGE_PRESETS.find((m) => m.id === def.preset) ?? MESSAGE_PRESETS[0];
-  return { on: false, message: { subject: p.subject, body: p.body, button: p.button ? { ...p.button } : null }, dailyCap: DEFAULT_DAILY_CAP, onBy: null, onAt: null };
+  return { on: false, message: messageFromPreset(def.preset), dailyCap: DEFAULT_DAILY_CAP, onBy: null, onAt: null };
 }
 
 /** Reads a stored config, falling back to the default for anything missing or broken. */
@@ -53,9 +52,24 @@ export function parseConfig(def: AutomationDef, raw: string | null): AutomationC
   if (!raw) return base;
   try {
     const c = JSON.parse(raw) as Partial<AutomationConfig>;
+    // Keep an owner's edited words, but fill in the newer screenshot and callout when an older save left them out.
+    const saved = c.message && !messageProblem(c.message) ? c.message : null;
+    const message: AdminMessage = saved
+      ? {
+          ...base.message,
+          subject: saved.subject,
+          body: saved.body,
+          button: saved.button,
+          ...(saved.heading ? { heading: saved.heading } : {}),
+          ...(saved.preheader ? { preheader: saved.preheader } : {}),
+          ...(saved.bullets ? { bullets: saved.bullets } : {}),
+          ...(saved.hero ? { hero: saved.hero } : {}),
+          ...(saved.spotlight ? { spotlight: saved.spotlight } : {}),
+        }
+      : base.message;
     return {
       on: c.on === true,
-      message: c.message && !messageProblem(c.message) ? c.message : base.message,
+      message,
       dailyCap: validCap(c.dailyCap) ? (c.dailyCap as number) : base.dailyCap,
       onBy: typeof c.onBy === "string" ? c.onBy : null,
       onAt: typeof c.onAt === "number" ? c.onAt : null,
