@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { APP_NAME } from "./brand";
-import { fillMessage, isSegment, joinNames, MESSAGE_PRESETS, messageProblem, paragraphs } from "./adminEmails";
+import { EMAIL_SHOTS } from "./emailImages";
+import { FREE_UNITS_PER_COURSE, MAX_CHILDREN, REFUND_DAYS } from "./plan";
+import { fillMessage, isSegment, joinNames, MESSAGE_PRESETS, messageFromPreset, messageProblem, paragraphs } from "./adminEmails";
 
 const ok = { subject: "Hi", body: "Hello", button: { label: "Play", path: "/play/" } };
 
@@ -37,5 +39,46 @@ describe("admin email helpers", () => {
     expect(isSegment("quiet-7")).toBe(true);
     expect(isSegment("toString")).toBe(false);
     expect(isSegment(3)).toBe(false);
+  });
+});
+
+describe("admin message presets (delightful conversion pass)", () => {
+  const parents = MESSAGE_PRESETS.filter((p) => p.audience === "parents" && p.id !== "custom");
+  const teachers = MESSAGE_PRESETS.filter((p) => p.audience === "teachers");
+
+  it("gives every ready-made message a screenshot, heading and callout", () => {
+    for (const p of MESSAGE_PRESETS.filter((x) => x.id !== "custom")) {
+      expect(p.hero, p.id).toBeTruthy();
+      expect(p.hero && p.hero in EMAIL_SHOTS, p.id).toBe(true);
+      expect(p.heading, p.id).toBeTruthy();
+      expect(p.spotlight?.title, p.id).toBeTruthy();
+      expect(p.preheader, p.id).toBeTruthy();
+      expect(messageFromPreset(p.id).hero).toBe(p.hero);
+    }
+  });
+
+  it("tells parents what locks when the trial ends, without naming a price", () => {
+    for (const id of ["trial-ending", "come-back", "keep-going"]) {
+      const p = MESSAGE_PRESETS.find((x) => x.id === id)!;
+      const text = `${p.subject}\n${p.body}\n${p.bullets?.join("\n")}\n${p.spotlight?.body}`;
+      expect(text, id).toMatch(/lock|reopen|keeps open/i);
+      expect(text, id).toContain(`${FREE_UNITS_PER_COURSE}`);
+      expect(text, id).toContain(`${MAX_CHILDREN}`);
+      expect(text, id).toContain(`${REFUND_DAYS}`);
+      expect(text, id).not.toMatch(/\$|C\$|US\$/);
+      expect(p.spotlight?.paid, id).toBe(true);
+    }
+  });
+
+  it("keeps teacher messages free of children, trials and the family plan", () => {
+    for (const p of teachers) {
+      expect(`${p.subject} ${p.body} ${p.spotlight?.body ?? ""}`, p.id).not.toMatch(/\{children\}|trial|family plan|subscribe|child/i);
+    }
+  });
+
+  it("never says grademap and names Pre-K to Grade 9 where setup is explained", () => {
+    const text = parents.map((p) => `${p.subject}\n${p.body}`).join("\n");
+    expect(text).not.toMatch(/grademap/i);
+    expect(MESSAGE_PRESETS.find((p) => p.id === "getting-started")!.body).toContain("Pre-K to Grade 9");
   });
 });

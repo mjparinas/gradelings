@@ -1,4 +1,4 @@
-import { ADMIN_BODY_LIMIT, error, json, readJson } from "@/server/auth";
+import { ADMIN_BODY_LIMIT, appOrigin, error, json, readJson } from "@/server/auth";
 import { audit, requireAdmin } from "@/server/admin";
 import { countWaiting, getInboxMessage, inboxConfigured, listInbox, markArchived, markHandled, replyToInbox } from "@/server/inbox";
 import { draftConfigured, draftReply } from "@/server/replyDraft";
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
       const text = typeof body.text === "string" ? body.text.trim() : "";
       if (!text) return error(400, "Write a reply first.");
       if (text.length > 10_000) return error(400, "Keep the reply under 10,000 characters.");
-      const ok = await replyToInbox(body.id, text, gate.admin.email);
+      const ok = await replyToInbox(body.id, text, gate.admin.email, appOrigin(req));
       await audit(gate.admin.email, "inbox.reply", body.id);
       return ok ? json({ ok: true }) : error(502, "The reply couldn't be sent.");
     }
