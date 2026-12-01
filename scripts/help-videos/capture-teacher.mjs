@@ -58,7 +58,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
 await signInTeacher(context, BASE, fx);
 const page = await context.newPage();
-const shot = async (name, extra) => {
+const shot = async (name) => {
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
   console.log("shot", name);

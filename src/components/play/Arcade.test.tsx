@@ -55,11 +55,11 @@ vi.mock("./games/Catch", () => stub("Catch"));
 vi.mock("./games/Bubbles", () => stub("Bubbles"));
 vi.mock("./games/Memory", () => stub("Memory"));
 vi.mock("./games/MapDash", () => stub("MapDash"));
-vi.mock("./games/Timeline", () => stub("Timeline"));
+vi.mock("./games/TimelineGame", () => stub("Timeline"));
 vi.mock("./games/ClockCatch", () => stub("ClockCatch"));
 vi.mock("./games/WordBridge", () => stub("WordBridge"));
 vi.mock("./games/CoinShop", () => stub("CoinShop"));
-vi.mock("./games/Tower", () => stub("Tower"));
+vi.mock("./games/TowerGame", () => stub("Tower"));
 
 import { Arcade, GameScreen } from "./Arcade";
 

@@ -295,13 +295,13 @@ describe("PlayApp routes", () => {
     ["rhymes", "RhymeLibrary"],
     ["rhymes/sleepy-bear", "RhymeReader id=sleepy-bear"],
     ["nowhere", "Hub"],
-  ])("#/%s shows %s", (route, expected) => {
+  ])("#/%s shows %s", async (route, expected) => {
     h.route = route;
-    render(<PlayApp />);
+    await act(async () => render(<PlayApp />));
     expect(shown()).toMatch(new RegExp(`^${expected.replace(/[/?]/g, "\\$&")} band=middle$`));
   });
 
-  it("opens the summer sneak peek at the next grade only, downloading that grade first", () => {
+  it("opens the summer sneak peek at the next grade only, downloading that grade first", async () => {
     const next = { grade: "4", framework: h.active!.framework };
     for (const [route, expected] of [
       ["peek", "SneakPeek"],
@@ -311,7 +311,7 @@ describe("PlayApp routes", () => {
     ]) {
       h.route = route;
       h.gate.mockClear();
-      const { unmount } = render(<PlayApp />);
+      const { unmount } = await act(async () => render(<PlayApp />));
       expect(shown()).toMatch(new RegExp(`^${expected.replace(/[/?]/g, "\\$&")} band=middle$`));
       expect(h.gate).toHaveBeenCalledWith(expect.objectContaining({ targets: [next] }));
       unmount();

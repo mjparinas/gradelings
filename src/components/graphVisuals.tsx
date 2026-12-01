@@ -42,7 +42,7 @@ export function CircleGraph({ title, sectors }: Pick<Of<"circleGraph">, "title" 
     <figure className="w-full max-w-md rounded-2xl border-[3px] border-line bg-white p-3">
       {title && <figcaption className="mb-1 text-center text-lg font-semibold">{title}</figcaption>}
       <svg viewBox="-120 -100 240 200" className="mx-auto w-full max-w-xs" role="img" aria-label={`${title ?? "Circle graph"}: ${sectors.map((s) => s.show ?? s.label).join(", ")}`}>
-        {parts.map(({ s, i, d }) => (
+        {parts.map(({ i, d }) => (
           <path key={i} d={d} fill={SLICES[i % SLICES.length]} stroke="#fff" strokeWidth="2" />
         ))}
         {parts.map(({ s, i, lx, ly, big }) => (

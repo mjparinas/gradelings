@@ -28,8 +28,9 @@ export function lazyScreen<P extends object>(load: () => Promise<ComponentType<P
     if (!loaded) pending = undefined;
   });
   function Screen(props: P) {
-    // The same component every time once loaded (kept above), so createElement never remounts it.
-    return createElement(loaded ?? use(get()), props);
+    // Read the same promise on the suspended render and its retry, even after it resolves.
+    // Skipping use() on the retry violates React's suspended-render contract.
+    return createElement(use(get()), props);
   }
   return Screen;
 }

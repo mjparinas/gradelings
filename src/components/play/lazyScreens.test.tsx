@@ -22,6 +22,7 @@ const Hello = ({ who }: { who: string }) => <p>Hello {who}</p>;
 
 describe("lazy screens", () => {
   it("shows the loading view until the screen arrives, then the screen with its props", async () => {
+    const errors = vi.spyOn(console, "error");
     const d = deferred<typeof Hello>();
     const Screen = lazyScreen(() => d.promise);
     await act(async () => {
@@ -35,6 +36,8 @@ describe("lazy screens", () => {
     await act(async () => d.resolve(Hello));
     expect(await screen.findByText("Hello Maya")).toBeInTheDocument();
     expect(screen.queryByRole("status", { name: "Loading" })).not.toBeInTheDocument();
+    expect(errors.mock.calls.flat().join(" ")).not.toContain("did not call use()");
+    errors.mockRestore();
   });
 
   it("downloads a screen once, however often it is drawn", async () => {

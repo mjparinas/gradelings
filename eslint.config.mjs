@@ -43,6 +43,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Piper's speech engine, copied from node_modules by scripts/fetch-piper.mjs.
     "public/piper/**",
+    // Whisper runtime and model libraries, copied by scripts/fetch-whisper.mjs.
+    "public/whisper/**",
   ]),
 ]);
 
