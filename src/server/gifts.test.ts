@@ -124,7 +124,7 @@ describe("a paid gift checkout", () => {
 
 describe("buying a gift", () => {
   const stubStripe = () => {
-    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify({ url: "https://checkout.stripe.test/g" }), { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => new Response(JSON.stringify({ url: "https://checkout.stripe.test/g" }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     return fetchMock;
   };

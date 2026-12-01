@@ -12,7 +12,7 @@ vi.mock("@/lib/juice", () => ({ burstFrom: vi.fn(), floatText: vi.fn() }));
 vi.mock("@/lib/sound", () => ({ sounds: { pop: vi.fn(), boop: h.boop, tap: vi.fn() } }));
 vi.mock("@/lib/speech", () => ({ speak: h.speak }));
 
-import { Timeline } from "./Timeline";
+import { Timeline } from "./TimelineGame";
 
 const props = { onScore: vi.fn(), onLevel: vi.fn(), onOver: vi.fn() };
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
