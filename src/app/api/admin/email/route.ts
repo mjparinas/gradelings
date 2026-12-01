@@ -64,7 +64,16 @@ export async function POST(req: Request) {
   const problem = messageProblem(body.message);
   if (problem) return error(400, problem);
   const m = body.message as AdminMessage;
-  const message: AdminMessage = { subject: m.subject, body: m.body, button: m.button ? { label: m.button.label, path: m.button.path } : null };
+  const message: AdminMessage = {
+    subject: m.subject,
+    body: m.body,
+    button: m.button ? { label: m.button.label, path: m.button.path } : null,
+    ...(m.heading ? { heading: m.heading } : {}),
+    ...(m.preheader ? { preheader: m.preheader } : {}),
+    ...(m.bullets ? { bullets: m.bullets } : {}),
+    ...(m.hero ? { hero: m.hero } : {}),
+    ...(m.spotlight ? { spotlight: m.spotlight } : {}),
+  };
 
   if (body.action === "send") {
     const familyId = typeof body.familyId === "string" ? body.familyId : "";

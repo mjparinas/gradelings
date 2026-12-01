@@ -1,5 +1,5 @@
 import "server-only";
-import { ADMIN_MAIL_GAP_DAYS, fillMessage, paragraphs, SEGMENTS, SEND_BATCH, type AdminMessage, type Segment } from "@/lib/adminEmails";
+import { ADMIN_MAIL_GAP_DAYS, fillMessage, paragraphs, SEGMENTS, SEND_BATCH, type AdminMessage, type AdminSpotlight, type Segment } from "@/lib/adminEmails";
 import { unsubscribeToken } from "./auth";
 import { LIVE_PROFILE, teacherOnly } from "./audience";
 import { TRIAL_RECAP_DAYS_LEFT } from "@/lib/plan";
@@ -145,6 +145,10 @@ async function childNames(familyId: string): Promise<string[]> {
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+function fillSpotlight(s: AdminSpotlight, names: string[] | null): AdminSpotlight {
+  return { ...s, title: fillMessage(s.title, names), body: fillMessage(s.body, names) };
+}
+
 /** Sends a message to each recipient, one at a time (Resend allows a couple a second). */
 export async function sendMessage(to: Recipient[], m: AdminMessage, origin: string, admin: string): Promise<{ sent: number; failed: number }> {
   let sent = 0;
@@ -160,6 +164,11 @@ export async function sendMessage(to: Recipient[], m: AdminMessage, origin: stri
         label: m.subject.trim(),
         paragraphs: paragraphs(fillMessage(m.body, names)),
         button: m.button ? { label: fillMessage(m.button.label, names), path: m.button.path } : null,
+        heading: m.heading ? fillMessage(m.heading, names) : undefined,
+        preheader: m.preheader ? fillMessage(m.preheader, names) : undefined,
+        bullets: m.bullets?.map((b) => fillMessage(b, names)),
+        hero: m.hero,
+        spotlight: m.spotlight ? fillSpotlight(m.spotlight, names) : undefined,
       },
       await unsubscribeToken(r.parentId),
       admin,

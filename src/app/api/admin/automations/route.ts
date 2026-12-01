@@ -71,7 +71,16 @@ export async function POST(req: Request) {
     if (problem) return error(400, problem);
     if (!validCap(body.dailyCap)) return error(400, "The daily limit must be a whole number from 1 to 50.");
     const m = body.message as AdminMessage;
-    const message: AdminMessage = { subject: m.subject, body: m.body, button: m.button ? { label: m.button.label, path: m.button.path } : null };
+    const message: AdminMessage = {
+      subject: m.subject,
+      body: m.body,
+      button: m.button ? { label: m.button.label, path: m.button.path } : null,
+      ...(m.heading ? { heading: m.heading } : {}),
+      ...(m.preheader ? { preheader: m.preheader } : {}),
+      ...(m.bullets ? { bullets: m.bullets } : {}),
+      ...(m.hero ? { hero: m.hero } : {}),
+      ...(m.spotlight ? { spotlight: m.spotlight } : {}),
+    };
     await saveAutomation(def, { ...current, message, dailyCap: body.dailyCap as number });
     await audit(admin, "automation.save", def.id, { subject: message.subject, dailyCap: body.dailyCap });
     return json({ ok: true });

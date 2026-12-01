@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { SelectMenu } from "@/components/SelectMenu";
-import { fillMessage, LIMITS, MESSAGE_PRESETS, paragraphs, SEGMENTS, type AdminMessage, type Segment } from "@/lib/adminEmails";
+import { fillMessage, LIMITS, MESSAGE_PRESETS, messageFromPreset, paragraphs, SEGMENTS, type AdminMessage, type Segment } from "@/lib/adminEmails";
 import { call } from "@/lib/classroom";
 import { EMAIL_KINDS, EMAIL_STATUSES, emailKindLabel, emailStatusLabel } from "@/lib/emailKinds";
+import { EMAIL_SHOTS } from "@/lib/emailImages";
 import { fillReply, REPLY_LIMITS, type SavedReply } from "@/lib/savedReplies";
 import { Bars, LoadingCards, LoadingRows } from "./Skeleton";
 
@@ -51,24 +52,39 @@ const statusTone = (s: string) => (s === "delivered" || s === "sent" ? "good" : 
 
 // ---------- Writing an email ----------
 
-const fromPreset = (id: string): AdminMessage => {
-  const p = MESSAGE_PRESETS.find((x) => x.id === id) ?? MESSAGE_PRESETS[0];
-  return { subject: p.subject, body: p.body, button: p.button ? { ...p.button } : null };
-};
-
 /** What the email will look like, with a stand-in for the children's names. */
 export function Preview({ m }: { m: AdminMessage }) {
+  const shot = m.hero ? EMAIL_SHOTS[m.hero] : null;
+  const heading = m.heading ? fillMessage(m.heading, null) : fillMessage(m.subject, null);
   return (
     <div className="rounded-xl border border-line bg-[#f7f5f0] p-4" aria-label="Preview">
       <p className="text-sm font-semibold text-ink-soft">Preview</p>
-      <p className="mt-1 font-bold">{fillMessage(m.subject, null) || "(no subject)"}</p>
+      <p className="mt-1 text-sm text-ink-soft">{fillMessage(m.subject, null) || "(no subject)"}</p>
       <div className="mt-2 rounded-xl bg-white p-3 font-read">
+        <p className="mb-2 text-lg font-bold">{heading || "(no heading)"}</p>
         {paragraphs(fillMessage(m.body, null)).map((p, i) => (
           <p key={i} className="mb-2 whitespace-pre-line last:mb-0">
             {p}
           </p>
         ))}
+        {m.bullets && m.bullets.length > 0 && (
+          <ul className="mb-2 list-disc space-y-1 pl-5">
+            {m.bullets.map((b, i) => (
+              <li key={i}>{fillMessage(b, null)}</li>
+            ))}
+          </ul>
+        )}
+        {m.spotlight && (
+          <div className="mb-2 rounded-xl border-l-4 border-[#4f8ef7] bg-[#eaf1fe] p-3">
+            <p className="font-bold text-[#1b4fb0]">
+              {fillMessage(m.spotlight.title, null)}
+              {m.spotlight.paid ? <span className="ml-2 rounded-full bg-[#1d2233] px-2 py-0.5 text-xs font-bold text-white">Family plan</span> : null}
+            </p>
+            <p className="mt-1 text-sm">{fillMessage(m.spotlight.body, null)}</p>
+          </div>
+        )}
         {m.button && <p className="mt-3 inline-block rounded-xl bg-[#25b47e] px-4 py-2 font-bold text-[#0f172a]">{fillMessage(m.button.label, null)}</p>}
+        {shot && <img src={shot.path} alt={shot.alt} width={shot.width} className="mt-3 w-full rounded-xl" />}
       </div>
       <p className="mt-2 text-sm text-ink-soft">
         Each email ends with an unsubscribe link for news and tips, and your mailing address. {"{children}"} becomes the children&apos;s first names when it&apos;s sent.
@@ -84,7 +100,7 @@ export function Preview({ m }: { m: AdminMessage }) {
 export function Composer({ familyId, segment, preset = "miss-you", onSent }: { familyId?: string; segment?: Segment; preset?: string; onSent?: () => void }) {
   const ids = useId();
   const [presetId, setPresetId] = useState(preset);
-  const [m, setM] = useState<AdminMessage>(() => fromPreset(preset));
+  const [m, setM] = useState<AdminMessage>(() => messageFromPreset(preset));
   const [confirm, setConfirm] = useState("");
   const [audience, setAudience] = useState<{ ready: number; batch: number; total: number; skipped: Record<string, number>; sample: { email: string }[] } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -97,7 +113,7 @@ export function Composer({ familyId, segment, preset = "miss-you", onSent }: { f
 
   const pick = (id: string) => {
     setPresetId(id);
-    setM(fromPreset(id));
+    setM(messageFromPreset(id));
   };
   const send = async () => {
     setBusy(true);
