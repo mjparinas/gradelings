@@ -292,6 +292,19 @@ describe("the to-do list", () => {
     expect((await post(queue, "/api/admin/queue/", { key, days: 0 })).status).toBe(400);
     expect((await post(queue, "/api/admin/queue/", { key: "", days: 1 })).status).toBe(400);
   });
+
+  it("leaves out families that turned off news and tips from email nudges", async () => {
+    const off = await account("todo-unsub@example.com", { createdAgo: 5 * DAY });
+    expect((await items()).some((i) => i.familyId === off.familyId && i.kind === "never-practised")).toBe(true);
+    await dbm.run("UPDATE parents SET admin_mail = 0 WHERE family_id = ?", [off.familyId]);
+    expect((await items()).some((i) => i.familyId === off.familyId)).toBe(false);
+
+    // Billing and verify tasks still show; those aren't news-and-tips emails.
+    const pastDue = await account("todo-unsub-due@example.com");
+    await dbm.run("UPDATE parents SET admin_mail = 0 WHERE family_id = ?", [pastDue.familyId]);
+    await dbm.run("UPDATE families SET subscription_status = 'past_due', billing_event_at = ? WHERE id = ?", [Date.now() - DAY, pastDue.familyId]);
+    expect((await items()).find((i) => i.familyId === pastDue.familyId)).toMatchObject({ kind: "past-due", action: { type: "open" } });
+  });
 });
 
 describe("users list", () => {
