@@ -1,6 +1,6 @@
 # Deploying Gradelings
 
-Gradelings is a standard Next.js 16 app (Node runtime, no custom server). This guide covers a Vercel + Turso + Resend + Sentry + Stripe setup. Nothing here is done yet; each step needs an account or key only the owner can create.
+Gradelings is a standard Next.js 16 app (Node runtime, no custom server), live in production at `https://www.gradelings.com` on Vercel + Turso + Resend + Sentry + Stripe. This guide documents the production setup, environment variables and verification checklist.
 
 **Can it all live in Vercel?** Nearly. Vercel hosts the app, preview deployments, environment variables and the daily cron job. Its **Marketplace** adds **Turso** (database), **Resend** (email) and **Sentry** (errors) from the dashboard, fills in their environment variables and puts them on one bill. Two things stay outside: **Stripe** (keys and webhook) and your **domain registrar** (you can buy the domain in Vercel or point DNS to it). Use a **Pro** plan: Hobby doesn't allow commercial use.
 
@@ -100,20 +100,23 @@ Production's database was created through the Vercel Marketplace in AWS us-east-
 
 ## 6. Launch checklist
 
-- [ ] `NEXT_PUBLIC_SITE_URL` is the real domain; `/sitemap.xml` and `/robots.txt` show it.
-- [ ] Sign up, confirm the email link works, add a child, play, and check the events sync to a second browser.
-- [ ] Forgot password: the email arrives, the link works once, and other devices are signed out.
-- [ ] Run the daily job by hand: `curl -H "Authorization: Bearer $CRON_SECRET" https://<domain>/api/cron/weekly/` returns counts, not 401.
+Production is live at `https://www.gradelings.com` (reconciled 2026-12-02). Checked items below are verified live or in CI; unchecked items still need an owner check, a recorded drill or an external review.
+
+- [x] `NEXT_PUBLIC_SITE_URL` is the real domain (`https://www.gradelings.com`); `/sitemap.xml` and `/robots.txt` show it (verified live).
+- [x] `/api/health/` returns `200 OK` against the production database, and UptimeRobot monitors it (verified live).
+- [x] `/play/`, `/parents/`, `/api/`, `/account/`, `/shared/`, `/teachers/` and `/admin/` stay disallowed in `/robots.txt` and `/play/` serves `noindex, nofollow`; public pages are indexable (verified live).
+- [x] Check the service worker and CSP after a deploy: `/play/` on production serves the strict `<meta http-equiv="Content-Security-Policy">` tag with script hashes and no `'unsafe-inline'` (verified live).
+- [x] Android Digital Asset Links (`/.well-known/assetlinks.json`) serves `com.gradelings.app` and the Play signing fingerprint with `200 OK` (verified live).
+- [x] CI is green on pull requests (`.github/workflows/ci.yml` runs tests, lint, types, build, device layouts, accessibility and offline checks).
+- [x] `CONTACT_EMAIL` (`hello@gradelings.com`) and `MAILING_ADDRESS` (`603 Front Street #810, Lynden, WA 98264`) are set in `src/lib/brand.ts`; `/privacy/` and `/terms/` had an AI review on 2026-10-09 (`LEGAL_UPDATED`: October 14, 2026).
+- [ ] Sign up, confirm the email link works, add a child, play, and check the events sync to a second browser (confirm on production if not already run).
+- [ ] Forgot password: confirm the email arrives, the link works once, and other devices are signed out.
+- [ ] Daily cron (`/api/cron/weekly/`): verify `CRON_SECRET` is set and the daily job runs cleanly in the admin System tab (`curl -H "Authorization: Bearer $CRON_SECRET" https://www.gradelings.com/api/cron/weekly/`).
 - [ ] Share a report link, open it in a private window, then stop sharing and check it no longer works.
-- [ ] A test "Report a problem" reaches the contact address.
-- [ ] CI is green on the pull request (`.github/workflows/ci.yml` runs tests, lint, types, build, device layouts, accessibility and offline checks).
-- [ ] Turso backups: confirm point-in-time recovery is available on your plan and practise one restore (`docs/RESTORE.md`; log it there).
-- [ ] Stripe test-mode checkout, portal and webhook round trip updates the Subscription screen.
-- [ ] Referrals: sign up with a friend's `/account/invite/?ref=CODE` link, confirm the email, and check the referrer gets a free month. For a paying referrer this adds a one-month credit to their Stripe customer balance (`creditCustomer`), so verify it in Stripe test mode.
-- [ ] Switch Stripe to live keys; run one real checkout and refund it.
-- [ ] `/play/`, `/parents/` and `/api/` stay `noindex`; public pages are indexed.
-- [ ] Submit the sitemap in Google Search Console. For the admin panel's Traffic tab, add a service account as a Restricted user on the property and set `GOOGLE_SERVICE_ACCOUNT_KEY` and `SEARCH_CONSOLE_SITE` (`docs/ADMIN.md`).
-- [ ] Privacy: export and delete-account work against the production database.
-- [ ] `/privacy/` and `/terms/` had an AI review on 2026-10-09 (not a lawyer's review; the pages say so). Set `LEGAL_NAME`, `CONTACT_EMAIL` and `MAILING_ADDRESS` in `src/lib/brand.ts` (the address is required in CASL email), bump `LEGAL_UPDATED`, and still have a lawyer review both (governing law is set to British Columbia) before taking payments. Account deletion cancels Stripe subscriptions before deleting the family; if Stripe refuses, deletion stops so the parent can retry.
+- [ ] A test "Report a problem" reaches `hello@gradelings.com`.
+- [ ] Turso backups: confirm point-in-time recovery retention on your plan and practise one restore (`docs/RESTORE.md` — drill log is still `_not yet done_`).
+- [ ] Stripe live billing (CAD + USD): verify `STRIPE_SECRET_KEY`, CAD prices (`STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`), USD prices (`STRIPE_PRICE_MONTHLY_USD`, `STRIPE_PRICE_YEARLY_USD`), Billing Portal, webhook round-trip, referral credits (`creditCustomer`), and one live checkout + refund.
+- [ ] Google Search Console: verify `https://www.gradelings.com/sitemap.xml` is submitted and `GOOGLE_SERVICE_ACCOUNT_KEY` + `SEARCH_CONSOLE_SITE` are configured for the admin Traffic tab (`docs/ADMIN.md`).
+- [ ] Privacy: confirm export and delete-account work against the production database.
+- [ ] Legal review & entity name: replace `LEGAL_NAME` (`"Gradelings"`) in `src/lib/brand.ts` if a legal entity is registered, and have a lawyer review `/privacy/` and `/terms/` (governing law: British Columbia). Account deletion cancels Stripe subscriptions before deleting the family; if Stripe refuses, deletion stops so the parent can retry.
 - [ ] BC teacher content review, Big Ideas check and Grade 4–5 history dates (see `AGENTS.md`, Open items).
-- [ ] Check the service worker after a deploy: it precaches by build, so a second visit should pick up the new version.
