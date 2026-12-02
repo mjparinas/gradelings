@@ -1,6 +1,6 @@
 import type { ErrorEvent } from "@sentry/nextjs";
 import { describe, expect, it } from "vitest";
-import { IGNORE_ERRORS, groupEvent } from "./sentry-noise";
+import { DENY_URLS, IGNORE_ERRORS, groupEvent, isForeignFrontend } from "./sentry-noise";
 
 const event = (type: string, value: string): ErrorEvent => ({ type: undefined, exception: { values: [{ type, value }] } });
 
@@ -35,5 +35,44 @@ describe("Sentry noise", () => {
     const ignored = (m: string) => IGNORE_ERRORS.some((r) => r.test(m));
     expect(ignored("AbortError: The device's storage cancelled a save.")).toBe(true);
     expect(ignored("AbortError: The user cancelled the request.")).toBe(false);
+  });
+
+  it("drops Failed-to-fetch noise whose stack is only a foreign /__DLD__/ frontend bundle", () => {
+    const foreign = "/__DLD__39e5750368b30edc75af3b176c449b445e076d021fbf70ee5f56abcf5138c2ce/resources/frontend.min.js";
+    expect(
+      isForeignFrontend({
+        type: undefined,
+        exception: {
+          values: [
+            {
+              type: "TypeError",
+              value: "Failed to fetch",
+              stacktrace: {
+                frames: [
+                  { filename: foreign, function: "sp.flush" },
+                  { filename: foreign, function: "Iv.fetch", abs_path: `https://www.gradelings.com${foreign}` },
+                ],
+              },
+            },
+          ],
+        },
+      }),
+    ).toBe(true);
+    expect(DENY_URLS.some((r) => r.test(foreign))).toBe(true);
+    expect(
+      isForeignFrontend({
+        type: undefined,
+        exception: {
+          values: [
+            {
+              type: "TypeError",
+              value: "Failed to fetch",
+              stacktrace: { frames: [{ filename: "/_next/static/chunks/app.js", function: "load" }] },
+            },
+          ],
+        },
+      }),
+    ).toBe(false);
+    expect(isForeignFrontend(event("TypeError", "Failed to fetch"))).toBe(false);
   });
 });
