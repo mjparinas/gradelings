@@ -49,7 +49,7 @@ The classroom tools are `[free for the School at the date of signing / priced as
 
 ## 11. Contact, law and changes
 
-Privacy contact: `[CONTACT_EMAIL]`. This agreement is governed by the laws of `[British Columbia / Ontario / Alberta]` and Canada. Changes must be agreed in writing.
+Privacy contact: hello@gradelings.com. This agreement is governed by the laws of `[British Columbia / Ontario / Alberta]` and Canada. Changes must be agreed in writing.
 
 ## 12. Schools in the United States
 
