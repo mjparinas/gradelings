@@ -2,6 +2,7 @@
  * The "What's new" daily posts, written for parents and teachers: what changed and what got fixed, in plain words.
  * No code, file names or internals. One entry per day that had changes a family or class would notice; newest first.
  * See docs/WHATS_NEW.md for how to add a day.
+ *
  */
 export type NewsItem = {
   kind: "new" | "fixed" | "teachers";
