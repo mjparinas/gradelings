@@ -65,7 +65,13 @@ describe("browser error reporting", () => {
     const filter = integrations(defaults).find((integration) => integration.name === eventFiltersIntegration().name);
     if (!filter?.processEvent) throw new Error("Sentry's event filter is missing from the browser integrations");
 
-    const client = new BrowserClient({ ignoreErrors: options.ignoreErrors, integrations: [], stackParser: defaultStackParser, transport: vi.fn() });
+    const client = new BrowserClient({
+      ignoreErrors: options.ignoreErrors,
+      denyUrls: options.denyUrls,
+      integrations: [],
+      stackParser: defaultStackParser,
+      transport: vi.fn(),
+    });
     const ignored = ["Can't find variable: zaloJSV2", "QuotaExceededError", "Encountered disk full", "FILE_ERROR_NO_SPACE"];
     for (const value of ignored) {
       const event = { exception: { values: [{ value }] } };
@@ -73,6 +79,26 @@ describe("browser error reporting", () => {
     }
     const appError = { exception: { values: [{ value: "Could not load a lesson" }] } };
     expect(await filter.processEvent(appError, {}, client)).toEqual(appError);
+    expect(options.denyUrls?.some((r) => typeof r !== "string" && r.test("/__DLD__39e5750368b30edc75af3b176c449b445e076d021fbf70ee5f56abcf5138c2ce/resources/frontend.min.js"))).toBe(true);
+    const foreign = {
+      exception: {
+        values: [
+          {
+            type: "TypeError",
+            value: "Failed to fetch",
+            stacktrace: {
+              frames: [
+                {
+                  filename: "/__DLD__39e5750368b30edc75af3b176c449b445e076d021fbf70ee5f56abcf5138c2ce/resources/frontend.min.js",
+                  function: "Iv.fetch",
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    expect(options.beforeSend?.(foreign as never, {} as never)).toBeNull();
   });
 
   it("ignores cross-origin errors that carry no details", async () => {

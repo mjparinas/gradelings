@@ -1,5 +1,5 @@
 import { scrubEvent } from "@/lib/sentry-scrub";
-import { IGNORE_ERRORS, groupEvent } from "@/lib/sentry-noise";
+import { DENY_URLS, IGNORE_ERRORS, groupEvent, isForeignFrontend } from "@/lib/sentry-noise";
 
 // Browser error reporting. Off unless NEXT_PUBLIC_SENTRY_DSN is set. The library (about 180 KB)
 // is only downloaded once something actually goes wrong, so pages that run cleanly never pay for
@@ -25,7 +25,12 @@ if (dsn && typeof window !== "undefined") {
         // Only the error handlers: no replay, no profiling, no breadcrumbs of taps.
         integrations: (defaults) => defaults.filter((i) => ["GlobalHandlers", "Dedupe", "EventFilters", "FunctionToString", "LinkedErrors"].includes(i.name)),
         ignoreErrors: IGNORE_ERRORS,
-        beforeSend: (event) => scrubEvent(groupEvent(event)),
+        denyUrls: DENY_URLS,
+        beforeSend: (event) => {
+          const grouped = groupEvent(event);
+          if (isForeignFrontend(grouped)) return null;
+          return scrubEvent(grouped);
+        },
       });
       // Sentry's own handlers take over from here.
       const early = pending.splice(0);
