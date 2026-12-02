@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-11-30",
+    headline: "Sample questions on the home page now chime for right answers",
+    items: [
+      {
+        kind: "new",
+        title: "A chime for right answers in the home page preview",
+        body: "When you pick the right choice in the sample question on the home page, you now hear the same cheerful chime as in practice. Wrong choices stay quiet, and the chime doesn't repeat if you tap again after answering.",
+      },
+    ],
+  },
+  {
     day: "2026-11-29",
     headline: "A home page you can try, and clearer measurement questions",
     items: [
