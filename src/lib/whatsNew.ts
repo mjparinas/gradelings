@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-01",
+    headline: "Games and other screens open more reliably",
+    items: [
+      {
+        kind: "fixed",
+        title: "Screens that download on first open load more reliably",
+        body: "Some screens in the kids' app, such as the arcade games, are downloaded the first time they are opened. We fixed a loading problem that could leave one of them stuck or flickering, so they now open smoothly the first time.",
+      },
+    ],
+  },
+  {
     day: "2026-11-29",
     headline: "A home page you can try, and clearer measurement questions",
     items: [
