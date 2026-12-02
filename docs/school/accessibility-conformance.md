@@ -57,4 +57,4 @@ These are the next steps. This report will be updated with results.
 
 ## Contact
 
-Report an accessibility problem at `[CONTACT_EMAIL]`. We aim to reply within 5 business days.
+Report an accessibility problem at hello@gradelings.com. We aim to reply within 5 business days.

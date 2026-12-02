@@ -1,10 +1,10 @@
 # Privacy Impact Assessment pack
 
-For a school or district that is completing a PIA (BC: FIPPA s. 69; Ontario and Alberta boards: their own privacy review). Written from the code as of October 2026. **(confirm)** marks a fact that depends on a provider and has not been confirmed in writing.
+For a school or district that is completing a PIA (BC: FIPPA s. 69; Ontario and Alberta boards: their own privacy review). Written from the code and provider documentation as of December 2026. Where a district requires signed vendor commitments, obtain the provider's Data Processing Addendum (DPA) directly.
 
 ## 1. The service
 
-Gradelings is a web app (installable, with an Android wrapper) for practice and games matched to the BC, Ontario and Alberta curricula, Kindergarten to Grade 9. In a school it is a practice aid. Its levels reflect practice, not a report-card mark; the teacher decides proficiency. There are no ads and no sale of data.
+Gradelings is a web app (installable, with an Android wrapper) for practice and games matched to the Canadian provincial and territorial curricula (excluding Quebec) and US state standards we offer, Pre-K to Grade 9. In a school it is a practice aid. Its levels reflect practice, not a report-card mark; the teacher decides proficiency. There are no ads and no sale of data.
 
 ## 2. Who uses it and how accounts work
 
@@ -28,7 +28,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 | Live class questions (the question shown) and each student's answer to it (which choice, right or not, time) | Student | Questions the teacher asks the class in real time; never counted as practice | Database | A day after the question, or student removed, class closed or account deleted |
 | Co-teacher links (teacher account id, date joined) and open invitations (the invited email address, who invited, date) | Teacher | Sharing a class with colleagues | Database | Left, removed, class closed or deleted, invitation accepted, declined, cancelled or 14 days old, or either account deleted |
 | Sign-in sessions (hashed token, browser type, time) | Both | Staying signed in, 90 days | Database | Expiry, sign-out or deletion |
-| Request logs (IP address, browser type, time) | Both | Security and operation | Host logs | **(confirm)** host retention |
+| Request logs (IP address, browser type, time) | Both | Security and operation | Host logs (Vercel) | 1 day on Vercel Pro by default (up to 30 days with Observability Plus; no external log drain configured) |
 | Attempt counters per IP address and class code, and a site-wide count of wrong codes | Both | Blocking code guessing | Database | Minutes to an hour |
 
 **Not collected from students:** email address, birth year (class accounts never have one), surname, photos, voice, location, free text, device identifiers, advertising identifiers.
@@ -42,7 +42,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 - **Monday class email (teacher's choice, off until they turn it on):** sent only to the teacher's own confirmed address. It carries what the teacher already sees: students' first names, homework done and not started on the assigned units, units worth reteaching and students to check in with. It is labelled as practice, not a report-card mark, and has its own unsubscribe link. Nothing is emailed to students.
 - **Co-teachers:** a class belongs to the teacher who created it (the owner). The owner can invite other teacher accounts by email; the invitee must accept while signed in with that confirmed email. A co-teacher sees exactly what the owner sees (first name, avatar, grade, results on the assigned units, login codes) and can assign units, add students, reset a student's code and print cards. Only the owner can close the class, get a new class code, delete a student, or invite and remove co-teachers. A class has at most five co-teachers, and a co-teacher can leave at any time. The owner and co-teachers see each other's account email.
 - **Other teachers:** nothing.
-- **Gradelings staff:** operational access for support and security only **(confirm access policy before signing)**. The admin panel (`/admin/`, limited to listed, confirmed staff accounts) shows parent account emails and billing state but never children's names or results, and leaves class student accounts out entirely. Every change made there is logged.
+- **Gradelings staff:** operational access for support and security only, restricted to named staff accounts listed in `ADMIN_EMAILS` with confirmed email and required two-step sign-in (`ADMIN_2FA`). The admin panel (`/admin/`) shows parent account emails and billing state but never children's names or results, and leaves class student accounts out entirely. Every change made there is logged.
 - **Parents** (for linked children): the full family view at home, as for any family.
 
 ## 5. Data flow
@@ -64,12 +64,12 @@ Students' devices also keep a copy of progress in the browser (IndexedDB and loc
 
 | Provider | Purpose | Data it sees | Location |
 | --- | --- | --- | --- |
-| Vercel | App hosting, functions in Washington, D.C. (`iad1`, beside the database) | Requests, logs | United States for functions **(confirm: edge and logging location)** |
-| Turso (on AWS) | Database | All account data above | Virginia, United States (`aws-us-east-1`) **(confirm encryption at rest)** |
+| Vercel | App hosting, functions in Washington, D.C. (`iad1`, beside the database) | Requests, logs | Functions pinned to Washington, D.C., United States (`iad1`); static assets served via Vercel's global Edge Network, with request logs and primary operations processed in the United States under Vercel's DPA |
+| Turso (on AWS) | Database | All account data above | Virginia, United States (`aws-us-east-1`). Encrypted in transit (TLS) and encrypted at rest by default at the AWS storage/infrastructure layer (Turso SOC 2; page-level BYOK encryption with AES-256-GCM is available on Pro/Enterprise) |
 | Resend | Teacher emails | Teacher email address and message; whether each email was opened and which links were clicked (open and click tracking is on) | United States |
 | Sentry | Crash reports and request timing | Scrubbed errors; route names and durations | United States or EU |
 | Stripe | Parent payments | Parent email and payment | United States. Not used for schools while classes are free. |
-| Google Classroom, Clever, ClassLink (only when a teacher imports a roster) | The teacher signs in with the service and we read their class names and each student's first name and the service's ID for them, once. No email, family name or token is kept | The service learns the teacher signed in; the roster is held up to 30 minutes in our database, then deleted | United States (the services' own locations) **(confirm)** |
+| Google Classroom, Clever, ClassLink (only when a teacher imports a roster; feature currently off by default) | The teacher signs in with the service and we read their class names and each student's first name and the service's ID for them, once. No email, family name or token is kept | The service learns the teacher signed in; the roster is held up to 30 minutes in our database, then deleted | Clever and ClassLink host student data in the United States; Google Workspace for Education uses Google's global data centers (or the district's chosen Data Region under its own Google Workspace agreement) |
 | Vercel Web Analytics | Anonymous page counts, and counts of trial and subscribe button presses, on public pages only | Page, country | Switched off in the student app and teacher area |
 
 If a district requires all providers to be in Canada, the app functions (Vercel, moved from Montréal to Washington, D.C. in October 2026), the database (Turso, Virginia), Resend and Sentry are the gaps. Resend and Sentry can be switched off for a school-only deployment; the functions can go back to `yul1` in `vercel.json` (at the cost of the slower hop to the database); the database would need a different host, since Turso has no Canadian location. Decision for the owner.
@@ -85,7 +85,7 @@ If a district requires all providers to be in Canada, the app functions (Vercel,
 | Teacher gets a new code for a student | The old code stops working and the student is signed out everywhere |
 | Parent unlinks a child | The teacher stops seeing the child at once; the family keeps its data |
 
-Classes with no owner, co-teacher, parent or student sign-in for 11 months trigger a warning email to the owner and co-teachers. At 12 months, the class, its assignments and class-account student data (and the co-teacher links and invitations) are deleted automatically. Children linked by a parent are unlinked, but their family data is kept. Backups roll off on the database provider's cycle **(confirm)**.
+Classes with no owner, co-teacher, parent or student sign-in for 11 months trigger a warning email to the owner and co-teachers. At 12 months, the class, its assignments and class-account student data (and the co-teacher links and invitations) are deleted automatically. Children linked by a parent are unlinked, but their family data is kept. Backups roll off automatically on Turso's point-in-time recovery window (by plan: Free 24 hours, Developer 10 days, Scaler 30 days, Pro 90 days; deleted databases remain recoverable for up to 5 days on paid plans).
 
 ## 8. Security controls
 
