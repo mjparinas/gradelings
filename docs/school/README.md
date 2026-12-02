@@ -6,7 +6,7 @@ BC has no provincial approval list: each of the 60 districts decides for itself,
 
 | File | What it is | Status |
 | --- | --- | --- |
-| [pia-pack.md](pia-pack.md) | The answers a district asks for: data inventory, data flow, service providers, retention, access, security, breach handling. Written from the code as it is today. | Draft. Facts checked against the repo; items marked **(confirm)** need a provider's written answer. |
+| [pia-pack.md](pia-pack.md) | The answers a district asks for: data inventory, data flow, service providers, retention, access, security, breach handling. Written from the code and provider documentation as of December 2026. | Draft. Facts checked against the repo and official provider documentation; attach vendor DPAs if a district requires signed sub-processor commitments. |
 | [school-data-agreement.md](school-data-agreement.md) | A short data agreement a school or district can sign. | Draft template. Needs a lawyer and a real legal entity. |
 | [parent-consent-letter.md](parent-consent-letter.md) | A letter a teacher can send home. | Draft template for teachers and districts to adapt. |
 | [accessibility-conformance.md](accessibility-conformance.md) | WCAG 2.2 A/AA conformance report in the shape districts ask for (a VPAT-style table). | Automated checks and a scripted keyboard-only run-through. Screen reader testing and a keyboard run-through by a person are still to do. |
@@ -32,8 +32,8 @@ Classes can follow any US state we offer (`TEACHER_FRAMEWORK_IDS` in `src/compon
 
 ## Still to do before a district can say yes
 
-1. **Real legal entity and contact details** in `src/lib/brand.ts` (`LEGAL_NAME`, `CONTACT_EMAIL`, `MAILING_ADDRESS`), then a lawyer's review of the privacy policy, terms and the agreement.
-2. **Provider answers** for the **(confirm)** items in the PIA pack (Turso encryption at rest and backups, database region, Resend and Sentry data handling).
+1. **Real legal entity** in `src/lib/brand.ts` (`LEGAL_NAME`, if incorporating; `CONTACT_EMAIL` and `MAILING_ADDRESS` are already set), then a lawyer's review of the privacy policy, terms and the agreement.
+2. **Signed vendor DPAs** (if a district asks for written sub-processor commitments beyond the published docs in [pia-pack.md](pia-pack.md)) for Vercel, Turso, Resend and Sentry.
 3. **Screen reader testing** (VoiceOver, TalkBack, NVDA) and a keyboard run-through by a person, then update the conformance report.
 4. **Decisions for the owner**, listed at the end of the PIA pack: whether a school plan exists (needs the owner's pricing decision) and whether co-teachers should be able to delete students or a school office role is needed. Co-teaching itself is built.
 5. **A pilot** with one friendly school or district, which will show their actual process.

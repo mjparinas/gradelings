@@ -17,6 +17,23 @@ export const IGNORE_ERRORS = [
 ];
 
 /**
+ * Stack frames from a hashed `/__DLD__…/resources/frontend.min.js` script. That path is not ours
+ * (it 404s on the site); a third-party script reports under our origin and shows up as
+ * "TypeError: Failed to fetch" with no request URL. Drop the whole event when every frame is from
+ * that file so it never opens a Sentry issue.
+ */
+const FOREIGN_FRONTEND = /\/__DLD__[a-f0-9]+\/resources\/frontend(?:\.min)?\.js(?:$|\?)/i;
+
+/** Also passed to Sentry as denyUrls so matching script URLs are filtered before beforeSend. */
+export const DENY_URLS = [FOREIGN_FRONTEND];
+
+export function isForeignFrontend(event: ErrorEvent): boolean {
+  const frames = event.exception?.values?.flatMap((v) => v.stacktrace?.frames ?? []) ?? [];
+  if (frames.length === 0) return false;
+  return frames.every((f) => FOREIGN_FRONTEND.test(f.filename ?? f.abs_path ?? ""));
+}
+
+/**
  * A build file that came back as an HTML page (a school web filter or captive portal answering a
  * script request) fails with "Unexpected token '<'" once per file, and each file name made its own
  * issue. Group them all as one.
