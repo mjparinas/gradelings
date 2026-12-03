@@ -88,7 +88,7 @@ function BoxSolid({ labels, cube }: { labels?: SolidLabels; cube?: boolean }) {
         <>
           {labels?.length && <T x={x0 + fw / 2} y={y1 + 16}>{labels.length}</T>}
           {labels?.height && <T x={x0 - 6} y={y0 + fh / 2} anchor="end">{labels.height}</T>}
-          {labels?.width && <T x={x1 + dx / 2 + 4} y={y1 + dy / 2 + 18} anchor="start">{labels.width}</T>}
+          {labels?.width && <T x={x1 + dx / 2 + 6} y={y1 + dy / 2 + 10} anchor="start">{labels.width}</T>}
         </>
       )}
     </g>
@@ -125,7 +125,7 @@ function StackedSolid({ labels }: { labels?: SolidLabels }) {
       {labels?.edge && <T x={cx + s / 2} y={cy - s / 2}>{labels.edge}</T>}
       {labels?.length && <T x={x0 + fw / 2} y={y1 + 16}>{labels.length}</T>}
       {labels?.height && <T x={x0 - 6} y={y0 + fh / 2} anchor="end">{labels.height}</T>}
-      {labels?.width && <T x={x1 + dx / 2 + 4} y={y1 + dy / 2 + 18} anchor="start">{labels.width}</T>}
+      {labels?.width && <T x={x1 + dx / 2 + 6} y={y1 + dy / 2 + 10} anchor="start">{labels.width}</T>}
     </g>
   );
 }
