@@ -334,6 +334,22 @@ export const WHATS_NEW: NewsDay[] = [
     ],
   },
   {
+    day: "2026-11-09",
+    headline: "Little ones can answer out loud, and teachers see who is doing really well",
+    items: [
+      {
+        kind: "new",
+        title: "Answering out loud for Pre-K to Grade 1",
+        body: "Children in Pre-K to Grade 1 can now say some answers out loud, like naming a picture or counting. Voice practice is on by default. Their device listens and never saves or sends the audio. The listening file can download in the background on Wi-Fi, and parents can turn voice practice off in Settings.",
+      },
+      {
+        kind: "teachers",
+        title: "Celebrate who is doing really well",
+        body: "The class view now highlights students who are doing really well. The Monday class email carries a short high-five line too.",
+      },
+    ],
+  },
+  {
     day: "2026-11-08",
     headline: "Answer out loud in the early years, a warm weekly highlight for parents, and shorter free trials",
     items: [
