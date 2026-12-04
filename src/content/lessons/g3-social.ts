@@ -511,6 +511,12 @@ export const lessons: GradeLessons = {
     ["Respect means caring about what people tell you.", "Ask and listen instead of guessing."],
     "ask questions and listen",
   ),
+  "social/me-g3-spend-and-save": lesson(
+    ["Income is money you get; spending uses it; saving keeps some for later.", "A need is something you must have; a want is nice but optional.", "A budget is a plan that compares money coming in with money going out."],
+    "Maya wants a bike that costs more than she has. What is a smart choice?",
+    ["She can reach a bigger goal over time.", "Saving a little each week adds up."],
+    "save a little each week until she has enough",
+  ),
   "social/first-farmers": lesson(
     ["Early humans hunted animals and gathered plants for a very long time.", "About 12,000 years ago, people began farming and taming animals, called domestication.", "Extra food (a surplus) let some people do other jobs, and villages grew into cities."],
     "Why could some people in farming villages become potters?",
@@ -954,6 +960,12 @@ export const lessons: GradeLessons = {
     "Which branch of Michigan's government makes laws?",
     ["Think of the people who meet in the Capitol to vote on bills.", "That is the Legislature."],
     "the Legislature (legislative branch)",
+  ),
+  "social/mi-g3-public-issues": lesson(
+    ["A public issue affects many people, such as Great Lakes water, roads and bridges, parks, fishing limits or library hours.", "Charts and tables help citizens compare facts before they choose a plan.", "People can share democratic values like fairness and still favour different resolutions."],
+    "What is a public issue?",
+    ["It is not a private preference like a favourite colour.", "It is a problem that affects many people in the community or state."],
+    "a problem that affects many people in the community or state",
   ),
   // Indiana (us-in)
   "social/in-g3-indiana-midwest": lesson(

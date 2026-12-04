@@ -34,7 +34,7 @@ export const LESSONS: GradeLessons = {
       "Washington, DC sits where the Anacostia meets the Potomac, between Maryland and Virginia.",
       "The city has four quadrants that meet at the Capitol: NW, NE, SE and SW.",
       "It has 8 wards and about 700,000 people, but less land than any state.",
-      "Most north-south streets have numbers, and most east-west streets have letters.",
+      "Old maps show changes: Tiber Creek was covered over, and the Tidal Basin was built on river mud.",
     ],
     "An address ends in SE. Which quadrant is it in?",
     [
@@ -47,8 +47,8 @@ export const LESSONS: GradeLessons = {
     [
       "The Nacotchtank lived along the Anacostia River, which is named after them.",
       "Piscataway and Pamunkey people have lived in this region for thousands of years, and their communities live here today.",
-      "English colonists came in the 1600s and took land for farms, forcing many Native people to leave.",
-      "Colonists' writings tell only their side, so Native people's own histories matter.",
+      "English colonists came in the 1600s and took land, and their writings tell only their side.",
+      "Today each Nation has its own leaders, and the Pamunkey run a shad hatchery and make pottery.",
     ],
     "Which river takes its name from the Nacotchtank people?",
     [

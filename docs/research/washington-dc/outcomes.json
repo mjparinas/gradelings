@@ -8327,6 +8327,1426 @@
    "idx": "WH1.53",
    "kind": "standard",
    "content": "Using evidence, construct a claim about a compelling question regarding a UNESCO World Heritage Site or the ownership of artifacts from antiquity."
+  },
+  {
+   "idx": "WH2.1",
+   "kind": "standard",
+   "content": "Evaluate the utility of the writings of Ibn Battuta, Marco Polo and Zheng He for understanding the lives and customs of different people across Afro-Eurasia."
+  },
+  {
+   "idx": "WH2.2",
+   "kind": "standard",
+   "content": "Analyze geographic features of Afro-Eurasia, Sub-Saharan Africa, the Americas and Oceania in the early 1400s, including the impact of native crops, bodies of water, landforms and climate on the development of societies in each region."
+  },
+  {
+   "idx": "WH2.3",
+   "kind": "standard",
+   "content": "Compare the size and relative isolation of different regional networks across Afro-Eurasia, Sub-Saharan Africa, the Americas and Oceania at the start of the 15th century."
+  },
+  {
+   "idx": "WH2.4",
+   "kind": "standard",
+   "content": "Analyze the impact of the exchange of natural resources, disease, technology, ideas, goods and religious practices on at least three different societies across Afro-Eurasia in the 14th and 15th centuries."
+  },
+  {
+   "idx": "WH2.5",
+   "kind": "standard",
+   "content": "Analyze the impact of the exchange of natural resources, goods, ideas, technologies and religion on at least two different societies across Western Africa and Sub-Saharan Africa in the 14th and 15th centuries."
+  },
+  {
+   "idx": "WH2.6",
+   "kind": "standard",
+   "content": "Analyze the impact of the exchange of agricultural methods and scientific, mathematical and technological innovations on at least two different societies across the Americas in the 14th and 15th centuries."
+  },
+  {
+   "idx": "WH2.7",
+   "kind": "standard",
+   "content": "Analyze the impact of navigation techniques and the exchange of natural resources on at least two societies across Oceania in the 14th and 15th centuries."
+  },
+  {
+   "idx": "WH2.8",
+   "kind": "standard",
+   "content": "Compare the nomadic lifestyle and culture of the Mongolian Empire and the pastoral agricultural lifestyle of the Khoisan people of Southern Africa to the sedentary lifestyles and cultures of city-states."
+  },
+  {
+   "idx": "WH2.9",
+   "kind": "standard",
+   "content": "Compare the political and social structures created by Islam in the Songhai Empire of Western Africa, Christianity and the Catholic Church in Europe, and Confucianism, Buddhism and Daoism in Ming China."
+  },
+  {
+   "idx": "WH2.10",
+   "kind": "standard",
+   "content": "Explain the impact of large-scale systems of trade across Afro-Eurasia on the growth of militaries, communication networks and technological advancements (including sailing knowledge) and how large-scale systems of trade armed societies for global engagement."
+  },
+  {
+   "idx": "WH2.11",
+   "kind": "standard",
+   "content": "Evaluate the purposes and impact of the naval expeditions of the Ming Dynasty in China and the reasons for the cessation of naval expeditions."
+  },
+  {
+   "idx": "WH2.12",
+   "kind": "standard",
+   "content": "Evaluate the motivations for European maritime expeditions across the Atlantic Ocean and the impact of ideology, disease, and inherited and revised technologies on systems of enslavement and colonization."
+  },
+  {
+   "idx": "WH2.13",
+   "kind": "standard",
+   "content": "Analyze government structures, technological innovations and geographical features of empires and city states across the Americas to evaluate the drastic impact of European colonization on Indigenous societies, including the Aztec and Incan Empires."
+  },
+  {
+   "idx": "WH2.14",
+   "kind": "standard",
+   "content": "Analyze examples of Indigenous resistance to European colonization in the Americas."
+  },
+  {
+   "idx": "WH2.15",
+   "kind": "standard",
+   "content": "Compare different forms of European colonization and enslavement, such as in plantation-based societies and economies across the Americas and the Caribbean, and resistance to such enslavement."
+  },
+  {
+   "idx": "WH2.16",
+   "kind": "standard",
+   "content": "Evaluate the factors that led to the expansion and solidification of the Islamic kingdoms of Western Africa, Christian kingdoms of Northeast Africa and the Swahili city-states on the eastern coast, and analyze the political, economic and social structures of at least three different countries."
+  },
+  {
+   "idx": "WH2.17",
+   "kind": "standard",
+   "content": "Analyze different forms of engagement and/or resistance of Africans to European traders (e.g., the fight for independence led by Queen Nzinga Mbande), and evaluate the impact of the transatlantic trade of enslaved people on the social fabric of regions, cultures, family structures and populations across Africa."
+  },
+  {
+   "idx": "WH2.18",
+   "kind": "standard",
+   "content": "Evaluate primary source accounts of the Middle Passage to analyze the dehumanizing experience forced upon enslaved people and the ways in which individuals worked to maintain humanity and dignity in the face of mass atrocity."
+  },
+  {
+   "idx": "WH2.19",
+   "kind": "standard",
+   "content": "Analyze the impact of global interaction and European colonization on at least two societies in Oceania, including Australia."
+  },
+  {
+   "idx": "WH2.20",
+   "kind": "standard",
+   "content": "Evaluate the limits of using European sources for understanding the political, technological, and cultural life of empires in the Americas."
+  },
+  {
+   "idx": "WH2.21",
+   "kind": "standard",
+   "content": "Analyze the political reasons for the rise of Shi’ism as a state religion in Iran and the impact on the architecture and philosophy in the region."
+  },
+  {
+   "idx": "WH2.22",
+   "kind": "standard",
+   "content": "Analyze the reasons for and social consequences of the Renaissance, Protestant Reformation and Scientific Revolution in Europe, identifying major achievements of each movement and the impact of each on the dissemination of power within Europe."
+  },
+  {
+   "idx": "WH2.23",
+   "kind": "standard",
+   "content": "Analyze the conditions that led to the development and rise of Sikhism in India and describe its core tenets, including the role of women, and explain how Muslim persecution and the caste system impacted the evolution and spread of Sikhism."
+  },
+  {
+   "idx": "WH2.24",
+   "kind": "standard",
+   "content": "Analyze primary sources to explain how Chinese and Japanese elites regarded Jesuit missionaries and the impact of Chinese and Japanese culture and politics on the reception of Christianity."
+  },
+  {
+   "idx": "WH2.25",
+   "kind": "standard",
+   "content": "Evaluate the impact of Spanish missionaries and resistance to colonization on Indigenous culture and social roles in the Americas, including on the evolution of language and the impact on Two-Spirit identities in different cultures."
+  },
+  {
+   "idx": "WH2.26",
+   "kind": "standard",
+   "content": "Analyze the context for the evolution of political philosophy between 1500 and 1750, including the reasons for the Enlightenment and Confucian Reformation, and compare the philosophies of John Locke, Wang Yangming and Zera Yacob."
+  },
+  {
+   "idx": "WH2.27",
+   "kind": "standard",
+   "content": "Compare the political reactions to novel religious and intellectual upheavals and the impact of persecution on the spread of different ideas between 1500 and 1750."
+  },
+  {
+   "idx": "WH2.28",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the expansion and consolidation of the Tokugawa Shogunate in Japan, and evaluate the role of social hierarchy, centralized bureaucracy and isolationism in centralizing and maintaining power."
+  },
+  {
+   "idx": "WH2.29",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the expansion and consolidation of the Qing Dynasty in China, and evaluate the role of policies toward ethnic and cultural diversity in centralizing and maintaining power."
+  },
+  {
+   "idx": "WH2.30",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the expansion and consolidation of the Mughal Empire in India, and evaluate the role of religious tolerance, centralized administration and military power in centralizing and maintaining power."
+  },
+  {
+   "idx": "WH2.31",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the expansion and consolidation of the Ottoman Empire, including the role of religion, arts and architecture in centralizing and maintaining power."
+  },
+  {
+   "idx": "WH2.32",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the to the expansion and consolidation of the Russian Empire during the 16th, 17th and 18th centuries, and evaluate the role of serfdom, the military system, and conscription in centralizing and maintaining political power."
+  },
+  {
+   "idx": "WH2.33",
+   "kind": "standard",
+   "content": "Evaluate the role of alliances and military power in expanding and maintaining the Habsburg Empire during the 16th, 17th and 18th centuries."
+  },
+  {
+   "idx": "WH2.34",
+   "kind": "standard",
+   "content": "Compare the ways in which women exercised power during the 16th, 17th and 18th centuries within different empires."
+  },
+  {
+   "idx": "WH2.35",
+   "kind": "standard",
+   "content": "Analyze the empires of Morocco or Kongo, including their political and social organization, trade networks, and cultural achievements, and assess the responses of smaller powers to these empires, including those led by women."
+  },
+  {
+   "idx": "WH2.36",
+   "kind": "standard",
+   "content": "Analyze the factors that contributed to the rise of global systems of trade, such as joint stock companies and banks, in the 16th, 17th and 18th centuries."
+  },
+  {
+   "idx": "WH2.37",
+   "kind": "standard",
+   "content": "Evaluate the impact of the silver trade, spice trade, cotton trade and sugar industry on different societies and individuals during the 16th, 17th and 18th centuries."
+  },
+  {
+   "idx": "WH2.38",
+   "kind": "standard",
+   "content": "Evaluate the reliability and limitations of different source material in reconstructing the lives of non-elite individuals in at least two different empires."
+  },
+  {
+   "idx": "WH2.39",
+   "kind": "standard",
+   "content": "Analyze political, social and economic conditions that led to the French Revolution, and evaluate its impact on French government and society."
+  },
+  {
+   "idx": "WH2.40",
+   "kind": "standard",
+   "content": "Analyze the social, political and economic factors that contributed to the Haitian Revolution, and evaluate the impact of the Haitian revolution on Haiti and global events."
+  },
+  {
+   "idx": "WH2.41",
+   "kind": "standard",
+   "content": "Analyze the social, political and economic factors that led to revolution in at least one Latin American country in the 19th century, and evaluate the impact of the revolution on social, political and economic structures within that country."
+  },
+  {
+   "idx": "WH2.42",
+   "kind": "standard",
+   "content": "Analyze causes and effects of the Industrial Revolution in Great Britain and Europe."
+  },
+  {
+   "idx": "WH2.43",
+   "kind": "standard",
+   "content": "Analyze the impact of industrialization during the Meiji Restoration in Japan, using primary and secondary sources to explore the social, economic and political changes that occurred during this period."
+  },
+  {
+   "idx": "WH2.44",
+   "kind": "standard",
+   "content": "Analyze the reasons for the rise of industrialization in Egypt in the 19th century, and evaluate the reasons for and impact of its collapse on Egyptian society and government."
+  },
+  {
+   "idx": "WH2.45",
+   "kind": "standard",
+   "content": "Evaluate the impact of industrialization on individuals of different race, class, gender and religion in different regions, and evaluate the efficacy of workers’ rights movements in different regions during the 18th and 19th centuries."
+  },
+  {
+   "idx": "WH2.46",
+   "kind": "standard",
+   "content": "Analyze the participation and impact of religious minorities, women and marginalized groups traditionally excluded from government in the political and social revolutions of the 18th and 19th centuries."
+  },
+  {
+   "idx": "WH2.47",
+   "kind": "standard",
+   "content": "Compare the differences between settler colonialism and economic imperialism in the 19th and 20th centuries, including the roles of technology, trade, racism and military power in each system."
+  },
+  {
+   "idx": "WH2.48",
+   "kind": "standard",
+   "content": "Evaluate the causes of European Imperialism in Africa and the impact of political borders on conflict between different ethnic groups in the 19th and 20th centuries."
+  },
+  {
+   "idx": "WH2.49",
+   "kind": "standard",
+   "content": "Evaluate the causes and consequences of dissent, disruption and resistance to colonization across Africa, including Ethiopia in the 19th and 20th centuries."
+  },
+  {
+   "idx": "WH2.50",
+   "kind": "standard",
+   "content": "Evaluate the methods of and resistance to European colonialism in one society within Southeast Asia in the 19th and 20th centuries."
+  },
+  {
+   "idx": "WH2.51",
+   "kind": "standard",
+   "content": "Evaluate the motivations for and impact of Japanese imperialism on Chinese and Korean society in the 19th and 20th centuries."
+  },
+  {
+   "idx": "WH2.52",
+   "kind": "standard",
+   "content": "Analyze the effects and legacy of settler colonialism in Kenya and Australia, including the displacement and marginalization of indigenous peoples, the exploitation of natural resources and the suppression of traditional cultural practices, and analyze the role of resistance movements on the struggle for independence and self-determination."
+  },
+  {
+   "idx": "WH2.53",
+   "kind": "standard",
+   "content": "Analyze the Opium Wars’ impact on China’s political, economic and social systems, and evaluate the global consequences of the Opium Wars."
+  },
+  {
+   "idx": "WH2.54",
+   "kind": "standard",
+   "content": "Analyze the economic, social and political conditions in China that led to the Boxer Uprising, evaluate the Qing Dynasty’s response, and examine its impact on China’s relationships with other countries."
+  },
+  {
+   "idx": "WH2.55",
+   "kind": "standard",
+   "content": "Evaluate the causes and legacy of the Mexican Revolution, including the reasons for the successes and shortcomings of different leaders and factions in reforming Mexican society, with particular attention to land reform, social movements and political systems."
+  },
+  {
+   "idx": "WH2.56",
+   "kind": "standard",
+   "content": "Compare the causes and consequences of the Boer War, Boxer Rebellion and Sepoy Rebellion on the lives of individuals in South Africa, China and India."
+  },
+  {
+   "idx": "WH2.57",
+   "kind": "standard",
+   "content": "Analyze the causes, consequences and impact of the Russian Revolution on Russian and global politics, social structures, human rights, and economic systems."
+  },
+  {
+   "idx": "WH2.58",
+   "kind": "standard",
+   "content": "Analyze the successes and limitations of nation-building in one country in South America during the 19th and early 20th centuries, including the role of early constitutions, economic factors and outside nations."
+  },
+  {
+   "idx": "WH2.59",
+   "kind": "standard",
+   "content": "Analyze the causes of World War I in Africa, Asia, Europe and the Americas, including the role of new technology, alliances and nationalism."
+  },
+  {
+   "idx": "WH2.60",
+   "kind": "standard",
+   "content": "Evaluate the role of imperial nations and empires in World War I, including the role of Ethiopia, China, Japan and Brazil."
+  },
+  {
+   "idx": "WH2.61",
+   "kind": "standard",
+   "content": "Evaluate the causes, course and consequences of the Armenian genocide."
+  },
+  {
+   "idx": "WH2.62",
+   "kind": "standard",
+   "content": "Evaluate the experience of soldiers, including Chinese workers, in World War I and the impact of World War I on the political, social and economic structures of different countries."
+  },
+  {
+   "idx": "WH2.63",
+   "kind": "standard",
+   "content": "Evaluate the efficacy of different women’s movements for equality and political rights, including the suffrage movement."
+  },
+  {
+   "idx": "WH2.64",
+   "kind": "standard",
+   "content": "Analyze political, economic and social changes in the 1920s, including the rise of communism, the dismantling of Ottoman, Austro-Hungarian and German empires, the Irish Civil War, the Chinese Civil War and the nationalization of countries in Latin America."
+  },
+  {
+   "idx": "WH2.65",
+   "kind": "standard",
+   "content": "Analyze the factors that led to the rise of totalitarian states and the erosion of individual liberties in the 1920s and 1930s, including the rise of fascism in Russia, Germany, Japan and Italy."
+  },
+  {
+   "idx": "WH2.66",
+   "kind": "standard",
+   "content": "Analyze the causes and events of World War II in Africa, Asia, Europe and the Americas."
+  },
+  {
+   "idx": "WH2.67",
+   "kind": "standard",
+   "content": "Analyze the history, causes and consequences of discrimination against religious minorities in Europe, Asia, Africa and Latin America, including antisemitism."
+  },
+  {
+   "idx": "WH2.68",
+   "kind": "standard",
+   "content": "Evaluate the causes, course and consequences of the Holocaust, as well as Jewish, Romani, Slavic, disabled and/or LGBTQ+ resistance to Nazism."
+  },
+  {
+   "idx": "WH2.69",
+   "kind": "standard",
+   "content": "Analyze the reasons for and the consequences of human rights violations during World War II, including the Nanjing Massacre, Japanese War Crimes in Manchuria and the Philippines, actions of the Red Army and the dropping of the atomic bombs, and analyze the cooperative global response of the Universal Declaration of Human Rights."
+  },
+  {
+   "idx": "WH2.70",
+   "kind": "standard",
+   "content": "Analyze the short- and long-term economic, political, environmental and social consequences of World War II."
+  },
+  {
+   "idx": "WH2.71",
+   "kind": "standard",
+   "content": "Compare the ideologies of socialism, communism, fascism and liberal democracy, and explain the reasons for their growth and decline around the world in the 20th century."
+  },
+  {
+   "idx": "WH2.72",
+   "kind": "standard",
+   "content": "Evaluate the shift in global power dynamics after World War II and the reasons for the start of the Cold War."
+  },
+  {
+   "idx": "WH2.73",
+   "kind": "standard",
+   "content": "Explore the contextual factors that influenced the Cold War, including the non-aligned movement and the role of small non-aligned nations throughout the 20th century."
+  },
+  {
+   "idx": "WH2.74",
+   "kind": "standard",
+   "content": "Evaluate the campaign for Independence in India and the factors that led to the establishment of Indian sovereignty, including the reasons for and impact of the Partition of India."
+  },
+  {
+   "idx": "WH2.75",
+   "kind": "standard",
+   "content": "Analyze the impact of the Chinese Communist Revolution on China, the world and the global spread of communism, including its historical background, political and economic developments, and the relationship between Taiwan and China."
+  },
+  {
+   "idx": "WH2.76",
+   "kind": "standard",
+   "content": "Compare the approaches of different leaders in promoting African unity and independence in the 20th century, including the impact of the Pan-African movement on African nations and communities globally."
+  },
+  {
+   "idx": "WH2.77",
+   "kind": "standard",
+   "content": "Evaluate the causes and impact of at least two African independence movements, such as those in the Democratic Republic of Congo, Angola, Kenya, Ghana, Algeria or Nigeria."
+  },
+  {
+   "idx": "WH2.78",
+   "kind": "standard",
+   "content": "Analyze the impact of the struggle for economic autonomy, political sovereignty and social justice that led to revolutions in Guatemala, Cuba or Nicaragua."
+  },
+  {
+   "idx": "WH2.79",
+   "kind": "standard",
+   "content": "Evaluate the efficacy of the ideologies and methodologies of at least three nationalist leaders, including Mahatma Gandhi and Ho Chi Minh."
+  },
+  {
+   "idx": "WH2.80",
+   "kind": "standard",
+   "content": "Evaluate the causes and consequences of proxy wars during the Cold War from the perspective of the inhabitants of Afghanistan, North and South Korea or Vietnam."
+  },
+  {
+   "idx": "WH2.81",
+   "kind": "standard",
+   "content": "Analyze the reasons for the rise of the Khmer Rouge in Cambodia, and analyze the course and consequences of the Cambodian Genocide."
+  },
+  {
+   "idx": "WH2.82",
+   "kind": "standard",
+   "content": "Analyze the causes and effects of the Iranian Revolution, and evaluate its impact on Iran and the global community."
+  },
+  {
+   "idx": "WH2.83",
+   "kind": "standard",
+   "content": "Analyze the environmental impact of nuclear weapons, and evaluate the effectiveness of historic and modern efforts to limit nuclear arms."
+  },
+  {
+   "idx": "WH2.84",
+   "kind": "standard",
+   "content": "Evaluate the reasons for rise of populist leaders in Guatemala, Argentina, Bolivia or Chile, and analyze the impact of American intervention on civil liberties and economic conditions in Latin America."
+  },
+  {
+   "idx": "WH2.85",
+   "kind": "standard",
+   "content": "Analyze economic exploitation during the Cold War and decolonization eras, and evaluate the efficacy of different forms of resistance."
+  },
+  {
+   "idx": "WH2.86",
+   "kind": "standard",
+   "content": "Analyze the impact of the collapse of the Soviet Union on global power dynamics, including the role of NATO in the post Cold War era and the emergence of new democracies in Eastern Europe."
+  },
+  {
+   "idx": "WH2.87",
+   "kind": "standard",
+   "content": "Analyze causes and consequences of the post-Cold War shift toward populism and socialism in one country in Central and South America."
+  },
+  {
+   "idx": "WH2.88",
+   "kind": "standard",
+   "content": "Analyze the historical and social context, impact on political and economic systems and resistance to Apartheid in South Africa, evaluate the role of international pressure in dismantling Apartheid and assess the system's legacy on South African society and the ongoing struggle for social justice."
+  },
+  {
+   "idx": "WH2.89",
+   "kind": "standard",
+   "content": "Evaluate the reasons for the rise of rivalry between Saudi Arabia and Iran, including the historical and religious factors and the role of international actors, and assess its impact on regional and global politics in the 21st century."
+  },
+  {
+   "idx": "WH2.90",
+   "kind": "standard",
+   "content": "Analyze the historical and structural factors that contribute to unequal economic development across the globe, and assess the impact of neocolonialism and international organizations and actors in promoting or hindering economic and social development in at least two different regions of the world."
+  },
+  {
+   "idx": "WH2.91",
+   "kind": "standard",
+   "content": "Evaluate the impact of technological innovations as well as changing economic and political policies on the world’s population and social order and the Earth’s resources."
+  },
+  {
+   "idx": "WH2.92",
+   "kind": "standard",
+   "content": "Analyze the final events of the Cold War and its impact on the spread or dissolution of political or social ideologies and forms of government and the (re)formation of political and economic alliances around the world."
+  },
+  {
+   "idx": "WH2.93",
+   "kind": "standard",
+   "content": "Evaluate the conditions that have contributed to the contraction of democracy in the 21st century and the methods of citizens in resisting authoritarian consolidation (e.g., consolidation of power in Russia, Mali and Turkey)."
+  },
+  {
+   "idx": "WH2.94",
+   "kind": "standard",
+   "content": "Evaluate the various motives and impacts of wars in the Middle East (e.g., the Persian Gulf War, the Invasion of Kuwait, the war in Iraq, the Syrian Civil War) on regional stability and government."
+  },
+  {
+   "idx": "WH2.95",
+   "kind": "standard",
+   "content": "Analyze the conditions that led to at least two social movements across the world between the 1990s and the present and the impact they had locally and globally, including the Arab Spring and demonstrations in Hong Kong."
+  },
+  {
+   "idx": "WH2.96",
+   "kind": "standard",
+   "content": "Compare the reasons for the spread and/or emergence of at least two pathogens and diseases (e.g., HIV/AIDS, malaria, Ebola, SARS, COVID-19) across the world since the 1980s, including social and economic impacts at a local, national and global scale."
+  },
+  {
+   "idx": "WH2.97",
+   "kind": "standard",
+   "content": "Evaluate the patterns of global population movement from the 1980s through the present, as well as the causes for migration and the experiences of individuals who have migrated."
+  },
+  {
+   "idx": "WH2.98",
+   "kind": "standard",
+   "content": "Evaluate the impact of the rise of technological innovations (including advancements in telecommunications) and the extent to which innovation has democratized or centralized power."
+  },
+  {
+   "idx": "WH2.99",
+   "kind": "standard",
+   "content": "Evaluate the impact of increased industrialization and global economic activities to analyze both the obstacles and proposed solutions to address climate change (e.g., UN Sustainable goals, Paris Climate Agreement), including the intersection of consumption-based modernity and environmental limits."
+  },
+  {
+   "idx": "US2.1",
+   "kind": "standard",
+   "content": "Analyze the ideals of the nation's founding and evaluate the extent to which early American history fulfilled those ideals."
+  },
+  {
+   "idx": "US2.2",
+   "kind": "standard",
+   "content": "Analyze key events, as well as actions taken by everyday people and notable historical figures, to evaluate how the fight for abolition and civil or human rights preceded the post-Civil War era."
+  },
+  {
+   "idx": "US2.3",
+   "kind": "standard",
+   "content": "Use primary sources from freedpeople to analyze the perspectives, everyday actions, and aspirations of Black Americans after the Civil War."
+  },
+  {
+   "idx": "US2.4",
+   "kind": "standard",
+   "content": "Evaluate the impact of the Civil War, perspectives of people in the North, West and South and Indigenous Nations, across gender, socio-economic and racial lines, and identify the challenges and opportunities for reuniting the country."
+  },
+  {
+   "idx": "US2.5",
+   "kind": "standard",
+   "content": "Analyze the federal and grassroots aims of different individuals for Reconstruction, including Abraham Lincoln’s Plan, Andrew Johnson’s Plan and the Radical Republican Plan for Reconstruction."
+  },
+  {
+   "idx": "US2.6",
+   "kind": "standard",
+   "content": "Analyze the reasons for the adoption of “Black Codes” immediately following the Civil War and the response of the federal government and freedpeople to restrictions on freedom."
+  },
+  {
+   "idx": "US2.7",
+   "kind": "standard",
+   "content": "Analyze the role of the Freedmen’s Bureau in meeting the needs and desires of freedpeople at the end of the Civil War, and evaluate its successes and failures, including why it was dismantled."
+  },
+  {
+   "idx": "US2.8",
+   "kind": "standard",
+   "content": "Assess the extent to which the 13th, 14th and 15th Amendments and federal policies of Reconstruction presented transformational opportunities to American social, political and economic institutions, as well as their limitations."
+  },
+  {
+   "idx": "US2.9",
+   "kind": "standard",
+   "content": "Analyze the political, social and economic goals and actions taken by freedpeople during the era of Reconstruction –– including organized efforts to gain access to land, fair labor, public education and political office using primary and secondary sources."
+  },
+  {
+   "idx": "US2.10",
+   "kind": "standard",
+   "content": "Analyze the systematized tactics and impact of widespread terror and violence implemented by mostly white Americans throughout, but not limited to, the Southern states to cease Reconstruction gains, naming and identifying this as a form of white supremacy (e.g., the rise of the Ku Klux Klan, violence at voting booths, fraud) and the impact it continues to have on US society today."
+  },
+  {
+   "idx": "US2.11",
+   "kind": "standard",
+   "content": "Analyze legislative actions intended to spur westward settlement between 1860 and 1880, including but not limited to the Homestead Act and the Transcontinental Railroad Act, and the impact they had on the land and people of the Western region of the United States, with a particular focus on the lives and acts of resistance of Native Americans and Chinese immigrants or Chinese Americans."
+  },
+  {
+   "idx": "US2.12",
+   "kind": "standard",
+   "content": "Evaluate the forces that led to the end of Reconstruction –– including the “Compromise of 1877” –– and assess the impact of Reconstruction’s successes and failures on American political, social and economic life."
+  },
+  {
+   "idx": "US2.13",
+   "kind": "standard",
+   "content": "Evaluate laws and policies of the Jim Crow era, including the immediate and longer-term impact of racialized segregation and unequal access to legal and economic institutions, rights and opportunities."
+  },
+  {
+   "idx": "US2.14",
+   "kind": "standard",
+   "content": "Analyze the transformation of the American economy during the Industrial Revolution to explain the changing social and political conditions in the United States and its impact on the environment."
+  },
+  {
+   "idx": "US2.15",
+   "kind": "standard",
+   "content": "Evaluate arguments about the causes of rising inequality in industrial America related to wealth, health, economic opportunity and social class."
+  },
+  {
+   "idx": "US2.16",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and consequences of the rise in Asian, European and Latin American immigration to the United States in the late 19th and early 20th century, including the varied experiences of different individuals."
+  },
+  {
+   "idx": "US2.17",
+   "kind": "standard",
+   "content": "Analyze the reasons for and consequence of rising nativism in the late 19th and early 20th centuries, including the passage of the Chinese Exclusion Act and the Immigration Act of 1924, and the role violence, discrimination and resistance had on the experiences of Asian, Italian, Jewish and other ethnic communities."
+  },
+  {
+   "idx": "US2.18",
+   "kind": "standard",
+   "content": "Analyze the ways different immigrant communities resisted economic, social, and political oppression, including through labor activism and the establishment of community organizations."
+  },
+  {
+   "idx": "US2.19",
+   "kind": "standard",
+   "content": "Analyze the reasons for racial and ethnic inequality in industrial America, and evaluate the different reasons for and efficacy of different tactics used by movements for racial and ethnic equality."
+  },
+  {
+   "idx": "US2.20",
+   "kind": "standard",
+   "content": "Analyze the reasons for the rise of organized labor, evaluate the effectiveness of at least one labor tactic, and analyze at least one reaction to the labor movement, including the interactions between the federal government and labor groups."
+  },
+  {
+   "idx": "US2.21",
+   "kind": "standard",
+   "content": "Use primary and secondary sources to analyze a case study, such as the Homestead strike, to evaluate the extent to which labor movements were able to create change."
+  },
+  {
+   "idx": "US2.22",
+   "kind": "standard",
+   "content": "Analyze the ideological and strategic debates of the feminist movement of the early 20th century, and connect the debates to other reform movements of the time."
+  },
+  {
+   "idx": "US2.23",
+   "kind": "standard",
+   "content": "Use context to evaluate different ideas and tactics for achieving racial equality and opportunity, including those of Booker T. Washington, Ida B. Wells and W.E.B. Du Bois."
+  },
+  {
+   "idx": "US2.24",
+   "kind": "standard",
+   "content": "Analyze the political response to industrialization, progressivism under Theodore Roosevelt and William Howard Taft and the labor movement, and evaluate the efficacy of federal policies in furthering the aims of different groups."
+  },
+  {
+   "idx": "US2.25",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and consequences of the Great Migration, including its impact on the cultures of different cities, including Washington, DC."
+  },
+  {
+   "idx": "US2.26",
+   "kind": "standard",
+   "content": "Evaluate the impact of progressive and populist movements on economic, social and political inequality in America."
+  },
+  {
+   "idx": "US2.27",
+   "kind": "standard",
+   "content": "Analyze federal policies toward the West and evaluate their impact on the national economy, environment, Indigenous populations and the American public."
+  },
+  {
+   "idx": "US2.28",
+   "kind": "standard",
+   "content": "Analyze the impact and implications of Native American boarding schools for Indigenous Nations and individuals."
+  },
+  {
+   "idx": "US2.29",
+   "kind": "standard",
+   "content": "Analyze and explain efforts by Indigenous Nations to resist American conquest and expansion between 1860 and 1920."
+  },
+  {
+   "idx": "US2.30",
+   "kind": "standard",
+   "content": "Analyze the history, culture and government structure of at least two countries prior to American intervention (e.g., Hawaii, the Philippines, Puerto Rico)."
+  },
+  {
+   "idx": "US2.31",
+   "kind": "standard",
+   "content": "Analyze the domestic debates and decisions regarding foreign intervention and the United States’ emergence as an imperial power (e.g., the Spanish-American War, Philippine-American War, intervention in Latin America, the annexation of Hawaii)."
+  },
+  {
+   "idx": "US2.32",
+   "kind": "standard",
+   "content": "Analyze reasons for and efforts of different nations to maintain or regain economic and political freedoms following American intervention using primary sources from the perspective of native communities (e.g., Hawaiians, Filipinos)"
+  },
+  {
+   "idx": "US2.33",
+   "kind": "standard",
+   "content": "Evaluate the role of mass media, sensationalism, white supremacy and propaganda in promoting American imperialism."
+  },
+  {
+   "idx": "US2.34",
+   "kind": "standard",
+   "content": "Assess the modern political, social and economic impacts of American imperialism on different territories and governments (e.g., the Philippines, Marshall Islands, Puerto Rico, Guam, American Samoa)."
+  },
+  {
+   "idx": "US2.35",
+   "kind": "standard",
+   "content": "Assess the reasons for and consequence of United States involvement in World War I, and analyze its effects on post-war international relations."
+  },
+  {
+   "idx": "US2.36",
+   "kind": "standard",
+   "content": "Analyze the social, political and economic ramifications of World War I on American society, including the labor movement, women, Black Americans, ethnic and religious groups, and efforts by different groups to advance civil rights."
+  },
+  {
+   "idx": "US2.37",
+   "kind": "standard",
+   "content": "Analyze the impact of the Harlem Renaissance and the Black Renaissance in Washington, DC on American culture, including analysis of literature, music, dance, theater, queer culture and scholarship from the period."
+  },
+  {
+   "idx": "US2.38",
+   "kind": "standard",
+   "content": "Evaluate the portrayal of the “Roaring ‘20s,” including an assessment of the changing societal roles and rights of women and Black Americans, along with the cultural backlash to these changes."
+  },
+  {
+   "idx": "US2.39",
+   "kind": "standard",
+   "content": "Analyze the reasons for the Great Depression, including the impact of underlying economic and social conditions of the 1920s, and evaluate its impact on different groups of people in the United States, with special attention to race, ethnicity, religion, gender and class."
+  },
+  {
+   "idx": "US2.40",
+   "kind": "standard",
+   "content": "Analyze the causes and consequences of the Dust Bowl, comparing it to other natural disasters and its impact on Americans across race, ethnicity, gender and class groups."
+  },
+  {
+   "idx": "US2.41",
+   "kind": "standard",
+   "content": "Analyze the rise of nativism and violence as a result of the Great Depression, including efforts of the American government to “repatriate” American citizens of Mexican descent to Mexico."
+  },
+  {
+   "idx": "US2.42",
+   "kind": "standard",
+   "content": "Evaluate the domestic response to the Great Depression, including the election of Franklin Delano Roosevelt, assessing the impact of and resistance to New Deal programming, including its impact on the economy and different groups of Americans."
+  },
+  {
+   "idx": "US2.43",
+   "kind": "standard",
+   "content": "Analyze the events that led to the United States’ participation in World War II, including the impact of the bombing of Pearl Harbor on the course and outcome of the war."
+  },
+  {
+   "idx": "US2.44",
+   "kind": "standard",
+   "content": "Evaluate the reasons for the rise of fascism and Nazism in Europe and the scapegoating and genocide of historically marginalized peoples (including Jewish, Romani, Slavic, disabled and LGBTQ+ peoples) by Hitler, Mussolini and Franco."
+  },
+  {
+   "idx": "US2.45",
+   "kind": "standard",
+   "content": "Analyze the social, political and economic impact of World War II on American society, including the contributions of and discrimination faced by different Americans, including women, Black Americans, Indigenous Nations, Asian Americans and Latinx Americans."
+  },
+  {
+   "idx": "US2.46",
+   "kind": "standard",
+   "content": "Assess the United States’ global commitment to universal human rights before, during and after World War II, including but not limited to its role during the Holocaust."
+  },
+  {
+   "idx": "US2.47",
+   "kind": "standard",
+   "content": "Critique the reasons for the incarceration of Japanese Americans while drafting Japanese men to serve in the army during World War II, and evaluate the consequence of the decision, including ways in which Japanese Americans resisted internment."
+  },
+  {
+   "idx": "US2.48",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and the consequences of the United States’ decision to drop the atomic bombs including the human and environmental impact of these decisions."
+  },
+  {
+   "idx": "US2.49",
+   "kind": "standard",
+   "content": "Analyze reasons for and the consequences of the post-war foreign policy goals of the United States."
+  },
+  {
+   "idx": "US2.50",
+   "kind": "standard",
+   "content": "Analyze the different experiences of American servicemen in World War II and upon returning to the United States, including access to postwar economic opportunities for white, Black, Latinx, Indigenous and Asian-American servicemen."
+  },
+  {
+   "idx": "US2.51",
+   "kind": "standard",
+   "content": "Analyze the development of American culture during the 1930s and 1940s, including music, art, literature and goods."
+  },
+  {
+   "idx": "US2.52",
+   "kind": "standard",
+   "content": "Evaluate how political and ideological differences between the United States and the Soviet Union led to the US policy of containment and the period known as the Cold War."
+  },
+  {
+   "idx": "US2.53",
+   "kind": "standard",
+   "content": "Analyze the legacy of the development of atomic weapons and the nuclear age in American society, and explain how it altered the balance of global power."
+  },
+  {
+   "idx": "US2.54",
+   "kind": "standard",
+   "content": "Analyze the reasons for and the consequences of efforts to limit civil liberties in the United States during the Cold War, including an analysis of McCarthyism and the “Lavender Scare.”"
+  },
+  {
+   "idx": "US2.55",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and efficacy of containment policies enacted by the United States, including conflicts and proxy wars in Latin America, Southeast Asia and the Middle East. US.56 Analyze the policies that led to United States military involvement in Vietnam, and evaluate the social, political and economic impacts of US involvement in Vietnam on Vietnam, Cambodia and the United States"
+  },
+  {
+   "idx": "US2.57",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and impact of opposition to US intervention in foreign countries during the Cold War, including the anti-Vietnam War movement."
+  },
+  {
+   "idx": "US2.58",
+   "kind": "standard",
+   "content": "Assess the extent to which US actions contributed to the collapse of the Soviet Union, and evaluate the impact of the USSR’s collapse on US foreign policy and the post-Cold War international order."
+  },
+  {
+   "idx": "US2.59",
+   "kind": "standard",
+   "content": "Evaluate the impact of Jim Crow and other discriminatory laws in the North and South on the lived experiences of different individuals, including but not limited to Black, Latinx and Asian Americans across different gender and socioeconomic contexts."
+  },
+  {
+   "idx": "US2.60",
+   "kind": "standard",
+   "content": "Evaluate the impact of federal and local policies in housing, infrastructure and economic development, such as redlining and housing covenants on the distribution of economic opportunity in the early 20th century."
+  },
+  {
+   "idx": "US2.61",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and consequences of the Immigration and Nationality Act of 1965, with specific attention to the experiences of Asian, African and Latinx immigrants."
+  },
+  {
+   "idx": "US2.62",
+   "kind": "standard",
+   "content": "Assess when the Civil Rights Movement began and ended, evaluating grassroots and advocacy movements from the 1890s through the 1960s and into the 21st century."
+  },
+  {
+   "idx": "US2.63",
+   "kind": "standard",
+   "content": "Evaluate the different goals and tactics of African American movements for racial equality during and following World War II, including Charles Hamilton Houston’s plan for fighting segregation through the courts."
+  },
+  {
+   "idx": "US2.64",
+   "kind": "standard",
+   "content": "Analyze grassroots efforts by African Americans to participate in political, economic, and legal systems and to access public education."
+  },
+  {
+   "idx": "US2.65",
+   "kind": "standard",
+   "content": "Analyze the systematized tactics and impact of widespread terror, white supremacy and violence to undermine the gains of the Long Civil Rights Movement (e.g., the reemergence of the Ku Klux Klan, lynchings, massacres, assassinations, violence at voting booths)."
+  },
+  {
+   "idx": "US2.66",
+   "kind": "standard",
+   "content": "Analyze the tactics used by different Civil Rights organizations and leaders to achieve racial and economic equality in the South, including key events organized by the National Association for the Advancement of Colored People (NAACP), Student Nonviolent Coordinating Committee (SNCC), the Congress of Racial Equality (CORE), Black Panthers, Brown Berets, and the Southern Christian Leadership Conference (SCLC)."
+  },
+  {
+   "idx": "US2.67",
+   "kind": "standard",
+   "content": "Assess reasons for the successes and unfinished work of the Civil Rights Movement, including the impact and legacy of Brown v. Board of Education, the Civil Rights Act of 1964, the Voting Rights Act of 1965 and Shelby County v. Holder."
+  },
+  {
+   "idx": "US2.68",
+   "kind": "standard",
+   "content": "Assess the reasons for and the impact of institutional racism and segregation in the Northern United States, and analyze local movements and uprisings in the North."
+  },
+  {
+   "idx": "US2.69",
+   "kind": "standard",
+   "content": "Analyze the contributions of different groups to the Civil Rights Movement and how it inspired and intersected with various other civil rights movements and events including but not limited to the gay rights movement, the Stonewall Uprising, the American Indian Movement (AIM), the United Farm Workers, the Women’s Liberation Movement, the Asian American Movement, disability rights movement, Chicano Movement, Latinx resistance and the anti-war movements."
+  },
+  {
+   "idx": "US2.70",
+   "kind": "standard",
+   "content": "Use historical context to analyze the reaction to movements for political, social and economic equality."
+  },
+  {
+   "idx": "US2.71",
+   "kind": "standard",
+   "content": "Analyze the reasons for and impact of the occupation of Alcatraz and the American Indian Movement."
+  },
+  {
+   "idx": "US2.72",
+   "kind": "standard",
+   "content": "Analyze the writings of different perspectives of the Women's Liberation Movement from women from diverse backgrounds such as but not limited to Gloria Steinem, Elaine Brown, Phyllis Schlafly and Gloria Anzaldúa."
+  },
+  {
+   "idx": "US2.73",
+   "kind": "standard",
+   "content": "Analyze media coverage of two key events in a movement for equality, comparing multiple perspectives and the use of framing and focus in the coverage of key events."
+  },
+  {
+   "idx": "US2.74",
+   "kind": "standard",
+   "content": "Evaluate the tension over the role of the federal government in regulating the economy and providing a social safety net during the late 20th and early 21st century."
+  },
+  {
+   "idx": "US2.75",
+   "kind": "standard",
+   "content": "Evaluate the legacy of American foreign policy after the collapse of the Soviet Union, including conflicts in Latin America and the Middle East."
+  },
+  {
+   "idx": "US2.76",
+   "kind": "standard",
+   "content": "Analyze the reasons for and the impact of political polarization from the 1980s through contemporary America."
+  },
+  {
+   "idx": "US2.77",
+   "kind": "standard",
+   "content": "Evaluate the federal response to the AIDS crisis in the 1980s and the strategies of activists and patient advocates to respond to the crisis."
+  },
+  {
+   "idx": "US2.78",
+   "kind": "standard",
+   "content": "Analyze the consequences of the terrorist attacks of Sept. 11, 2001, on global and domestic policy, including foreign and domestic surveillance, the rise of anti-Muslim hate and violence and discrimination against communities such as but not limited to Sikh and Arab Americans."
+  },
+  {
+   "idx": "US2.79",
+   "kind": "standard",
+   "content": "Evaluate the effort of American foreign policy to meet humanitarian goals, further economic interests, and increase domestic security, including the War on Drugs and the invasion of Afghanistan during the Global War on Terror."
+  },
+  {
+   "idx": "US2.80",
+   "kind": "standard",
+   "content": "Analyze the claims that led to the 2003 US invasion of Iraq, and evaluate the social, political, and economic impacts of the invasion on Iraq and the United States."
+  },
+  {
+   "idx": "US2.81",
+   "kind": "standard",
+   "content": "Evaluate the legacy of the election and presidency of Barack Obama."
+  },
+  {
+   "idx": "US2.82",
+   "kind": "standard",
+   "content": "Evaluate the tactics and efficacy of modern social, labor, political, and environmental activist movements in America."
+  },
+  {
+   "idx": "US2.83",
+   "kind": "standard",
+   "content": "Evaluate the impact of the internet and modern technological advancements on the American economy and social landscape, specifically continued inequality, the shift from factory-based to a knowledge-based economy and the increase in regional inequality (e.g., between major urban centers like Washington, DC and rural areas like West Virginia)."
+  },
+  {
+   "idx": "US2.84",
+   "kind": "standard",
+   "content": "Analyze the successes and challenges to the environmental movement after 2000."
+  },
+  {
+   "idx": "US2.85",
+   "kind": "standard",
+   "content": "Evaluate the extent to which advances in technology and investments in capital goods increased standards of living throughout the United States."
+  },
+  {
+   "idx": "US2.86",
+   "kind": "standard",
+   "content": "Using a case study approach, analyze ways Indigenous Nations have continued and updated cultural traditions, including music, art and games (e.g., lacrosse)."
+  },
+  {
+   "idx": "GC.1",
+   "kind": "standard",
+   "content": "Analyze major tensions within the United States’ constitutional democracy: majority rule and individual rights, liberty and security, state and national authority in a federal system, civil disobedience and the rule of law and the relationship between religion and government."
+  },
+  {
+   "idx": "GC.2",
+   "kind": "standard",
+   "content": "Analyze the foundational principles of democratic societies, including respect for individual civil and political rights, fair and competitive elections, and the equal exercise of power by the governed over their government."
+  },
+  {
+   "idx": "GC.3",
+   "kind": "standard",
+   "content": "Analyze the historic events and philosophies that shaped the perspectives of the authors of the US Constitution, and assess the impact of these perspectives on the government they created, including an analysis of the Declaration of Independence."
+  },
+  {
+   "idx": "GC.4",
+   "kind": "standard",
+   "content": "Evaluate the debates about rights, power, civic participation, slavery and decision-making during the creation of the US Constitution that shaped its design."
+  },
+  {
+   "idx": "GC.5",
+   "kind": "standard",
+   "content": "Evaluate the principles of the US Constitution, including the rule of law, consent of the governed, limited government, separation of powers, and federalism, and evaluate the way in which these principles function today."
+  },
+  {
+   "idx": "GC.6",
+   "kind": "standard",
+   "content": "Analyze the structures and functions of the three branches of the US government in order to evaluate current conflicts between them."
+  },
+  {
+   "idx": "GC.7",
+   "kind": "standard",
+   "content": "Analyze the means by which a bill becomes a law, and identify opportunities for citizens to influence the process."
+  },
+  {
+   "idx": "GC.8",
+   "kind": "standard",
+   "content": "Analyze the ways in which the US Constitution established limited government, and evaluate the ongoing tension between an empowered but limited federal government, including the evolution of the use of the Necessary and Proper and Commerce Clauses."
+  },
+  {
+   "idx": "GC.9",
+   "kind": "standard",
+   "content": "Assess the appropriate balance of power between the federal, state and tribal governments, including an analysis of significant Supreme Court rulings such as McCulloch v. Maryland, Gibbons v. Ogden, and United States v. Lopez."
+  },
+  {
+   "idx": "GC.10",
+   "kind": "standard",
+   "content": "Evaluate historic and current efforts by marginalized groups to be represented and protected by the US Constitution."
+  },
+  {
+   "idx": "GC.11",
+   "kind": "standard",
+   "content": "Assess how different interpretations and perspectives of the US Constitution have promoted or limited civic virtues and democratic principles in the past and present."
+  },
+  {
+   "idx": "GC.12",
+   "kind": "standard",
+   "content": "Analyze past and present efforts to adapt and redesign the US Constitution and political institutions both formally and informally."
+  },
+  {
+   "idx": "GC.13",
+   "kind": "standard",
+   "content": "Evaluate the credibility of different perspectives and sources about an event in civil or human rights’ history, and use the analysis to develop a claim in response to a specific question."
+  },
+  {
+   "idx": "GC.14",
+   "kind": "standard",
+   "content": "Analyze the ways in which the US Constitution and Bill of Rights protect individual rights and liberties from undue governmental influence, analyzing to what extent these rights have expanded or been abridged over time."
+  },
+  {
+   "idx": "GC.15",
+   "kind": "standard",
+   "content": "Evaluate the historic and contemporary impact and effectiveness of the 13th, 14th, 15th and 19th Amendments in expanding access to rights and freedoms in the United States."
+  },
+  {
+   "idx": "GC.16",
+   "kind": "standard",
+   "content": "Evaluate the evolution of civil liberties over time, including landmark Supreme Court cases such as the Slaughter-House Cases, Gideon v. Wainwright, Miranda v. Arizona, Schenck v. United States, Tinker v. Des Moines, Loving v. Virginia, Obergefell v. Hodges and Dobbs v. Jackson Women’s Health Organization."
+  },
+  {
+   "idx": "GC.17",
+   "kind": "standard",
+   "content": "Evaluate how the right to citizenship has evolved over time, including the impact of United States v. Bhagat Singh Thind, United States v. Wong Kim Ark and the current rights of citizens living in US territories."
+  },
+  {
+   "idx": "GC.18",
+   "kind": "standard",
+   "content": "Analyze the evolution of what is considered a constitutional right and civil liberty, comparing their application over time with a specific focus on marginalized and underrepresented groups."
+  },
+  {
+   "idx": "GC.19",
+   "kind": "standard",
+   "content": "Analyze the reasons for the evolution of Indigenous Nations’ sovereignty over time, including the impact of significant treaties and Supreme Court cases on the rights of Indigenous Nations."
+  },
+  {
+   "idx": "GC.20",
+   "kind": "standard",
+   "content": "Evaluate the extent to which the Constitution protects individuals from discrimination in contemporary society."
+  },
+  {
+   "idx": "GC.21",
+   "kind": "standard",
+   "content": "Analyze the origin and continued efforts of at least two organized social movements fighting to expand civil and/or voting rights, including public action, protests, courts, and the passage of laws and amendments specific to women."
+  },
+  {
+   "idx": "GC.22",
+   "kind": "standard",
+   "content": "Analyze a political, economic, environmental or social issue relating to civil rights or liberties, and advocate for a specific change in current government policy or law."
+  },
+  {
+   "idx": "GC.23",
+   "kind": "standard",
+   "content": "Find and evaluate a range of digital sources and claims about a current political issue, and decide which are worth investing time to read to learn about the political issue using lateral reading and click restraint."
+  },
+  {
+   "idx": "GC.24",
+   "kind": "standard",
+   "content": "Evaluate the utility of different resources (e.g., fact checking organizations, news organizations) to reference while evaluating online sources and claims."
+  },
+  {
+   "idx": "GC.25",
+   "kind": "standard",
+   "content": "Evaluate the perspective and claims of an editorial, editorial cartoon, or op-ed commentary and its impact on a public policy issue at the local, state, or national level."
+  },
+  {
+   "idx": "GC.26",
+   "kind": "standard",
+   "content": "Evaluate the strengths and weaknesses of traditional news media organizations (newspapers, magazines, radio, and television) in creating an informed public, including an analysis of the use of fact checkers, editors, framing and focus."
+  },
+  {
+   "idx": "GC.27",
+   "kind": "standard",
+   "content": "Use research from national and international sources to analyze the impact of media and social media on democracy, and develop a public policy proposal to strengthen democratic expression and participation in American civil life."
+  },
+  {
+   "idx": "GC.28",
+   "kind": "standard",
+   "content": "Evaluate the role of government, individuals and corporations in ensuring public access to accurate information, including the impact of algorithms and machine learning in directing and influencing individuals’ access to information."
+  },
+  {
+   "idx": "GC.29",
+   "kind": "standard",
+   "content": "Develop and iterate a plan to use technology and online platforms for civic engagement and to drive social change."
+  },
+  {
+   "idx": "GC.30",
+   "kind": "standard",
+   "content": "Analyze opportunities for civic engagement within local, state, and federal government, and assess the extent to which participants enjoy equitable access and influence."
+  },
+  {
+   "idx": "GC.31",
+   "kind": "standard",
+   "content": "Analyze the expansion and contraction of voting rights throughout US history, including movements by different groups to access the right to vote."
+  },
+  {
+   "idx": "GC.32",
+   "kind": "standard",
+   "content": "Analyze civic participation in the political process over time (including voter trends, restrictions, and expansions) and the evolution of opportunities to engage with the government."
+  },
+  {
+   "idx": "GC.33",
+   "kind": "standard",
+   "content": "Analyze how political parties, interest groups and other organizations provide people with opportunities for civic involvement, evaluating how each impacts the powers of citizens."
+  },
+  {
+   "idx": "GC.34",
+   "kind": "standard",
+   "content": "Compare historic or contemporary examples in which groups of people attempted to resist unjust economic conditions, evaluating short- and long-term impacts."
+  },
+  {
+   "idx": "GC.35",
+   "kind": "standard",
+   "content": "Evaluate the use of the court system to achieve or restrict equality historically, including an analysis of Dred Scott v. Sandford, Plessy v. Ferguson, Korematsu v. United States, Mendez v. Westminster, Brown v. Board of Education, Loving v. Virginia, and Obergefell v. Hodges."
+  },
+  {
+   "idx": "GC.36",
+   "kind": "standard",
+   "content": "Evaluate voting rights, laws, and practices in Washington, DC, a state or a territory, and develop a proposal for a specific change in current government policy or law to impact voting rights or civic engagement."
+  },
+  {
+   "idx": "GC.37",
+   "kind": "standard",
+   "content": "Compare different forms of political engagement and the efficacy of different methods for taking actions."
+  },
+  {
+   "idx": "GC.38",
+   "kind": "standard",
+   "content": "Analyze the ways that young people are impacting change, including individual changemakers and through youth-led organizations, with attention paid to organizations led by historically marginalized groups."
+  },
+  {
+   "idx": "GC.39",
+   "kind": "standard",
+   "content": "Analyze a local, state, national or international issue, and develop a corresponding plan of action for making change."
+  },
+  {
+   "idx": "GC.40",
+   "kind": "standard",
+   "content": "Analyze how federal, state and local governments create, implement, amend and enforce public policy."
+  },
+  {
+   "idx": "GC.41",
+   "kind": "standard",
+   "content": "Evaluate the extent to which different groups of Americans impact domestic and foreign policy, and identify the reasons and consequences of disparities in influence."
+  },
+  {
+   "idx": "GC.42",
+   "kind": "standard",
+   "content": "Evaluate the extent to which specific public policies are successful in implementation, and explain the reasons for success and failure of public policy."
+  },
+  {
+   "idx": "GC.43",
+   "kind": "standard",
+   "content": "Evaluate the environmental impact of at least one policy decision on a geographic region within the United States."
+  },
+  {
+   "idx": "GC.44",
+   "kind": "standard",
+   "content": "Evaluate the effectiveness of United States government’s response to the threat of climate change, and develop a corresponding plan of action."
+  },
+  {
+   "idx": "GC.45",
+   "kind": "standard",
+   "content": "Assess different policies for the collection and use of federal, state, and local taxes to fund government-provided goods and services, including income taxes, payroll taxes, property taxes and sales taxes."
+  },
+  {
+   "idx": "GC.46",
+   "kind": "standard",
+   "content": "Analyze the process by which competition among buyers and sellers determines a market price, and evaluate the consequences of government intervention in the marketplace."
+  },
+  {
+   "idx": "GC.47",
+   "kind": "standard",
+   "content": "Evaluate the role of government in a market economy, including providing for national defense, addressing environmental concerns, defining and enforcing property rights, attempting to make markets more competitive, resolution of market failures and protecting consumers’ rights."
+  },
+  {
+   "idx": "GC.48",
+   "kind": "standard",
+   "content": "Compare and contrast at least three economic systems (capitalism, mercantilism, communism, socialism, libertarianism), and produce a claim about the strengths and weaknesses of at least one economic or political-economic system."
+  },
+  {
+   "idx": "GC.49",
+   "kind": "standard",
+   "content": "Analyze the origins of a public policy issue, and present a proposal defending a position or invoking a call to action at the local, state or national level."
+  },
+  {
+   "idx": "DC.1",
+   "kind": "standard",
+   "content": "Evaluate different geographic representations of Washington, DC and the Chesapeake region to develop claims about how the city and region have changed over time."
+  },
+  {
+   "idx": "DC.2",
+   "kind": "standard",
+   "content": "Analyze the social, cultural and political lives of Nacotchtank (Anacostan) and Piscataway societies using archival and archaeological evidence."
+  },
+  {
+   "idx": "DC.3",
+   "kind": "standard",
+   "content": "Evaluate the impact of the local environment, ecology and natural resources of the Potomac region on agricultural and economic structures of the Nacotchtank (Anacostan) and Piscataway societies and compare the way in which these societies used land with early colonial land use practices."
+  },
+  {
+   "idx": "DC.4",
+   "kind": "standard",
+   "content": "Analyze the initial interactions between European colonists and Indigenous Nations in the Potomac Region, from the perspectives of the Nacotchtank (Anacostan) and Piscataway and the Europeans, and analyze the ways Nacotchtank (Anacostan) and Piscataway nations resisted and were impacted by colonization."
+  },
+  {
+   "idx": "DC.5",
+   "kind": "standard",
+   "content": "Use primary sources to evaluate the lived experiences of different individuals in Washington, DC in the 17th century, including the different experiences across race, gender, class and religion."
+  },
+  {
+   "idx": "DC.6",
+   "kind": "standard",
+   "content": "Analyze different political statuses of enslaved and free Black Americans in the region during the 18th century, evaluate how their labor shaped the development of local colonies, and analyze how they resisted European enslavement."
+  },
+  {
+   "idx": "DC.7",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and consequences of the establishment of a federal district during the Constitutional Convention, as well as the factors that resulted in the choice of the location for the new nation’s capital, including the role of slavery."
+  },
+  {
+   "idx": "DC.8",
+   "kind": "standard",
+   "content": "Evaluate the ways in which the creation of Washington, DC both embodied and failed to embody the ideals of the American Revolution."
+  },
+  {
+   "idx": "DC.9",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and opposition to the Organic Act of 1801 and the impact of federal legislation on the lives of DC residents."
+  },
+  {
+   "idx": "DC.10",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and consequences of the movement for retrocession."
+  },
+  {
+   "idx": "DC.11",
+   "kind": "standard",
+   "content": "Analyze the ways in which Washingtonians, including immigrants as well as both free and enslaved persons of African descent, responded to the economic and political opportunities and challenges in the early history of the city."
+  },
+  {
+   "idx": "DC.12",
+   "kind": "standard",
+   "content": "Evaluate how Washingtonians, both free and enslaved, along with Black and white abolitionists from across the country, organized in the long struggle to resist and ultimately abolish slavery in the nation’s capital."
+  },
+  {
+   "idx": "DC.13",
+   "kind": "standard",
+   "content": "Evaluate the ways in which the sale and trade of enslaved individuals impacted the geography and development of Washington, DC."
+  },
+  {
+   "idx": "DC.14",
+   "kind": "standard",
+   "content": "Analyze the impact of federal policies, including the Fugitive Slave Act and the Compromise of 1850 on the lives and experiences of Washingtonians, including enslaved Washingtonians and free Black Washingtonians, before and during the Civil War."
+  },
+  {
+   "idx": "DC.15",
+   "kind": "standard",
+   "content": "Evaluate Pierre L’Enfant’s symbolic design for the capital city and the growth and development of the early capital."
+  },
+  {
+   "idx": "DC.16",
+   "kind": "standard",
+   "content": "Analyze the impact of the Civil War on the city’s physical and political life."
+  },
+  {
+   "idx": "DC.17",
+   "kind": "standard",
+   "content": "Analyze the reasons for and the impact of the Compensated Emancipation Act of 1862 and its impact on federal policy."
+  },
+  {
+   "idx": "DC.18",
+   "kind": "standard",
+   "content": "Evaluate the impact of Congressional Reconstruction and the Freedmen’s Bureau on the District."
+  },
+  {
+   "idx": "DC.19",
+   "kind": "standard",
+   "content": "Analyze the expansion of suffrage rights in Washington, DC during Reconstruction and the impact of biracial democracy on the political structure of Washington, DC."
+  },
+  {
+   "idx": "DC.20",
+   "kind": "standard",
+   "content": "Evaluate reasons for and the impact of the establishment of territorial government and the end of home rule in the 1870s."
+  },
+  {
+   "idx": "DC.21",
+   "kind": "standard",
+   "content": "Evaluate the impact of city planning and federal policy on the geography of Washington, DC in the late 19th and early 20th centuries, including the city’s alley dwellings, local efforts at housing reform, and the development and displacement of the city’s first Chinatown."
+  },
+  {
+   "idx": "DC.22",
+   "kind": "standard",
+   "content": "Analyze the origins and the impact of segregation and Jim Crow laws on the culture, geography and economy of Washington, DC."
+  },
+  {
+   "idx": "DC.23",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and impact of the New Negro Renaissance on the Washington, DC community between 1900 and 1930."
+  },
+  {
+   "idx": "DC.24",
+   "kind": "standard",
+   "content": "Analyze the reasons for the growth of the Asian American community in Washington, DC, and evaluate the methods used by the community to resist displacement resulting from urban planning and federal policy."
+  },
+  {
+   "idx": "DC.25",
+   "kind": "standard",
+   "content": "Analyze the impact of World War I, the New Deal, and World War II on the District’s population, geography and residents."
+  },
+  {
+   "idx": "DC.26",
+   "kind": "standard",
+   "content": "Analyze the impact of the Lavender Scare on LGBTQ+ life in Washington DC and the actions taken by specific individuals and organizations (e.g., William Dorsey Swan and the Gay Liberation Front-DC), to increase visibility and equality for LGBTQ+ individuals in Washington."
+  },
+  {
+   "idx": "DC.27",
+   "kind": "standard",
+   "content": "Analyze the reasons for and the efficacy of different forms of political activism, and analyze the cultural achievements of Black and immigrant Washingtonians during and between the world wars."
+  },
+  {
+   "idx": "DC.28",
+   "kind": "standard",
+   "content": "Evaluate the global forces that spurred the growth of a Latinx community in Washington in the 1960s."
+  },
+  {
+   "idx": "DC.29",
+   "kind": "standard",
+   "content": "Analyze the rise of Latinx-owned businesses and non-profit organizations and the methods by which different individuals have exercised political power in Washington, DC."
+  },
+  {
+   "idx": "DC.30",
+   "kind": "standard",
+   "content": "Evaluate the tactics and goals of different movements for freedom, economic justice and equality within Washington, DC, including boycott campaigns, sit-ins, direct action, and court cases."
+  },
+  {
+   "idx": "DC.31",
+   "kind": "standard",
+   "content": "Evaluate the successes and shortcomings of the fight for racial equality in Washington, DC, including the impact of Washington DC’s status as the nation’s capital and a federal district on the movement for equality."
+  },
+  {
+   "idx": "DC.32",
+   "kind": "standard",
+   "content": "Analyze the successes and unfinished work of the fight to desegregate schools in Washington, DC, including the role of Bolling v. Sharpe."
+  },
+  {
+   "idx": "DC.33",
+   "kind": "standard",
+   "content": "Analyze the rationale for and the impact of urban planning decisions — including urban renewal policies and city infrastructure — on communities in Washington, DC, as well as how communities resisted some of these policies."
+  },
+  {
+   "idx": "DC.34",
+   "kind": "standard",
+   "content": "Evaluate the roots and impact of cultural changes to Washington, DC in the 1970s, including the rise of go-go and punk."
+  },
+  {
+   "idx": "DC.35",
+   "kind": "standard",
+   "content": "Evaluate the reasons for and impact of immigration to Washington, DC at the end of the 20th century, including the impact of immigration from Central America, Asia and Africa."
+  },
+  {
+   "idx": "DC.36",
+   "kind": "standard",
+   "content": "Evaluate the efforts and opposition to the struggle for greater self-determination and suffrage for Washington, DC residents in the 1960s and 1970s, culminating in the passage of the Home Rule Act of 1973."
+  },
+  {
+   "idx": "DC.37",
+   "kind": "standard",
+   "content": "Evaluate the executive and legislative powers of the DC government, as established by the Home Rule Act, and analyze the extent to which limited government under home rule addressed issues facing the District."
+  },
+  {
+   "idx": "DC.38",
+   "kind": "standard",
+   "content": "Evaluate the roles different grassroots community organizations played in fighting for the expansion of political and economic power in the District and nation from the mid- to late 20th century, including local organizing for tenant protections, LGBTQ+ rights and immigrant rights; national struggles for welfare rights and against poverty; and international fights against the Vietnam War, Apartheid and US imperialism in Latin America."
+  },
+  {
+   "idx": "DC.39",
+   "kind": "standard",
+   "content": "Analyze the causes and effects of the city’s financial crisis in the mid-1990s and the role of the federal and city government in responding to the crisis."
+  },
+  {
+   "idx": "DC.40",
+   "kind": "standard",
+   "content": "Use a case study approach to evaluate the history of at least two different communities in Washington, DC and how the communities have grown and changed over time (e.g., Chinatown, Columbia Heights, Mt. Pleasant, Shaw, Southwest, Anacostia)."
+  },
+  {
+   "idx": "DC.41",
+   "kind": "standard",
+   "content": "Evaluate the contemporary relationship between the federal government and the District of Columbia and the impact of this relationship on the rights and privileges of District residents."
+  },
+  {
+   "idx": "DC.42",
+   "kind": "standard",
+   "content": "Evaluate the origins of the movement for statehood for Washington, DC, and evaluate the reasons for national support and opposition to the movement."
+  },
+  {
+   "idx": "DC.43",
+   "kind": "standard",
+   "content": "Analyze the current structure of District government, and identify important public officials in Washington and how they impact change."
+  },
+  {
+   "idx": "DC.44",
+   "kind": "standard",
+   "content": "Assess the multiple ways District residents can influence the DC local government."
+  },
+  {
+   "idx": "DC.45",
+   "kind": "standard",
+   "content": "Evaluate the history and legacy of cultural institutions and monuments that are unique to Washingtonians."
+  },
+  {
+   "idx": "DC.46",
+   "kind": "standard",
+   "content": "Compare contemporary ward maps and the distinct features of each of Washington, DC’s wards, and evaluate the different resources available across Washington, DC."
+  },
+  {
+   "idx": "DC.47",
+   "kind": "standard",
+   "content": "Evaluate financial resources and opportunities available to District residents to increase financial independence, and critically evaluate information from a variety of sources to make informed consumer decisions."
+  },
+  {
+   "idx": "DC.48",
+   "kind": "standard",
+   "content": "Assess successful efforts for creating change in Washington, DC, and evaluate the efficacy of methods for achieving change in the District."
+  },
+  {
+   "idx": "DC.49",
+   "kind": "standard",
+   "content": "Evaluate the credibility of online sources and claims about contemporary political and social issues in Washington, DC using strategies like lateral reading."
+  },
+  {
+   "idx": "DC.50",
+   "kind": "standard",
+   "content": "Compare multiple accounts from different news or media sources about an issue of concern, with attention to the credibility and perspective of each account."
+  },
+  {
+   "idx": "DC.51",
+   "kind": "standard",
+   "content": "Evaluate the current challenges and opportunities facing Washingtonians, and propose a solution for District residents."
   }
  ]
 }

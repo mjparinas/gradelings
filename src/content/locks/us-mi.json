@@ -304,7 +304,7 @@
     ]
   },
   "3/social": {
-    "overview": "36f89d47a1",
+    "overview": "7a0531ed7a",
     "units": [
       "meeting-needs text=40a76a9522 std=87d5f349f0 q=3ac35931e2",
       "or-g2-world-maps text=8a70a67868 std=e633b8da8a q=f54db7af64",
@@ -314,7 +314,8 @@
       "mi-g3-early-michigan text=0824fd3bd1 std=de7a99f18a q=b1ac396d9f",
       "mi-g3-michigan-timeline text=9ab2358b7b std=8a47811049 q=a94466159e",
       "mi-g3-michigan-economy text=bea67e6ed5 std=e347737e6b q=df56e8dcfa",
-      "mi-g3-michigan-government text=b0f80b7e40 std=64b07925e1 q=124ffa465b"
+      "mi-g3-michigan-government text=b0f80b7e40 std=64b07925e1 q=124ffa465b",
+      "mi-g3-public-issues text=76fe3c5e36 std=e864273ad9 q=1d6269280b"
     ]
   },
   "3/spanish": {
@@ -547,13 +548,14 @@
     ]
   },
   "6/social": {
-    "overview": "2425be8d08",
+    "overview": "59c49590a6",
     "units": [
       "ny-g5-countries-capitals text=564384d615 std=24f1fe0af7 q=9e95944ac6",
       "ny-g5-cultures text=42261a8532 std=5264c28d26 q=c16d8e5921",
       "ny-g5-governments text=4b0cc1fe2e std=eeb1636d28 q=a7367abdf1",
       "ny-g5-economics text=c6e08cdf26 std=55377ac3b2 q=b1deb4ea50",
       "maps-graphs-8 text=78520d151d std=a1e78a137a q=db3f6f1744",
+      "mi-g6-people-climate text=aa616cbdee std=5b24b9d685 q=1e8194e258",
       "mi-g6-landforms-climates text=8947c04047 std=2db82d7a67 q=9bb48559d5",
       "mi-g6-world-regions text=4bba08603a std=c21a708541 q=d07c73a40c"
     ]

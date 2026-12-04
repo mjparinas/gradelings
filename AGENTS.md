@@ -649,6 +649,7 @@ Full guide: `docs/CONTENT_GUIDE.md`. The essentials:
   - present tense, living communities;
   - never treat all Nations as one ("some", "many");
   - no sacred or ceremonial details and no stereotyped emoji;
+  - never ask for, wait on or block work for partner (Nation or community) review: content may grow whenever it follows these rules, and no framework's Known gaps says "needs partner review" (owner, December 3, 2026; `docs/decisions/2026-12-03-no-partner-review-gate.md`).
 
 ## Decisions
 

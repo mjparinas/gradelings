@@ -1,12 +1,12 @@
-import type { Unit } from "../../types";
+import type { Unit, Visual } from "../../types";
 import { bankUnit, type Q } from "../own";
 import { timelineUnit, type Dated } from "./kit";
 
 // Michigan Grade 3 social studies, Michigan Studies: Michigan's land, regions and resources (3 – G1.0.1 to G5.0.2), the
 // Anishinaabek and other Indigenous Peoples who live in Michigan (3 – H3.0.4 to H3.0.6, 3 – G4.0.4), early Michigan to
-// statehood with a timeline (3 – H3.0.1 to H3.0.10), Michigan's economy (3 – E1.0.1 to E3.0.1) and how Michigan is
-// governed (3 – C1.0.1 to C5.0.1). Indigenous content is light, in the present tense, about living nations, with nothing
-// sacred or ceremonial.
+// statehood with a timeline (3 – H3.0.1 to H3.0.10), Michigan's economy (3 – E1.0.1 to E3.0.1), how Michigan is
+// governed (3 – C1.0.1 to C5.0.1), and public issues (3 – P3.1.1 to P3.1.3). Indigenous content is light, in the present
+// tense, about living nations, with nothing sacred or ceremonial.
 
 const LAND: Q[] = [
   ["Michigan is made of two large peninsulas. What is a peninsula?", "land with water on three sides", ["land with water all around", "a tall mountain", "a dry desert"], "Michigan's two parts are nearly surrounded by lakes."],
@@ -163,6 +163,138 @@ const TIMELINE_ITEMS: Q[] = [
   ["Michigan became a state in 1837. What happened right before, in 1835?", "the Toledo War began", ["Detroit was founded", "the Erie Canal closed"], "The quarrel with Ohio came first.", true],
 ];
 
+const PARK_VISITS: Visual = {
+  type: "bars",
+  title: "State park visits (thousands)",
+  bars: [
+    { label: "Sleeping Bear", value: 18 },
+    { label: "Tahquamenon", value: 12 },
+    { label: "Porcupine", value: 7 },
+  ],
+};
+
+const BRIDGE_REPAIR: Visual = {
+  type: "table",
+  title: "Bridge repair votes (made-up)",
+  headers: ["Choice", "Votes"],
+  rows: [
+    ["Fix old bridges first", 62],
+    ["Build a new highway", 28],
+    ["Do nothing this year", 10],
+  ],
+};
+
+const FISHING_LIMITS: Visual = {
+  type: "bars",
+  title: "Fish kept per trip (limit = 5)",
+  bars: [
+    { label: "Boat A", value: 5 },
+    { label: "Boat B", value: 3 },
+    { label: "Boat C", value: 7 },
+  ],
+};
+
+const LIBRARY_HOURS: Visual = {
+  type: "table",
+  title: "Library evening hours (made-up)",
+  headers: ["Day", "Open until"],
+  rows: [
+    ["Monday", "6 pm"],
+    ["Wednesday", "8 pm"],
+    ["Saturday", "4 pm"],
+  ],
+};
+
+const LAKE_CLEANUP: Visual = {
+  type: "bars",
+  title: "Beach cleanup bags collected",
+  bars: [
+    { label: "Lake Michigan", value: 40 },
+    { label: "Lake Huron", value: 25 },
+    { label: "Lake Erie", value: 15 },
+  ],
+};
+
+const ROAD_TAX: Visual = {
+  type: "table",
+  title: "How people would pay for roads (made-up)",
+  headers: ["Idea", "Support (%)"],
+  rows: [
+    ["Higher gas tax", 35],
+    ["Toll bridges", 40],
+    ["Cut other spending", 25],
+  ],
+};
+
+const PUBLIC_ISSUES: Q[] = [
+  ["A public issue in Michigan is a problem that…", "affects many people in the community or state", ["only one family", "is a secret homework question", "never needs a decision"], "Traffic, parks and lakes are examples."],
+  ["Which is a public issue many Michiganders discuss?", "how to keep the Great Lakes clean", ["your favorite sock color", "what you ate for lunch", "your pet's name"], "A public issue touches many people."],
+  ["Deciding whether to repair the Mackinac Bridge or other aging bridges is a…", "public issue about roads and safety", ["private family chore", "sports score", "weather forecast"], "Bridges serve many travelers."],
+  ["A town arguing about longer library evening hours is debating a…", "public issue about community services", ["personal bedtime", "private diary", "secret password"], "Libraries serve the public."],
+  ["Fishing limits on Great Lakes fish are a public issue because they…", "affect fish stocks and many fishers", ["only affect one boat forever", "are never about rules", "only change the weather"], "Limits try to protect a shared resource."],
+  ["State parks along Lake Michigan raise a public issue when people disagree about…", "how much land to keep for parks versus other uses", ["one person's picnic menu", "a private birthday party", "a single bike color"], "Parks and development both matter to many people."],
+  ["Which is NOT a public issue?", "what color socks you wear today", ["how to fund road repairs", "whether to expand a library", "Great Lakes water quality"], "Personal choices that affect only you are not public issues."],
+  ["Citizens learn about a public issue by…", "reading facts, charts and different viewpoints", ["guessing only", "ignoring all news", "never asking questions"], "Good decisions need information."],
+  [
+    "Which park had the most visits in this made-up chart?",
+    "Sleeping Bear",
+    ["Tahquamenon", "Porcupine", "they are tied"],
+    "Find the tallest bar.",
+    ,
+    PARK_VISITS,
+  ],
+  [
+    "According to the made-up vote table, which choice got the most votes?",
+    "Fix old bridges first",
+    ["Build a new highway", "Do nothing this year", "they tied"],
+    "Compare the numbers in the Votes column.",
+    ,
+    BRIDGE_REPAIR,
+  ],
+  [
+    "The fishing limit is 5 fish. Which boat kept more than the limit?",
+    "Boat C",
+    ["Boat A", "Boat B", "none of them"],
+    "Compare each bar to 5.",
+    ,
+    FISHING_LIMITS,
+  ],
+  [
+    "On which day does this library stay open latest?",
+    "Wednesday",
+    ["Monday", "Saturday", "they are the same"],
+    "Compare the closing times.",
+    ,
+    LIBRARY_HOURS,
+  ],
+  [
+    "Which lake's beaches collected the fewest cleanup bags?",
+    "Lake Erie",
+    ["Lake Michigan", "Lake Huron", "they tied"],
+    "Find the shortest bar.",
+    ,
+    LAKE_CLEANUP,
+  ],
+  [
+    "In the made-up table, which idea for paying for roads had the least support?",
+    "Cut other spending",
+    ["Higher gas tax", "Toll bridges", "they tied at 40%"],
+    "Find the smallest percentage.",
+    ,
+    ROAD_TAX,
+  ],
+  ["People can disagree on a public issue and still…", "share democratic values like fairness and the common good", ["never talk again", "break every law", "stop being citizens"], "Values can lead to different resolutions."],
+  ["One reason people differ on Great Lakes cleanup is that some value…", "jobs and industry costs, while others value cleaner water first", ["only sock colors", "never reading charts", "hiding all facts"], "Democratic values can conflict in real choices."],
+  ["A resolution to a public policy issue is…", "a plan for what government or the community should do", ["a bedtime story", "a sports trophy", "a secret password"], "Resolutions propose how to handle the issue.", true],
+  ["Why might two fair people disagree about fishing limits?", "one values more fish for families now; another values protecting fish for the future", ["charts are never useful", "public issues never matter", "only one person can care"], "Both care about the common good in different ways.", true],
+  ["Using a bar graph about park visits helps citizens…", "compare data before they choose a resolution", ["ignore all numbers", "guess without evidence", "hide the issue"], "Graphic data supports analysis.", true],
+  ["A town meeting about library hours lets people…", "share different resolutions and listen to others", ["ban all opinions", "skip the facts", "make the issue private"], "Public discourse includes many voices.", true],
+  ["If a chart shows most voters want bridge repairs first, a fair next step is to…", "weigh that evidence along with cost and safety facts", ["throw the chart away", "never repair anything", "ignore safety"], "Data informs, but leaders still weigh values and facts.", true],
+  ["Common good means…", "what helps the community as a whole", ["only what helps one friend", "never sharing resources", "keeping parks closed forever"], "Public issues often ask what helps everyone.", true],
+  ["Why is funding state parks a public issue?", "taxes and park access affect many Michiganders", ["only one camper ever visits", "parks have no rules", "parks never need money"], "Shared places need shared decisions.", true],
+  ["When people disagree about a toll on a bridge, they may both value…", "fairness, but differ on who should pay", ["never using bridges", "hiding the vote totals", "ending all travel"], "Same value, different resolution.", true],
+];
+
 export const SOCIAL_3: Unit[] = [
   bankUnit({
     id: "mi-g3-michigan-land",
@@ -218,5 +350,17 @@ export const SOCIAL_3: Unit[] = [
     parentNote: "How Michigan's state government works: the three branches in Lansing, the Michigan Constitution, representative government, state services and taxes, Tribal, state and local governments, and the rights and responsibilities of citizens.",
     standards: ["3-C1.0.1; 3-C2.0.1; 3-C3.0.1; 3-C3.0.2; 3-C3.0.3; 3-C3.0.4; 3-C3.0.5; 3-C5.0.1", "the purposes, structure and services of Michigan's state government, Tribal, state and local governments, and citizenship"],
     items: GOVERNMENT,
+  }),
+  bankUnit({
+    id: "mi-g3-public-issues",
+    title: "Michigan Public Issues",
+    emoji: "🗣️",
+    blurb: "Issues that affect many Michiganders",
+    parentNote: "Identifying public issues in Michigan (Great Lakes, roads and bridges, parks, fishing limits, libraries), reading simple charts about them, and seeing how democratic values lead people to different resolutions. Practice only: children do not write scored position paragraphs here.",
+    standards: [
+      "3-P3.1.1; 3-P3.1.2; 3-P3.1.3",
+      "identifying public issues in Michigan, using graphic data to analyze them, and how conflicts over democratic values lead people to differ on resolutions",
+    ],
+    items: PUBLIC_ISSUES,
   }),
 ];

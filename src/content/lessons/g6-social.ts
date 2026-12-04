@@ -913,6 +913,12 @@ export const lessons: GradeLessons = {
     ["The Amazon is in South America.", "Most of it lies in the largest South American country."],
     "Brazil",
   ),
+  "social/mi-g6-people-climate": lesson(
+    ["A population pyramid shows how many people are in each age group. A wide base means many young people; a larger top means an older population.", "Birth rate, death rate and migration shape that age structure.", "A climograph shows monthly temperature and precipitation so you can compare places at different latitudes."],
+    "What does a wide base on a population pyramid usually mean?",
+    ["Look at the youngest age bars at the bottom.", "Many children mean a high birth rate."],
+    "a high birth rate and many young people",
+  ),
   // Indiana (us-in)
   "social/in-g6-indiana-constitution": lesson(
     ["Indiana's current constitution was adopted in 1851. Article 1 is its Bill of Rights.", "Articles 4, 5 and 7 set up the General Assembly, the governor and the courts.", "The US Constitution is the supreme law, so an Indiana law cannot go against it."],
