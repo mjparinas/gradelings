@@ -98,7 +98,7 @@ export const NEW_HAMPSHIRE: Framework = {
       },
       {
         title: "State tests are separate",
-        body: "Students take the New Hampshire Statewide Assessment System (NH SAS) in English language arts and math in 3rd to 8th grade, and in science in 5th, 8th and 11th grade. Results come in a separate score report with four achievement levels, not on the report card. High school juniors take the SAT.",
+        body: "Students take the New Hampshire Statewide Assessment System (NH SAS) in English language arts and math in 3rd to 8th grade, and in science in 5th, 8th and the second year of high school (typically 10th grade from 2026–27). Results come in a separate score report with four achievement levels, not on the report card. High school juniors take the SAT.",
       },
       {
         title: "New Hampshire history in 4th grade",
