@@ -12,4 +12,4 @@
 
 ## Known gaps
 
-- Ohio: Native content is light and needs partner review before it grows, and the 2026 K-8 social studies standards take effect in 2027-28, so check them against the Department's final edition then (see `gradelings-research/ohio/README.md`).
+- Ohio: Gradelings already maps Kindergarten to Grade 8 social studies to the July 2026 Learning Standards (numbered content statements). Follow-ups: compare units to the Department's official PDF when it is final, and review the Model Curriculum when it ships (expected winter 2026–27); see `gradelings-research/ohio/README.md`. Native content stays light under the usual Indigenous rules (present tense, living communities, nothing sacred or ceremonial). Open-ended writing, speaking and fluency practice, and extra high school social studies courses, wait on owner decisions.

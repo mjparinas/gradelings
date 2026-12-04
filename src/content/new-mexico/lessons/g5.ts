@@ -4,6 +4,19 @@ import { lesson, type GradeLessons } from "../../lessons";
 // carries the original's lesson (with New Mexico examples where the original named its own state) under its own id,
 // and a unit borrowed from another grade carries the lesson it has there.
 export const LESSONS: GradeLessons = {
+  "science/nm-g5-science-improves-lives": lesson(
+    [
+      "Find out who did the work, what they did, and who benefited.",
+      "Choose details from a reliable source that show how their work helped.",
+      "On your own, find an example from a book or a university, lab, or observatory. Explain it to someone and name your source.",
+    ],
+    "How did Fabián García's work with chiles help growers?",
+    [
+      "García selected plants whose peppers grew to a more dependable size and heat.",
+      "Growers could use that variety to supply peppers more consistently.",
+    ],
+    "His plant trials helped growers supply more consistent peppers.",
+  ),
   "science/nm-g5-earth-water": lesson(
     [
       "Earth has four systems: the geosphere (land), hydrosphere (water), atmosphere (air) and biosphere (life).",
