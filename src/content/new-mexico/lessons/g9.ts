@@ -4,6 +4,33 @@ import { lesson, type GradeLessons } from "../../lessons";
 // carries the original's lesson (with New Mexico examples where the original named its own state) under its own id,
 // and a unit borrowed from another grade carries the lesson it has there.
 export const LESSONS: GradeLessons = {
+  "science/nm-g9-national-lab-science": lesson(
+    [
+      "Look for the research question, the tools and data, and how the results are used.",
+      "Separate what a model predicts from what an instrument measures.",
+      "Find a civilian research project on a New Mexico lab's public site. Explain how a tool and the data it produces help answer a question.",
+    ],
+    "How does isotope research at Los Alamos connect to medicine?",
+    [
+      "Lab teams use specialized equipment to produce, separate, and test certain isotopes.",
+      "Medical teams can use some of those isotopes in scans that show how an organ works.",
+    ],
+    "Nuclear science helps supply materials for some medical scans.",
+  ),
+  "science/nm-g9-water-decisions": lesson(
+    [
+      "State an action you want a decision maker to take.",
+      "Use measurements as evidence. Explain how the evidence supports your claim and where it falls short.",
+      "Choose a New Mexico water issue. Write or explain your own recommendation using evidence from a reliable source.",
+    ],
+    "What could a parks board do after a trial found that drought-tolerant plants stayed healthy with less irrigation?",
+    [
+      "Claim that the board should test these plants in more similar park plots.",
+      "Use the trial's irrigation records as evidence. Lower irrigation reduces demand on local water supplies.",
+      "One trial cannot show how the plants will perform in every park or season.",
+    ],
+    "Test drought-tolerant plants in more similar plots and compare water use.",
+  ),
   "math/nm-g9-absolute-value": lesson(
     [
       "|x − a| is the distance between x and a on the number line.",
