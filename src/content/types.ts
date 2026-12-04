@@ -77,8 +77,8 @@ export type Visual =
   | { type: "tenFrame"; filled: number; extra?: number }
   /** Geometry figures: crossing lines, angles on a line, triangles, similar figures, regular polygons. */
   | DiagramVisual
-  /** An analog clock. */
-  | { type: "clock"; hour: number; minute: number }
+  /** An analog clock. When `hourOnly`, the minute hand is hidden (hour-hand practice). */
+  | { type: "clock"; hour: number; minute: number; hourOnly?: boolean }
   /** A number line; `blankAt` shows a "?" at that value, `jumps` draws hops. */
   | {
       type: "numberLine";
