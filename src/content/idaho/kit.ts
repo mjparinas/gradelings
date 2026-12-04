@@ -15,7 +15,8 @@ export { ics };
 // Science follows Idaho's grade standards in Kindergarten to 5th grade and places the middle school band (MS-LS-2.1)
 // across Grades 6 to 8. Social studies follows Idaho's grade content: Idaho history and government in 4th grade, early
 // United States history in 5th and 8th, world geography and history in 6th and 7th, and American government and
-// economics in 9th. Units are shown to Idaho families in US English by src/content/locale.ts. Idaho's own units (`id-`
+// economics in 9th (with Progressive Era, Greek polis and federal Indian policy pilots). Units are shown to Idaho
+// families in US English by src/content/locale.ts. Idaho's own units (`id-`
 // ids) come from the grade's own file in ./units (own-g4.ts and so on).
 
 /** One plan entry: a unit from another framework that Idaho uses, the standards it practises and what they say. */

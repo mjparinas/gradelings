@@ -35,7 +35,21 @@ describe("Idaho", () => {
     expect(social("4").every((id) => id.startsWith("id-")), social("4").join(", ")).toBe(true);
     expect(social("4")).toEqual(expect.arrayContaining(["id-g4-idaho-tribes", "id-g4-settling-idaho", "id-g4-land-conflicts"]));
     expect(social("8")).toContain("id-g8-idaho-territory");
-    expect(social("9")).toEqual(expect.arrayContaining(["id-g9-governing-idaho", "id-g9-us-government", "id-g9-personal-finance"]));
+    expect(social("9")).toEqual(
+      expect.arrayContaining([
+        "id-g9-governing-idaho",
+        "id-g9-progressive-era",
+        "id-g9-greek-polis",
+        "id-g9-tribal-policy",
+        "id-g9-us-government",
+        "id-g9-personal-finance",
+      ]),
+    );
+  });
+
+  it("practises Grade 4 opinion writing", () => {
+    const language = idaho.filter(({ c }) => c.grade === "4" && c.subject === "language").map(({ u }) => u.id);
+    expect(language).toContain("id-g4-opinion-writing");
   });
 
   it("cites Idaho's middle school band in Grades 6 to 8 science and the high school one in Grade 9", () => {
