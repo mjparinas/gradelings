@@ -165,7 +165,7 @@
       "wa-g1-earn-save-share text=ff3274fdf3 std=a05170263b q=2bb7ea855e",
       "ca-g1-long-ago text=1bee06737a std=d055a584b2 q=71a2f5957a",
       "me-g1-maine-symbols text=805a4e7744 std=5506166573 q=809d2e6b1b",
-      "me-g1-wabanaki-traditions text=acdd06df60 std=d851d1ad21 q=5b3324bfe5"
+      "me-g1-wabanaki-traditions text=0037b033fc std=d851d1ad21 q=b0fe19f1d2"
     ]
   },
   "2/language": {
@@ -283,14 +283,15 @@
     ]
   },
   "3/social": {
-    "overview": "e8ad6e7cc9",
+    "overview": "686be340f1",
     "units": [
       "meeting-needs text=40a76a9522 std=12f1c40b30 q=3ac35931e2",
       "mb-global-communities text=fdc10e0b47 std=dd9f1b0d66 q=faf830a84e",
       "mb-working-together text=37a3eb9cfb std=a023ec01fc q=c53402c2aa",
       "me-g3-maine-land text=ad1bc4a8fa std=0fcce8afa0 q=9e870dfe77",
       "me-g3-town-and-state text=56d28bbe92 std=031c89a0d0 q=30b9d39f4d",
-      "me-g3-many-communities text=6f34fa2293 std=87b666e9e4 q=3388f0142c"
+      "me-g3-many-communities text=b513423c69 std=87b666e9e4 q=b3d5e5c2e2",
+      "me-g3-spend-and-save text=ecfc6943ba std=a071639cd2 q=49a57146a5"
     ]
   },
   "3/spanish": {
@@ -364,7 +365,7 @@
       "me-g4-maine-timeline text=dcfbfa4e40 std=c46196d5f0 q=73275fb01e",
       "me-g4-governing-maine text=053d9097bb std=24e953e566 q=569cfd57e5",
       "me-g4-maine-economy text=ac82297641 std=d230e2c5c9 q=648f165274",
-      "me-g4-wabanaki-nations text=ba73686821 std=cbb662452f q=6d86e07c1d"
+      "me-g4-wabanaki-nations text=12c6f550c1 std=cbb662452f q=2dd0885b23"
     ]
   },
   "4/spanish": {
@@ -653,7 +654,7 @@
     ]
   },
   "8/social": {
-    "overview": "b675fed0a2",
+    "overview": "432325139a",
     "units": [
       "or-g8-founding-ideas text=6fa3d530b3 std=2cfcb8db12 q=83494b4253",
       "wa-g8-bill-of-rights text=edcc86640b std=edcc76d5c5 q=6898ac27d5",
@@ -661,8 +662,9 @@
       "or-g8-reconstruction text=693a3316b8 std=e4c0f20d10 q=4c87f1ca5f",
       "maps-graphs-8 text=78520d151d std=81ab1c6164 q=db3f6f1744",
       "mb-evidence-8 text=29b0073788 std=84bdaa1eab q=d69f09c163",
-      "me-g8-maine-and-nation text=5c79d44698 std=da858283fd q=e8108b0c63",
-      "me-g8-us-timeline text=e248e451f7 std=4aa8852e5f q=e84da8f0a3"
+      "me-g8-maine-and-nation text=ca399649cd std=da858283fd q=628f72556d",
+      "me-g8-us-timeline text=e248e451f7 std=4aa8852e5f q=e84da8f0a3",
+      "me-g8-personal-finance text=9d0e22bc69 std=ad5502a7ba q=4559d7dbeb"
     ]
   },
   "8/spanish": {

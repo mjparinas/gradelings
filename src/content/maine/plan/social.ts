@@ -7,10 +7,10 @@ import type { Entry } from "../kit";
 //
 // Maine leaves the order of topics in Grades 6 to 12 to each school unit, so this app follows the usual US pattern:
 // world geography and ancient civilizations in Grade 6, world history from 600 to 1900 in Grade 7, United States
-// history with Maine's part in it in Grade 8, and civics and personal finance in Grade 9. Only general units free of
-// Canadian content and of Washington State, Oregon and California are adopted, and never another state's units about
-// its Tribes. Maine's own units (the state's symbols, land, history and government, and the Wabanaki Nations) are in
-// ../units.
+// history with Maine's part in it plus Grades 6–8 personal finance in Grade 8, and civics and personal finance in
+// Grade 9. Only general units free of Canadian content and of Washington State, Oregon and California are adopted, and
+// never another state's units about its Tribes. Maine's own units (the state's symbols, land, history and government,
+// the Wabanaki Nations, and Maine personal finance banks) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["all-about-me", "share", "History 3", "how each person and family shares common and unique parts of culture and traditions"],
