@@ -184,7 +184,7 @@ export const SOUTH_CAROLINA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: "9th grade is the first year of high school. Many students take Algebra 1, English 1 and Biology 1, and Algebra 1 and Biology 1 end with an End-of-Course exam. South Carolina students need United States Government and Economics and Personal Finance to graduate, and this app's 9th grade social studies practices both, including how South Carolina's own government works.",
+      overview: "9th grade is the first year of high school. Many students take Algebra 1, English 1 and Biology 1, and Algebra 1 and Biology 1 end with an End-of-Course exam. English practice includes judging claims and evidence; science centres on Biology 1 with some chemistry and physics topics. South Carolina students need United States Government and Economics and Personal Finance to graduate, and this app's 9th grade social studies practices both, including South Carolina's own government and economic choices such as scarcity, market structures and price controls.",
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing evidence in science and English.",
     },
   },

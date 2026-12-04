@@ -50,7 +50,7 @@ export const FOCUS: Record<string, string[]> = {
   "6/science": SCIENCE("Cells and body systems, the senses, heat and particles, waves, and Earth's history, surface, water cycle, weather and climate", "analyzing data and building models"),
   "7/science": SCIENCE("Atoms and chemical reactions, energy, photosynthesis, ecosystems and biodiversity, and Earth's resources", "arguing from evidence"),
   "8/science": SCIENCE("Forces, fields and motion, waves and digital signals, heredity and natural selection, and the Earth, moon and solar system", "planning investigations and using math"),
-  "9/science": SCIENCE("Biology 1, with chemistry and physics: cells, DNA and heredity, ecosystems, evolution, matter, forces and energy", "explaining with evidence and models"),
+  "9/science": SCIENCE("Biology 1, with chemistry and physics: cells, DNA and heredity, ecosystems and food webs, evolution, reaction energy, forces, fields and waves", "explaining with evidence and models"),
 
   "k/social": SOCIAL("The Community Around Us", "Rules, laws and good citizens", "Needs, wants and why people work", "Maps, home and school, and how people change over time"),
   "1/social": SOCIAL("Life in South Carolina", "South Carolina's place in the nation, its land and its symbols", "Goods and services in rural, suburban and urban places", "State and local government, and active citizenship"),
@@ -61,5 +61,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": SOCIAL("World Civilizations", "River valley and classical civilizations, and world religions", "Trade, the Middle Ages and the Atlantic World", "Revolutions, industry and the modern world"),
   "7/social": SOCIAL("World Regional Geography", "Africa, Asia and Europe", "Australia, Oceania, Antarctica and the Americas", "Population, borders, resources and culture in each region"),
   "8/social": SOCIAL("South Carolina and the United States", "Colonial South Carolina and the Revolution", "Nullification, secession, the Civil War and Reconstruction", "The New South, civil rights and modern South Carolina"),
-  "9/social": SOCIAL("United States Government, and Economics and Personal Finance", "The Constitution and how federal and South Carolina government work", "Elections, rights and taking part", "Markets, money, credit and economic choices"),
+  "9/social": SOCIAL("United States Government, and Economics and Personal Finance", "The Constitution and how federal and South Carolina government work", "Elections, rights and taking part", "Scarcity, markets, market structures, price controls, money and credit"),
 };
