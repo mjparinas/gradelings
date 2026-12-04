@@ -24,7 +24,7 @@ export const courses: Course[] = [
       "linear-equations": ["Patterns and Relations: Algebra", "linear relations and solving linear equations"],
       "pythagorean-theorem": ["Shape and Space: Measurement", "the Pythagorean theorem"],
       "surface-area-volume": ["Shape and Space: Measurement", "surface area and volume of prisms and cylinders"],
-      "probability-and-data": ["Statistics and Probability: Data Analysis", "choosing and critiquing ways to show data"],
+      "probability-and-data": ["Statistics and Probability: Data Analysis, Statistics and Probability: Chance and Uncertainty", "choosing and critiquing ways to show data, and finding theoretical and experimental probabilities"],
     },
     adopted: adopt(poolOf("math", manitoba, ontario, alberta), {
       "integers-8": ["Number: Operations", "multiplying and dividing integers"],
