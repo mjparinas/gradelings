@@ -501,7 +501,7 @@
       "or-g5-earn-and-save text=3f858f4d88 std=5cc72f5270 q=9f54445f7e",
       "mb-power-conflict text=2c6383d0bc std=d655fda151 q=ca8644b113",
       "ca-g5-colonial-economy text=302c8d93ea std=5f3f9a22c9 q=78476c23e0",
-      "pa-g4-first-peoples text=a0bc712cb4 std=8c895d950e q=76ad2b129a",
+      "pa-g4-first-peoples text=a0bc712cb4 std=8c895d950e q=2755a4be23",
       "pa-g4-penn-and-the-colony text=ebf61b112c std=f656fb4c04 q=3d4d0e9d97",
       "pa-g4-revolution-and-nation text=70060825bd std=d81c2e7f0d q=a8fae60b85",
       "pa-g4-government text=869dbbd0ee std=dca71d75e2 q=762c47dd47",
@@ -511,10 +511,10 @@
       "pa-g4-industry-and-railroads text=1cd6223371 std=af913e1aa3 q=046d6f435a",
       "pa-g4-freedom-and-the-civil-war text=9648c20be3 std=aad565c3e9 q=517b0f25fe",
       "pa-g4-immigration-and-work text=c8327053f3 std=c9f187df59 q=4a663a8bf4",
-      "pa-g4-markets-and-trade text=13385614c2 std=906f3b1d02 q=7a6e061c97",
+      "pa-g4-markets-and-trade text=13385614c2 std=906f3b1d02 q=06e406fcfd",
       "pa-g4-personal-finance text=d68ff3980a std=c2f41aaf52 q=f863e85e3c",
       "pa-g4-world-history text=9bb7c21944 std=c2d8739aa2 q=dfd6dc1a8c",
-      "pa-g4-pennsylvania-timeline text=63d57120f7 std=b268b269aa q=d07277a769"
+      "pa-g4-pennsylvania-timeline text=427910a2c2 std=b268b269aa q=39e0081794"
     ]
   },
   "4/spanish": {
@@ -997,7 +997,7 @@
       "pa-g9-adaptations-and-key-elements text=eee24d9790 std=0f17585288 q=b12bee719c",
       "pa-g9-new-words text=847bd804ed std=124b52dadb q=9f943c78b4",
       "pa-g9-writing-moves text=00715f256e std=d749e499a2 q=77dd18c430",
-      "pa-g9-prove-it text=fea9ea7e5a std=f6f2d56764 q=858234c830"
+      "pa-g9-prove-it text=fea9ea7e5a std=f6f2d56764 q=fb6a22cfc6"
     ]
   },
   "9/math": {
@@ -1031,7 +1031,8 @@
       "ca-g9-absolute-value text=f09bc0f371 std=08f26cb44a q=8ea617f1e8",
       "ca-g9-correlation text=ed2bf24b1a std=af97411c28 q=540d564248",
       "pa-g9-polynomial-identities text=01a4ede8b3 std=3c11635165 q=52194708fc",
-      "pa-g9-probability-rules text=9b8af7b75a std=17f080700d q=024614c065"
+      "pa-g9-probability-rules text=9b8af7b75a std=17f080700d q=024614c065",
+      "pa-g9-study-design text=8f21d56c0a std=66b682bb99 q=dd9771770a"
     ]
   },
   "9/science": {
@@ -1072,7 +1073,7 @@
       "ca-g9-humans-and-earth text=c5991ada04 std=b3b73bd305 q=fe6ec3db9f",
       "pa-g9-sustainability-and-systems text=eae7ea2ed1 std=79ed787856 q=c8fa6e3b78",
       "pa-g9-technology-and-society text=01380d8ea4 std=0d2bb97c5f q=195d787dd9",
-      "pa-g9-design-thinking text=407070f3eb std=6e074fd87a q=c0ca09a037",
+      "pa-g9-design-thinking text=407070f3eb std=6e074fd87a q=25fffb8e3c",
       "pa-g9-environmental-data text=d62e7697c2 std=6ed6f1e709 q=5f03812550"
     ]
   },
@@ -1097,8 +1098,8 @@
       "pa-g9-elections text=295ea3cf53 std=7ae5bf81dc q=975f3b3bb1",
       "pa-g9-local-taxes text=538c441b7b std=af04e1b3dd q=7319dfbbdf",
       "pa-g9-foreign-policy text=b348a17deb std=65c32fb3a3 q=fb77c5203c",
-      "pa-g9-economics text=1990713bea std=c0e95fa473 q=4e6420b895",
-      "pa-g9-personal-finance text=373babdae3 std=af64447122 q=a4c9793f99"
+      "pa-g9-economics text=b226e335e9 std=f19419d7d5 q=967ab170c6",
+      "pa-g9-personal-finance text=c0ec4ef0fa std=80510ff0c9 q=d56af289b1"
     ]
   },
   "9/spanish": {
