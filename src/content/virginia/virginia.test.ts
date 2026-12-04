@@ -13,7 +13,20 @@ describe("Virginia", () => {
   it("teaches Virginia's own units", () => {
     const own = virginia.filter(({ u }) => u.id.startsWith("va-"));
     expect(own.map(({ u }) => u.id)).toEqual(
-      expect.arrayContaining(["va-k-virginia-symbols", "va-g1-virginia-history", "va-g2-first-peoples", "va-g3-mali", "va-g7-governing-virginia", "va-g4-virginia-resources", "va-g6-watersheds", "va-g6-changing-america", "va-g8-resources", "va-g9-earth-unique"]),
+      expect.arrayContaining([
+        "va-k-virginia-symbols",
+        "va-g1-virginia-history",
+        "va-g2-first-peoples",
+        "va-g3-mali",
+        "va-g7-governing-virginia",
+        "va-g4-virginia-resources",
+        "va-g4-time-and-duration",
+        "va-g5-prime-factors",
+        "va-g6-watersheds",
+        "va-g6-changing-america",
+        "va-g8-resources",
+        "va-g9-earth-unique",
+      ]),
     );
   });
 
@@ -27,5 +40,8 @@ describe("Virginia", () => {
     expect(social("9")).toEqual(expect.arrayContaining(["first-farmers", "ca-g7-renaissance-cities"]));
     const science = (grade: string) => virginia.filter(({ c }) => c.grade === grade && c.subject === "science").map(({ u }) => u.id);
     expect(science("9")).toEqual(expect.arrayContaining(["va-g9-earth-unique", "va-g9-minerals", "va-g9-freshwater", "va-g9-oceans", "rock-cycle"]));
+    const math = (grade: string) => virginia.filter(({ c }) => c.grade === grade && c.subject === "math").map(({ u }) => u.id);
+    expect(math("4")).toEqual(expect.arrayContaining(["va-g4-time-and-duration", "wa-g4-customary"]));
+    expect(math("5")).toEqual(expect.arrayContaining(["va-g5-prime-factors", "central-tendency-ab"]));
   });
 });

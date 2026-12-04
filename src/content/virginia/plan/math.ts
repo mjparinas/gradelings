@@ -94,7 +94,7 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g4-times-as-many", "adopt", "4.CE.2", "solving multiplication problems that compare two amounts"],
     ["ca-g4-tenths-hundredths", "adopt", "4.NS.5", "fractions with denominators of 10 and 100 written as decimals"],
     ["wa-g4-customary", "adopt", "4.MG.1", "length, weight and liquid volume in US Customary and metric units, and converting larger units to smaller ones"],
-    ["time-and-duration", "adopt", "4.MG.2", "elapsed time in hours and minutes within a 12-hour period"],
+    // 4.MG.2 (va-g4-time-and-duration) is a Virginia copy of BC's time unit with Canadian prompts left out.
   ],
   "5/math": [
     ["numbers-to-a-million", "share", "5.CE.1", "place value in large whole numbers, used to solve problems"],
@@ -111,7 +111,7 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g5-add-unlike", "adopt", "5.CE.2", "adding and subtracting fractions and mixed numbers with unlike denominators"],
     ["wa-g5-volume", "adopt", "5.MG.2", "volume of rectangular prisms by counting cubes and by multiplying"],
     ["ca-g5-line-plots", "adopt", "5.PS.1", "answering questions with line plots and other data displays"],
-    ["ca-g5-prime-factors", "adopt", "5.NS.2", "prime and composite numbers, and prime factorization of whole numbers"],
+    // 5.NS.2 (va-g5-prime-factors) is a Virginia copy of California's prime-factor trees with the California parent note rewritten.
     ["central-tendency-ab", "adopt", "5.PS.2", "mean, median, mode and range in context"],
   ],
   "6/math": [

@@ -295,6 +295,13 @@ const math: GradeLessons = {
     ["First red: 3/5.", "Second red, 2 left of 4: 2/4.", "3/5 × 2/4 = 6/20 = 3/10."],
     "3/10",
   ),
+  // Ontario (lifted into Grade 8 for Virginia and others)
+  "math/data-9": lesson(
+    ["A box plot shows the minimum, Q1, median, Q3 and maximum.", "A scatter plot shows how two variables relate.", "A line of best fit follows the trend."],
+    "Data: 2, 4, 6, 8, 10. What is the median?",
+    ["Data is already in order.", "The middle value is 6."],
+    "6",
+  ),
 };
 
 // Math lessons ship with the grade. The other subjects' lessons are a second download, fetched once the grade is in.

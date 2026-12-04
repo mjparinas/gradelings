@@ -693,8 +693,8 @@ export const lessons: GradeLessons = {
   "science/va-g9-minerals": lesson(
     ["A mineral is a natural solid with a definite makeup and crystal structure.", "Tests such as streak, hardness, cleavage and luster help identify minerals.", "An ore has enough useful metal or mineral to mine for profit."],
     "What is streak?",
-    ["It is the color of the powdered mineral.", "You rub it on a streak plate."],
-    "the color of a mineral's powder",
+    ["It is the colour of the powdered mineral.", "You rub it on a streak plate."],
+    "the colour of a mineral's powder",
   ),
   "science/va-g9-freshwater": lesson(
     ["Groundwater fills pores below the water table; aquifers store usable water.", "Karst forms when water dissolves limestone, making caves and sinkholes.", "Virginia's watersheds, including the Chesapeake Bay, carry runoff and pollution downstream."],

@@ -1,4 +1,4 @@
-import { questionText } from "../../locale";
+import { canadianWords, questionText } from "../../locale";
 import { shuffle } from "../../random";
 import type { GenerateOptions, Question, Unit } from "../../types";
 import { fromItems, timelineQuestions, factQuestions, type Dated } from "../../oregon/units/social-kit";
@@ -69,10 +69,10 @@ export const mentionsOtherState = (q: Question): boolean =>
     .some((line) => OTHER_STATE.test(line.replace(/(George|Martha|Booker T\.) Washington/g, "")));
 
 /**
- * A Virginia copy of another state's unit: every question that names another state or a place in it, or that is about
- * Tribes or treaties (other states' Tribal content is never borrowed), is left out, and Virginia-written items (`extra`)
- * fill some of each set. It draws more sets from the original to fill each set. A copy gets its own `ga-` id, because
- * its question set differs from the original.
+ * A Virginia copy of another state's or province's unit: every question that names another state or a place in it,
+ * names Canada or a Canadian place, or is about Tribes or treaties (other states' Tribal content is never borrowed), is
+ * left out, and Virginia-written items (`extra`) fill some of each set. It draws more sets from the original to fill each
+ * set. A copy gets its own `va-` id, because its question set differs from the original.
  */
 export function copyOf(base: Unit, meta: Meta, extra: Q[] = []): Unit {
   return {
@@ -92,7 +92,7 @@ export function copyOf(base: Unit, meta: Meta, extra: Q[] = []): Unit {
       for (let tries = 0; tries < 30 && out.length < size - nExtra; tries++) {
         for (const q of batch) {
           if (out.length >= size - nExtra) break;
-          if (mentionsOtherState(q) || mentionsTribes(q) || seen.has(q.prompt)) continue;
+          if (mentionsOtherState(q) || mentionsTribes(q) || canadianWords(questionText(q)).length || seen.has(q.prompt)) continue;
           seen.add(q.prompt);
           out.push(q);
         }

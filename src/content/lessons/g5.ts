@@ -214,6 +214,13 @@ const math: GradeLessons = {
     ["24 = 2 × 12.", "12 = 2 × 6, and 6 = 2 × 3.", "24 = 2 × 2 × 2 × 3."],
     "2 × 2 × 2 × 3",
   ),
+  // Virginia (copy of California prime-factor trees)
+  "math/va-g5-prime-factors": lesson(
+    ["A prime number has exactly two factors: 1 and itself (2, 3, 5, 7, 11 …).", "Make a factor tree: split the number into two factors, then keep splitting any factor that isn't prime.", "The primes at the ends of the branches, multiplied together, make the number."],
+    "Write 24 as a product of prime factors.",
+    ["24 = 2 × 12.", "12 = 2 × 6, and 6 = 2 × 3.", "24 = 2 × 2 × 2 × 3."],
+    "2 × 2 × 2 × 3",
+  ),
   // Texas
   "math/tx-g5-fraction-times-divide": lesson(
     ["To multiply a whole number by a fraction, multiply the whole number by the top, then divide by the bottom.", "To divide a unit fraction by a whole number, split it into that many parts: 1/3 ÷ 2 = 1/6.", "To divide a whole number by a unit fraction, count how many fit: 4 ÷ 1/3 = 12."],
@@ -239,6 +246,13 @@ const math: GradeLessons = {
     "Beakers hold 1/4, 1/4, 1/2 and 1 L of water. If it were shared equally, how much would each hold?",
     ["Total: 1/4 + 1/4 + 1/2 + 1 = 2.", "2 ÷ 4 = 1/2."],
     "1/2 L each",
+  ),
+  // Alberta (lifted into Grade 5 for Virginia and others)
+  "math/central-tendency-ab": lesson(
+    ["Mean: add the values and divide by how many there are.", "Median: the middle value when the data is in order. Mode: the most common value.", "An outlier is a value far from the rest. It pulls the mean most."],
+    "Find the median of 3, 9, 5, 7, 4.",
+    ["Put in order: 3, 4, 5, 7, 9.", "The middle value is 5."],
+    "5",
   ),
   // Florida
   "math/fl-g5-decimal-shifts": lesson(

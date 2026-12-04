@@ -1,6 +1,8 @@
 import type { Unit } from "../../types";
 import { COPIES_2 as ARIZONA_COPIES_2 } from "../../arizona/units/copies-g2";
 import { SOCIAL_3 as CALIFORNIA_SOCIAL_3 } from "../../california/units/social-g3";
+import { PRIME_FACTORS_5 as CALIFORNIA_PRIME_FACTORS_5 } from "../../california/units/math-g5";
+import { course as BC_G5_MATH } from "../../grades/g5/math";
 import { UNITS as MINNESOTA_SCIENCE_4 } from "../../minnesota/units/science-g4";
 import { UNITS as MINNESOTA_SOCIAL_8 } from "../../minnesota/units/social-g8";
 import { UNITS as NEW_YORK_SOCIAL_1 } from "../../new-york/units/social-g1";
@@ -14,6 +16,7 @@ import { from, localCopy } from "./kit";
 
 // Virginia copies of units that fit Virginia except for the questions naming another state's places (or, for
 // California's government unit, about Tribes): those questions are left out and Virginia items fill each set.
+// Math copies also drop Canadian wording (BC's time unit) and rewrite parent notes that name another state.
 
 export const COPIES_K: Unit[] = [
   localCopy(from(TEXAS_SOCIAL_K, "tx-k-where-is-it"), "va-k-near-far", ["K.6", "positional words such as near and far, over and under, and left and right"], [
@@ -114,4 +117,22 @@ export const SOCIAL_COPIES_8: Unit[] = [
     ["Interdependence means countries…", "rely on each other for goods", ["make everything themselves", "never trade"], "Trade links the world."],
     ["A container ship carries…", "goods packed in large metal boxes", ["only passengers", "oil only"], "Containers move from ships to trucks and trains."],
   ], { parentNote: "How countries trade, why they depend on one another, and how a global economy links Virginia to the world." }),
+];
+
+/** Grade 4 math: BC's time unit with Canadian duration prompts left out (4.MG.2). */
+export const MATH_COPIES_4: Unit[] = [
+  localCopy(from(BC_G5_MATH.units, "time-and-duration"), "va-g4-time-and-duration", ["4.MG.2", "elapsed time in hours and minutes within a 12-hour period"], [
+    ["A movie starts at 2:15 and ends at 3:45. How long is it?", "1 hour 30 minutes", ["1 hour 15 minutes", "2 hours 30 minutes", "45 minutes"], "From 2:15 to 3:15 is 1 hour; then 30 more minutes."],
+    ["School starts at 8:00. Recess is 2 hours 20 minutes later. What time is recess?", "10:20", ["10:00", "9:20", "11:20"], "8:00 plus 2 hours is 10:00; plus 20 minutes is 10:20."],
+    ["A bus ride lasts 45 minutes and ends at 4:10. When did it start?", "3:25", ["3:10", "4:55", "3:45"], "Count back 45 minutes from 4:10."],
+  ], {
+    parentNote: "Working out how long events last, finding end and start times, reading schedules, and converting between seconds, minutes, hours, days and weeks.",
+  }),
+];
+
+/** Grade 5 math: California's prime-factor trees with the California-only parent note rewritten (5.NS.2). */
+export const MATH_COPIES_5: Unit[] = [
+  localCopy(CALIFORNIA_PRIME_FACTORS_5, "va-g5-prime-factors", ["5.NS.2", "prime and composite numbers, and prime factorization of whole numbers"], [], {
+    parentNote: "Writing whole numbers from 2 to 50 as products of prime factors, for example 24 = 2 × 2 × 2 × 3, using factor trees.",
+  }),
 ];
