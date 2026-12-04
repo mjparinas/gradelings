@@ -704,5 +704,42 @@
   "PÉ3": "Écrire correctement selon la situation de communication.",
   "PÉ4": "Planifier sa production écrite, en analysant la situation de communication.",
   "PÉ5": "Gérer sa production écrite, en tenant compte de la situation de communication."
+ },
+ "immersion-ras": {
+  "7": [
+   "PÉ3: vérifier l'accord des noms et des adjectifs dans les cas de",
+   "PÉ3: vérifier l'utilisation du conditionnel présent et du futur simple dans les",
+   "CÉ2: dégager les images créées par la comparaison ou par la personnification",
+   "CÉ2: dégager certains éléments qui caractérisent des textes poétiques",
+   "PÉ1: rédiger un texte dans lequel chaque paragraphe présente une idée",
+   "CÉ5: faire des inférences pour découvrir l'information implicite et pour",
+   "PÉ2: rédiger un récit dans lequel il établit des liens entre les sentiments des"
+  ],
+  "8": [
+   "PO3: utiliser des verbes et des expressions qui expriment clairement ses",
+   "PO1: participer à des discussions de groupe pour planifier un projet et le",
+   "CÉ2: dégager la dynamique des personnages d'un récit (rôles, rapports,",
+   "CÉ2: réagir aux valeurs véhiculées dans un texte narratif et poétique",
+   "CÉ5: faire appel à ses connaissances sur l'organisation du texte explicatif",
+   "PÉ3: vérifier l'emploi des deux-points et des guillemets qui encadrent les",
+   "PÉ3: vérifier l'accord des verbes lorsque le sujet est suivi d'un écran ou",
+   "PÉ3: vérifier l'accord des participes passés employés avec l'auxiliaire être",
+   "PÉ3: vérifier l'accord des participes passés accompagnés de l'auxiliaire avoir",
+   "PÉ3: vérifier la place du pronom personnel complément dans la phrase",
+   "PÉ3: vérifier l'utilisation du conditionnel présent et du futur simple dans les",
+   "PÉ3: vérifier l'accord des verbes usuels au futur simple et au conditionnel"
+  ],
+  "9": [
+   "PO4: sélectionner le contenu en tenant compte de la familiarité du public",
+   "PO4: apporter les changements nécessaires au choix et à l'organisation du contenu de son exposé",
+   "CÉ2: dégager la dynamique des personnages d'un récit (rôles, rapports,",
+   "CÉ3: apprécier des romans d'expression française pour adolescents",
+   "CÉ2: dégager les images créées par la comparaison ou par la personnification",
+   "PÉ4: prévoir des procédés descriptifs appropriés au sujet à traiter",
+   "PÉ3: vérifier la concordance des temps des verbes dans l'utilisation du passé composé et de l'imparfait pour assurer la cohésion du texte",
+   "PÉ3: vérifier la relation entre les pronoms possessifs ou démonstratifs et les",
+   "PÉ3: vérifier la concordance des temps de verbes dans les cas usuels avec la conjonction si",
+   "PÉ5: utiliser la terminologie appropriée : passé simple et types de texte"
+  ]
  }
 }

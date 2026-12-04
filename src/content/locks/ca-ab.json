@@ -654,13 +654,13 @@
   "7/immersion": {
     "overview": "7258658b13",
     "units": [
-      "superlatif text=b545ea30ab std=8347fe829e q=cf9fe954c4",
-      "concordance-des-temps text=9fed3d96fc std=8347fe829e q=33da57f056",
-      "figures-de-style text=961b40f4c8 std=f39a0d12fd q=db6daeb98b",
-      "poesie text=b198f38e31 std=f39a0d12fd q=3510f9d353",
-      "paragraphe-argumentatif text=83c3482eb9 std=f72eec5b33 q=987fe40c39",
-      "inferences-et-themes text=27d35e5fa0 std=f39a0d12fd q=bac4a013d8",
-      "portrait-de-personnage text=c73129444b std=8e178e5c6c q=1694ed8e9b"
+      "superlatif text=b545ea30ab std=bc4920d650 q=cf9fe954c4",
+      "concordance-des-temps text=9fed3d96fc std=e1b6cd931c q=33da57f056",
+      "figures-de-style text=961b40f4c8 std=4d36a52e5a q=db6daeb98b",
+      "poesie text=b198f38e31 std=7b1edc90cb q=3510f9d353",
+      "paragraphe-argumentatif text=83c3482eb9 std=3d9f52569a q=987fe40c39",
+      "inferences-et-themes text=27d35e5fa0 std=8448f1457a q=bac4a013d8",
+      "portrait-de-personnage text=c73129444b std=c59bd7133e q=1694ed8e9b"
     ]
   },
   "7/language": {
@@ -764,17 +764,17 @@
   "8/immersion": {
     "overview": "7258658b13",
     "units": [
-      "registres-de-langue text=fb0b255525 std=d00b0df0c3 q=f01b37b7a0",
-      "communication-verbale text=dd999fda74 std=2766a31fcd q=35d2d44865",
-      "legende text=839077dc9a std=f39a0d12fd q=83dfa4fb28",
-      "theatre text=a7bae2d3dd std=f39a0d12fd q=31210bdbb5",
-      "schema-narratif text=119c9cf6ed std=f39a0d12fd q=129a7590a3",
-      "structure-des-textes text=74f992cfb4 std=dd5669a073 q=22cd1152ba",
-      "point-virgule-et-guillemets text=266acd14c1 std=8347fe829e q=6c633562d8",
-      "subordonnees-relatives text=afe7d42397 std=8347fe829e q=211caa5b26",
-      "accord-du-participe text=3dd54ce0c6 std=8347fe829e q=07df4f377e",
-      "complements text=ceb893d285 std=8347fe829e q=b8afd27c35",
-      "futur-et-conditionnel text=2acba8aa78 std=8347fe829e q=1565753bef"
+      "registres-de-langue text=fb0b255525 std=4cbe32e0ce q=f01b37b7a0",
+      "communication-verbale text=dd999fda74 std=dabca21d61 q=35d2d44865",
+      "legende text=839077dc9a std=938562f3b1 q=83dfa4fb28",
+      "theatre text=a7bae2d3dd std=5e37ce5bee q=31210bdbb5",
+      "schema-narratif text=119c9cf6ed std=938562f3b1 q=129a7590a3",
+      "structure-des-textes text=74f992cfb4 std=b6a0a601a3 q=22cd1152ba",
+      "point-virgule-et-guillemets text=266acd14c1 std=4900f7359d q=6c633562d8",
+      "subordonnees-relatives text=afe7d42397 std=b896c5e3a7 q=211caa5b26",
+      "accord-du-participe text=3dd54ce0c6 std=7429fc6022 q=07df4f377e",
+      "complements text=ceb893d285 std=976324a330 q=b8afd27c35",
+      "futur-et-conditionnel text=2acba8aa78 std=9598f2bdc2 q=1565753bef"
     ]
   },
   "8/language": {
@@ -883,15 +883,15 @@
   "9/immersion": {
     "overview": "7258658b13",
     "units": [
-      "registres-et-expose text=9fcfc18a91 std=2766a31fcd q=ec12e484f3",
-      "fable text=11ae2dabb3 std=f39a0d12fd q=63fa4f952e",
-      "roman text=a85739e695 std=f39a0d12fd q=508498f190",
-      "figures-de-style text=91a17e6046 std=f39a0d12fd q=0e6878d544",
-      "sequence-descriptive text=aaba16ad4c std=f72eec5b33 q=13ebd7c653",
-      "temps-du-passe text=8582fd429c std=8347fe829e q=054dadf947",
-      "pronoms-complements text=71e6b53871 std=8347fe829e q=761022744f",
-      "phrases-hypothetiques text=a7809ecb7b std=8347fe829e q=5681581067",
-      "passe-simple text=073b3b8eb7 std=8347fe829e q=8f2bd618e1"
+      "registres-et-expose text=9fcfc18a91 std=fe36b25c74 q=ec12e484f3",
+      "fable text=11ae2dabb3 std=938562f3b1 q=63fa4f952e",
+      "roman text=a85739e695 std=fffb5dec45 q=508498f190",
+      "figures-de-style text=91a17e6046 std=4d36a52e5a q=0e6878d544",
+      "sequence-descriptive text=aaba16ad4c std=bf93ece79d q=13ebd7c653",
+      "temps-du-passe text=8582fd429c std=6ad8a6bd06 q=054dadf947",
+      "pronoms-complements text=71e6b53871 std=b6e6b91a8f q=761022744f",
+      "phrases-hypothetiques text=a7809ecb7b std=f35bd00164 q=5681581067",
+      "passe-simple text=073b3b8eb7 std=3249fb7253 q=8f2bd618e1"
     ]
   },
   "9/language": {
