@@ -2,7 +2,8 @@
 // grade's main topics in DC's mathematics standards (the Common Core) with the standards' reasoning strands; English
 // language arts lists the four strands of the standards (reading, writing, speaking and listening, language); science
 // lists the grade's topics in DC's science standards (the Next Generation Science Standards); social studies follows
-// the course themes of the DC Social Studies Standards (2023), with World History and Geography I in Grade 9. Written
+// the course themes of the DC Social Studies Standards (2023), with the high school courses (World History and Geography I
+// and II, US History II, Government and Civics, and DC History and Government) in Grade 9. Written
 // in the app's house style; DC families see it in US English.
 
 const MATH = (topics: string) => [
@@ -61,5 +62,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["Map projections, borders and regions", "Africa, Asia, Latin America, Europe and Oceania", "Migration, globalization and climate"],
   "7/social": ["Indigenous nations and European colonies", "The Revolution and the capital of a new nation", "Expansion, the Civil War and Reconstruction"],
   "8/social": ["The Constitution, rights and the courts", "Governing the District and statehood", "Protest, media, human rights and personal finance"],
-  "9/social": ["Early humans and the first farmers", "Ancient empires, beliefs and trade networks", "Empires to 1600, and world heritage"],
+  "9/social": ["World history: early humans and ancient empires to the world since 1945", "US history from Reconstruction to civil rights, and government and civics", "DC history and government: the Potomac Nations to Home Rule and the statehood debate"],
 };

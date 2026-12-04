@@ -1,12 +1,13 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
-import { DISTRICT_G8_MORE, PROTEST_G8_MORE } from "./social-more";
+import { DISTRICT_G8_MORE, NEWS_ACTION_G8, PROTEST_G8_MORE } from "./social-more";
 
 // Washington, DC Grade 8 social studies, "Civics in Action: Power, Rights and Resistance" (the DC Social Studies
 // Standards, 2023): the structure and powers of the District's government, its status in the federal government and
 // how access to power in DC has changed (8.19; 8.20; 8.42; 8.49; 8.50), DC as a place for national protest and the
 // tactics of social movements (8.53; 8.55; 8.58; 8.61), and human rights, from the Universal Declaration to
-// international alliances (8.34; 8.35; 8.44; 8.65). The Constitution, rights, courts, media literacy and personal
+// international alliances (8.34; 8.35; 8.44; 8.65), and comparing news accounts of an issue and planning action on it
+// (8.28; 8.62). The Constitution, rights, courts, media literacy and personal
 // finance are practised with adopted units (see ../plan/social.ts).
 
 const DISTRICT: Q[] = [
@@ -118,5 +119,14 @@ export const SOCIAL_8: Unit[] = [
     parentNote: "Human rights around the world: the Universal Declaration of Human Rights and how it came to be, comparing rights in different countries, the United Nations and alliances such as NATO, the warning signs of genocide and how nations respond, and tools of foreign policy such as diplomacy, sanctions and aid.",
     standards: ["8.34; 8.35; 8.44; 8.64; 8.65", "rights in other countries, the Universal Declaration of Human Rights, international alliances, foreign policy tools, and the warning signs of genocide"],
     items: RIGHTS,
+  }),
+  bankUnit({
+    id: "dc-g8-news-and-action",
+    title: "News & Taking Action",
+    emoji: "📰",
+    blurb: "Comparing news accounts, then backing a plan with evidence",
+    parentNote: "Comparing how different news and media sources cover the same local issue (whose voices they include, word choice and photos that frame a story, numbers versus adjectives, who owns or writes a source, news versus opinion, and reading laterally to check), then planning civic action: researching an issue, finding who can fix it, weighing options, gathering evidence people can check, setting a measurable goal, and following up. The stories are made up for practice and never ask which side to take.",
+    standards: ["8.28; 8.62", "comparing multiple accounts of an issue from different news and media sources, and assessing options and building an action proposal on an issue"],
+    items: NEWS_ACTION_G8,
   }),
 ];

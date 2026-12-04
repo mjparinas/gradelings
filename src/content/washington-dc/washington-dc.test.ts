@@ -31,6 +31,11 @@ describe("Washington, DC", () => {
         "dc-g3-governing-dc",
         "dc-g7-capital-of-a-new-nation",
         "dc-g8-governing-the-district",
+        "dc-g8-news-and-action",
+        "dc-g9-potomac-nations",
+        "dc-g9-capital-and-slavery",
+        "dc-g9-modern-washington",
+        "dc-g9-home-rule-today",
       ]),
     );
   });
@@ -47,16 +52,22 @@ describe("Washington, DC", () => {
     expect(social("6")).toEqual(expect.arrayContaining(["dc-g6-maps-and-borders", "ga-g7-africa", "ga-g6-europe"]));
     expect(social("7")).toEqual(expect.arrayContaining(["ca-g8-revolutionary-ideas", "wa-g8-reconstruction", "dc-g7-capital-of-a-new-nation"]));
     expect(social("8")).toEqual(expect.arrayContaining(["dc-g8-governing-the-district", "dc-g8-capital-of-protest", "ca-g9-supreme-court"]));
-    // World History and Geography I in Grade 9.
+    // The high school courses in Grade 9: World History and Geography I and II, US History II, Government and Civics,
+    // and DC History and Government.
     expect(social("9")).toEqual(expect.arrayContaining(["dc-g9-early-humans", "where-civilizations-grew", "ny-g9-ottoman-ming"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["ny-g9-atlantic-world", "az-g7-world-war-ii", "az-g7-world-since-1945"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["ca-g8-industrial-america", "ny-g8-great-depression", "ny-g8-civil-rights"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-foundations", "ca-g9-three-branches", "dc-g9-elections"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["dc-g9-potomac-nations", "dc-g9-home-rule-today"]));
   });
 
   it("cites social studies standards from the unit's own grade", () => {
-    // DC numbers its standards within each grade ("3.20") and World History and Geography I as "WH1.1".
-    const prefix: Record<string, string> = { k: "K", "9": "WH1" };
+    // DC numbers its standards within each grade ("3.20") and each high school course ("WH1.1", "US2.14", "GC.6",
+    // "DC.2"); Grade 9 cites the high school courses.
+    const prefix: Record<string, string[]> = { k: ["K"], "9": ["WH1", "WH2", "US2", "GC", "DC"] };
     for (const { c, u, key } of dc.filter(({ c }) => c.subject === "social" && c.grade !== "pk")) {
       const codes = (u.standards["us-dc"] ?? "").split(" · ")[0].split("; ");
-      for (const code of codes) expect(code.split(".")[0], `${key} cites ${code}`).toBe(prefix[c.grade] ?? c.grade);
+      for (const code of codes) expect(prefix[c.grade] ?? [c.grade], `${key} cites ${code}`).toContain(code.split(".")[0]);
     }
   });
 });
