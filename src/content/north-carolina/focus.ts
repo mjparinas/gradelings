@@ -26,7 +26,11 @@ export const FOCUS: Record<string, string[]> = {
   "6/math": MATH("ratios and rates, negative numbers, and expressions"),
   "7/math": MATH("proportional relationships, integers, and equations"),
   "8/math": MATH("linear equations, functions, and the Pythagorean theorem"),
-  "9/math": MATH("NC Math 1: expressions, equations, functions and data"),
+  "9/math": [
+    "Number and operations: NC Math 1 expressions, equations, functions and data",
+    "Algebraic thinking: patterns, relationships and equations",
+    "Coordinate geometry: midpoints, endpoints, and slopes of parallel and perpendicular lines",
+  ],
 
   "k/language": ELA("listening to stories and finding key details", "letters, sounds and first words"),
   "1/language": ELA("retelling stories and reading short information texts", "phonics, fluency and writing sentences"),
@@ -39,7 +43,7 @@ export const FOCUS: Record<string, string[]> = {
   "8/language": ELA("analyzing how authors build meaning and argue", "vocabulary and conventions for formal writing"),
   "9/language": ELA("complex literature, information texts and arguments", "precise words and polished conventions"),
 
-  "k/science": ["Properties of objects and what they are made of", "Living and non-living things, and how animals and plants differ", "Weather from day to day and season to season"],
+  "k/science": ["Properties of objects and what they are made of", "Position words and motion, and living and non-living things", "Weather from day to day and season to season"],
   "1/science": ["Pushes, pulls and motion", "What plants and animals need", "The sky, Earth materials and natural resources"],
   "2/science": ["Solids and liquids, and sound", "Animal life cycles, and how young animals resemble their parents", "The sun's energy and weather"],
   "3/science": ["Matter, motion and heat", "The human skeleton and muscles, and how plants grow", "The solar system, and Earth's land and water"],
