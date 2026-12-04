@@ -157,7 +157,7 @@
     ]
   },
   "1/science": {
-    "overview": "b6c4426eea",
+    "overview": "a706924e8c",
     "units": [
       "light-and-sound text=5ddfefa12c std=37c52ea568 q=b8d50b2c1c",
       "sky-and-seasons text=7285051a41 std=2e0efdd335 q=4d6e7dc068",
@@ -167,7 +167,8 @@
       "wa-g1-signals text=34105da354 std=3297c8abb4 q=63d260c263",
       "weather-and-seasons text=363c63c48d std=0d5f0dd0ae q=9e856a1ef8",
       "wa-gk-weather-safety text=d51a97a4e6 std=2d773ac833 q=bd1dab6057",
-      "tx-g1-soil-water text=a2e4149d89 std=5665e8bc81 q=0824390f92"
+      "tx-g1-soil-water text=a2e4149d89 std=5665e8bc81 q=0824390f92",
+      "ms-g1-pollinators text=982d749996 std=e172707cf4 q=387c7438b3"
     ]
   },
   "1/social": {
@@ -829,19 +830,19 @@
       "atoms-and-electrons text=5dc2e26422 std=4e73767e62 q=77c28ee671",
       "bonding-and-reactions text=8a0ea04bc7 std=61ba64dea9 q=05ec43f844",
       "cells-diffusion-ab text=caaea79aff std=d6fa4d5780 q=650ba01e94",
-      "ca-g9-body-systems text=8ec013e18e std=7ac071a040 q=380a6cd41f",
+      "ca-g9-body-systems text=8ec013e18e std=1d07270cb3 q=380a6cd41f",
       "ca-g9-matter-energy text=a6f7c214ac std=6558b1d82a q=5aacd0c1bd",
       "photosynthesis-respiration-9 text=aa7d1dc3bb std=2903c8e4b4 q=a8703c2a22",
-      "ca-g9-dna-proteins text=84bb9cac1c std=77c568720a q=4575b20e9f",
+      "ca-g9-dna-proteins text=84bb9cac1c std=4db7f7a104 q=4575b20e9f",
       "ca-g9-evolution-evidence text=9228985495 std=584cd211d3 q=f70430bd71",
       "mb-evolution-and-selection text=ad74bb913c std=9a6d5e1efe q=2382318afc",
       "ca-g9-populations text=e3ef475f95 std=e675e3ce39 q=c047ae9c38",
       "ca-g9-structure-materials text=8bf27446b7 std=7930e5eae6 q=e5eeea39f0",
       "periodic-table-9 text=d006b85cec std=633f1b5d81 q=0f98494808",
       "chemical-change-ab text=89d7e56152 std=3753c1b831 q=16a95d55f4",
-      "wa-g9-motion text=322c25c859 std=58b9548842 q=47e7cd3e9b",
+      "wa-g9-motion text=322c25c859 std=763dffc301 q=47e7cd3e9b",
       "ca-g9-waves text=a90a3b2cdf std=16291cd49c q=5707fc5952",
-      "ca-g9-energy-systems text=fc350795a3 std=b5007801cf q=89f3453fe5",
+      "ca-g9-energy-systems text=fc350795a3 std=d33b60662f q=89f3453fe5",
       "electrical-energy-9 text=eecdad56b2 std=2e3c5d2d48 q=b633b5b99b",
       "ms-g9-ecosystems text=0d87026315 std=0cdd598092 q=021f5c8bf4"
     ]
@@ -849,7 +850,7 @@
   "9/social": {
     "overview": "3bfa01cb37",
     "units": [
-      "co-g6-world-regions text=4bba08603a std=b00f9deb16 q=d07c73a40c",
+      "co-g6-world-regions text=4bba08603a std=e0ad019d2c q=d07c73a40c",
       "ga-g7-population text=3573234ea6 std=cbf30fb934 q=c2039d5266",
       "quality-of-life-8 text=ab03dce91a std=caf1eae10c q=f1129c533e",
       "tx-g6-economies text=cf80c128fc std=cd41d08f46 q=3a96689cde",
