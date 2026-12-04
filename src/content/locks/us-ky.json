@@ -307,7 +307,7 @@
     ]
   },
   "3/social": {
-    "overview": "dac6d32332",
+    "overview": "68e1e9e4fc",
     "units": [
       "meeting-needs text=40a76a9522 std=3fbdffdb9d q=3ac35931e2",
       "az-g2-continents-oceans text=3c092e19d9 std=0a26f59788 q=73975f9cd7",
@@ -317,7 +317,8 @@
       "ny-g5-governments text=4b0cc1fe2e std=7c32354773 q=a7367abdf1",
       "ny-g5-cultures text=42261a8532 std=2d14bf3ef7 q=c16d8e5921",
       "or-g5-earn-and-save text=c264e57498 std=7565e4d795 q=9f54445f7e",
-      "ky-g3-kentucky-and-the-world text=6398063ce0 std=67e5e002e6 q=d68f0b53b2",
+      "ky-g3-kentucky-and-the-world text=2cb3e2f51c std=e6e1776de9 q=f77b417d57",
+      "ky-g3-world-regions-maps text=4e0debfb3c std=671d68649a q=1f23b2d90d",
       "ky-g3-world-inventors text=97a625fccd std=58ddf269b4 q=dec553c7da"
     ]
   },
@@ -644,7 +645,7 @@
     ]
   },
   "7/social": {
-    "overview": "2af714f871",
+    "overview": "31bdb6ddd6",
     "units": [
       "ca-g7-rome-byzantium text=c53fc6377b std=6a4295c35b q=6ce9a18bea",
       "islamic-world text=1f09d059f3 std=c87c8b10fb q=d3b20da097",
@@ -658,7 +659,9 @@
       "ca-g7-science-enlightenment text=21d3f8a8dc std=ad584a027f q=fad5c3978d",
       "ca-g7-aztec-inca text=d2c994043b std=e3e5021a56 q=b409112db4",
       "ca-g7-exploration-and-empire text=91fd18d7c8 std=9370ae7a37 q=2d3e0d7a38",
-      "ny-g5-economics text=c6e08cdf26 std=8d1569ae6e q=b1deb4ea50"
+      "ny-g5-economics text=c6e08cdf26 std=8d1569ae6e q=b1deb4ea50",
+      "ky-g7-maps-600-1600 text=749ec299f2 std=1794fc330c q=ea618837ad",
+      "ky-g7-inquiry-600-1600 text=c2aafac24c std=2df35dd890 q=d4c68772d1"
     ]
   },
   "7/spanish": {
