@@ -4,9 +4,9 @@ import { preKScale } from "../prek";
 
 // Illinois, a US state. Standards are the Illinois Learning Standards, adopted by the Illinois State Board of Education:
 // the Common Core State Standards for mathematics and for English language arts (2010), the Next Generation Science
-// Standards (2014) and the Illinois Learning Standards for Social Science (2016). Illinois has no statewide report-card
-// scale, so the four steps below are the same plain practice scale as the other states'.
-// Sources and the checking record are in docs/research/illinois/.
+// Standards (2014) and the Illinois Learning Standards for Social Science (revised and adopted 2021 for 2022-23).
+// Illinois has no statewide report-card scale, so the four steps below are the same plain practice scale as the other
+// states'. Sources and the checking record are in docs/research/illinois/.
 
 const LEVELS: ProficiencyLevel[] = [
   {
