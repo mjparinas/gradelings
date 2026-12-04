@@ -17,13 +17,16 @@ import { LANGUAGE_9 as californiaLanguage9 } from "../california/units/language-
 import { MATH_9 as californiaMath9 } from "../california/units/math-g9";
 import { OWN_SCIENCE as californiaOwnScience9, SCIENCE_COPIES as californiaScienceCopies9 } from "../california/units/science-g9";
 import { PHYSICAL_SCIENCE as californiaPhysicalScience9 } from "../california/units/science-g9-physical";
+import { G9_UNITS as oregonMathG9 } from "../oregon/units/math-g9";
+import { units as albertaG9Math } from "../alberta/g9-math";
+import { units as manitobaG9MoreMath } from "../manitoba/units/g9-more-math";
 import { marylandGrade } from "./kit";
 import { OWN } from "./units/own-g9";
 
 // Maryland Grade 9. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
 // the download carries those files and not the other frameworks' whole grades.
 const POOL: Pool = {
-  math: [...ontarioG9Math, ...washingtonMathUpperG9_UNITS, ...californiaMath9],
+  math: [...ontarioG9Math, ...washingtonMathUpperG9_UNITS, ...californiaMath9, ...oregonMathG9, ...albertaG9Math, ...manitobaG9MoreMath],
   language: [...ontarioG9Language, ...manitobaG9MoreLanguage, ...washingtonLanguageRmlUpperRML_9, washingtonLanguageSpellingSPELLING_9, oregonLanguageMEDIA_ANALYSIS, ...californiaLanguage9],
   science: [...ontarioG9Science, ...albertaG9Science, ...manitobaG9Science, ...manitobaG9MoreScience, ...washingtonScience9SCIENCE_9, ...californiaOwnScience9, ...californiaScienceCopies9, ...californiaPhysicalScience9],
   social: [...californiaSocial9],
