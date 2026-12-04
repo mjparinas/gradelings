@@ -4,7 +4,7 @@ import { g2Nature, g2Community } from "./units/early";
 import { frenchCourses } from "./french";
 import { adopt, course, poolOf } from "./kit";
 
-// New Brunswick Grade 2. Math and English language arts follow the Grade 2 skill descriptors, cited by strand and big idea.
+// New Brunswick Grade 2. Math citations provisionally use Grade 6 labels. English language arts cites Grade 2 skill descriptors.
 // Science and social studies are part of Explore Your World (Kindergarten to Grade 2), so those units practise its skill
 // descriptors.
 
