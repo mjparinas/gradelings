@@ -12,4 +12,7 @@
 
 ## Known gaps
 
-- Arkansas: Caddo, Osage and Quapaw content is light, and some math and English language arts standards have no unit yet (see `gradelings-research/arkansas/README.md`).
+- Arkansas: Caddo, Osage and Quapaw content stays light on purpose (present-tense, nothing sacred or ceremonial); do not deepen it without an owner decision.
+- English language arts period/region literature pairs for Grades 6–9 are covered by own units `ar-g6-world-literature`, `ar-g7-american-literature-early`, `ar-g8-american-literature-1850` and `ar-g9-arkansas-literature` (each cites that grade’s `RC.10.RL` and `RC.17.RI`).
+- Handwriting (K–5 `FR.*.H` manuscript/cursive), oral fluency performance, live presentations and recitation (`CC.*.P` recite/present standards): product decision — recognition or prep items can be added later where a unit already fits, but scored cursive production and oral delivery need an adult checklist or a new question format; Gradelings does not invent those assessments yet.
+- Some math standards may still lack a dedicated unit (see `gradelings-research/arkansas/README.md`).
