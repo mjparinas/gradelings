@@ -19,11 +19,14 @@ import { G8 as washingtonUnitsSocial59G8G8 } from "../washington/units/social-59
 import { SOCIAL_8 as californiaUnitsSocialG8SOCIAL_8 } from "../california/units/social-g8";
 import { reconstruction8 as oregonUnitsSocialCopiesReconstruction8 } from "../oregon/units/social-copies";
 import { UNITS as newYorkUnitsSocialG8UNITS } from "../new-york/units/social-g8";
+import { withLessons } from "../lessons";
 import { massachusettsGrade } from "./kit";
+import { LESSONS } from "./lessons/g5";
 import { OWN } from "./units/own-g5";
 
 // Massachusetts Grade 5. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
-// the download carries those files and not the other frameworks' whole grades.
+// the download carries those files and not the other frameworks' whole grades. LESSONS covers Massachusetts's own
+// units and any borrowed unit taught here without a shared Grade 5 lesson.
 const POOL: Pool = {
   math: [manitobaUnitsG5MathMental, manitobaUnitsG5MathQuadrilaterals, ...washingtonUnitsMathMiddleG5_UNITS, ...californiaUnitsMathG5MATH_5],
   language: [manitobaUnitsG5MoreLanguageMultimodal, washingtonUnitsLanguageRmlMiddleRML_5, washingtonUnitsLanguageSpellingSPELLING_5, ...californiaUnitsLanguageG5LANGUAGE_5],
@@ -31,4 +34,4 @@ const POOL: Pool = {
   social: [...washingtonUnitsSocial59G5G5, ...californiaUnitsSocialG5SOCIAL_5, ...washingtonUnitsSocial59G8G8, ...californiaUnitsSocialG8SOCIAL_8, oregonUnitsSocialCopiesReconstruction8, ...newYorkUnitsSocialG8UNITS],
 };
 
-export const courses: Course[] = massachusettsGrade("5", POOL, OWN);
+export const courses: Course[] = withLessons(massachusettsGrade("5", POOL, OWN), LESSONS);

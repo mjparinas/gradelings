@@ -411,7 +411,7 @@
     ]
   },
   "5/language": {
-    "overview": "300bfd5a51",
+    "overview": "a5cb425d1b",
     "units": [
       "plot-and-conflict text=b917a8e0aa std=922a6e2ebf q=08f95375b8",
       "figurative-language text=dca8bec883 std=8c83e1a027 q=5d50f18ae7",
@@ -426,7 +426,8 @@
       "wa-g5-spelling-smarts text=27bf16b09c std=82bbb62627 q=2666501efd",
       "ca-g5-story-reader text=0d32d6476e std=1350fc86e5 q=de8b37bf89",
       "ca-g5-info-reader text=7c3a2eaad3 std=478a9f5d9a q=5205dccf8a",
-      "ca-g5-sentences-and-signals text=d781c99ee1 std=a9f7628dd7 q=9c9b77a174"
+      "ca-g5-sentences-and-signals text=d781c99ee1 std=a9f7628dd7 q=9c9b77a174",
+      "ma-g5-revise-a-draft text=592b0bc06d std=35cba9bcc0 q=deae6595eb"
     ]
   },
   "5/math": {
@@ -825,7 +826,7 @@
     ]
   },
   "9/social": {
-    "overview": "4b2807a64a",
+    "overview": "44d6c683d3",
     "units": [
       "ca-g8-revolutionary-ideas text=543eb450c3 std=4ecb7d359d q=1bdb99ec2b",
       "wa-g5-road-to-revolution text=a11f358f51 std=c4839ec087 q=2aba492c38",
@@ -842,7 +843,35 @@
       "ny-g8-world-war-i text=27e8a6ecc9 std=bda7ad882f q=b50f9bc37b",
       "ma-g9-massachusetts-history text=68664fba57 std=6079173b4a q=1d616cc7ac",
       "ma-g9-reconstruction text=1edd1a0616 std=1e910b76fb q=af35eb4d32",
-      "ma-g9-city-immigrants text=39c8cb4369 std=e2fe550615 q=882bd937ed"
+      "ma-g9-city-immigrants text=39c8cb4369 std=e2fe550615 q=882bd937ed",
+      "or-g9-supply-demand text=7ec267d851 std=ec9ec4bf49 q=bc22a4bd51",
+      "ny-g8-roaring-twenties text=3119d7f8d8 std=cc2e697961 q=e9c1aa2909",
+      "ny-g8-great-depression text=a343f3422d std=2d4f03b5d1 q=81297f54b8",
+      "ny-g8-world-war-ii text=63e972c77f std=e4b115221d q=8174c186f3",
+      "ny-g8-cold-war text=bd69707d3e std=c65e384cd8 q=aee201763f",
+      "ny-g8-civil-rights text=2a5251702b std=d252a94b59 q=8f81d3992c",
+      "ny-g8-great-society text=ce51e11a43 std=4a41235b7f q=2924363d91",
+      "ny-g8-new-era text=dec2504106 std=8ffaefab64 q=503ac2b076",
+      "wa-g6-mesopotamia-egypt text=7b07716040 std=a5924b486c q=232c3963ae",
+      "or-g7-asian-empires text=3aadda3778 std=2159f34ec5 q=529fe22420",
+      "ca-g7-arabia-islam text=7f26d322b2 std=661b01fc89 q=9919f37954",
+      "ca-g7-west-african-life text=685d7c7774 std=d4c7e3c3a1 q=4bcd844d98",
+      "ca-g7-church-and-crowns text=0780a3859b std=7d3c91f737 q=787709caa6",
+      "ca-g7-renaissance-cities text=f41a39b429 std=91b1dfa221 q=7b08d9a85a",
+      "ca-g7-reformation-world text=3a973b3509 std=54a21a4f07 q=bf5a54db55",
+      "ca-g7-exploration-and-empire text=7b28ed0baa std=687202821f q=2d3e0d7a38",
+      "ca-g7-science-enlightenment text=50f9b9f5fb std=faf925b29c q=fad5c3978d",
+      "al-g9-french-revolution text=6d8a819f2f std=8e7a815105 q=ed0368ae0f",
+      "al-g9-nationalism text=d466b4ae67 std=e5912e65f6 q=1dbd8d23dd",
+      "al-g9-industrial-revolution text=734def1176 std=f10df05265 q=dcb8d7a2e4",
+      "al-g9-imperialism text=1d173fb7ea std=f6d73d63d1 q=54d6b5411e",
+      "al-g9-world-war-i text=34d182903c std=6fed72c69c q=6db15f51c6",
+      "al-g9-interwar text=134a3b8b98 std=c89994857b q=c5ff1172ef",
+      "al-g9-world-war-ii text=f25354c4e5 std=71551edb4e q=ab9ea27893",
+      "al-g9-holocaust text=3c946b6f20 std=56a41df70c q=8b26e501ce",
+      "al-g9-cold-war text=1ef5cecab7 std=2f0d150033 q=93575a54c9",
+      "al-g9-decolonization text=977d47cf58 std=9a37456af2 q=b398b0a977",
+      "al-g9-world-today text=c7d2bcb032 std=d8fbe07486 q=8f01d3ab83"
     ]
   },
   "9/spanish": {

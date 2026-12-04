@@ -6,7 +6,7 @@ import type { Entry } from "../kit";
 // the child to the world, Grade 3 is Massachusetts and New England, Grade 4 North American geography and the growth
 // of the nation, Grade 5 the nation from the colonies to the civil rights movement, Grades 6 and 7 world geography and
 // ancient civilizations, Grade 8 United States and Massachusetts government and civic life, and Grade 9 the high school
-// United States History I course ("USI.T1.4"). Only general units free of Canadian content and other states' places are
+// United States History I course plus practice from United States History II and World History I and II. Only general units are
 // adopted, and never another state's units about its Tribes. Massachusetts's own units are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
@@ -117,5 +117,36 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ny-g8-workers-progressives", "adopt", "USI.T7.1; USI.T7.2", "Progressivism and its reforms"],
     ["ny-g8-expansion-empire", "adopt", "USI.T7.5", "the growing role of the United States in world affairs"],
     ["ny-g8-world-war-i", "adopt", "USI.T7.6; USI.T7.7", "the United States in World War I"],
+    // United States History II
+    ["or-g9-supply-demand", "adopt", "USII.T1.1; USII.T1.3", "scarcity, choices, supply, demand and prices"],
+    ["ny-g8-roaring-twenties", "adopt", "USII.T2.1", "social and cultural change in the 1920s"],
+    ["ny-g8-great-depression", "adopt", "USII.T2.2; USII.T2.5", "causes of the Great Depression and the New Deal response"],
+    ["ny-g8-world-war-ii", "adopt", "USII.T3.3; USII.T3.8", "US entry into World War II and changes on the home front"],
+    ["ny-g8-cold-war", "adopt", "USII.T3.9; USII.T3.11; USII.T3.12", "containment, the space race and US involvement in Vietnam"],
+    ["ny-g8-civil-rights", "adopt", "USII.T4.4; USII.T4.6", "civil rights organizing and landmark laws"],
+    ["ny-g8-great-society", "adopt", "USII.T4.8; USII.T5.3", "the Great Society, social movements and Reagan-era policy"],
+    ["ny-g8-new-era", "adopt", "USII.T5.5; USII.T5.6", "technological change, globalization and the response to September 11"],
+    // World History I
+    ["wa-g6-mesopotamia-egypt", "adopt", "WHI.T1.2; WHI.T1.3", "early civilizations and the geography of river valleys"],
+    ["or-g7-asian-empires", "adopt", "WHI.T3.2; WHI.T3.3; WHI.T4.2", "Asian empires, Silk Road trade and the spread of Chinese technology"],
+    ["ca-g7-arabia-islam", "adopt", "WHI.T2.1; WHI.T2.2", "the origins and spread of Islam"],
+    ["ca-g7-west-african-life", "adopt", "WHI.T2.5; WHI.T3.2", "West African empires and their trade and culture"],
+    ["ca-g7-church-and-crowns", "adopt", "WHI.T3.1; WHI.T3.7; WHI.T3.8", "feudal society, medieval church power and the Crusades"],
+    ["ca-g7-renaissance-cities", "adopt", "WHI.T4.5", "Renaissance humanism, trade and art"],
+    ["ca-g7-reformation-world", "adopt", "WHI.T4.6; WHI.T4.7", "the Protestant Reformation and Catholic Counter-Reformation"],
+    ["ca-g7-exploration-and-empire", "adopt", "WHI.T5.2; WHI.T5.3", "European sea routes and the consequences of colonization"],
+    ["ca-g7-science-enlightenment", "adopt", "WHI.T4.10; WHI.T6.1", "scientific inquiry and Enlightenment ideas"],
+    // World History II
+    ["al-g9-french-revolution", "adopt", "WHII.T1.3; WHII.T1.4", "causes, events and consequences of the French Revolution"],
+    ["al-g9-nationalism", "adopt", "WHII.T1.6", "nationalism and the unification of Italy and Germany"],
+    ["al-g9-industrial-revolution", "adopt", "WHII.T2.1; WHII.T2.2; WHII.T2.3", "industrialization, labor and new economic ideas"],
+    ["al-g9-imperialism", "adopt", "WHII.T3.2; WHII.T3.3", "motives for imperialism, its impact and resistance"],
+    ["al-g9-world-war-i", "adopt", "WHII.T4.1; WHII.T4.2; WHII.T4.4; WHII.T4.5", "World War I, the Treaty of Versailles and the Russian Revolution"],
+    ["al-g9-interwar", "adopt", "WHII.T4.7; WHII.T4.8; WHII.T4.9", "global depression and the rise of authoritarian regimes"],
+    ["al-g9-world-war-ii", "adopt", "WHII.T4.11; WHII.T4.12; WHII.T4.14", "World War II battles, Allied leaders and the atomic bombings"],
+    ["al-g9-holocaust", "adopt", "WHII.T4.13; WHII.T7.1", "Nazi persecution and the Holocaust as genocide"],
+    ["al-g9-cold-war", "adopt", "WHII.T5.1; WHII.T5.2; WHII.T5.3; WHII.T5.8", "Cold War alliances, confrontations and the fall of the Soviet Union"],
+    ["al-g9-decolonization", "adopt", "WHII.T5.5; WHII.T5.6", "nationalist movements, independence and opposition to apartheid"],
+    ["al-g9-world-today", "adopt", "WHII.T6.1; WHII.T7.2", "global interdependence and the emergence of international terrorism"],
   ],
 };
