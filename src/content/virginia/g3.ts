@@ -14,6 +14,7 @@ import { units as ontarioG3MathUnits } from "../ontario/g3-math";
 import { units as ontarioG3ScienceUnits } from "../ontario/g3-science";
 import { units as ontarioG4ScienceUnits } from "../ontario/g4-science";
 import { OWN as texasCoursesScience5OWN } from "../texas/courses/science-5";
+import { MATH_G3 as texasUnitsMathG3MATHG3 } from "../texas/units/math-g3";
 import { RML_3 as washingtonUnitsLanguageRmlMiddleRML3 } from "../washington/units/language-rml-middle";
 import { G3_UNITS as washingtonUnitsMathMiddleG3UNITS } from "../washington/units/math-middle";
 import { SCIENCE_3 as washingtonUnitsScience35SCIENCE3 } from "../washington/units/science-35";
@@ -24,7 +25,7 @@ import { OWN } from "./units/own-g3";
 // Virginia Grade 3. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
 // the download carries those files and not the other frameworks' whole grades.
 const POOL: Pool = {
-  math: [...washingtonUnitsMathMiddleG3UNITS, ...ontarioG3MathUnits, manitobaUnitsG3MathPolygons, ...gradesG4MathCourse.units],
+  math: [...washingtonUnitsMathMiddleG3UNITS, ...ontarioG3MathUnits, manitobaUnitsG3MathPolygons, ...gradesG4MathCourse.units, ...texasUnitsMathG3MATHG3],
   language: [...ontarioG3LanguageUnits, californiaUnitsLanguageG3COMPAREANDCONNECT3, washingtonUnitsLanguageRmlMiddleRML3, manitobaUnitsG3MoreLanguageWonder],
   science: [...washingtonUnitsScience35SCIENCE3, manitobaUnitsG3ScienceSpeed, manitobaUnitsG3ScienceLife, ...manitobaUnitsG4MoreScienceUnits, ...texasCoursesScience5OWN, ...gradesG2ScienceCourse.units, ...ontarioG4ScienceUnits, ...ontarioG3ScienceUnits],
   social: [...newYorkUnitsSocialG3UNITS, ...washingtonUnitsSocial59G6G6, ...californiaUnitsSocialG6SOCIAL6],

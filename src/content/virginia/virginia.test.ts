@@ -13,7 +13,7 @@ describe("Virginia", () => {
   it("teaches Virginia's own units", () => {
     const own = virginia.filter(({ u }) => u.id.startsWith("va-"));
     expect(own.map(({ u }) => u.id)).toEqual(
-      expect.arrayContaining(["va-k-virginia-symbols", "va-g1-virginia-history", "va-g2-first-peoples", "va-g3-mali", "va-g7-governing-virginia", "va-g4-virginia-resources", "va-g6-watersheds"]),
+      expect.arrayContaining(["va-k-virginia-symbols", "va-g1-virginia-history", "va-g2-first-peoples", "va-g3-mali", "va-g7-governing-virginia", "va-g4-virginia-resources", "va-g6-watersheds", "va-g6-changing-america", "va-g8-resources", "va-g9-earth-unique"]),
     );
   });
 
@@ -21,9 +21,11 @@ describe("Virginia", () => {
     const social = (grade: string) => virginia.filter(({ c }) => c.grade === grade && c.subject === "social").map(({ u }) => u.id);
     expect(social("4").filter((id) => id.startsWith("va-g4-")).length).toBeGreaterThanOrEqual(10);
     expect(social("5")).toEqual(expect.arrayContaining(["ca-g5-thirteen-colonies", "ca-g8-civil-war"]));
-    expect(social("6")).toEqual(expect.arrayContaining(["ny-g8-world-war-ii", "ny-g8-civil-rights"]));
+    expect(social("6")).toEqual(expect.arrayContaining(["ny-g8-world-war-ii", "ny-g8-civil-rights", "va-g6-changing-america"]));
     expect(social("7")).toEqual(expect.arrayContaining(["ca-g9-three-branches", "va-g7-governing-virginia", "va-g7-local-government"]));
-    expect(social("8")).toEqual(expect.arrayContaining(["va-g8-united-states", "va-g8-world-regions"]));
+    expect(social("8")).toEqual(expect.arrayContaining(["va-g8-united-states", "va-g8-world-regions", "va-g8-resources"]));
     expect(social("9")).toEqual(expect.arrayContaining(["first-farmers", "ca-g7-renaissance-cities"]));
+    const science = (grade: string) => virginia.filter(({ c }) => c.grade === grade && c.subject === "science").map(({ u }) => u.id);
+    expect(science("9")).toEqual(expect.arrayContaining(["va-g9-earth-unique", "va-g9-minerals", "va-g9-freshwater", "va-g9-oceans", "rock-cycle"]));
   });
 });

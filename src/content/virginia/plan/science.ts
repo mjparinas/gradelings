@@ -131,6 +131,7 @@ export const PLAN_SCIENCE: Record<string, Entry[]> = {
     ["ca-g9-earth-and-life", "adopt", "ES.9", "what rocks and fossils tell us about Earth's history and life"],
     ["ca-g9-resources", "adopt", "ES.6", "Earth's resources and the trade-offs in using them"],
     ["ca-g9-climate-feedbacks", "adopt", "ES.11; ES.12", "the atmosphere, weather and climate, and what changes climate"],
+    ["rock-cycle", "share", "ES.5", "igneous, sedimentary and metamorphic rocks and how they transform"],
     ["cells-from-cells", "share", "BIO.3", "cell structures and how cells divide"],
     ["photosynthesis-respiration-9", "adopt", "BIO.2", "photosynthesis and respiration in living things"],
     ["ca-g9-dna-proteins", "adopt", "BIO.5", "how DNA and RNA lead to proteins"],

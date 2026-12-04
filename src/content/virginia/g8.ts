@@ -9,10 +9,12 @@ import { course as gradesG7SocialCourse } from "../grades/g7/social";
 import { units as manitobaUnitsG8MoreLanguageUnits } from "../manitoba/units/g8-more-language";
 import { UNITS as newYorkUnitsSocialG5UNITS } from "../new-york/units/social-g5";
 import { UNITS as newYorkUnitsSocialG6UNITS } from "../new-york/units/social-g6";
+import { units as ontarioG7MathUnits } from "../ontario/g7-math";
 import { units as ontarioG7ScienceUnits } from "../ontario/g7-science";
 import { units as ontarioG8LanguageUnits } from "../ontario/g8-language";
 import { units as ontarioG8MathUnits } from "../ontario/g8-math";
 import { units as ontarioG8ScienceUnits } from "../ontario/g8-science";
+import { units as ontarioG9MathUnits } from "../ontario/g9-math";
 import { WEIGH_THE_EVIDENCE as oregonUnitsLanguageWEIGHTHEEVIDENCE } from "../oregon/units/language";
 import { OWN as texasCoursesScience6OWN } from "../texas/courses/science-6";
 import { OWN as texasCoursesScience7OWN } from "../texas/courses/science-7";
@@ -25,7 +27,7 @@ import { OWN } from "./units/own-g8";
 // Virginia Grade 8. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
 // the download carries those files and not the other frameworks' whole grades.
 const POOL: Pool = {
-  math: [...washingtonUnitsMathUpperG8UNITS, ...albertaG8MathUnits, ...ontarioG8MathUnits, californiaUnitsMathG8LINEARMODELS8],
+  math: [...washingtonUnitsMathUpperG8UNITS, ...albertaG8MathUnits, ...ontarioG8MathUnits, californiaUnitsMathG8LINEARMODELS8, ...ontarioG7MathUnits, ...ontarioG9MathUnits],
   language: [...ontarioG8LanguageUnits, ...californiaUnitsLanguageG8LANGUAGE8, oregonUnitsLanguageWEIGHTHEEVIDENCE, ...washingtonUnitsLanguageRmlUpperRML8, ...manitobaUnitsG8MoreLanguageUnits],
   science: [...washingtonUnitsScience68SCIENCE8, ...gradesG7ScienceCourse.units, ...ontarioG7ScienceUnits, ...washingtonUnitsScience68SCIENCE7, ...texasCoursesScience7OWN, ...gradesG6ScienceCourse.units, ...texasCoursesScience6OWN, ...ontarioG8ScienceUnits],
   social: [...newYorkUnitsSocialG6UNITS, ...gradesG7SocialCourse.units, ...newYorkUnitsSocialG5UNITS],

@@ -2,9 +2,50 @@ import type { Unit } from "../../types";
 import { bankUnit } from "../own";
 
 // Virginia's own Civics and Economics units (Grade 7): Virginia's state government and courts (CE.3, CE.5) and local
-// government (CE.4); and World Geography units (Grade 8): the regions of the United States (WG.3, without Canada, because
-// a US course names nothing Canadian) and the regions of Europe, Russia and Central Asia, and Australia and the Pacific
-// Islands, with strategic places such as straits and canals (WG.5, WG.6, WG.11, WG.17).
+// government (CE.4); World Geography units (Grade 8): resources (WG.2), the regions of the United States (WG.3, without
+// Canada); and United States History since 1865 (Grade 6): science, technology, culture and the economy (USII.9).
+
+export const SOCIAL_6: Unit[] = [
+  bankUnit({
+    id: "va-g6-changing-america",
+    title: "A Changing America",
+    emoji: "📡",
+    blurb: "New technology, culture and business reshape life in the United States.",
+    parentNote:
+      "How advances in science and technology, changes in American culture (music, art, media and communication), and changes in banking, business and industry have shaped life in the United States since the mid-1900s.",
+    standards: ["USII.9", "advances in science and technology, changes in American culture, and advancements in banking, business and industry"],
+    items: [
+      ["Which technology let families across the country watch the same news and shows at home by the 1950s?", "television", ["the telegraph only", "the steam engine"], "TV sets spread quickly after World War II."],
+      ["The first artificial satellite, Sputnik (1957), started…", "the space race", ["the Civil War", "the Great Depression"], "The United States and the Soviet Union raced to lead in space."],
+      ["In 1969, the United States was first to…", "land people on the moon", ["build a railroad", "invent radio"], "Apollo 11."],
+      ["Personal computers and the Internet mainly changed work and school by…", "making information and communication faster", ["ending all factories", "stopping travel"], "Email, search and online tools."],
+      ["Cell phones and smartphones mainly changed daily life by…", "letting people talk, text and get information almost anywhere", ["replacing all books overnight", "ending electricity use"], "Communication became portable."],
+      ["GPS helps people and businesses by…", "finding locations and planning routes", ["making food taste better", "printing money"], "Satellites track position."],
+      ["Medical advances such as new vaccines and imaging machines…", "helped people live longer, healthier lives", ["ended all disease at once", "replaced doctors"], "Science improved care."],
+      ["Rock and roll in the 1950s and later styles such as hip-hop show how…", "music tastes and youth culture change over time", ["music never changes", "only classical music exists"], "New styles spread on radio, records and later streaming."],
+      ["Television, movies and later streaming services shaped culture by…", "sharing stories, ads and ideas with huge audiences", ["banning all art", "ending newspapers only"], "Mass media reaches millions."],
+      ["Social media changed communication by…", "letting people share news and opinions instantly with many others", ["stopping all private talk", "replacing spoken language"], "Posts and messages travel fast."],
+      ["Advertising on TV, radio and online tries to…", "persuade people to buy products or support ideas", ["teach only science facts", "replace schools"], "Messages have a purpose."],
+      ["After World War II, many Americans moved to…", "suburbs outside big cities", ["only Antarctica", "underground bunkers"], "New highways and housing helped."],
+      ["Shopping malls and later online stores changed the economy by…", "changing where and how people buy goods", ["ending all trade", "banning credit"], "Retail adapted."],
+      ["Credit cards made it easier to…", "buy now and pay later", ["print money at home", "avoid all bills"], "Borrowing grew with consumer banking."],
+      ["Franchises such as national restaurant chains show…", "business models that spread the same brand to many places", ["only one shop in the world", "government-run farms only"], "A proven plan is copied."],
+      ["Service jobs in health care, education and tech grew as…", "manufacturing's share of jobs changed and new industries rose", ["farming disappeared overnight", "trade ended"], "The mix of jobs shifts."],
+      ["Globalization means…", "economies, people and ideas are more connected across countries", ["each country makes everything alone", "trade is illegal"], "Goods and information cross borders."],
+      ["Outsourcing some factory work overseas often…", "lowered costs for companies but cost some local manufacturing jobs", ["created only farming jobs", "ended all imports"], "There are trade-offs."],
+      ["Container shipping and air freight helped industry by…", "moving goods around the world more cheaply and quickly", ["stopping ocean travel", "ending trucks"], "Trade sped up."],
+      ["Silicon Valley and other tech hubs grew because…", "companies clustered where skilled workers and investment were", ["oil was discovered there only", "farming bans forced it"], "Place and talent matter."],
+      ["An ATM and online banking changed banking by…", "letting people move money without visiting a teller every time", ["ending all banks", "removing passwords"], "Self-service banking.", true],
+      ["Why did color TV and later high-definition screens matter culturally?", "shared images shaped fashion, news and entertainment tastes", ["they ended reading forever", "they banned music"], "Seeing the same shows links people.", true],
+      ["A patent protects…", "an inventor's right to an invention for a time", ["a sports team only", "a city's name forever"], "It rewards new ideas.", true],
+      ["Why might a company invest in research and development?", "to invent products that can win customers", ["to avoid all change", "to stop hiring"], "Innovation can bring profit.", true],
+      ["Streaming music replaced many CD sales. This shows…", "new technology can disrupt older industries", ["people stopped listening to music", "radios never existed"], "Businesses adapt or shrink.", true],
+      ["Remote work tools spread widely in the 2020s. One effect was…", "more jobs could be done from home when needed", ["all offices closed forever worldwide", "the Internet shut down"], "Technology changed where work happens.", true],
+      ["Why do historians study both inventions and popular culture together?", "technology and culture shape how people live and what they value", ["only machines matter", "culture never changes"], "USII.9 links both.", true],
+      ["An economic advancement related to industry is…", "new ways to produce, finance or sell goods and services", ["a new dance only", "a painting style only"], "Banking, business and industry.", true],
+    ],
+  }),
+];
 
 export const SOCIAL_7: Unit[] = [
   bankUnit({
@@ -90,6 +131,45 @@ export const SOCIAL_7: Unit[] = [
 ];
 
 export const SOCIAL_8: Unit[] = [
+  bankUnit({
+    id: "va-g8-resources",
+    title: "World Resources",
+    emoji: "⛏️",
+    blurb: "Natural, human and capital resources shape land use and economies.",
+    parentNote:
+      "Natural, human and capital resources around the world: where major resources are found, how they shape economic activity and land use, and how people disagree about using them.",
+    standards: ["WG.2", "the distribution of natural, human and capital resources, their influence on economic activity and land use, and perspectives on resource use"],
+    items: [
+      ["A natural resource is…", "something from nature that people use", ["a factory building", "a company logo"], "Oil, timber, water and soil are examples."],
+      ["Human resources are…", "people's skills, knowledge and labor", ["only machines", "only rivers"], "Workers and their training."],
+      ["Capital resources are…", "tools, machines, buildings and money used to make goods and services", ["only rain", "only forests"], "Factories and equipment."],
+      ["Oil and natural gas are concentrated in places such as…", "the Persian Gulf region and parts of Russia and North America", ["Antarctica's ice only", "every village equally"], "Resources are unevenly distributed."],
+      ["Many of the world's tropical rainforests are in…", "the Amazon Basin and parts of Central Africa and Southeast Asia", ["the Sahara Desert", "Greenland only"], "Warm, wet regions."],
+      ["Freshwater for farms and cities is scarce in…", "many dry regions such as the Sahara and Arabian Peninsula", ["every rainforest", "all of Canada equally"], "Climate shapes water supply."],
+      ["Iron ore and coal helped heavy industry grow near…", "places with those minerals and good transport", ["only coral reefs", "only deserts with no roads"], "Industry follows resources and shipping."],
+      ["A map of world oil fields shows…", "where petroleum is concentrated, not spread evenly", ["identical oil in every country", "oil only under oceans"], "Distribution matters."],
+      ["Farming is common where land has…", "fertile soil, enough water and a suitable climate", ["only steep ice", "no sunlight ever"], "Land use follows resources."],
+      ["Ranching and herding often fit…", "grasslands where crops are harder to grow", ["dense rainforests only", "city downtowns"], "Different land, different uses."],
+      ["Mining towns grow near…", "valuable mineral deposits", ["places with no rocks", "only museums"], "People move toward the resource."],
+      ["A port city thrives when it has…", "a good harbor and links to inland resources and markets", ["no roads or ships", "only mountains blocking trade"], "Location and capital matter."],
+      ["Tourism can be an economic activity based on…", "natural scenery, beaches or cultural sites", ["hiding all landmarks", "banning visitors always"], "People visit valued places."],
+      ["When a region has skilled engineers and universities, that is mainly a…", "human resource advantage", ["natural oil well", "capital building only"], "Skills are human resources."],
+      ["Building a factory, railroad or irrigation system uses…", "capital resources", ["only opinions", "only clouds"], "Tools and infrastructure."],
+      ["Clearing forest for farms changes…", "land use from woodland to agriculture", ["the moon's orbit", "ocean tides only"], "People reshape the land."],
+      ["A hydroelectric dam uses a natural resource (a river) plus…", "capital (the dam) and human skills to run it", ["only paintings", "only deserts"], "All three resource types can work together."],
+      ["One perspective on cutting forests for timber is that it…", "creates jobs and wood products", ["has no economic effect", "creates oil wells"], "Supporters stress benefits."],
+      ["Another perspective on cutting forests is that it…", "can harm wildlife, soil and climate if done carelessly", ["always improves air instantly", "has no environmental effect"], "Critics stress costs."],
+      ["People who live near a proposed mine may worry about…", "pollution, noise and damage to land or water", ["too much silence only", "losing the moon"], "Local perspectives matter."],
+      ["A company may support a mine because it…", "expects profits, jobs and useful minerals", ["wants to end all trade", "dislikes all resources"], "Economic incentives.", true],
+      ["Why do nations trade resources they lack?", "resources are unevenly distributed around the world", ["every country has the same resources", "trade is never useful"], "WG.2 starts with distribution.", true],
+      ["Irrigation in a dry region shows resources shaping land use because…", "scarce water is moved so crops can grow", ["rain becomes unnecessary forever", "soil disappears"], "People adapt land to available water.", true],
+      ["A country rich in oil but short on farmland may…", "export energy and import food", ["never trade", "ban all imports and exports"], "Specialization and trade.", true],
+      ["Recycling programs reflect a perspective that…", "resources should be conserved and reused", ["resources never run low", "waste has no cost"], "Views on use differ.", true],
+      ["Why might two maps—one of coal fields and one of steel plants—look related?", "industry often locates near energy and raw materials", ["maps are always identical", "coal cannot be used in industry"], "Resources influence economic activity.", true],
+      ["Human capital rises when…", "people gain education and job skills", ["machines replace all learning", "forests grow taller"], "Skills are a resource.", true],
+      ["Debates over drilling in a wildlife refuge are really debates about…", "priorities for how natural resources should be used", ["whether maps exist", "renaming oceans"], "Perspectives on resource use.", true],
+    ],
+  }),
   bankUnit({
     id: "va-g8-united-states",
     title: "Regions of the United States",
