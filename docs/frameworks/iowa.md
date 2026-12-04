@@ -87,7 +87,6 @@
 
 ## Known gaps
 
-- Science expectations without a unit: `6-PS1-6`, `7-PS3-4`, `7-LS1-4`, `7-ESS2-4` and `8-LS4-1`.
 - English language arts standards that need independent composition, live discussion or presentation, or passage-level oral fluency have no scored unit. Iowa already cites some writing and speaking/listening standards for skills such as revision, source selection and media analysis; scoring extended responses needs a product decision.
 - High school US history citations cluster eras from the Civil War through the present; many individual `SS.9-12.US.*` ideology and exemplary-American codes remain thin.
 - High school world history covers empires and the Columbian Exchange, revolutions, industrialization/imperialism (lighter), the world wars, the Cold War and globalization; several `SS.9-12.WH.*` items on hierarchies, artistic empires, ideological responses to industry and mass atrocities stay thin.
