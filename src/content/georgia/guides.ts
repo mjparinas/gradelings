@@ -188,11 +188,11 @@ export const GEORGIA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on problem solving, supporting ideas with evidence and independent research. State test scores are separate from the report card.",
     },
     "6": {
-      overview: "6th grade is the start of middle school in most Georgia districts. Math moves to ratios, rates, negative numbers and expressions. Science is Earth science, from the solar system to rocks, weather and water, and social studies is world geography: Latin America, Europe and Australia, their land, history, governments and economies.",
+      overview: "6th grade is the start of middle school in most Georgia districts. Math moves to ratios, rates, negative numbers and expressions. Science is Earth science, from the solar system to rocks, weather and water, and social studies is world geography: Latin America, Canada, Europe and Australia, their land, history, governments and economies.",
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {
-      overview: "In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science is life science, from cells and body systems to heredity and ecosystems, and social studies is world geography: Africa, Southwest Asia (the Middle East) and Southern and Eastern Asia.",
+      overview: "In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science is life science, from cells and body systems to heredity and ecosystems, and social studies is world geography: Africa, Southwest Asia (the Middle East) and Southern and Eastern Asia, including regional governments and economies.",
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
