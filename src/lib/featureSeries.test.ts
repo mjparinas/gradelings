@@ -12,7 +12,7 @@ const FROZEN = [
   "daily-challenge", "math-facts", "weekly-report", "stories", "adaptive-reading", "my-room", "trophies", "arcade", "first-try", "placement", "review-speed",
   "practice-sheets", "challenge-star", "accessible", "goal-plan", "rewards", "report-card-talk", "explore", "brain-break", "buddy", "weekly-recap", "homework",
   "second-adult", "children", "privacy", "seasons", "mystery", "french", "little-kids", "rhymes", "story-problems", "articles", "worksheets", "year-review",
-  "homeschool", "videos",
+  "homeschool", "videos", "practice-routine", "help-at-home",
 ];
 
 const text = (e: (typeof FEATURE_EMAILS)[number]) => [e.subject, e.preheader, e.title, e.intro, ...e.points, e.dyk, e.button.label, e.alt].join("\n");

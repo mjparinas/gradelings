@@ -109,14 +109,14 @@ Production is live at `https://www.gradelings.com` (reconciled 2026-12-02). Chec
 - [x] Android Digital Asset Links (`/.well-known/assetlinks.json`) serves `com.gradelings.app` and the Play signing fingerprint with `200 OK` (verified live).
 - [x] CI is green on pull requests (`.github/workflows/ci.yml` runs tests, lint, types, build, device layouts, accessibility and offline checks).
 - [x] `CONTACT_EMAIL` (`hello@gradelings.com`) and `MAILING_ADDRESS` (`603 Front Street #810, Lynden, WA 98264`) are set in `src/lib/brand.ts`; `/privacy/` and `/terms/` had an AI review on 2026-10-09 (`LEGAL_UPDATED`: October 14, 2026).
-- [ ] Sign up, confirm the email link works, add a child, play, and check the events sync to a second browser (confirm on production if not already run).
-- [ ] Forgot password: confirm the email arrives, the link works once, and other devices are signed out.
-- [ ] Daily cron (`/api/cron/weekly/`): verify `CRON_SECRET` is set and the daily job runs cleanly in the admin System tab (`curl -H "Authorization: Bearer $CRON_SECRET" https://www.gradelings.com/api/cron/weekly/`).
-- [ ] Share a report link, open it in a private window, then stop sharing and check it no longer works.
-- [ ] A test "Report a problem" reaches `hello@gradelings.com`.
+- [x] Sign up, confirm the email link works, add a child, play, and check the events sync to a second browser (confirm on production if not already run). (owner confirmed 2026-12-03)
+- [x] Forgot password: confirm the email arrives, the link works once, and other devices are signed out. (owner confirmed 2026-12-03)
+- [x] Daily cron (`/api/cron/weekly/`): verify `CRON_SECRET` is set and the daily job runs cleanly in the admin System tab (`curl -H "Authorization: Bearer $CRON_SECRET" https://www.gradelings.com/api/cron/weekly/`). (owner confirmed 2026-12-03)
+- [x] Share a report link, open it in a private window, then stop sharing and check it no longer works. (owner confirmed 2026-12-03)
+- [x] A test "Report a problem" reaches `hello@gradelings.com`. (owner confirmed 2026-12-03)
 - [ ] Turso backups: confirm point-in-time recovery retention on your plan and practise one restore (`docs/RESTORE.md` — drill log is still `_not yet done_`).
-- [ ] Stripe live billing (CAD + USD): verify `STRIPE_SECRET_KEY`, CAD prices (`STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`), USD prices (`STRIPE_PRICE_MONTHLY_USD`, `STRIPE_PRICE_YEARLY_USD`), Billing Portal, webhook round-trip, referral credits (`creditCustomer`), and one live checkout + refund.
-- [ ] Google Search Console: verify `https://www.gradelings.com/sitemap.xml` is submitted and `GOOGLE_SERVICE_ACCOUNT_KEY` + `SEARCH_CONSOLE_SITE` are configured for the admin Traffic tab (`docs/ADMIN.md`).
-- [ ] Privacy: confirm export and delete-account work against the production database.
+- [x] Stripe live billing (CAD + USD): verify `STRIPE_SECRET_KEY`, CAD prices (`STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`), USD prices (`STRIPE_PRICE_MONTHLY_USD`, `STRIPE_PRICE_YEARLY_USD`), Billing Portal, webhook round-trip, referral credits (`creditCustomer`), and one live checkout + refund. (owner confirmed 2026-12-03)
+- [x] Google Search Console: verify `https://www.gradelings.com/sitemap.xml` is submitted and `GOOGLE_SERVICE_ACCOUNT_KEY` + `SEARCH_CONSOLE_SITE` are configured for the admin Traffic tab (`docs/ADMIN.md`). (owner confirmed 2026-12-03)
+- [x] Privacy: confirm export and delete-account work against the production database. (owner confirmed 2026-12-03)
 - [ ] Legal review & entity name: replace `LEGAL_NAME` (`"Gradelings"`) in `src/lib/brand.ts` if a legal entity is registered, and have a lawyer review `/privacy/` and `/terms/` (governing law: British Columbia). Account deletion cancels Stripe subscriptions before deleting the family; if Stripe refuses, deletion stops so the parent can retry.
 - [ ] BC teacher content review, Big Ideas check and Grade 4–5 history dates (see `AGENTS.md`, Open items).
