@@ -186,7 +186,7 @@ export const MAINE_GUIDES: FrameworkGuides = {
       lookFor: "Look for fluent reading, longer writing, adding and subtracting with regrouping, and the ability to explain thinking.",
     },
     "3": {
-      overview: "3rd grade is a big year. Students read to learn as well as learning to read, start multiplication, division and fractions, and study Maine's land and regions, how towns and the state are governed, and the many communities of Maine. It is also the first year of the Maine Through Year Assessment in math and reading.",
+      overview: "3rd grade is a big year. Students read to learn as well as learning to read, start multiplication, division and fractions, and study Maine's land and regions, how towns and the state are governed, the Wabanaki Nations and many communities of Maine, and simple spending and saving choices. It is also the first year of the Maine Through Year Assessment in math and reading.",
       lookFor: "Look for comments on reading comprehension, paragraph writing, multiplication and division facts within 100, and fractions. State test scores are separate from the report card.",
     },
     "4": {
@@ -206,7 +206,7 @@ export const MAINE_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
-      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Maine's statehood and Mainers in the Civil War. Students also take the Maine Science Assessment.",
+      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Maine's statehood and Mainers in the Civil War, plus personal finance (budgets, income and trade-offs). Students also take the Maine Science Assessment.",
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
