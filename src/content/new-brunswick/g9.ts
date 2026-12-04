@@ -5,6 +5,7 @@ import { courses as ontario } from "../ontario/g9";
 import { courses as novaScotia } from "../nova-scotia/g9";
 import { governance, identityMigration, placesAndPeople, rightsRoles, treatyRelationships } from "./units/g9-social";
 import { solarSystem, ecosystems9 } from "./units/g9-science";
+import { probabilityInEverydayLife } from "./units/g9-probability";
 import { frenchCourses } from "./french";
 import { adopt, course, poolOf } from "./kit";
 
@@ -25,8 +26,10 @@ export const courses: Course[] = [
     },
     adopted: adopt(poolOf("math", alberta, ontario, manitoba), {
       "surface-area-ab": ["Shape and Space: 3D Objects and 2D Shapes", "surface area of composite 3-D objects"],
+      "circles-ab": ["Shape and Space: Measurement", "solving problems using chords, tangents, central angles and inscribed angles"],
     }),
-    order: ["exponent-laws", "rational-numbers", "linear-relations", "multi-step-equations", "polynomials", "surface-area-ab", "statistics-in-society"],
+    own: [probabilityInEverydayLife],
+    order: ["exponent-laws", "rational-numbers", "linear-relations", "multi-step-equations", "polynomials", "surface-area-ab", "circles-ab", "statistics-in-society", "nb-probability-in-everyday-life-9"],
   }),
   course("9", "language", {
     share: {
