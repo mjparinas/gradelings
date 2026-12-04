@@ -29,7 +29,7 @@ export const FOCUS: Record<string, string[]> = {
   "6/math": MATH("ratios and rates, negative numbers, and expressions"),
   "7/math": MATH("proportional relationships, integers, and equations"),
   "8/math": MATH("linear equations, functions, and the Pythagorean theorem"),
-  "9/math": MATH("Algebra I: expressions, equations, functions and quadratics, with some geometry"),
+  "9/math": MATH("Algebra I: expressions, equations, functions and quadratics"),
 
   "k/language": ELA("letters, sounds and first words", "drawing and writing to share an idea"),
   "1/language": ELA("phonics, fluency and short texts", "writing sentences about a topic"),
@@ -60,7 +60,7 @@ export const FOCUS: Record<string, string[]> = {
   "4/social": ["Worlds collide: the Chesapeake, explorers and the Columbian Exchange", "The Maryland colony, and slavery in Maryland", "Maryland in the American Revolution"],
   "5/social": ["The Constitution and the Bill of Rights", "Slavery, the Civil War and Maryland", "Roads, rails and civil rights in Maryland and the nation"],
   "6/social": ["Geography as a tool for the past", "Early complex societies and their governments", "World religions and early trade"],
-  "7/social": ["World history from about 600 to 1900", "Empires, trade and the movement of people and ideas", "Revolutions and new ideas about government"],
-  "8/social": ["Colonial America, the Revolution and the Constitution", "The new nation, Maryland and the War of 1812", "Slavery, reform, the Civil War and Reconstruction"],
+  "7/social": ["World history from about 600 through modern times", "Industrial cities, global trade and the movement of ideas", "Apartheid in South Africa, and conflict and diplomacy in the Middle East"],
+  "8/social": ["The founding, the Louisiana Purchase and Maryland in the new nation", "Jacksonian democracy, Native land rights and westward expansion", "Slavery, the Civil War and Reconstruction"],
   "9/social": ["American Government: principles and branches", "Governing Maryland, the courts and your rights", "Government and the economy"],
 };

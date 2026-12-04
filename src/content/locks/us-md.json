@@ -310,7 +310,7 @@
       "md-g3-maryland-economy text=c2fac68f16 std=7865e75fa3 q=a79046d731",
       "md-g3-maryland-land text=e0fd59f5fa std=9d11dc8cfe q=0ad92b6a84",
       "md-g3-maryland-government text=2ae52a8112 std=7b81b7d3a8 q=ebbe4ba371",
-      "md-g3-early-maryland text=12bc88df72 std=7c3a707a25 q=97e469c612"
+      "md-g3-early-maryland text=12bc88df72 std=7c3a707a25 q=caf88f35b9"
     ]
   },
   "3/spanish": {
@@ -633,7 +633,7 @@
     ]
   },
   "7/social": {
-    "overview": "57400378dd",
+    "overview": "13bb613f4b",
     "units": [
       "medieval-europe text=e168f1071c std=17c09f5562 q=e0e0a48023",
       "islamic-world text=1f09d059f3 std=5f55e2336e q=d3b20da097",
@@ -643,6 +643,10 @@
       "renaissance-and-reformation text=e5d4fca376 std=c56099bc3a q=6c1b369fe8",
       "or-g7-age-of-revolutions text=bb22392eb0 std=bce74c6f86 q=53220de395",
       "or-g7-world-timeline text=a66fed5e6f std=132826f923 q=5316365f7d",
+      "md-g7-industrialization text=14e2013bde std=d11bb89830 q=a6353bccfa",
+      "md-g7-globalization text=e82519bb45 std=3debcd92e0 q=6bbf0d82a1",
+      "md-g7-apartheid text=037329648f std=7bd808ace8 q=93153f263b",
+      "md-g7-middle-east text=c60cd0a3cd std=210aef31d8 q=b7e3421ffa",
       "md-g7-japan text=490a5fc02e std=6f622c7c6c q=b3ff2d05e0"
     ]
   },
@@ -713,7 +717,7 @@
     ]
   },
   "8/social": {
-    "overview": "e71ca7fb90",
+    "overview": "bc52f8abbf",
     "units": [
       "ca-g8-revolutionary-ideas text=543eb450c3 std=fc474036d9 q=1bdb99ec2b",
       "or-g8-founding-ideas text=6fa3d530b3 std=bc5126d34e q=83494b4253",
@@ -724,6 +728,9 @@
       "or-g8-reconstruction text=693a3316b8 std=28f1f915cd q=4c87f1ca5f",
       "maps-graphs-8 text=78520d151d std=71d571a481 q=db3f6f1744",
       "md-g8-maryland-and-nation text=e33908c290 std=98f57fcc6c q=37b323998b",
+      "md-g8-louisiana-purchase text=36386e01b5 std=953218667c q=b7f7ec6bf7",
+      "md-g8-jacksonian-democracy text=4d84b52c86 std=dade8b8971 q=b9349c7338",
+      "md-g8-westward-expansion text=634fa2376d std=0429ce5a7a q=b40b6523ec",
       "md-g8-slavery-and-resistance text=19610a25c1 std=2f2e462503 q=16253fe700",
       "md-g8-us-timeline text=f22a81fc3a std=a9d6ee3aa4 q=551e68c822"
     ]
@@ -758,7 +765,7 @@
     ]
   },
   "9/math": {
-    "overview": "05cc3fee7e",
+    "overview": "b05681f7aa",
     "units": [
       "exponent-laws text=14558089af std=1a6ae26cae q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=5d6407f2e4 q=3a3e17fe5c",

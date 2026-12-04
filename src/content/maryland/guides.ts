@@ -188,11 +188,11 @@ export const MARYLAND_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {
-      overview: `In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources, and social studies in ${APP_NAME} is world history from about 600 to 1900: the spread of Islam, the Mongols, West African kingdoms, the Maya, Aztec and Inca, Japan and the age of revolutions.`,
+      overview: `In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources, and social studies in ${APP_NAME} is world history. Grades 6 and 7 share one framework. Grade 7 takes the world from about 600 through modern themes: industrialization, globalization, apartheid in South Africa and the Middle East, along with earlier empires, trade and revolutions.`,
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
-      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from colonial times to Reconstruction, including Maryland's part in it, from the Articles of Confederation to Fort McHenry and the fight against slavery. Students take MCAP tests in science and social studies this year.",
+      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from colonial times to Reconstruction, including Maryland's part in it: the Louisiana Purchase, Jacksonian democracy, westward expansion, Fort McHenry and the fight against slavery. Students take MCAP tests in science and social studies this year.",
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
