@@ -158,17 +158,17 @@ export const IOWA_GUIDES: FrameworkGuides = {
     slug: "state-tests",
     short: "state tests",
     source: "the Iowa Department of Education",
-    hubBlurb: "Iowa's state summative assessment in English language arts and math (grades 3 to 11) and science (grades 5, 8 and high school).",
-    name: "Iowa state tests (the state summative assessment, formerly ISASP)",
+    hubBlurb: "Iowa LEAD, the state summative assessment in English language arts and math (grades 3 to 11) and science (grades 5, 8 and high school).",
+    name: "Iowa LEAD state tests (formerly ISASP)",
     intro:
-      "Iowa students take a state test each spring. The state summative assessment, which used to be called the Iowa Statewide Assessment of Student Progress (ISASP), covers English language arts and math in grades 3 to 11 and science in grades 5 and 8 and once in high school. It was rebuilt for Iowa's new standards and first given in spring 2026. In Kindergarten to 3rd grade, schools also check reading at the start of each year. The tests are separate from the report card and from class grades.",
+      "Iowa students take a state test each spring. Iowa LEAD, the state summative assessment that replaced the Iowa Statewide Assessment of Student Progress (ISASP), covers English language arts and math in grades 3 to 11 and science in grades 5 and 8 and once in high school. It was rebuilt for Iowa's new standards and first given in spring 2026. In Kindergarten to 3rd grade, schools also check reading at the start of each year. The tests are separate from the report card and from class grades.",
     grades: ["3", "4", "5", "6", "7", "8"],
     facts: [
       { title: "Who takes them", body: "English language arts and math: grades 3 to 11. Science: grades 5 and 8, and once in high school (10th grade through 2025-26, then 11th grade from 2026-27). The test is given in Iowa's public schools and accredited nonpublic schools." },
       { title: "When", body: "In spring, in a window the Iowa Department of Education sets each year. Each school sets its own days within it." },
       { title: "The early grades", body: "In Kindergarten to 3rd grade, schools check every child's reading at the start of each year and again during the year. A child who misses the grade's benchmark on two checks in a row is called persistently at risk and gets intensive reading help, and parents get a letter with the plan." },
       { title: "What they cover", body: "The state test checks the Iowa Academic Standards: the English language arts and math standards adopted in 2024 and the science standards adopted in 2025." },
-      { title: "How results are described", body: "Iowa has proposed four new achievement levels: Below, Approaching, Meeting and Exceeding grade-level expectations. They replace the three earlier levels (Not Yet Proficient, Proficient and Advanced) once the State Board of Education approves them. Families get a score report, and school results are published in the Iowa School Performance Profiles." },
+      { title: "How results are described", body: "Iowa LEAD reports four achievement levels: Below, Approaching, Meeting and Exceeding grade-level expectations. The State Board of Education adopted them on November 18, 2026, replacing Not Yet Proficient, Proficient and Advanced. Families get a score report, and school results are published in the Iowa School Performance Profiles. The app's practice steps use Beginning for the first step, not Below." },
       { title: "Report card link", body: "State test scores don't change your child's report card. They are one more snapshot for families, teachers and schools." },
     ],
     prepare: [
@@ -181,11 +181,11 @@ export const IOWA_GUIDES: FrameworkGuides = {
     faqs: [
       {
         q: "What happened to ISASP?",
-        a: "Iowa built a new state summative assessment for the Iowa Academic Standards adopted in 2024. It replaces the Iowa Statewide Assessment of Student Progress (ISASP) and was first given in spring 2026, with new questions and new achievement levels.",
+        a: "Iowa built Iowa LEAD, a new state summative assessment for the Iowa Academic Standards adopted in 2024. It replaces the Iowa Statewide Assessment of Student Progress (ISASP) and was first given in spring 2026, with new questions and four achievement levels.",
       },
       {
         q: "What do the four achievement levels mean?",
-        a: "Below and Approaching mean a student is still working toward the grade's expectations. Meeting means reaching them, and Exceeding means going beyond them. The levels were proposed in 2026 and go to the State Board of Education for approval.",
+        a: "Below and Approaching mean a student is still working toward the grade's expectations. Meeting means reaching them, and Exceeding means going beyond them. The State Board of Education adopted these Iowa LEAD levels on November 18, 2026.",
       },
       {
         q: "What does Iowa's early reading law say?",

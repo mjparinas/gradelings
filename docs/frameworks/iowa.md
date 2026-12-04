@@ -52,11 +52,11 @@
 
 ## Report card
 
-- **Report card:** Iowa has no statewide report card; each district chooses its own. The app uses the same four practice steps as the other states: Beginning, Approaching, Meeting and Exceeding. Their names match the four achievement levels Iowa has proposed for its state test.
-- **State test:** the state summative assessment, which replaced ISASP and was first given in spring 2026.
+- **Report card:** Iowa has no statewide report card; each district chooses its own. The app uses the same four practice steps as the other states: Beginning, Approaching, Meeting and Exceeding. The state's Iowa LEAD achievement levels use a different first word (**Below**, Approaching, Meeting and Exceeding); keep the practice step **Beginning** distinct from the state's **Below**.
+- **State test:** the Iowa LEAD state summative assessment, which replaced ISASP and was first given in spring 2026.
   - English language arts and math in grades 3 to 11.
   - Science in grades 5 and 8, and once in high school (grade 10 through 2025-26, then grade 11).
-  - The proposed levels are Below, Approaching, Meeting and Exceeding. They replace Not Yet Proficient, Proficient and Advanced once the State Board approves them.
+  - Four achievement levels, adopted by the State Board of Education on November 18, 2026: Below, Approaching, Meeting and Exceeding grade-level expectations. They replace Not Yet Proficient, Proficient and Advanced.
   - School results are in the Iowa School Performance Profiles.
 - **Early reading** (Iowa Code 279.68), covered on the state tests guide and the report card page:
   - Schools screen reading in Kindergarten to Grade 3. A child who misses the benchmark on two screenings in a row is persistently at risk, gets intensive help, and parents get a letter.
@@ -88,7 +88,6 @@
 ## Known gaps
 
 - Science expectations without a unit: `6-PS1-6`, `7-PS3-4`, `7-LS1-4`, `7-ESS2-4` and `8-LS4-1`.
-- English language arts standards that need writing, speaking or fluency have no unit.
+- English language arts standards that need independent composition, live discussion or presentation, or passage-level oral fluency have no scored unit. Iowa already cites some writing and speaking/listening standards for skills such as revision, source selection and media analysis; scoring extended responses needs a product decision.
 - Some social studies standards aren't cited yet, for example `SS.3.8`, `SS.3.20`, `SS.4.26` and `SS.6.9`, plus the Grade 8 financial literacy standards and the high school US and world history courses.
-- Native content is light and needs partner review before it grows.
-- The state test's four achievement levels are proposed, not yet approved. Check them once the State Board votes.
+- Native content is light; grow it carefully (present tense for living nations, nothing sacred or ceremonial).
