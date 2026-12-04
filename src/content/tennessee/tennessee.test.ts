@@ -13,7 +13,16 @@ describe("Tennessee", () => {
   it("teaches Tennessee studies in its own units", () => {
     const own = tennessee.filter(({ u }) => u.id.startsWith("tn-"));
     expect(own.map(({ u }) => u.id)).toEqual(
-      expect.arrayContaining(["tn-k-flags-and-leaders", "tn-g1-tennessee-map", "tn-g2-tennessee-neighbors", "tn-g3-volunteer-state", "tn-g5-statehood", "tn-g8-jacksonian-tennessee", "tn-g9-governing-tennessee"]),
+      expect.arrayContaining([
+        "tn-k-flags-and-leaders",
+        "tn-g1-tennessee-map",
+        "tn-g2-tennessee-neighbors",
+        "tn-g3-volunteer-state",
+        "tn-g5-statehood",
+        "tn-g8-jacksonian-tennessee",
+        "tn-g9-governing-tennessee",
+        "tn-g9-inflation-jobs-policy",
+      ]),
     );
   });
 
@@ -23,6 +32,17 @@ describe("Tennessee", () => {
     expect(social("4")).toEqual(expect.arrayContaining(["ca-g8-civil-war", "ny-g8-civil-rights"]));
     expect(social("5").filter((id) => id.startsWith("tn-")).length).toBeGreaterThanOrEqual(8);
     expect(social("6")).toEqual(expect.arrayContaining(["wa-g6-mesopotamia-egypt", "ca-g6-greece-rome"]));
-    expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-three-branches", "tn-g9-governing-tennessee", "or-g9-supply-demand"]));
+    expect(social("9")).toEqual(
+      expect.arrayContaining(["ca-g9-three-branches", "tn-g9-governing-tennessee", "tn-g9-inflation-jobs-policy", "or-g9-supply-demand"]),
+    );
+  });
+
+  it("maps E.33 only to Grade 9 inflation and jobs policy practice", () => {
+    const entries = tennessee.filter(({ u }) => u.standards["us-tn"]?.split(" · ")[0].split("; ").includes("E.33"));
+    expect(entries.map(({ key }) => key)).toEqual(["9/social/tn-g9-inflation-jobs-policy"]);
+    expect(entries[0].u.lesson).toBeDefined();
+    const prompts = [1, 2, 3].flatMap((difficulty) => entries[0].u.generate({ difficulty }).map((q) => q.prompt)).join(" ");
+    expect(prompts).toMatch(/inflation|interest rate/i);
+    expect(prompts).toMatch(/unemployment|job/i);
   });
 });
