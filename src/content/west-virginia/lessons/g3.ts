@@ -16,10 +16,50 @@ export const LESSONS: GradeLessons = {
     ],
     "climate",
   ),
+  "social/wv-g3-governments": lesson(
+    [
+      "Governments make rules, settle arguments and give services like roads and schools.",
+      "In a monarchy a king or queen rules; in a democracy the people hold the power.",
+      "In a constitutional republic, like the United States, people elect representatives who follow a constitution.",
+      "A tribal government is the government of a Native nation, with its own leaders and laws.",
+    ],
+    "Your class votes to pick a field trip. Which form of government is that like?",
+    [
+      "Every student gets a vote.",
+      "When the people decide, it is a democracy.",
+    ],
+    "a democracy",
+  ),
+  "social/wv-g3-world-maps": lesson(
+    [
+      "A continent holds countries, a country holds states, and a capital is where a government meets.",
+      "The compass rose shows north, south, east and west, and in-between directions like northeast.",
+      "The Equator circles Earth's middle; the Prime Meridian runs from pole to pole.",
+    ],
+    "On a map with north at the top, which way is a town up and to the left?",
+    [
+      "Up is north and left is west.",
+      "Put them together: northwest.",
+    ],
+    "northwest",
+  ),
+  "social/wv-g3-explorers": lesson(
+    [
+      "European explorers wanted trade with Asia, gold, land and to spread their religion.",
+      "Spain sent Columbus and Cortés, England sent Cabot and Raleigh, and Portugal sailed around Africa.",
+      "Exploration brought new maps and foods, but many Native nations lost people and land.",
+    ],
+    "Who sailed first: Columbus or John Cabot?",
+    [
+      "Columbus reached the Caribbean in 1492.",
+      "Cabot reached North America in 1497, five years later.",
+    ],
+    "Columbus",
+  ),
   "social/wv-g3-wv-regions": lesson(
     [
-      "Most of West Virginia is the Appalachian Plateau, cut into steep hills and valleys.",
-      "The east has the long ridges of the Ridge and Valley, and a bit of the Blue Ridge.",
+      "West Virginia has four physical regions: the Ohio River Valley, the Allegheny Plateau, the Allegheny Highlands and the Potomac Section.",
+      "Each has its own cities and resources: river factories, plateau coal, highland forests and Potomac orchards.",
       "The state also has nine travel regions, like the Eastern Panhandle and Mountain Lakes.",
     ],
     "Harpers Ferry is in which travel region?",
