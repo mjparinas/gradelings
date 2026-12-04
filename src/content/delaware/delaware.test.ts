@@ -90,19 +90,52 @@ describe("Delaware", () => {
 
   it("cites social studies by the standards' grade cluster", () => {
     // The 2018 standards set benchmarks for K-3, 4-5, 6-8 and 9-12, so a grade cites its own cluster.
+    // Personal finance also cites the separate Financial Literacy Standards (FL.…), which use the same clusters.
     const cluster: Record<string, string> = { k: "K-3", "1": "K-3", "2": "K-3", "3": "K-3", "4": "4-5", "5": "4-5", "6": "6-8", "7": "6-8", "8": "6-8", "9": "9-12" };
     for (const { c, u, key } of delaware.filter(({ c }) => c.subject === "social")) {
       const codes = (u.standards["us-de"] ?? "").split(" · ")[0].split("; ");
       for (const code of codes) {
-        const m = /^[CEGH]\.\d\.(K-3|4-5|6-8|9-12)\.[a-z]$/.exec(code);
+        const m = /^(?:[CEGH]|FL)\.\d\.(K-3|4-5|6-8|9-12)(?:\.[a-z])?$/.exec(code);
         expect(m?.[1], `${key} cites ${code}`).toBe(cluster[c.grade]);
       }
     }
+  });
+
+  it("cites Delaware's financial literacy benchmarks on Grade 9 personal finance", () => {
+    const unit = delaware.find(({ u }) => u.id === "de-g9-personal-finance");
+    const head = (unit?.u.standards["us-de"] ?? "").split(" · ")[0];
+    for (const code of ["FL.1.9-12.a", "FL.2.9-12.b", "FL.3.9-12", "FL.4.9-12.b"]) {
+      expect(head, `personal finance cites ${code}`).toContain(code);
+    }
+  });
+
+  it("practises inferences from artifacts in Grade 3 People on the Move", () => {
+    const unit = delaware.find(({ u }) => u.id === "de-g3-people-on-the-move");
+    const head = (unit?.u.standards["us-de"] ?? "").split(" · ")[0];
+    expect(head).toContain("H.3.K-3.a");
+    const text = linesOf(unit!.u).join("\n");
+    expect(text).toMatch(/artifact|document/i);
+  });
+
+  it("corrects Richard Allen's birthplace in the Grade 4 people lesson", () => {
+    const unit = delaware.find(({ u }) => u.id === "de-g4-people");
+    expect(unit?.u.lesson?.steps.join(" ") ?? "").toMatch(/born enslaved in Philadelphia/);
+    expect(unit?.u.lesson?.steps.join(" ") ?? "").not.toMatch(/both born enslaved in Delaware/);
   });
 
   it("writes the Lenape and Nanticoke peoples in the present tense, as living communities", () => {
     const peoples = delaware.find(({ u }) => u.id === "de-g4-first-peoples");
     const text = linesOf(peoples!.u).join("\n");
     expect(text).toMatch(/Lenape and Nanticoke people(s)? (have|live)|live in Delaware today|communities in Delaware today/);
+  });
+
+  it("adds Grade 9 evidence-and-revision practice for writing citations kids can practise", () => {
+    const unit = delaware.find(({ u }) => u.id === "de-g9-evidence-and-revision");
+    expect(unit, "own Grade 9 language unit").toBeTruthy();
+    const head = (unit?.u.standards["us-de"] ?? "").split(" · ")[0];
+    expect(head).toContain("RI.9-10.1");
+    expect(head).toContain("W.9-10.5");
+    const text = linesOf(unit!.u).join("\n");
+    expect(text).toMatch(/evidence|revis/i);
   });
 });

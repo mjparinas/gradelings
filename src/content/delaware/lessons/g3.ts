@@ -34,6 +34,7 @@ export const LESSONS: GradeLessons = {
       "Migration is moving to a new place to live. Immigration is moving to a new country.",
       "Push factors make people leave, like war or no jobs. Pull factors draw them in, like jobs, freedom or family.",
       "Newcomers bring foods, languages and traditions. Irish, Italian, Polish, Guatemalan, Mexican and many other communities are part of Delaware's story.",
+      "Historians build accounts by drawing careful inferences from artifacts (objects) and documents (written records), staying close to what the evidence shows.",
     ],
     "The mills and factories of Wilmington offered jobs in the 1800s, and many families came. Push or pull factor?",
     [

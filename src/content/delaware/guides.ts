@@ -161,11 +161,11 @@ export const DELAWARE_GUIDES: FrameworkGuides = {
     hubBlurb: "DeSSA: Smarter Balanced language arts and math (grades 3 to 8), science and social studies tests, and the SAT in 11th grade.",
     name: "Delaware state tests (DeSSA and SAT)",
     intro:
-      "Delaware students take state tests each spring through the Delaware System of Student Assessments (DeSSA). Students in grades 3 to 8 take the Smarter Balanced tests in language arts and math, science is tested in grades 5 and 8 and in high school Biology, and social studies is tested from 4th grade. Eleventh graders take the SAT for language arts and math. The tests are separate from the report card and from class grades.",
+      "Delaware students take state tests through the Delaware System of Student Assessments (DeSSA). Students in grades 3 to 8 take the Smarter Balanced tests in language arts and math, science is tested in grades 5 and 8 and in high school Biology, and social studies is tested from 4th grade. Eleventh graders take the SAT for language arts and math. The tests are separate from the report card and from class grades.",
     grades: ["3", "4", "5", "6", "7", "8"],
     facts: [
       { title: "Who takes them", body: "Smarter Balanced language arts and math: grades 3 to 8. Science: grades 5 and 8, and students taking high school Biology. Social studies: grades 4 to 8 and 11. SAT: grade 11. Students with the most significant cognitive disabilities may take an alternate assessment instead, and English learners also take the ACCESS English language test." },
-      { title: "When", body: "In spring, in a testing window the Department of Education sets each year. Each school sets its own days within it." },
+      { title: "When", body: "The Department of Education sets testing windows each year, and each school chooses days inside them. Smarter Balanced language arts and math, science and the SAT are usually in the spring. Social studies for grades 4 to 8 also has earlier windows (including fall and winter), and grade 11 social studies is in the spring." },
       { title: "The early grades", body: "In kindergarten to 2nd grade there are no state tests, but schools check early reading during the year to plan extra help. Delaware law asks districts to use evidence-based reading programs in kindergarten to 3rd grade. These checks aren't graded." },
       { title: "What they cover", body: "DeSSA checks Delaware's language arts and math standards (the Common Core), its science standards (the Next Generation Science Standards) and its social studies standards, asking students to explain things they observe, solve problems and support answers with evidence." },
       { title: "How results are described", body: "Each score falls in one of four performance levels. Levels 3 and 4 mean meeting or going beyond grade-level standards; Levels 1 and 2 mean a student is still working toward them. Families get score reports from their school." },
@@ -181,7 +181,7 @@ export const DELAWARE_GUIDES: FrameworkGuides = {
     faqs: [
       {
         q: "What is DeSSA?",
-        a: "The Delaware System of Student Assessments is Delaware's set of state tests: Smarter Balanced language arts and math for grades 3 to 8, and science and social studies tests in some grades. The tests are given on a computer in the spring and check the grade's standards.",
+        a: "The Delaware System of Student Assessments is Delaware's set of state tests: Smarter Balanced language arts and math for grades 3 to 8, and science and social studies tests in some grades. The tests are given on a computer in Department windows each year (social studies may also fall earlier than spring) and check the grade's standards.",
       },
       {
         q: "What do the four levels mean?",

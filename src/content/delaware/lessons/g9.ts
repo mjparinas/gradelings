@@ -30,6 +30,19 @@ export const LESSONS: GradeLessons = {
     ],
     "succession",
   ),
+  "language/de-g9-evidence-and-revision": lesson(
+    [
+      "A claim needs evidence: point to a specific detail or quotation from the text.",
+      "Revision improves ideas, organization and wording; editing then fixes spelling and punctuation.",
+      "Cut details that do not support the claim, and keep purpose and audience in mind.",
+    ],
+    "Which detail best supports “the narrator feels lonely”?",
+    [
+      "Look for words that show the feeling.",
+      "“The empty chairs lined the quiet hall” shows loneliness.",
+    ],
+    "“The empty chairs lined the quiet hall.”",
+  ),
   "social/de-g9-economics": lesson(
     [
       "When price rises, quantity demanded falls and quantity supplied rises.",
@@ -47,7 +60,7 @@ export const LESSONS: GradeLessons = {
     [
       "Net (take-home) pay = gross pay − what is withheld. Sale price = price − the discount.",
       "Compound interest earns interest on interest. Rule of 72: years to double ≈ 72 ÷ the rate.",
-      "Pay bills on time for a good credit score; keep an emergency fund; spread risk.",
+      "Compare payment options (cash, debit, credit), pay bills on time for a good credit score, keep an emergency fund, weigh insurance deductibles and premiums, and use consumer-protection disclosures such as APR.",
     ],
     "You earn $15 an hour for 20 hours, and 10% is withheld. What is your take-home pay?",
     [
