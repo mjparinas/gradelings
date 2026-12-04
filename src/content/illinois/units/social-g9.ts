@@ -1,12 +1,14 @@
 import type { Unit } from "../../types";
+import { UNITS as ALABAMA_9 } from "../../alabama/units/social-g9";
 import { SOCIAL_9 as MAINE_9 } from "../../maine/units/social-g9";
 import { bankUnit, type Q } from "../own";
 import { copyOf, from } from "./kit";
 
 // Illinois Grade 9 social studies, civics: how Illinois governs itself under the 1970 constitution next to the federal
-// system (SS.9-12.CV.1 to CV.5); high-school Asian American history for the TEAACH Act (SS.9-12.H); plus copies of
-// Maine's United States government, personal finance and economics units without their Maine items, with Illinois items
-// added (SS.9-12.CV.3 and CV.4, SS.9-12.EC.FL, SS.9-12.EC).
+// system (SS.9-12.CV.1 to CV.5); high-school Asian American history for the TEAACH Act (SS.9-12.H); Holocaust education
+// (School Code mandate; practice bank adapted from Alabama); plus copies of Maine's United States government, personal
+// finance and economics units without their Maine items, with Illinois items added (SS.9-12.CV.3 and CV.4, SS.9-12.EC.FL,
+// SS.9-12.EC).
 
 const GOVERNING: Q[] = [
   ["Illinois's current constitution was adopted in…", "1970", ["1818", "1948"], "It is the state's fourth constitution."],
@@ -94,6 +96,7 @@ const ASIAN_AMERICAN: Q[] = [
 ];
 
 const MAINE = (id: string) => from(MAINE_9, id);
+const ALABAMA = (id: string) => from(ALABAMA_9, id);
 
 export const SOCIAL_9: Unit[] = [
   bankUnit({
@@ -114,6 +117,18 @@ export const SOCIAL_9: Unit[] = [
       "Supplemental high-school practice for Illinois's TEAACH Act: Asian American communities in Illinois and the Midwest, exclusion and incarceration, the 1965 immigration law and refugee resettlement, civil rights organizing, and weighing primary and secondary sources. Practice, not a report-card mark. Grade 4 has a separate elementary TEAACH unit.",
     standards: ["SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.10; SS.9-12.H.11; SS.9-12.CV.5", "struggles for safety and rights, key events through multiple perspectives, representation of marginalized communities in sources, and democratic principles and human rights"],
     items: ASIAN_AMERICAN,
+  }),
+  copyOf(ALABAMA("al-g9-holocaust"), {
+    id: "il-g9-holocaust",
+    title: "The Holocaust",
+    emoji: "🕯️",
+    blurb: "Persecution and genocide, 1933–1945",
+    parentNote:
+      "Supplemental practice for Illinois's Holocaust education mandate: the state-sponsored persecution and murder of Europe's Jews and other victims by Nazi Germany—antisemitism and propaganda, the Nuremberg Laws, Kristallnacht, ghettos, the Final Solution and the camps—told plainly and respectfully. Practice, not a report-card mark. Elementary coverage and the separate study of other genocides remain distinct follow-ups.",
+    standards: [
+      "SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.11; SS.9-12.H.12; SS.9-12.CV.5",
+      "struggles for safety and freedom, key events through multiple perspectives, primary and secondary sources, causes and effects of global conflict, and human rights",
+    ],
   }),
   copyOf(
     MAINE("me-g9-us-government"),
