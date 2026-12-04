@@ -4,8 +4,9 @@ import { timelineUnit, type Dated } from "./kit";
 
 // Maryland Grade 8 social studies, United States history to 1877: Maryland's part in the founding and the new nation
 // (FN.1, NN.1, NN.3: the Articles of Confederation, the national capital, McCulloch v. Maryland and the War of 1812),
-// slavery and resistance with the Marylanders who led it, and the reform movements (GE.2, GE.4), and a timeline from the
-// French and Indian War to the end of Reconstruction. Slavery and violence are told plainly.
+// the Louisiana Purchase (NN.2), Jacksonian Democracy (GE.3), westward expansion (GE.5), slavery and resistance with
+// the Marylanders who led it, and the reform movements (GE.2, GE.4), and a timeline from the French and Indian War to
+// the end of Reconstruction. Slavery, removal and violence are told plainly. Native nations are living communities.
 
 const NATION: Q[] = [
   ["Maryland refused to approve the Articles of Confederation until…", "states with western land claims gave them to the nation", ["Britain agreed", "it got a seaport"], "Maryland had no western claims of its own."],
@@ -61,6 +62,93 @@ const FREEDOM: Q[] = [
   ["How is a slave narrative useful as a source?", "it gives a firsthand account of slavery", ["it is always fiction", "it was written by slaveholders"], "Primary sources show lived experience.", true],
 ];
 
+const LOUISIANA: Q[] = [
+  ["In 1803 the United States bought the Louisiana territory from…", "France", ["Spain", "Britain"], "Napoleon sold the French claim."],
+  ["The president who agreed to the Louisiana Purchase was…", "Thomas Jefferson", ["Andrew Jackson", "Abraham Lincoln"], "He was a Democratic-Republican."],
+  ["France's ruler at the time of the sale was…", "Napoleon", ["King George III", "Simón Bolívar"], "He needed money for wars in Europe."],
+  ["A revolt in Haiti helped push Napoleon to sell because…", "France could not easily hold an empire in the Americas", ["Haiti offered to buy New Orleans", "the revolt never happened"], "The revolution wrecked his western plans."],
+  ["The price of the Louisiana Purchase was about…", "$15 million", ["$15", "$150 billion"], "It was a few cents an acre for the claim."],
+  ["American farmers needed the port of New Orleans because it controlled…", "the mouth of the Mississippi River", ["the Pacific Ocean", "the Great Lakes"], "Their crops floated down the river."],
+  ["In 1802, before the purchase, the right to store goods at New Orleans was…", "closed, which alarmed western farmers", ["guaranteed forever by Napoleon", "moved to Baltimore"], "Jefferson feared losing the river."],
+  ["Jefferson doubted the purchase was constitutional because…", "the Constitution never says the president may buy foreign land", ["the Senate cannot approve treaties", "France refused to sign"], "He usually read the Constitution strictly."],
+  ["Jefferson went ahead by treating the purchase as a…", "treaty", ["state law of Maryland", "royal decree"], "The Senate ratifies treaties."],
+  ["The purchase roughly…", "doubled the land the United States claimed", ["ended the country", "sold Maryland to France"], "The claim ran from the Mississippi to the Rockies."],
+  ["Jefferson sent Meriwether Lewis and William Clark to…", "explore the territory and seek a route west", ["fight the War of 1812", "write the Constitution"], "Their expedition left in 1804."],
+  ["Sacagawea helped the expedition as a…", "guide and interpreter", ["French diplomat", "Supreme Court justice"], "She was Shoshone. The Shoshone are a living nation today."],
+  ["Many Federalists in the Northeast…", "opposed the purchase", ["had proposed it first", "moved to France"], "They feared losing political power."],
+  ["Federalists feared the new land would…", "add farmers who would vote against them", ["shrink the country", "end all elections"], "The West looked Republican to them."],
+  ["The purchase was a deal between the United States and France. Native nations living there…", "were not asked to sell their land", ["signed the treaty as equal buyers", "had all moved to Europe"], "Empires traded a claim. Nations already lived there."],
+  ["A map of the United States in 1804 shows a huge new claim west of the Mississippi. That claim is…", "the Louisiana Purchase", ["the Mexican Cession", "the Oregon Treaty"], "Read the date. 1803 comes before the war with Mexico."],
+  ["Why was the purchase both a bargain and a constitutional problem?", "it added an enormous claim cheaply, but Jefferson set aside his own strict reading of the Constitution", ["it cost nothing and the Constitution required it", "the Senate rejected it"], "Politics and principle pulled apart.", true],
+  ["How did Spain's secret return of Louisiana to France alarm Jefferson?", "a strong France at New Orleans could close the river to American trade", ["Spain had given the land to Maryland", "France had no army"], "The Treaty of San Ildefonso was kept quiet, then the deposit closed.", true],
+  ["American envoys were told to buy New Orleans. They bought the whole territory because…", "Napoleon offered all of Louisiana", ["Spain insisted on a smaller sale", "Jefferson forbade any purchase"], "The offer was larger than the instructions.", true],
+  ["How did the purchase change national politics?", "it strengthened Jefferson's party and angered many northeastern Federalists", ["it ended political parties", "it made every Federalist a farmer"], "Region and party both shifted.", true],
+  ["A Federalist paper says the West will 'bury New England's voice.' A Jefferson supporter says farmers need the river. Together they show…", "the purchase split Americans by region and interest", ["both writers opposed any port", "neither source is about Louisiana"], "Compare the two arguments.", true],
+  ["Why did the purchase strain relations with Native nations?", "the United States treated their homelands as land it could govern and later pressure them to leave", ["France asked each nation to approve the price", "no one lived west of the Mississippi"], "A diplomatic win for the United States was not consent from those nations.", true],
+  ["Which sequence is in order?", "the right of deposit, France gains Louisiana, the purchase, Lewis and Clark", ["Lewis and Clark, then the purchase, then the deposit closes", "the Mexican-American War, then the purchase"], "The sale is 1803. The expedition follows it.", true],
+  ["The Osage and other Native nations of the purchased land…", "are living nations today; the purchase did not end them", ["disappeared in 1803", "all moved to France"], "Use the present tense. Communities continue.", true],
+  ["The main economic gain for the United States was…", "control of Mississippi trade and a vast supply of farmland", ["a new navy yard in Paris", "the end of farming"], "The port and the land were the point.", true],
+  ["Which challenge was diplomatic, and which was constitutional?", "bargaining with France was diplomatic; doubting the president's power was constitutional", ["both were questions about Maryland's governor", "neither involved a foreign country"], "One problem was the deal with France. The other was the Constitution.", true],
+];
+
+const JACKSON: Q[] = [
+  ["Andrew Jackson was president from…", "1829 to 1837", ["1801 to 1809", "1861 to 1865"], "Supporters called him Old Hickory."],
+  ["By Jackson's elections, many states had…", "dropped property rules so more white men could vote", ["given the vote to every adult", "ended voting"], "The change did not include most other adults."],
+  ["Women, most free Black men and Native people in the Jackson era generally…", "could not vote", ["ran the Senate", "had the same ballot as white men"], "Wider democracy for white men was also exclusion."],
+  ["The 'corrupt bargain' was the charge that…", "Henry Clay helped John Quincy Adams win the 1824 election and became secretary of state", ["Jackson stole the 1828 vote", "the bank closed in 1800"], "The House chose the president in 1824."],
+  ["The spoils system under Jackson meant…", "giving government jobs to political supporters", ["selling public land for free", "banning all parties"], "He called it rotation in office."],
+  ["Jackson vetoed the recharter of the Second Bank of the United States in…", "1832", ["1787", "1865"], "He said the bank favored the rich."],
+  ["Jackson's war on the bank led him to move federal money into…", "state 'pet' banks", ["the Bank of England", "a locked box he never opened"], "Those banks were friendly to his party."],
+  ["The Panic of 1837, a financial crash, followed…", "the bank fight and a rush of speculation", ["the Declaration of Independence", "the Compromise of 1850"], "It hit during Martin Van Buren's presidency."],
+  ["The nullification crisis began when South Carolina…", "declared federal tariffs void inside the state", ["asked to join France", "abolished slavery"], "Leaders said a state could cancel a federal law."],
+  ["Jackson answered nullification with…", "a Force Bill, and Congress passed a compromise tariff", ["a gift of the bank to South Carolina", "silence"], "He rejected secession and also accepted a lower tariff."],
+  ["Sectional politics in this era pitted…", "the Northeast's factories, the South's cotton and the West's hunger for land", ["one nation with no regions", "only Maryland against Virginia"], "Tariffs, land and slavery pulled the sections apart."],
+  ["The Indian Removal Act of 1830 paid for…", "moving Native nations west of the Mississippi", ["giving Cherokee land back", "a new national bank"], "The law's name is historical. The policy was forced removal."],
+  ["In Worcester v. Georgia (1832), the Supreme Court ruled that Georgia…", "could not impose its laws on Cherokee land", ["owned the Cherokee Nation", "had to shut its courts"], "Samuel Worcester had been jailed under Georgia's law."],
+  ["President Jackson…", "did not enforce Worcester v. Georgia", ["sent the army to uphold it at once", "wrote the Court's opinion"], "The ruling stood. Removal went ahead anyway."],
+  ["The Treaty of New Echota was signed by…", "a small group of Cherokee men, against the will of Principal Chief John Ross and most Cherokee people", ["every Cherokee voter", "the king of Britain"], "The Senate ratified it anyway."],
+  ["The Trail of Tears was…", "the forced march of Cherokee people west in 1838 and 1839, on which thousands died", ["a voluntary wagon train for gold", "a railroad to Baltimore"], "Tell the deaths plainly. The Cherokee Nation lives today."],
+  ["Why is 'Jacksonian democracy' an incomplete name?", "voting widened for many white men while women, Black Americans and Native people were shut out", ["every adult gained the vote", "no one could vote"], "Democracy and exclusion were the same era.", true],
+  ["How did the bank veto show Jackson's view of the economy?", "he attacked a national institution he said helped the wealthy, and put federal deposits in chosen state banks", ["he doubled the bank's charter", "he banned all money"], "The crash of 1837 followed the experiment.", true],
+  ["A southern planter writes that a high tariff 'robs our section.' A northern mill owner writes that the tariff 'protects our looms.' Together they show…", "sectional interests, not one national view", ["both writers wanted the same tariff", "the crisis was about the Louisiana price"], "Read the two sources against each other.", true],
+  ["Cherokee leaders argued that they were…", "a nation with its own government and land rights", ["guests with no homeland", "citizens of Georgia with no complaint"], "Worcester agreed that Georgia's laws did not rule there.", true],
+  ["Many white Georgians argued for removal because…", "they wanted Cherokee land, including land where gold had been found", ["the Court had ordered it", "Cherokee people asked to leave"], "Say the motive plainly. It was land.", true],
+  ["Which sequence matches removal?", "Indian Removal Act, Worcester v. Georgia, Treaty of New Echota, Trail of Tears", ["Trail of Tears, then the Court case, then the law", "the bank veto, then New Echota, then the Constitution"], "1830, 1832, 1835, 1838.", true],
+  ["The Choctaw, Chickasaw, Muscogee (Creek) and Seminole nations were also pressured to move. Today they…", "are living nations, as is the Cherokee Nation", ["ended in 1839", "never existed"], "Removal did not erase them.", true],
+  ["Why did Jackson's refusal to enforce Worcester matter?", "a Supreme Court win did not stop the taking of Native land", ["it overturned the Constitution", "it gave Georgia to France"], "Law on paper and power on the ground split apart.", true],
+  ["The Maysville Road veto showed Jackson's economic line because he…", "rejected federal money for a local road project", ["built the road himself", "gave the road to the national bank"], "He drew a hard line on federal spending.", true],
+  ["A map of the Southeast in 1840 shows much less Cherokee land than a map from 1820. The change is evidence of…", "removal, not a voluntary sale by the nation", ["the Louisiana Purchase", "the War of 1812"], "Compare the two maps.", true],
+];
+
+const WEST: Q[] = [
+  ["Manifest Destiny was the belief that the United States…", "should spread across the continent to the Pacific", ["should stay east of the Appalachians", "should return Louisiana to France"], "The phrase was in use by 1845."],
+  ["Supporters of Manifest Destiny described expansion as…", "progress and opportunity", ["a violation they opposed", "a plan to shrink the country"], "Critics, including many Native nations, described it as conquest."],
+  ["Calling the West 'empty land' was wrong because…", "Native nations already lived there", ["no one had crossed the Mississippi", "the Pacific did not exist"], "The land was somebody's home."],
+  ["The Oregon Trail carried settlers toward the Pacific Northwest in the…", "1840s", ["1600s", "1920s"], "Wagons left from the Missouri River towns."],
+  ["The Oregon Treaty of 1846 set the border with Britain at…", "the 49th parallel", ["the Rio Grande", "the equator"], "It divided the Oregon Country without a war."],
+  ["American settlers in Mexican Texas rebelled and formed the Republic of Texas in…", "1836", ["1776", "1917"], "Mexico did not accept the loss."],
+  ["The United States annexed Texas in…", "1845", ["1803", "1877"], "Annexation inflamed the argument over slavery."],
+  ["Texas annexation was explosive because…", "it would enter as a slave state and expand slavery's reach", ["it banned all farming", "it had no settlers"], "Sectional politics rode along with the new land."],
+  ["President James K. Polk pressed a war with Mexico after a fight near the…", "Rio Grande", ["Great Lakes", "Potomac"], "Mexico said the border was the Nueces River, farther north."],
+  ["The Mexican-American War lasted from…", "1846 to 1848", ["1775 to 1783", "1861 to 1865"], "US troops captured Mexico City."],
+  ["The Treaty of Guadalupe Hidalgo, in 1848, gave the United States…", "the Mexican Cession, including California and the Southwest", ["only the city of Baltimore", "all of Mexico's government"], "The United States also paid Mexico."],
+  ["People already living in the ceded lands, many of them Mexican citizens…", "were promised US citizenship, and many later lost land", ["all moved to Spain", "had not been there"], "The treaty's promise and life on the ground did not match."],
+  ["Gold found in California in 1848 led to…", "a rush of settlers and statehood in 1850", ["the Louisiana Purchase", "the War of 1812"], "The non-Native population exploded."],
+  ["The California Gold Rush brought violence and disease that…", "killed many Native people of California", ["had no effect on anyone", "ended all mining"], "California Native nations are living communities today. Tell the harm plainly."],
+  ["The Wilmot Proviso would have…", "banned slavery in land won from Mexico, but it failed", ["ended the Constitution", "annexed Texas in 1803"], "The failure left the slavery fight open."],
+  ["The Compromise of 1850 admitted California as a…", "free state", ["slave state", "independent republic"], "The rest of the deal tried to calm both sections."],
+  ["A map shaded from Texas to the Pacific and labeled 1848 is showing…", "the Mexican Cession", ["the Thirteen Colonies", "the Oregon Country only"], "That land came from the war with Mexico.", true],
+  ["Which order is correct?", "Texas annexation, the Mexican-American War, the treaty, the Compromise of 1850", ["the Compromise of 1850, then the war, then annexation", "the Gold Rush of 1848, then the Texas Revolution of 1836"], "1845, 1846, 1848, 1850.", true],
+  ["Why did rapid settlement in Oregon, Texas and California strain the country?", "each new population raised the question of slavery, land and Native rights", ["settlement ended all politics", "none of the three had any people"], "New land raised old arguments.", true],
+  ["An editor praises Manifest Destiny as 'the nation's future.' A Native leader says the same movement 'takes our homes.' Together they show…", "expansion looked like progress to some Americans and like dispossession to Native nations", ["both writers supported removal", "the editor is describing the Civil War"], "Hold both perspectives.", true],
+  ["What were the causes of the Mexican-American War?", "annexation of Texas, a disputed border and Polk's push to gain Pacific land", ["the Stamp Act", "the bank veto of 1832"], "The course ran from the border fight to Mexico City.", true],
+  ["A consequence of the Mexican-American War was…", "a huge land gain that reopened the fight over slavery in the territories", ["the end of slavery everywhere", "the repeal of the Constitution"], "The Wilmot Proviso was the first round.", true],
+  ["Under the Compromise of 1850, Utah and New Mexico would decide on slavery by…", "popular sovereignty", ["a coin toss in London", "the king of Spain"], "Settlers in the territory would vote.", true],
+  ["The Compromise of 1850 also…", "banned the slave trade in Washington, D.C., but not slavery itself, and passed a harsher Fugitive Slave Act", ["freed every enslaved person", "cancelled California's statehood"], "The bargain cut both ways.", true],
+  ["Why did the Fugitive Slave Act anger many Northerners?", "it required them to help capture people escaping slavery", ["it banned factories", "it applied only in Texas"], "Slavery's reach felt closer.", true],
+  ["How did westward expansion affect Native land rights?", "settlers, wars and treaties took land from nations that were already there, and those nations continue today", ["Native nations sold the Pacific and left the continent", "expansion added land to every Native nation"], "Say the loss plainly, and stay in the present tense about the nations.", true],
+];
+
 const EVENTS: readonly Dated[] = [
   ["The French and Indian War begins", 1754],
   ["The Stamp Act", 1765],
@@ -98,6 +186,33 @@ export const SOCIAL_8: Unit[] = [
     parentNote: "Maryland's part in the early republic: holding out on the Articles of Confederation over western lands, the Annapolis Convention, land for the capital, McCulloch v. Maryland, the War of 1812 from Bladensburg to Fort McHenry and the Star-Spangled Banner, Roger Taney and Dred Scott, and early foreign policy.",
     standards: ["FN.1; NN.1; NN.3", "the Articles of Confederation, the decisions of the early federal government, and early American foreign policy"],
     items: NATION,
+  }),
+  bankUnit({
+    id: "md-g8-louisiana-purchase",
+    title: "The Louisiana Purchase",
+    emoji: "🗺️",
+    blurb: "The treaty, the Constitution and Native land",
+    parentNote: "Why Jefferson bought France's claim in 1803, the diplomatic and constitutional problems, the political and economic effects, and how the deal treated Native nations who already lived on the land and who are living communities today.",
+    standards: ["NN.2", "the diplomatic and constitutional challenges of the Louisiana Purchase, and its political, economic and Native consequences"],
+    items: LOUISIANA,
+  }),
+  bankUnit({
+    id: "md-g8-jacksonian-democracy",
+    title: "Jacksonian Democracy",
+    emoji: "🗳️",
+    blurb: "Voting, the bank and forced removal",
+    parentNote: "How Jackson's presidency widened voting for many white men while excluding others, sectional fights over the tariff and the bank, and Native land rights, Worcester v. Georgia and the Trail of Tears. Removal is told plainly. The nations forced west are living communities today.",
+    standards: ["GE.3", "Jacksonian democracy, sectional politics and the economy, and Native and American arguments over land and removal"],
+    items: JACKSON,
+  }),
+  bankUnit({
+    id: "md-g8-westward-expansion",
+    title: "Westward Expansion",
+    emoji: "🌄",
+    blurb: "Manifest Destiny, war and 1850",
+    parentNote: "Manifest Destiny and its critics, Native land rights, settlement in Texas, Oregon and California, the Mexican-American War and the Mexican Cession, and the Compromise of 1850. Harm to Native nations is told plainly, and those nations are living communities today.",
+    standards: ["GE.5", "Manifest Destiny, settlement of California, Oregon and Texas, the Mexican-American War, and the Compromise of 1850"],
+    items: WEST,
   }),
   bankUnit({
     id: "md-g8-slavery-and-resistance",

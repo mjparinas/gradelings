@@ -4,8 +4,7 @@ import type { Entry } from "../kit";
 // (2017, reviewed in 2024) are cited by the 2017 codes the document prints at the start of each standard ("4.NBT.1"),
 // not the 2010 Common Core codes it shows in brackets; Grade 9 cites the high school standards ("A.SSE.1", "F.IF.4",
 // "F.LQE.1"). The placement follows Michigan's (and so California's), moved to Kansas's codes. Kansas teaches some
-// skills in other grades (angle measure in Grade 8, not Grade 4; systems of equations in high school, not Grade 8), so
-// units with no Kansas standard in their grade are left out.
+// skills in other grades: angle measure is placed in Grade 8 and systems of equations in Grade 9.
 export const PLAN_MATH: Record<string, Entry[]> = {
   "k/math": [
     ["count-to-10", "share", "K.CC.4; K.CC.5", "connecting counting to how many, and counting to answer how-many questions"],
@@ -158,6 +157,7 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["numbers-8", "adopt", "8.NS.1; 8.NS.2; 8.EE.2; 8.EE.3", "irrational numbers and scientific notation"],
     ["data-8", "adopt", "8.SP.1; 8.SP.2", "scatter plots and patterns of association"],
     ["angles-8", "adopt", "8.G.5", "angle sums of triangles and angles formed by parallel lines"],
+    ["ca-g4-measure-angles", "adopt", "8.G.1; 8.G.2; 8.G.3", "measuring angles with a protractor, choosing steps to draw an angle, and adding or subtracting angle parts"],
     ["linear-relations-ab", "adopt", "8.F.3; 8.F.4", "linear functions of the form y = mx + b, their tables and graphs"],
     ["bracket-equations-ab", "adopt", "8.EE.7", "solving linear equations that need the distributive property"],
     ["wa-g8-functions", "adopt", "8.F.1; 8.F.2; 8.F.3; 8.F.5", "functions as one output for each input, comparing functions, linear functions, and describing graphs in words"],

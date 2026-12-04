@@ -129,8 +129,8 @@ export const PLAN_SCIENCE: Record<string, Entry[]> = {
     ["ca-g9-energy-systems", "adopt", "SC.HS.4.4.b; SC.HS.4.4.c; SC.HS.4.4.e", "kinetic and potential energy, devices that convert energy, and thermal energy flowing until temperatures are equal"],
     ["ca-g9-waves", "adopt", "SC.HS.2.2.a; SC.HS.2.2.b; SC.HS.2.2.c; SC.HS.2.2.d; SC.HS.2.2.e", "wave speed, frequency and wavelength, digital information, the wave and particle models of light, effects of electromagnetic radiation, and technologies that use waves"],
     ["ca-g9-stars-universe", "adopt", "SC.HS.11.1.b; SC.HS.11.1.c", "evidence for the Big Bang theory, and how stars produce elements over their life cycles"],
-    ["ca-g9-earth-interior", "adopt", "SC.HS.14.4.c; SC.HS.13.3.b", "how internal and surface processes form continents and ocean floors, and mantle convection from evidence about Earth's interior"],
-    ["ca-g9-climate-feedbacks", "adopt", "SC.HS.13.3.a; SC.HS.12.2.b", "feedbacks between Earth's systems, and how changes in the flow of energy into and out of Earth's systems change climate"],
     ["ca-g9-resources", "adopt", "SC.HS.15.5.b; SC.HS.15.5.c", "weighing costs and benefits of energy and mineral resource solutions, and how managing natural resources affects sustainability"],
+    // Earth's interior and climate feedbacks are Nebraska copies (`neb-g9-earth-interior`, `neb-g9-climate-feedbacks`)
+    // that add practice for SC.HS.12.2.a, SC.HS.12.2.d and SC.HS.13.3.c.
   ],
 };
