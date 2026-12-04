@@ -13,9 +13,9 @@ import type { Entry } from "../kit";
 // and the Constitution in Grade 5, early humans and ancient civilizations in Grade 6 (world history eras 1 to 3), the
 // world from about 500 to 1450 in Grade 7 (era 4), and United States history from the Revolution to Reconstruction in
 // Grade 8 (eras 3 to 5). Grade 9 is civics and personal finance (the 9-12 civics expectations, the New Jersey
-// Constitution and 9.1.12), which New Jersey's graduation rules require. Only general units free of Canadian content
-// and of other states' places are adopted, and never another state's units about its Tribes. New Jersey's own units
-// are in ../units.
+// Constitution and 9.1.12), which New Jersey's graduation rules require, plus a New Jersey industrialization and labor
+// pilot after Reconstruction (`nj-g9-industry-and-labor`). Only general units free of Canadian content and of other
+// states' places are adopted, and never another state's units about its Tribes. New Jersey's own units are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["all-about-me", "share", "6.1.2.HistoryUP.2; 6.1.2.HistoryCC.1", "how each child's family, beliefs and traditions shape who they are, and putting events in order"],

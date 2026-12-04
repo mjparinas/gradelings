@@ -4,6 +4,16 @@ import { lesson, type GradeLessons } from "../../lessons";
 // carries the original's lesson (with Kansas examples where the original named its own state) under its own id,
 // and a unit borrowed from another grade carries the lesson it has there.
 export const LESSONS: GradeLessons = {
+  "math/ca-g4-measure-angles": lesson(
+    [
+      "Put the protractor’s centre on the angle’s vertex, with one ray on 0°.",
+      "Read where the other ray crosses the same scale. To draw an angle, mark the desired degree and draw the second ray through that mark.",
+      "When an angle is split into parts, their measures add up to the whole angle.",
+    ],
+    "An angle has one 35° part and one 50° part. What is the whole angle?",
+    ["Add the two parts.", "35° + 50° = 85°."],
+    "85°",
+  ),
   "science/ks-g8-earth-history": lesson(
     [
       "Rock layers and fossils order Earth’s 4.6-billion-year history; lower layers are older.",

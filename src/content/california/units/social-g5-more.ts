@@ -322,10 +322,10 @@ export const EXPLORERS_MORE: Q[] = [
     "He claimed land for France in the 1530s.",
   ],
   [
-    "Samuel de Champlain founded Quebec in…",
+    "In what year did Samuel de Champlain found Quebec?",
     "1608",
     ["1492", "1776", "1850"],
-    "He was a French explorer.",
+    "He was a French explorer. It was in the early 1600s, just after the year 1600.",
     true,
   ],
   [

@@ -13,7 +13,17 @@ describe("Missouri", () => {
   it("teaches Missouri studies in its own units", () => {
     const own = missouri.filter(({ u }) => u.id.startsWith("mo-"));
     expect(own.map(({ u }) => u.id)).toEqual(
-      expect.arrayContaining(["mo-k-flag-and-holidays", "mo-g2-missouri-regions", "mo-g3-first-peoples", "mo-g3-governing-missouri", "mo-g8-missouri-crossroads", "mo-g9-governing-missouri"]),
+      expect.arrayContaining([
+        "mo-k-flag-and-holidays",
+        "mo-g2-missouri-regions",
+        "mo-g2-motion-data",
+        "mo-g3-first-peoples",
+        "mo-g3-governing-missouri",
+        "mo-g8-missouri-crossroads",
+        "mo-g9-governing-missouri",
+        "mo-g9-genes-variation",
+        "mo-g9-embryo-patterns",
+      ]),
     );
   });
 
