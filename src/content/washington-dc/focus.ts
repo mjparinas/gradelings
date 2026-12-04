@@ -2,7 +2,8 @@
 // grade's main topics in DC's mathematics standards (the Common Core) with the standards' reasoning strands; English
 // language arts lists the four strands of the standards (reading, writing, speaking and listening, language); science
 // lists the grade's topics in DC's science standards (the Next Generation Science Standards); social studies follows
-// the course themes of the DC Social Studies Standards (2023), with World History and Geography I in Grade 9. Written
+// the course themes of the DC Social Studies Standards (2023), with the high school courses (World History and Geography I
+// and II, US History II, Government and Civics, and DC History and Government) in Grade 9. Written
 // in the app's house style; DC families see it in US English.
 
 const MATH = (topics: string) => [
@@ -61,5 +62,11 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["Map projections, borders and regions", "Africa, Asia, Latin America, Europe and Oceania", "Migration, globalization and climate"],
   "7/social": ["Indigenous nations and European colonies", "The Revolution and the capital of a new nation", "Expansion, the Civil War and Reconstruction"],
   "8/social": ["The Constitution, rights and the courts", "Governing the District and statehood", "Protest, media, human rights and personal finance"],
-  "9/social": ["Early humans and the first farmers", "Ancient empires, beliefs and trade networks", "Empires to 1600, and world heritage"],
+  "9/social": [
+    "World History and Geography I covers early humans, ancient civilizations and early modern empires",
+    "World History and Geography II covers Atlantic exchange, revolutions, industrialization, imperialism and the world since 1945",
+    "US History II covers Reconstruction, industrial America, the world wars, the Cold War and civil rights",
+    "Government and Civics covers the Constitution, elections, media and civic participation",
+    "DC History and Government covers the Potomac Nations, the capital, Home Rule and the statehood debate",
+  ],
 };

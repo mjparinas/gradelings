@@ -12,7 +12,7 @@ Copy this file to `docs/frameworks/<slug>.md` for a new state and fill it in. Ke
 
 ## Content
 
-- Where each subject's units come from (BC `share`, other frameworks `adopt`, the state's own `xx-` ids), how social studies is placed grade by grade, and the Native or Indigenous content rules for the state (light, present tense, nothing sacred or ceremonial; partner review before it grows).
+- Where each subject's units come from (BC `share`, other frameworks `adopt`, the state's own `xx-` ids), how social studies is placed grade by grade, and the Native or Indigenous content rules for the state (present tense, living Nations, each Nation distinct, nothing sacred or ceremonial; it may grow without waiting for partner review, and Known gaps never lists "needs partner review").
 
 ## Report card
 
