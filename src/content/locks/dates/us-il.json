@@ -24,7 +24,7 @@
     "4/language": "2026-10-23",
     "4/math": "2026-11-18",
     "4/science": "2026-10-23",
-    "4/social": "2026-10-23",
+    "4/social": "2026-12-04",
     "4/spanish": "2026-10-31",
     "5/language": "2026-11-08",
     "5/math": "2026-11-19",
@@ -322,6 +322,7 @@
     "4/social/il-g4-first-peoples": "2026-10-23",
     "4/social/il-g4-early-illinois": "2026-10-23",
     "4/social/il-g4-growing-state": "2026-10-23",
+    "4/social/il-g4-asian-american-history": "2026-12-04",
     "4/social/il-g4-illinois-timeline": "2026-10-23",
     "4/social/il-g4-governing-illinois": "2026-10-23",
     "4/social/il-g4-illinois-economy": "2026-10-23",
@@ -644,5 +645,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-10-29 4f9f5dea09"
+  "guides": "2026-12-04 6a419485c2"
 }
