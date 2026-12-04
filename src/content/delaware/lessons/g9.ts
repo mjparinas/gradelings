@@ -60,7 +60,7 @@ export const LESSONS: GradeLessons = {
     [
       "Net (take-home) pay = gross pay − what is withheld. Sale price = price − the discount.",
       "Compound interest earns interest on interest. Rule of 72: years to double ≈ 72 ÷ the rate.",
-      "Compare payment options (cash, debit, credit), pay bills on time for a good credit score, keep an emergency fund, weigh insurance deductibles and premiums, and use consumer-protection disclosures such as APR.",
+      "Compare payment options, pay on time, keep an emergency fund, weigh insurance trade-offs, and read APR disclosures.",
     ],
     "You earn $15 an hour for 20 hours, and 10% is withheld. What is your take-home pay?",
     [
