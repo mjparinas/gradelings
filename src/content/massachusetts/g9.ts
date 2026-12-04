@@ -20,6 +20,11 @@ import { SOCIAL_8 as californiaUnitsSocialG8SOCIAL_8 } from "../california/units
 import { G5 as washingtonUnitsSocial59G5G5 } from "../washington/units/social-59-g5";
 import { G8 as washingtonUnitsSocial59G8G8 } from "../washington/units/social-59-g8";
 import { UNITS as newYorkUnitsSocialG8UNITS } from "../new-york/units/social-g8";
+import { G6 as washingtonSocial6 } from "../washington/units/social-59-g6";
+import { SOCIAL_7 as californiaSocial7 } from "../california/units/social-g7";
+import { OWN_SOCIAL_7 as oregonSocial7 } from "../oregon/units/social-g67";
+import { OWN_SOCIAL_9 as oregonSocial9 } from "../oregon/units/social-g9";
+import { UNITS as alabamaSocial9 } from "../alabama/units/social-g9";
 import { massachusettsGrade } from "./kit";
 import { OWN } from "./units/own-g9";
 
@@ -29,7 +34,10 @@ const POOL: Pool = {
   math: [...ontarioG9Math, ...washingtonUnitsMathUpperG9_UNITS, ...californiaUnitsMathG9MATH_9],
   language: [...ontarioG9Language, ...manitobaUnitsG9MoreLanguage, ...washingtonUnitsLanguageRmlUpperRML_9, washingtonUnitsLanguageSpellingSPELLING_9, oregonUnitsLanguageMEDIA_ANALYSIS, ...californiaUnitsLanguageG9LANGUAGE_9],
   science: [...ontarioG9Science, ...albertaG9Science, ...manitobaUnitsG9Science, ...manitobaUnitsG9MoreScience, ...washingtonUnitsScience9SCIENCE_9, ...californiaUnitsScienceG9PhysicalPHYSICAL_SCIENCE, ...californiaUnitsScienceG9OWN_SCIENCE],
-  social: [...californiaUnitsSocialG8SOCIAL_8, ...washingtonUnitsSocial59G5G5, ...washingtonUnitsSocial59G8G8, ...newYorkUnitsSocialG8UNITS],
+  social: [
+    ...californiaUnitsSocialG8SOCIAL_8, ...washingtonUnitsSocial59G5G5, ...washingtonUnitsSocial59G8G8,
+    ...newYorkUnitsSocialG8UNITS, ...oregonSocial7, ...oregonSocial9, ...washingtonSocial6, ...californiaSocial7, ...alabamaSocial9,
+  ],
 };
 
 export const courses: Course[] = massachusettsGrade("9", POOL, OWN);

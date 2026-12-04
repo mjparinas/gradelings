@@ -34,7 +34,7 @@ export const FOCUS: Record<string, string[]> = {
   "2/language": ELA("reading with fluency and understanding stories", "writing to tell, explain and give an opinion"),
   "3/language": ELA("understanding chapter books and information texts", "organized paragraphs"),
   "4/language": ELA("text structure, theme and evidence", "opinion, information and story writing"),
-  "5/language": ELA("comparing texts and points of view", "research and well-supported writing"),
+  "5/language": ELA("comparing texts and points of view", "research, revision and well-supported writing"),
   "6/language": ELA("analyzing arguments and sources", "argument writing with evidence"),
   "7/language": ELA("evaluating claims and media", "argument and research writing"),
   "8/language": ELA("analyzing how authors build meaning", "writing that weighs evidence and counterclaims"),
@@ -60,5 +60,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["How social scientists study the past", "Early humans and the first civilizations of the Middle East and Africa", "Central America, the Caribbean and South America"],
   "7/social": ["Central, South and East Asia, past and present", "Southeast Asia, Australia and Oceania", "Ancient Greece and Rome"],
   "8/social": ["The ideas behind American government and the Constitution", "The three branches, citizenship and taking part", "Massachusetts government and a free press"],
-  "9/social": ["The Revolution and the new nation", "Expansion, reform and the Civil War", "Industry, immigration, the Progressives and World War I"],
+  "9/social": ["The Revolution and the new nation", "Expansion, reform and the Civil War", "Industry, immigration, the Progressives and World War I", "The Great Depression, World War II and US civil rights", "World history from early trade to globalization"],
 };
