@@ -547,6 +547,12 @@ export const lessons: GradeLessons = {
     ["Earth turns once every 24 hours.", "As Earth rotates, the Sun seems to cross the sky."],
     "Earth is rotating",
   ),
+  "science/fl-g4-material-changes": lesson(
+    ["Some changes make new materials: burning, rusting, cooking and decaying leave different characteristics behind.", "Cutting or folding usually only changes size or shape.", "Moving water and moving air carry energy. They can turn wheels, push boats and make electricity in turbines."],
+    "Which change makes a new material: burning wood or tearing paper?",
+    ["Tearing paper still leaves paper.", "Burning wood makes ash and smoke, which are different materials."],
+    "burning wood",
+  ),
   "science/pa-g4-penns-energy": lesson(
     ["Fuels, like coal, oil and natural gas, are burned for energy. They can run out.", "Wind and sunlight are renewable energy resources.", "Using any energy resource affects the environment in some way."],
     "Which will run out someday: coal or sunlight?",

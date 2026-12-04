@@ -12,4 +12,4 @@
 
 ## Known gaps
 
-- Florida: English language arts benchmarks that need writing, speaking or fluency have no unit; Grade 9 social studies covers only World History and a few 9-12 strands (the rest of 912.HC, 912.FL, 912.AA and 912.G is uncovered), and most Grade 8 financial literacy benchmarks (8.FL) have no unit; Seminole and Miccosukee content is light and needs partner review (see `gradelings-research/florida/README.md` and its `gaps-*.txt`).
+- Florida: English language arts benchmarks that need writing, speaking or fluency have no unit; Grade 9 social studies is World History plus selected 9–12 strands it draws on (most of 912.HC, 912.FL, 912.AA and 912.G stay out of scope); Seminole and Miccosukee content is light and needs partner review; Nature of Science investigation-design benchmarks and Grade 9 Anatomy & Physiology / honors lab science stay unpractised in tap-to-answer form; `MA.6.AR.2.4` still needs mixed decimal-or-fraction keypad answers (see `gradelings-research/florida/README.md` and its `gaps-*.txt`).

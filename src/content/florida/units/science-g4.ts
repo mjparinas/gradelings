@@ -118,6 +118,34 @@ const SPACE_COAST: Q[] = [
   ["Which tool could a scientist use to study a speck of pond water?", "a microscope", ["a telescope", "a thermometer", "a ruler"], "It makes tiny things larger.", true],
 ];
 
+
+const MATERIAL_CHANGES: Q[] = [
+  ["Burning wood leaves ash and smoke. This is a…", "change that makes new materials", ["change that only moves the wood", "change that freezes water", "change that sorts colors"], "Burning makes different substances."],
+  ["Rust forming on a bike is…", "a change that creates a new material", ["ice melting", "cutting paper", "folding cloth"], "Rust is a new substance."],
+  ["Cooking an egg changes it into…", "a material with different characteristics", ["the same raw egg", "only water", "only air"], "Heat changes the egg."],
+  ["Decaying leaves on the forest floor become…", "other materials as they break down", ["brand-new plastic", "pure metal", "unchanged forever"], "Rotting changes plant matter."],
+  ["Which is a familiar change that makes a new material?", "baking bread", ["tearing paper into bits", "melting ice then freezing it again", "pouring water into a cup"], "Baking changes the dough."],
+  ["When iron rusts, the rust…", "is not the same material as shiny iron", ["is exactly the same as iron", "is only water", "is only paint"], "Properties change."],
+  ["Cutting an apple into slices…", "changes size and shape but is still apple", ["makes a new metal", "makes rust", "makes glass"], "That is a physical change."],
+  ["Which change makes materials with different characteristics?", "burning paper", ["stacking books", "opening a door", "naming a color"], "Burning makes ash and gases."],
+  ["A banana turning brown and soft is…", "decaying plant matter changing", ["turning into iron", "freezing into ice", "becoming a rock"], "Food breaks down."],
+  ["Cooking pancake batter makes…", "a solid food with new properties", ["liquid metal", "only steam with no food", "raw batter forever"], "Heat changes the batter."],
+  ["Moving water can turn a waterwheel because…", "moving water carries energy", ["water has no energy", "wheels make water", "air cannot move"], "Energy can move things."],
+  ["Wind can push a sailboat because…", "moving air is a source of energy", ["air never moves", "boats make wind", "water is not needed"], "Wind energy moves objects."],
+  ["A pinwheel spins when…", "moving air pushes its blades", ["the ground pulls it only", "silence pushes it", "darkness spins it"], "Wind transfers energy."],
+  ["Hydroelectric dams use…", "moving water to make electricity", ["only quiet ponds", "still ice only", "desert sand only"], "Falling water turns turbines."],
+  ["A wind turbine uses…", "moving air to make electricity", ["only underground oil", "only silence", "only moonlight"], "Blades turn in the wind."],
+  ["Which is a source of energy that can move things?", "wind", ["a parked rock with no push", "a picture of wind", "a silent room with no air moving"], "Moving air pushes."],
+  ["Which uses moving water as energy?", "a waterwheel at a mill", ["a sealed jar of still water", "a dry sponge", "a closed book"], "Flowing water turns the wheel."],
+  ["Sailboats, windmills and wind turbines all need…", "moving air", ["no air ever", "only rocks", "only darkness"], "Wind is moving air.", true],
+  ["Why is rusting different from folding a napkin?", "rusting makes a new material; folding only changes shape", ["folding makes iron", "rusting only changes size", "both make plastic"], "Chemical-like changes alter the material.", true],
+  ["Smoke from a campfire is a clue that…", "burning is producing new materials", ["nothing is changing", "ice is forming", "only cutting happened"], "New gases and ash appear.", true],
+  ["A river turning a turbine shows that…", "moving water can transfer energy to machines", ["water has no uses", "turbines make rivers", "energy cannot move"], "Energy from motion.", true],
+  ["Leaves composting into soil mix show…", "decaying plant matter becoming other materials", ["plants turning into metal", "no change at all", "only melting"], "Decay changes materials.", true],
+  ["Drying wet clothes in a breeze uses…", "moving air to carry water away", ["rocks to heat the cloth", "silence to dry them", "still air only underground"], "Wind helps evaporation.", true],
+  ["Burning, rusting, cooking and decaying are alike because they…", "can leave materials with new characteristics", ["never change anything", "only change location", "only change names"], "New materials can form.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g4-plants-and-traits",
@@ -148,6 +176,17 @@ export const UNITS: Unit[] = [
       "Practices rocks and minerals, weathering and erosion, renewable and nonrenewable resources, and the resources found in Florida: water, phosphate, oil, limestone, silicon (sand), wind and solar energy.",
     standards: ["SC.4.E.6.1; SC.4.E.6.3; SC.4.E.6.4; SC.4.E.6.6", "kinds of rock, renewable and nonrenewable resources, weathering and erosion, and Florida's resources"],
     items: FLORIDA_EARTH,
+  }),
+
+  bankUnit({
+    id: "fl-g4-material-changes",
+    title: "Changing Materials & Moving Energy",
+    emoji: "🔥",
+    blurb: "Burning, rusting, cooking, and energy from wind and water",
+    parentNote:
+      "Familiar changes that make new materials (burning, rusting, cooking, decaying) and how moving water and air are sources of energy that can move things, from sailboats to turbines.",
+    standards: ["SC.4.P.9.1; SC.4.P.10.4", "changes in materials that produce different characteristics, and moving water and air as energy sources"],
+    items: MATERIAL_CHANGES,
   }),
   bankUnit({
     id: "fl-g4-space-coast",

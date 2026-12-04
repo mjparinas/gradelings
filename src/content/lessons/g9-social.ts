@@ -967,6 +967,24 @@ export const lessons: GradeLessons = {
     ["The federal Civil Rights Act came in 1964.", "Alaska's law came almost 20 years earlier."],
     "it was one of the first civil rights laws of its kind in the US",
   ),
+  "social/fl-g9-historical-inquiry": lesson(
+    ["Historical inquiry means asking questions and testing them against evidence, including help from science and archaeology.", "Historiography compares how different historians interpret the same events.", "Shared stories of the past also shape identity and character—what a community chooses to remember."],
+    "What is historiography?",
+    ["It is not only listing dates.", "It studies how historians have interpreted the past."],
+    "the study of how historians interpret the past",
+  ),
+  "social/fl-g9-byzantine-ottoman": lesson(
+    ["Iconoclasm was a fight over religious images. In 1054 the churches of Constantinople and Rome split.", "Plague, attacks, Crusades and internal turmoil weakened Byzantium.", "In 1453 Mehmet II took Constantinople. Later sultans such as Suleyman expanded the Ottoman Empire."],
+    "What happened in Constantinople in 1453?",
+    ["Ottoman forces captured the Byzantine capital.", "Mehmet II led the conquest."],
+    "Ottoman Turks conquered the city",
+  ),
+  "social/fl-g9-science-and-global-challenges": lesson(
+    ["Theodor Herzl helped lead modern Zionism. Late twentieth-century conflicts often mixed religion, territory and politics.", "Breakthroughs such as relativity, antibiotics, DNA and computing changed daily life and power.", "Pandemics—from 1918 influenza to HIV/AIDS and COVID-19—show how disease and inequality travel together."],
+    "Why do pandemics often hit developing regions harder?",
+    ["Germs spread worldwide.", "Health care and resources may be limited where poverty is higher."],
+    "health care and resources may be limited",
+  ),
   "social/fl-g9-history-of-communism": lesson(
     ["Communism, as Marx described it, is a classless society. In practice, communist governments ran command economies with one party in power.", "Examples include the Soviet Union (1922 to 1991), China after 1949, Cuba after 1959 and North Korea.", "The Berlin Wall fell in 1989, and the Soviet Union broke apart in 1991."],
     "What is a command economy?",
