@@ -12,7 +12,7 @@ export const contract: FrameworkContract = {
   preK: preKCite("arkansas", "Arkansas"),
   cite: codeCite(OUTCOMES, "Arkansas"),
   ownPrefix: "ar-",
-  adoptsFrom: ["us-ca", "us-mn", "ca-nb", "us-al", "us-az", "ca-ns", "ca-pe", "ca-mb", "us-tx", "us-or", "us-ny", "us-ak", "us-wa", "us-me"],
+  adoptsFrom: ["us-ca", "us-mn", "ca-nb", "us-al", "us-fl", "us-az", "ca-ns", "ca-pe", "ca-mb", "us-tx", "us-or", "us-ny", "us-ak", "us-wa", "us-me"],
   plan: PLAN,
   // George Washington, Washington, D.C., the Oregon Trail and the California Gold Rush are US history. Arkansas's own
   // units (ar-) may name other states where the history calls for it; the 50 states and capitals unit names them all.

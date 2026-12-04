@@ -12,4 +12,4 @@
 
 ## Known gaps
 
-- Arkansas: Caddo, Osage and Quapaw content is light, and some math and English language arts standards have no unit yet (see `gradelings-research/arkansas/README.md`).
+- Arkansas: Caddo, Osage and Quapaw content is light, and some English language arts standards have no unit yet (see `gradelings-research/arkansas/README.md`). Kindergarten through Grade 9 math gaps listed for position words, pennies and dimes, perimeter and elapsed time, Grade 3 place value and fraction number lines, Grade 7 variables/cross-sections, and Algebra I radicals, absolute value and nonlinear graphs were closed with adopted and Arkansas-only units (December 2026).
