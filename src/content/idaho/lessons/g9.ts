@@ -44,6 +44,45 @@ export const LESSONS: GradeLessons = {
     ],
     "by voters in nonpartisan elections",
   ),
+  "social/id-g9-progressive-era": lesson(
+    [
+      "Progressives (about 1890 to 1920) tried to fix problems from industrial growth: child labor, unsafe food, corrupt machines and the spoils system.",
+      "Amendments from the era include the income tax, direct election of senators, Prohibition and women's suffrage.",
+      "Idaho women won state suffrage in 1896, and Progressive tools such as the initiative still shape Idaho elections.",
+    ],
+    "The 19th Amendment (1920)…",
+    [
+      "It concerns voting.",
+      "It applies nationwide.",
+    ],
+    "guaranteed women the right to vote nationwide",
+  ),
+  "social/id-g9-greek-polis": lesson(
+    [
+      "A polis was a Greek city-state with its own laws and surrounding land.",
+      "Citizenship usually meant free adult men; women, foreigners and enslaved people were shut out of most political power.",
+      "Athens practiced direct democracy among male citizens; the rule of law meant shared rules, not a ruler's whim.",
+    ],
+    "In ancient Greece, a polis was…",
+    [
+      "It was more than one building.",
+      "It had its own government.",
+    ],
+    "a city-state with its own government and surrounding land",
+  ),
+  "social/id-g9-tribal-policy": lesson(
+    [
+      "Federal Indian policy shifted over time: allotment and assimilation, tribal reorganization, termination and relocation, then self-determination.",
+      "Allotment divided reservation land and opened \"surplus\" acres to settlers, shrinking Nez Perce and Coeur d'Alene lands.",
+      "Self-determination keeps federal recognition while tribal governments run more of their own programs; treaty rights and the trust responsibility still apply.",
+    ],
+    "The Indian Reorganization Act of 1934 encouraged tribes to…",
+    [
+      "It ended the allotment approach.",
+      "It supported tribal constitutions.",
+    ],
+    "write constitutions and strengthen their own governments",
+  ),
   "social/id-g9-us-government": lesson(
     [
       "Separation of powers splits government into three branches: Article I Congress, Article II the president, Article III the courts.",

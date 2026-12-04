@@ -4,9 +4,10 @@ import type { Entry } from "../kit";
 // Standards for Social Studies (2024, revised 2025) number each Kindergarten to Grade 5 standard by grade, strand and
 // number ("4.SS.1.6"). Grades 6 to 9 cite the middle and high school courses Idaho's districts place: World Geography and
 // World History and Civilizations ("6-9.WG.2.7", "6-9.WH.1.4"), United States History I ("6-12.US1.14"), and in Grade 9
-// American Government ("9-12.GOV.45") and Economics ("9-12.EC.1"). Kindergarten to Grade 3 are about the child's
-// community, Grade 4 is Idaho history and government, and Grade 5 is the United States from the colonies to westward
-// expansion.
+// American Government ("9-12.GOV.45") and Economics ("9-12.EC.1"), with own-unit pilots for Progressive Era reforms
+// ("9-12.US2.2"), the Greek polis ("9-12.WC.3") and federal Indian policy ("9-12.US2.1"). Kindergarten to Grade 3 are
+// about the child's community, Grade 4 is Idaho history and government, and Grade 5 is the United States from the
+// colonies to westward expansion.
 //
 // Only general units free of Canadian content and of other states' places are adopted, and never another state's units
 // about its Tribes. Idaho's own units (flags and holidays, Idaho on the map, the tribes of Idaho, Idaho's land and work,
