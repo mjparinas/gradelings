@@ -41,7 +41,7 @@ describe("Tennessee", () => {
     const entries = tennessee.filter(({ u }) => u.standards["us-tn"]?.split(" · ")[0].split("; ").includes("E.33"));
     expect(entries.map(({ key }) => key)).toEqual(["9/social/tn-g9-inflation-jobs-policy"]);
     expect(entries[0].u.lesson).toBeDefined();
-    const prompts = [1, 2, 3].flatMap((difficulty) => entries[0].u.generate({ difficulty }).map((q) => q.prompt)).join(" ");
+    const prompts = ([1, 2, 3] as const).flatMap((difficulty) => entries[0].u.generate({ difficulty }).map((q) => q.prompt)).join(" ");
     expect(prompts).toMatch(/inflation|interest rate/i);
     expect(prompts).toMatch(/unemployment|job/i);
   });
