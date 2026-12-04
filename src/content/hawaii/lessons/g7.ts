@@ -22,7 +22,7 @@ export const LESSONS: GradeLessons = {
     [
       "Support an analysis with several pieces of evidence.",
       "Trace how a theme develops across the story, and summarize without opinions.",
-      "Compare a story with a film version or a history text about the same time.",
+      "Compare a story with its film version, and a historical novel with a history text about the same event: the novel shows feelings, the history gives facts.",
     ],
     "What is a central idea?",
     [
