@@ -15,9 +15,9 @@ export const LESSONS: GradeLessons = {
     "exports",
   ),
   "social/ky-g3-world-regions-maps": lesson(
-    ["Maps use symbols, colors and a legend to show land, water and human features.", "Physical features like climate and landforms affect how people farm and build.", "Cultural features like language and markets show how people live together."],
+    ["Maps use symbols, colours and a legend to show land, water and human features.", "Physical features like climate and landforms affect how people farm and build.", "Cultural features like language and markets show how people live together."],
     "What does a map legend explain?",
-    ["It is the key to symbols.", "It tells what each symbol and color means."],
+    ["It is the key to symbols.", "It tells what each symbol and colour means."],
     "what the symbols mean",
   ),
   "social/ky-g3-world-inventors": lesson(
