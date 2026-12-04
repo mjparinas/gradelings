@@ -29,7 +29,11 @@ export const FOCUS: Record<string, string[]> = {
   "6/math": MATH("ratios and rates, negative numbers, and expressions"),
   "7/math": MATH("proportional relationships, integers, and equations"),
   "8/math": MATH("linear equations, functions, and the Pythagorean theorem"),
-  "9/math": MATH("Algebra I: expressions, equations, functions and quadratics"),
+  "9/math": [
+    "Algebra I: expressions, equations, functions and quadratics",
+    "Geometry: congruence, similarity, right triangles, circles and volume",
+    "Data and modeling: scatter plots, correlation and quantities",
+  ],
 
   "k/language": ELA("letters, sounds and first words", "drawing and writing to share an idea"),
   "1/language": ELA("phonics, fluency and short texts", "writing sentences about a topic"),

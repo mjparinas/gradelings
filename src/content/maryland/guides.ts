@@ -196,7 +196,7 @@ export const MARYLAND_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers Algebra I (expressions, equations, functions and data), and English classes read and write more closely. Social studies is American Government, which Maryland high school students take and are tested on: the principles of the Constitution, the three branches, how Maryland governs itself through the General Assembly, the governor and the courts, landmark cases and how government affects the economy.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers Algebra I (expressions, equations, functions and data) and Geometry (congruence, similarity, right triangles, circles and volume). English classes read and write more closely. Social studies is American Government, which Maryland high school students take and are tested on: the principles of the Constitution, the three branches, how Maryland governs itself through the General Assembly, the governor and the courts, landmark cases and how government affects the economy.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },
