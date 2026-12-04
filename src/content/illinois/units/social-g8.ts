@@ -3,8 +3,10 @@ import { bankUnit, type Q } from "../own";
 import { timelineUnit, type Dated } from "./kit";
 
 // Illinois Grade 8 social studies: Illinois in United States history from statehood to Reconstruction (SS.6-8.H.1 to
-// H.4), with a timeline, and the United States and Illinois constitutions every Illinois student must pass a test on
-// before graduating, usually in 8th grade (105 ILCS 5/27-3; SS.6-8.CV.1 to CV.4).
+// H.4), with a timeline; Native nations of Illinois and the Midwest (sovereignty, treaties, forced relocation and
+// Chicago's urban Native community; 105 ILCS 5/27-20.05); and the United States and Illinois constitutions every
+// Illinois student must pass a test on before graduating, usually in 8th grade (105 ILCS 5/27-3; SS.6-8.CV.1 to CV.4).
+// Native content stays in the present tense, with nothing sacred or ceremonial.
 
 const NATION: Q[] = [
   ["The Northwest Ordinance of 1787 affected Illinois by…", "banning slavery in the Northwest Territory", ["making Illinois part of Spain", "creating the state of Illinois"], "Illinois was carved from the Northwest Territory."],
@@ -33,6 +35,40 @@ const NATION: Q[] = [
   ["How did Illinois's laws toward Black residents change after the Civil War?", "the Black Laws were repealed in 1865", ["the Black Laws got stricter", "nothing changed"], "Activists like John Jones pushed for repeal.", true],
   ["A diary of an Illinois soldier is useful to historians because…", "it shows one person's experience of the war", ["it covers every battle", "it has no point of view"], "Every primary source has a perspective.", true],
   ["Why do historians compare newspaper reports of the Lincoln–Douglas debates?", "each newspaper favored one side", ["they were identical", "only one newspaper existed"], "Check sources for bias.", true],
+];
+
+
+// Supplemental practice for 105 ILCS 5/27-20.05 (Native American history in grades 6–12): sovereignty, treaties,
+// forced relocation, discrimination, and urban Native communities in Illinois. Present tense; nothing sacred or ceremonial.
+const NATIVE_NATIONS: Q[] = [
+  ["Tribal sovereignty means a Native nation…", "has its own government and makes many of its own laws", ["is only a history topic", "has no leaders today"], "Nations are living political communities."],
+  ["Treaties between Native nations and the United States are…", "agreements between governments", ["informal suggestions", "state park rules"], "They are part of federal law."],
+  ["Many treaties that took Illinois land were unfair because…", "US officials often dealt with people who lacked full authority to sell the land", ["Native nations asked to leave for free", "no one signed anything"], "Consent and fairness matter in agreements."],
+  ["The Indian Removal Act of 1830 was a US law that…", "pushed Native nations west of the Mississippi", ["gave Nations more land in Illinois", "created the state of Illinois"], "Removal was forced, not a free choice."],
+  ["Black Hawk was a Sauk leader who…", "resisted removal from the village of Saukenuk", ["became governor of Illinois", "wrote the US Constitution"], "Saukenuk was near today's Rock Island."],
+  ["Black Hawk disputed the 1804 treaty with the Sauk and Meskwaki because…", "he said the signers did not have authority to cede the land", ["he wanted to move west sooner", "the treaty banned farming"], "Nations decide who may speak for them."],
+  ["The Black Hawk War of 1832 ended with…", "Sauk and Meskwaki people forced farther west", ["Illinois becoming a Spanish colony", "Black Hawk becoming President"], "Forced relocation followed the fighting."],
+  ["Black Hawk later published an autobiography. Historians value it because…", "it gives his own account of removal and war", ["it has no point of view", "it replaces all other sources"], "Primary sources show perspective."],
+  ["In 1833, the Treaty of Chicago pressed Potawatomi and other nations to…", "cede more land around Chicago and leave", ["build the state capital", "join the Union as a state"], "Treaty councils reshaped the region."],
+  ["The Potawatomi Trail of Death refers to…", "a forced march of Potawatomi people from Indiana toward the west", ["a railroad line", "a Chicago parade"], "Forced marches cost many lives."],
+  ["The Peoria Tribe of Indians of Oklahoma today descends partly from…", "the Illinois Confederation", ["French explorers only", "British governors"], "Removal moved Illinois nations west."],
+  ["Which nations also have deep ties to the land that is now Illinois?", "the Kickapoo, Miami, Ho-Chunk, Potawatomi, Sauk and Meskwaki", ["the Inca and Maya", "only European kingdoms"], "Many nations' homelands overlapped here."],
+  ["Federal \"termination\" and relocation policies in the mid-1900s…", "encouraged Native people to move to cities like Chicago for jobs", ["created new Illinois reservations overnight", "ended all Native governments"], "The Indian Relocation Act shaped urban communities."],
+  ["Today, Chicago has one of the largest…", "urban Native communities in the United States", ["deserts in Illinois", "mountain ranges east of the Mississippi"], "Native people live in cities as well as on reservation lands elsewhere."],
+  ["The American Indian Center in Chicago, opened in 1953, is a place where…", "Native families gather, learn and organize", ["only tourists may enter", "state laws are written"], "Community centers support living cultures."],
+  ["Each Native nation has its own…", "language, history and government", ["identical customs", "single shared capital in Springfield"], "Never treat all nations as one."],
+  ["A Native nation's own website or oral history project is a strong source because…", "it shares the nation's own point of view", ["it is always the shortest text", "it has no facts"], "Use Nation-authored sources alongside others."],
+  ["Discrimination against Native people in US history included…", "unfair laws, broken treaties and forced schooling away from families", ["extra voting rights only", "free land for every family"], "Harm was systematic, not accidental."],
+  ["Why do middle- and high-school Illinois social studies courses teach Native history of the Midwest?", "state law requires study of Native experiences, sovereignty and urban communities here", ["it replaces the Constitution test", "Native history ended in 1800"], "School Code mandates shape curricula."],
+  ["How did removal change maps of Illinois?", "Native nations lost homelands; settlers and towns took the land", ["Illinois disappeared from the map", "rivers reversed direction"], "Land loss and settlement were linked.", true],
+  ["Why is sovereignty still important today?", "Nations use it to run governments, schools and services for their citizens", ["it only applied before 1800", "it bans all travel"], "Sovereignty is ongoing, not past tense.", true],
+  ["What is one reason historians read both US treaty texts and Native accounts of the same events?", "the same treaty can look different from each side", ["all accounts are identical", "treaties have no words"], "Compare perspectives and power.", true],
+  ["How did forced relocation harm Native nations?", "families lost land, lives and ways of living tied to place", ["nations gained more Illinois farms", "nothing changed for anyone"], "Removal was violent and disruptive.", true],
+  ["Why do place names like Chicago, Peoria and Kankakee matter in this history?", "they come from Native languages and mark older relationships to the land", ["they were invented in 2000", "they have no meaning"], "Names are historical clues.", true],
+  ["An oral history from a Chicago Native family about moving here in the 1950s helps explain…", "how relocation policies reshaped the city's Native community", ["why glaciers formed", "the height of Monks Mound"], "Urban Native history is part of Illinois history.", true],
+  ["Which statement best matches tribal sovereignty?", "Native nations are governments that existed before the United States and still govern today", ["Native nations are clubs with no laws", "states may dissolve any Nation at will"], "Sovereignty is political, not a hobby.", true],
+  ["Why should students not treat \"Native American\" as one single culture?", "hundreds of nations have distinct languages, governments and histories", ["all nations share one leader", "culture never changes"], "Diversity within Native nations matters.", true],
+  ["A museum label that only quotes US officials about a treaty is limited because…", "it may leave out Native nations' views of the same deal", ["officials never write documents", "maps are illegal"], "Ask whose voice is missing.", true],
 ];
 
 const EVENTS: readonly Dated[] = [
@@ -106,6 +142,16 @@ export const SOCIAL_8: Unit[] = [
     parentNote: "Illinois in United States history from the Northwest Ordinance to Reconstruction: a free state with Black Laws, abolitionists and the Underground Railroad, Douglas and Lincoln, the 1858 debates, Illinois in the Civil War, and the Reconstruction amendments.",
     standards: ["SS.6-8.H.1.MC; SS.6-8.H.2.MC; SS.6-8.H.3.MC", "turning points, people and perspectives in the history of Illinois and the United States, and how sources show them"],
     items: NATION,
+  }),
+  bankUnit({
+    id: "il-g8-native-nations",
+    title: "Native Nations of Illinois",
+    emoji: "🪶",
+    blurb: "Sovereignty, treaties and living communities",
+    parentNote:
+      "Supplemental practice for Illinois's Native American history mandate (grades 6–12): tribal sovereignty, treaties and forced relocation (including Black Hawk and the Treaty of Chicago), discrimination, mid-1900s relocation to Chicago, and today's urban Native community. Present tense, with nothing sacred or ceremonial. Practice, not a report-card mark. Partner review with Nations and Chicago Native organizations remains welcome as the unit grows.",
+    standards: ["SS.6-8.H.1.MC; SS.6-8.H.2.MC; SS.6-8.H.3.MC; SS.6-8.CV.2.MCa", "turning points and perspectives in Midwest Native history, evaluating historical sources, and how laws granted or denied rights"],
+    items: NATIVE_NATIONS,
   }),
   timelineUnit({
     id: "il-g8-us-timeline",
