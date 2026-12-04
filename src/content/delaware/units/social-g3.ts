@@ -35,6 +35,11 @@ const MOVING: Q[] = [
   ["Many immigrants become US citizens by passing a test about…", "US history and government", ["swimming", "cooking", "painting"], "The ceremony is called naturalization.", true],
   ["Chain migration is when people move to a place because…", "family or friends from home already live there", ["a chain pulls them", "they are on vacation", "they lost a map"], "One family's move leads others to follow.", true],
   ["Cars and new highways made it easier for people to live in one town and work in…", "another town", ["another planet", "the ocean", "a cave"], "Technology changes where people can live.", true],
+  ["A worn wooden butter churn found in an old Delaware farmhouse is an artifact. From it, you can most reasonably infer that…", "people there made butter at home", ["they invented electricity", "no one ever cooked", "the house was underwater"], "Artifacts are objects from the past that support careful inferences."],
+  ["A passenger list from a ship that docked in Wilmington in 1847 is a document. It can help historians learn…", "who arrived and when", ["tomorrow's weather", "how tall mountains are", "what games children play today"], "Documents are written records from the past."],
+  ["A photograph of crowded mills along Brandywine Creek supports the idea that…", "many people worked in industry there", ["Delaware had no rivers", "everyone farmed alone", "ships never visited"], "Use what the source shows, then draw a careful conclusion."],
+  ["Saying “this old coin proves every Delawarean was rich” is a weak inference because…", "one coin is not enough evidence for that claim", ["coins never existed", "inferences are never allowed", "documents cannot be used"], "Logical inferences stay close to what the artifact or document shows.", true],
+  ["A diary entry and a ship's passenger list that name the same family both arriving in 1847 together give…", "stronger support for that family's story than either alone", ["proof that diaries are fake", "no useful information", "a reason to ignore both"], "Accounts are built by putting evidence together.", true],
 ];
 
 const REGIONS: Q[] = [
@@ -77,8 +82,8 @@ export const SOCIAL_3: Unit[] = [
     title: "People on the Move",
     emoji: "🧳",
     blurb: "Why people move, and who has come to Delaware",
-    parentNote: "Migration and immigration: push and pull factors, refugees, chain migration and democratic principles as reasons to move, how governments have responded (such as the Chinese Exclusion Act of 1882), the Lenape and Nanticoke peoples, the Great Migration, and what Irish, Italian, Polish, Guatemalan, Mexican and other families have brought to Delaware.",
-    standards: ["H.4.K-3.b; G.3.K-3.a", "who lives in Delaware and the United States and how they got here, and types of human settlement and the connections between them"],
+    parentNote: "Migration and immigration: push and pull factors, refugees, chain migration and democratic principles as reasons to move, how governments have responded (such as the Chinese Exclusion Act of 1882), the Lenape and Nanticoke peoples, the Great Migration, what Irish, Italian, Polish, Guatemalan, Mexican and other families have brought to Delaware, and drawing careful inferences from artifacts and documents about the past.",
+    standards: ["H.4.K-3.b; H.3.K-3.a; G.3.K-3.a", "who lives in Delaware and the United States and how they got here, drawing logical inferences from artifacts and documents, and types of human settlement and the connections between them"],
     items: MOVING,
   }),
   bankUnit({

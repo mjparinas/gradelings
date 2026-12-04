@@ -311,7 +311,7 @@
       "ny-g3-globes-and-maps text=2d930f5588 std=23ecb803fd q=7becb7a790",
       "ny-g3-culture text=31f8c6dcc1 std=36243281b8 q=ed4ddf3452",
       "az-g2-continents-oceans text=3c092e19d9 std=37c00a87ff q=73975f9cd7",
-      "de-g3-people-on-the-move text=5abe8301c3 std=b94439e6da q=c26e3eb9e9",
+      "de-g3-people-on-the-move text=d01d8f7433 std=2a6f502cee q=4fbbc2b462",
       "de-g3-regions text=c7b6bb8dfc std=84063454e6 q=0b10545d61",
       "de-g3-money-and-voting text=1b27d10715 std=f312d19aab q=ab90cca17b"
     ]
@@ -393,7 +393,7 @@
       "de-g4-first-peoples text=da43cffac3 std=edbeee38ba q=7be6f54ae6",
       "de-g4-first-state text=1c5a038ff4 std=47f842ad5b q=0156b93c57",
       "de-g4-working-delaware text=05824e11b0 std=6a66f18c24 q=71e2650476",
-      "de-g4-people text=134a543dc5 std=aca0150c6f q=63303d1714",
+      "de-g4-people text=e6b9b0d145 std=aca0150c6f q=63303d1714",
       "de-g4-governing-delaware text=6ba80262ee std=85b89f3770 q=b7eb9e5ca2",
       "de-g4-timeline text=c48c47401a std=b9712fd038 q=a011874af8"
     ]
@@ -760,7 +760,8 @@
       "wa-g9-proofreading text=91e8cd490d std=1d4ee31268 q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=8d604ad9b2 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=d0885bfddf q=25ec7ee5db",
-      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f"
+      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f",
+      "de-g9-evidence-and-revision text=4644ed2cb0 std=593e586d9a q=fa89cc3ecd"
     ]
   },
   "9/math": {
@@ -835,7 +836,7 @@
       "ca-g9-media text=67bc186bc5 std=db48d4b192 q=0fc3f3ad1e",
       "de-g9-governing-delaware text=ce1314b3f4 std=1e068dc58e q=ff7adab41d",
       "de-g9-us-government text=b2b1785d0f std=e57c592db8 q=41dc457676",
-      "de-g9-personal-finance text=f88dcf17a6 std=8cabbb0dc6 q=bab2138468",
+      "de-g9-personal-finance text=c90c2528c8 std=ce2c41419d q=1d6c4b8542",
       "de-g9-economics text=4949b2e34a std=afa900ed3b q=d50adf23a2",
       "de-g9-supply-demand text=6075b0bc80 std=e48e23a713 q=9811b6b12a"
     ]

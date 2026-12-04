@@ -47,8 +47,14 @@ const NATION_EXTRA: Q[] = [
 
 const FINANCE_EXTRA: Q[] = [
   ["Delaware taxes wages, so a worker's paycheck there has deductions for federal and state income tax, Social Security and…", "Medicare", ["sales tax", "a toll", "a tariff"], "Medicare is health insurance for older Americans."],
+  ["Paying with a debit card usually takes money…", "from your checking account right away", ["as a loan you repay later", "from a credit score", "from your emergency fund only"], "A credit card borrows money you repay later."],
+  ["Compared with a credit card, paying cash for a purchase…", "avoids interest charges on that purchase", ["builds more credit history", "costs more in APR", "raises your credit limit"], "Cash does not create revolving credit debt."],
+  ["Choosing a higher insurance deductible usually means…", "a lower monthly premium, but more out-of-pocket if you file a claim", ["a higher premium and more out-of-pocket", "no coverage at all", "free repairs forever"], "You trade a smaller regular cost for a bigger cost if something happens."],
+  ["A consumer-protection law that limits how debt collectors can contact you is an example of…", "a federal rule that affects consumers", ["a rule that only banks write for themselves", "a sales tax", "a credit-card reward"], "Local, state and federal laws set consumer protections."],
+  ["Truth-in-lending rules that require lenders to show APR help consumers by…", "making loan costs easier to compare", ["raising every interest rate", "hiding fees", "ending all credit cards"], "Clear disclosures support informed choices."],
   ["Taxes taken out of a paycheck automatically are…", "involuntary deductions", ["voluntary deductions", "bonuses", "tips"], "Retirement savings you choose are voluntary.", true],
   ["A 529 plan, which Delaware offers, is a savings account meant for…", "education costs such as college", ["buying a car", "paying rent", "vacations"], "Money in it can grow without being taxed if it is used for school.", true],
+  ["If two payment options cost the same today, but one charges interest later, a careful choice weighs…", "the later cost of borrowing against the benefit of buying now", ["only the store's logo", "only the color of the card", "whether the seller likes you"], "Financial decisions have short- and long-term consequences.", true],
 ];
 
 const ECONOMICS_EXTRA: Q[] = [
@@ -95,8 +101,11 @@ export const SOCIAL_9: Unit[] = [
       title: "Money Smarts",
       emoji: "💳",
       blurb: "Pay, interest, credit and risk",
-      parentNote: "Personal finance: gross and net pay, simple and compound interest, the Rule of 72, discounts, credit cards and credit scores, budgets and emergency funds, banks and credit unions, insurance, and spreading risk across investments.",
-      standards: ["E.1.9-12.a; E.2.9-12.a", "personal economic choices in a market economy, and how inflation and interest rates affect them"],
+      parentNote: "Personal finance aligned to Delaware's Financial Literacy Standards (required half credit under 14 Del. C. § 4152): gross and net pay, budgets and goals, payment options, credit history, interest and FDIC-protected accounts, insurance trade-offs, consumer protections, and spreading risk across investments.",
+      standards: [
+        "FL.1.9-12.a; FL.1.9-12.b; FL.2.9-12.a; FL.2.9-12.b; FL.3.9-12; FL.4.9-12.a; FL.4.9-12.b",
+        "assessing consequences of financial decisions, planning earning spending and saving, comparing payment options, credit history, government and markets in saving and investing, managing risk, and consumer laws",
+      ],
     },
     FINANCE_EXTRA,
   ),
