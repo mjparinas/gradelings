@@ -552,7 +552,7 @@
     ]
   },
   "6/social": {
-    "overview": "b770cb1767",
+    "overview": "ed5790b1ae",
     "units": [
       "ny-g6-classical-china-india text=3389ff18ee std=ccddb35ecc q=9a4731e2a5",
       "wa-g6-india-china text=cc9a696797 std=ecbacdca56 q=13133eb41e",
@@ -562,7 +562,8 @@
       "ga-g6-latin-america text=1a787e3ba2 std=04fa8c280a q=d6e7c77e70",
       "ga-g6-europe text=0a5a447f24 std=c036812863 q=66235eec8e",
       "ga-g6-australia text=720564c2a5 std=9a1670b91d q=0eeb840bdc",
-      "ga-g7-southern-eastern-asia text=ff3822bd69 std=1be902cc6f q=8096a11c26"
+      "ga-g7-southern-eastern-asia text=ff3822bd69 std=1be902cc6f q=8096a11c26",
+      "vt-g6-ocean-trade-sources text=842d4fb347 std=2bdcaf1220 q=1697bddc83"
     ]
   },
   "6/spanish": {

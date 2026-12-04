@@ -229,7 +229,7 @@ export const VERMONT_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on problem solving, supporting ideas with evidence and independent research. State test scores are separate from the report card.",
     },
     "6": {
-      overview: "6th grade is the start of middle school in many Vermont districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather, and social studies continues world geography and ancient civilizations: Greece, Rome, India and China, medieval Europe, the Aztec and Inca, and Latin America, Europe, Asia and Oceania today.",
+      overview: "6th grade is the start of middle school in many Vermont districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather, and social studies continues world geography and ancient civilizations: Greece, Rome, India and China, medieval Europe, the Aztec and Inca, and Latin America, Europe, Asia and Oceania today. Students also practice judging short sources about Indian Ocean trade.",
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {

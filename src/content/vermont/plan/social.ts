@@ -9,7 +9,8 @@ import type { Entry } from "../kit";
 // community in Kindergarten, people, places and the environment in Grade 1, the Americas in Grade 2, global interactions
 // (Africa, Asia, Europe and Oceania) in Grade 3, Vermont, the early republic and the United States to the Civil War in
 // Grade 4, world geography and ancient civilizations of western Asia and Africa in Grade 5, then of Latin America, South
-// and East Asia, Oceania and Europe in Grade 6, the United States and Vermont from Reconstruction to the civil rights
+// and East Asia, Oceania and Europe in Grade 6 (plus Vermont's inquiry unit on judging Indian Ocean trade sources), the
+// United States and Vermont from Reconstruction to the civil rights
 // movement in Grade 7, civics and economics in action in Grade 8, and high school civics and economics with personal
 // finance in Grade 9.
 //
