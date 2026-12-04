@@ -46,7 +46,7 @@ export const FOCUS: Record<string, string[]> = {
   "9/language": ELA("complex literature and information texts", "argument, analysis and research"),
 
   "k/science": ["Living and non-living things, and what plants and animals need", "Materials and their properties", "Weather, seasons and the sun"],
-  "1/science": ["Plant parts and plant life cycles", "Light and sound", "Weather patterns, water and the sky"],
+  "1/science": ["Plant parts, plant life cycles, and how flowers and pollinators help each other", "Light and sound", "Weather patterns, water and the sky"],
   "2/science": ["Animals, their life cycles and habitats", "Solids, liquids and changes in matter", "Earth's materials, landforms and changes"],
   "3/science": ["Plant and animal structures, traits and adaptations", "Forces, magnets and states of matter", "Rocks, fossils and Earth's changing surface"],
   "4/science": ["Human body systems and life cycles", "Heat, electricity, light and sound", "Weather, climate and energy resources"],

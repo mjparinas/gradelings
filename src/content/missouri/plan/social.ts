@@ -52,7 +52,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-g5-colonial-economy", "adopt", "4.E.4.A.c; 4.E.4.D.a", "natural, capital and human resources, and work and trade in the colonies"],
     ["ca-g5-slavery-and-resistance", "adopt", "4.H.3.A.c; 4.RI.6.E.a", "why African people were enslaved and brought to the colonies, and how they resisted"],
     ["ca-g5-road-to-revolution", "adopt", "4.H.3.D.a", "the causes of the American Revolution from the views of Patriots, Loyalists and others"],
-    ["ca-g5-revolution", "adopt", "4.H.3.D.a; 4.PC.1.A.a", "the American Revolution and the main ideas of the Declaration of Independence"],
+    ["ca-g5-revolution", "adopt", "4.H.3.D.a; 4.H.3.D.b; 4.PC.1.A.a", "the American Revolution, why the colonists succeeded, and the main ideas of the Declaration of Independence"],
     ["ca-g5-home-front", "adopt", "4.H.3.F.a; 4.H.3.C.a", "hardships during the Revolution, the Northwest Territory, and people who shaped the new nation"],
     ["ca-g5-constitution", "adopt", "4.H.3.E.a; 4.GS.2.D.a", "writing the Constitution and the three branches of the federal government"],
     ["wa-g8-bill-of-rights", "adopt", "4.PC.1.C.a; 4.PC.1.C.b", "the purpose of the Bill of Rights and the freedoms it protects"],

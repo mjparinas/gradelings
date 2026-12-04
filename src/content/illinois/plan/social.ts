@@ -1,11 +1,12 @@
 import type { Entry } from "../kit";
 
 // Illinois social studies: the units Illinois uses from other frameworks, per grade ("<grade>/social"). The Illinois
-// Learning Standards for Social Science (2016) have an inquiry strand and four disciplinary strands (civics, economics
-// and financial literacy, geography, history), cited by code: "SS.4.H.3", "SS.2.EC.FL.1", "SS.K-2.IS.4". Kindergarten to
-// Grade 5 each have a theme (My Social World; Living, Learning, and Working Together; Families, Neighborhoods, and
-// Communities; Communities Near and Far; Our State, Our Nation; Our Nation, Our World). Grades 6 to 8 share one band of
-// standards at three levels of complexity ("SS.6-8.H.1.LC", ".MdC", ".MC"), and Grades 9 to 12 one more.
+// Learning Standards for Social Science (revised and adopted 2021 for 2022-23) have an inquiry strand and four
+// disciplinary strands (civics, economics and financial literacy, geography, history), cited by code: "SS.4.H.3",
+// "SS.2.EC.FL.1", "SS.K-2.IS.4". Kindergarten to Grade 5 each have a theme (My Social World; Living, Learning, and
+// Working Together; Families, Neighborhoods, and Communities; Communities Near and Far; Our State, Our Nation; Our
+// Nation, Our World). Grades 6 to 8 share one band of standards at three levels of complexity ("SS.6-8.H.1.LC", ".MdC",
+// ".MC"), and Grades 9 to 12 one more.
 //
 // Illinois leaves the order of middle school topics to each district, so this app follows the usual pattern: world
 // geography and ancient civilizations in Grade 6, world history from 600 to 1900 in Grade 7, and United States history
