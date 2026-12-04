@@ -148,6 +148,12 @@ const math: GradeLessons = {
     "3 sticks",
     { type: "shape", shape: "triangle" },
   ),
+  "math/where-is-it": lesson(
+    ["Above is higher up. Below is lower down.", "Left and right depend on which way you face.", "Between means in the middle of two things."],
+    "A fish swims under a boat. Is the fish above or below?",
+    ["Under means lower down.", "So the fish is below the boat."],
+    "Below",
+  ),
   // Florida
   "math/fl-k-first-to-fifth": lesson(
     ["First, second, third, fourth and fifth tell the place in a line.", "Start counting from the front of the line.", "Say the place words in order."],

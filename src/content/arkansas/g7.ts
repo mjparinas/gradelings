@@ -9,5 +9,5 @@ import { LESSONS } from "./lessons/g7";
 import { OWN } from "./units/own-g7";
 
 // Arkansas Grade 7. Each subject's pool (./pools) holds the files of the units it copies from other frameworks (see ./plan),
-// so the download carries those files and not the other frameworks' whole grades. LESSONS are for Arkansas's own units.
+// so the download carries those files and not the other frameworks' whole grades. LESSONS adds lessons for Arkansas's own units.
 export const courses: Course[] = withLessons(arkansasGrade("7", { math, language, science, social }, OWN), LESSONS);
