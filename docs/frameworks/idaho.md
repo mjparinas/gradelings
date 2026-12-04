@@ -15,8 +15,8 @@ Sources, codes and the checking record are in `gradelings-research/idaho/README.
 
 - Most units are shared: BC units as they are (`share`) and other frameworks' units with Idaho standards (`adopt`, plans in `src/content/idaho/plan/`). Idaho's own units have `id-` ids in `src/content/idaho/units/`, with their lessons in `src/content/idaho/lessons/`.
 - Science copies built around another state's places are rewritten with Idaho examples (`copyOf`). Copies of other units that name another state's places are filtered (`localCopy`, `OTHER_STATE` in `units/kit.ts`).
-- Social studies: Grade 4 is all Idaho's own units (the five tribes, explorers to statehood, treaties and land conflicts, regions and economy, government and symbols, and a timeline). Grade 2 has the five tribes, Idaho's land and its laws; Grade 5 has reservations, state and federal lands and money choices; Grade 7 has Idaho in the world; Grade 8 has Idaho from territory to state; Grade 9 has governing Idaho.
-- **Tribal content:** the five federally recognized tribes in Idaho (Coeur d'Alene, Kootenai, Nez Perce, Shoshone-Bannock, Shoshone-Paiute) are named by their own governments' names, in the present tense, as living, self-governing nations. History (treaties, the Nez Perce War, the Bear River Massacre) is told plainly. Nothing sacred or ceremonial. Adopted units from other states never carry their Tribal content (`idaho.test.ts`). Review with the tribes' education offices before the content grows.
+- Social studies: Grade 4 is all Idaho's own units (the five tribes, explorers to statehood, treaties and land conflicts, regions and economy, government and symbols, and a timeline). Grade 2 has the five tribes, Idaho's land and its laws; Grade 5 has reservations, state and federal lands and money choices; Grade 7 has Idaho in the world; Grade 8 has Idaho from territory to state; Grade 9 has governing Idaho, Progressive Era reforms, the Greek polis and federal Indian policy, plus US government and economics.
+- **Tribal content:** the five federally recognized tribes in Idaho (Coeur d'Alene, Kootenai, Nez Perce, Shoshone-Bannock, Shoshone-Paiute) are named by their own governments' names, in the present tense, as living, self-governing nations. History (treaties, the Nez Perce War, the Bear River Massacre) is told plainly across Grades 2, 4, 5, 8 and 9, and Grade 9 also covers federal Indian policy periods (allotment through self-determination). Nothing sacred or ceremonial. Adopted units from other states never carry their Tribal content (`idaho.test.ts`). Still review with the tribes' education offices as the content grows.
 
 ## Report card
 
@@ -35,6 +35,6 @@ Sources, codes and the checking record are in `gradelings-research/idaho/README.
 
 ## Known gaps
 
-- English language arts standards that need writing, speaking or fluency have no unit.
-- Tribal content is light and needs review.
-- High school United States History II and Foundations of Western Civilization are not taught in Grade 9.
+- Extended composition, live discussion and presentations, and oral reading fluency still have no full performance units (Grade 4 opinion writing practices structure with choice and ordering; Grades 6 and 9 have related writing and proofreading units). Scoring those performance skills needs a product decision.
+- Tribal content spans Grades 2, 4, 5, 8 and 9, including a Grade 9 federal Indian policy unit; partner review with the five Tribal education offices is still pending.
+- Full United States History II and Foundations of Western Civilization courses are not covered; Grade 9 pilots Progressive Era reforms (`9-12.US2.2`) and the Greek polis (`9-12.WC.3`) beside government and economics.
