@@ -57,8 +57,8 @@ export const FOCUS: Record<string, string[]> = {
   "3/social": ["Early American Indian cultures and European exploration", "The thirteen colonies, and United States geography", "Representative democracy and productive resources"],
   "4/social": ["The American Revolution and the Constitution", "Westward expansion, abolition and the Civil War", "Reconstruction, rights and personal budgets"],
   "5/social": ["Life at the turn of the century, and World War I", "The Great Depression, World War II and the Cold War", "Civil rights, changes since 1975, and the US economy"],
-  "6/social": ["Latin America: land, history and people", "Europe: land, history and the European Union", "Australia, and economic and government systems"],
-  "7/social": ["Africa: land, history and people", "Southwest Asia (the Middle East)", "Southern and Eastern Asia"],
+  "6/social": ["Latin America, Canada, Europe and Australia", "Regional governments and economies", "World history threads and personal finance"],
+  "7/social": ["Africa, Southwest Asia and Southern and Eastern Asia", "Regional governments and economies", "Modern history threads and personal finance"],
   "8/social": ["Georgia's land and its first peoples", "Georgia history, from the colony to today", "Georgia's government and economy"],
   "9/social": ["American government: the Constitution, the three branches and rights", "Elections, citizenship, and state and local government", "Personal finance: income, budgets, credit and investing"],
 };
