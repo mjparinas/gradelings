@@ -304,7 +304,7 @@
     ]
   },
   "3/social": {
-    "overview": "189f63f4d9",
+    "overview": "174ba2c3e6",
     "units": [
       "or-g5-history-detective text=919878e133 std=96816d20aa q=0a67d0e45b",
       "ny-g3-globes-and-maps text=2d930f5588 std=3376b92b4c q=7becb7a790",
@@ -313,6 +313,10 @@
       "ga-g3-three-branches text=01233458c9 std=25650e2c7e q=17d00a39dc",
       "ny-g3-governments-rights text=0f98a251ba std=f16284c00d q=cb19239eaa",
       "ri-g3-northeast text=6879567460 std=2f9efc9da0 q=10bb66cbfe",
+      "ri-g3-southeast text=f6b4006f89 std=02e5295a51 q=a426dfc2ef",
+      "ri-g3-midwest text=d33c49a167 std=3513d8e886 q=bc94c6a1fd",
+      "ri-g3-southwest text=5fe77dd58d std=2b3aa2dda0 q=d5d66b6aaf",
+      "ri-g3-west text=2f560affb7 std=86e053e52f q=8c89451837",
       "ri-g3-states-and-nation text=98c4fae61b std=e04136c7ae q=332d6f6fb8"
     ]
   },
@@ -767,7 +771,8 @@
       "wa-g9-proofreading text=91e8cd490d std=1d4ee31268 q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=8d604ad9b2 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=d0885bfddf q=25ec7ee5db",
-      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f"
+      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f",
+      "ri-g9-evidence-and-revision text=bb0b3f526b std=593e586d9a q=6b7de8c871"
     ]
   },
   "9/math": {
@@ -835,7 +840,7 @@
     ]
   },
   "9/social": {
-    "overview": "1e6aca056f",
+    "overview": "3515293f88",
     "units": [
       "ca-g9-foundations text=7e73500361 std=1b6f48df48 q=88c273c390",
       "ca-g9-forms-of-government text=47a5b003ba std=63d5209e9d q=46e402dbc2",
@@ -848,6 +853,8 @@
       "ca-g9-civic-action text=7ff067ec0c std=4e0ea4b9ba q=c1c8ac6d15",
       "pa-g9-foreign-policy text=b348a17deb std=272769babb q=fb77c5203c",
       "ri-g9-voting-rights text=f6b3a11172 std=6eaf124db3 q=583996e57c",
+      "ri-g9-articles text=628ef2f79f std=388a1eb5bc q=1c4f4c13a1",
+      "ri-g9-constitutional-compromises text=5be6a4a389 std=44958f18d3 q=1862933b6f",
       "ri-g9-us-government text=4415398686 std=53f95ccb24 q=fe43ab861d"
     ]
   },

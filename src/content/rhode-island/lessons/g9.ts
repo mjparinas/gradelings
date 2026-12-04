@@ -56,4 +56,43 @@ export const LESSONS: GradeLessons = {
     ],
     "the 26th Amendment",
   ),
+  "social/ri-g9-articles": lesson(
+    [
+      "The Articles of Confederation were the first US plan of government: a loose league of states with a weak center.",
+      "Congress could not reliably tax or regulate interstate trade, and there was no separate national executive or judiciary.",
+      "Shays' Rebellion and trade fights between states pushed leaders to revise the Articles—and then to write a new Constitution.",
+    ],
+    "Under the Articles, why was it hard for Congress to pay national debts?",
+    [
+      "Paying debts needs a steady supply of money.",
+      "Congress had to ask the states for funds instead of collecting taxes itself.",
+    ],
+    "it could not collect taxes on its own",
+  ),
+  "social/ri-g9-constitutional-compromises": lesson(
+    [
+      "Large states backed the Virginia Plan (representation by population). Small states backed the New Jersey Plan (equal votes).",
+      "The Great Compromise created a Senate with equal seats and a House by population. The Three-Fifths Compromise counted enslaved people as three-fifths for representation—raising Southern power without ending slavery.",
+      "Federalists wanted ratification; Anti-Federalists demanded clearer rights. Rhode Island ratified last, in 1790.",
+    ],
+    "What did the Great Compromise create?",
+    [
+      "One chamber treats states equally.",
+      "The other chamber reflects population.",
+    ],
+    "a Senate with equal seats and a House by population",
+  ),
+  "language/ri-g9-evidence-and-revision": lesson(
+    [
+      "Strong evidence is a specific detail or quotation that backs a claim—not a guess or an unrelated line.",
+      "Revision improves ideas, organization and wording; editing then cleans spelling, punctuation and grammar.",
+      "Cut details that do not support the claim, and match tone to the audience.",
+    ],
+    "A paragraph jumps between three topics. What should you do?",
+    [
+      "Readers follow one main idea at a time.",
+      "Split the writing so each paragraph has one focus.",
+    ],
+    "give each topic its own paragraph",
+  ),
 };
