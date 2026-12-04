@@ -19,9 +19,9 @@
 
 - **Math and English language arts** follow Michigan's placement, and so California's, because Iowa teaches the same standards (`src/content/iowa/plan/`). Borrowed units that name another state's places are filtered `ia-` copies (`localCopy`, `units/copies-g*.ts`).
 - **Science** follows the same placement in Kindergarten to Grade 5 and Grade 9. Grades 6 to 8 follow Iowa's own grade for each middle school expectation:
-  - Grade 6: cells and body systems, the senses, heat and light, and Earth's surface and history.
-  - Grade 7: forces, fields and energy, ecosystems, and the solar system.
-  - Grade 8: atoms and reactions, heredity and selection, weather and climate, and human impact.
+  - Grade 6: cells and body systems, the senses, heat and light, chemical thermal devices (`6-PS1-6`), and Earth's surface and history.
+  - Grade 7: forces, fields and energy, ecosystems, the water cycle, plant and animal reproduction, fair tests of heat transfer, and the solar system.
+  - Grade 8: atoms and reactions, heredity and selection, the fossil record, weather and climate, and human impact.
 - **Iowa science copies:** units built around California places are `ia-` copies with Iowa examples. These include prairies and wetlands, the Mississippi and Missouri rivers, the Iowa Great Lakes, the Loess Hills, tornadoes and floods, wind power and ethanol, and the Devonian Fossil Gorge.
 - **Social studies** follows each grade's theme in the 2026 standards. The rest of each grade uses general adopted units.
 
