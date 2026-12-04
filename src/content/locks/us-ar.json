@@ -494,7 +494,8 @@
       "text-forms-6 text=bdd4c3fd20 std=6fe4a566f2 q=68961ed57a",
       "wa-g6-check-the-source text=d8574e7c7e std=f06dff0c1e q=bc0ee29eac",
       "wa-g6-media-techniques text=0c6532807f std=30af4987d5 q=a71e484983",
-      "wa-g6-spelling-endings text=2d2c30828c std=a5f039d6ca q=e8e136285e"
+      "wa-g6-spelling-endings text=2d2c30828c std=a5f039d6ca q=e8e136285e",
+      "ar-g6-world-literature text=852c1e8c7e std=8a352abdd5 q=6c2b4bfefd"
     ]
   },
   "6/math": {
@@ -577,7 +578,8 @@
       "mb-word-roots text=f8f825870e std=d3b74e0ddb q=6922bca6a8",
       "wa-g7-research-skills text=a0906b3c59 std=807fcd37fd q=4901d7cfd4",
       "wa-g7-media-framing text=dfd5377178 std=4140adf915 q=1f917ebc68",
-      "wa-g7-spelling-rules text=2551a36a70 std=00dedbd27a q=a7dae53aa2"
+      "wa-g7-spelling-rules text=2551a36a70 std=00dedbd27a q=a7dae53aa2",
+      "ar-g7-american-literature-early text=3a6acef908 std=6e1c30c2cc q=102d350f45"
     ]
   },
   "7/math": {
@@ -661,7 +663,8 @@
       "writing-8 text=d9bb3a4cad std=a3b647d068 q=0d80919dc4",
       "mb-word-power-8 text=3f40ceb555 std=e453ea3481 q=37cdbb840c",
       "wa-g8-media-influence text=17e98c9229 std=34d27d6913 q=d957e11aea",
-      "or-g8-weigh-the-evidence text=d58b9eae3f std=4647f4d4a8 q=a6a4434e5b"
+      "or-g8-weigh-the-evidence text=d58b9eae3f std=4647f4d4a8 q=a6a4434e5b",
+      "ar-g8-american-literature-1850 text=ed99d82a2a std=e658cd9114 q=243c689cc7"
     ]
   },
   "8/math": {
@@ -741,7 +744,8 @@
       "mb-choose-form-and-compose text=b0b438e003 std=9e06cac739 q=cf661011eb",
       "wa-g9-research-and-credibility text=255a2e9598 std=0de3526494 q=447c001fd3",
       "wa-g9-proofreading text=91e8cd490d std=9535f24931 q=06b9dd8ced",
-      "or-g9-media-analysis text=72d67adead std=370d66f418 q=e34931ec0d"
+      "or-g9-media-analysis text=72d67adead std=370d66f418 q=e34931ec0d",
+      "ar-g9-arkansas-literature text=0e940bca09 std=e0314607bb q=bd32db00db"
     ]
   },
   "9/math": {
