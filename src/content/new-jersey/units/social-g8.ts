@@ -29,12 +29,19 @@ const NATION: Q[] = [
   ["New Jersey at first voted against the 13th Amendment but approved it in…", "1866", ["1776", "1920"], "Opinions in the state were divided."],
   ["In 1870, Thomas Mundy Peterson of Perth Amboy became the first African American to…", "vote under the 15th Amendment", ["be elected President", "sign the Constitution"], "He voted in a local election."],
   ["The 14th Amendment promised…", "citizenship and equal protection of the laws", ["the right to bear arms", "free land for all"], "It was ratified in 1868."],
+  ["John S. Rock, born in Salem, New Jersey, became one of the first Black lawyers allowed to…", "argue cases before the US Supreme Court", ["become President", "own a railroad alone"], "He was also a doctor and a speaker against slavery."],
+  ["Free Black communities in New Jersey, such as Lawnside, built churches, schools and…", "mutual-aid societies that helped neighbors", ["royal palaces", "private armies"], "People organized to support one another."],
+  ["James Still of Medford, New Jersey, known as the Black Doctor of the Pines,…", "treated patients with plant medicines he studied", ["ran for President", "built the first locomotive"], "He wrote about his life and work."],
+  ["Paul Robeson, born in Princeton, used his fame as a singer and athlete to…", "speak out for civil rights and workers", ["ban music in schools", "close Rutgers University"], "He also starred in football at Rutgers."],
+  ["Why did many Black families move to New Jersey cities in the early 1900s?", "for factory jobs and to escape unfair laws in the South", ["for gold mines by the shore", "because farms paid more everywhere"], "This was part of the Great Migration."],
+  ["A stereotype that judges a whole group by one story is unfair because…", "people in a group have many different lives and gifts", ["everyone in a group is the same", "history never changes"], "Fairness means seeing people as individuals."],
   ["Why did New Jersey's gradual end of slavery take so long?", "the law freed people slowly and only after years of service", ["it ended slavery overnight", "there was never slavery there"], "Gradual laws protected enslavers' interests.", true],
   ["Why were Underground Railroad stations kept secret?", "helping freedom seekers was against federal law after 1850", ["everyone agreed with it", "it was a sports club"], "The Fugitive Slave Act punished helpers.", true],
   ["Did the Declaration's ideal that 'all men are created equal' apply to everyone in New Jersey in 1810?", "no, women, Black people and Native Americans were left out", ["yes, to everyone equally", "only to children"], "Look at who could vote and who was free.", true],
   ["Why did New Jersey's factories help the Union win the war?", "they made weapons, cloth and locomotives", ["they closed during the war", "they made only toys"], "Industry was a big Northern advantage.", true],
   ["Why did canals and railroads make New Jersey important to the nation's economy?", "they linked the biggest cities and ports of the East", ["they ended trade", "they went nowhere"], "Location and transportation matter.", true],
   ["Why do historians compare sources from enslavers, freedom seekers and abolitionists?", "each shows a different point of view", ["they all say the same thing", "only one is true"], "Multiple perspectives give a fuller picture.", true],
+  ["Why does learning about Black New Jerseyans' work belong in United States history?", "their civic, economic and cultural contributions shaped the state and the nation", ["they lived only outside New Jersey", "history is only about presidents"], "Amistad-aligned study includes African American history in New Jersey.", true],
 ];
 
 const EVENTS: readonly Dated[] = [
@@ -105,7 +112,7 @@ export const SOCIAL_8: Unit[] = [
     title: "New Jersey and the Nation",
     emoji: "🎖️",
     blurb: "From gradual abolition to Reconstruction",
-    parentNote: "New Jersey in United States history from the early republic to Reconstruction: the 1804 gradual abolition law and its slow pace, the 1807 law that took the vote from women and Black men, the Underground Railroad in New Jersey, reformers, canals, railroads and factories, New Jersey in the Civil War, and the Reconstruction amendments.",
+    parentNote: "New Jersey in United States history from the early republic to Reconstruction: the 1804 gradual abolition law and its slow pace, the 1807 law that took the vote from women and Black men, the Underground Railroad in New Jersey, free Black communities and leaders such as John S. Rock, James Still and Paul Robeson, reformers, canals, railroads and factories, New Jersey in the Civil War, and the Reconstruction amendments. Practice supports Amistad-aligned African American history across the curriculum, not a separate mandate course.",
     standards: ["6.1.8.HistoryCC.4.b; 6.1.8.CivicsDP.3.a; 6.1.8.HistoryUP.5.a", "the growing resistance to slavery and New Jersey's role in the Underground Railroad, whether the Declaration's ideals were fulfilled for all, and the Reconstruction amendments"],
     items: NATION,
   }),

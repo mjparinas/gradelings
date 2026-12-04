@@ -226,7 +226,7 @@ export const NEW_JERSEY_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} covers civics, including how New Jersey governs itself under its 1947 constitution, plus economics and personal finance, which New Jersey high school students must study to graduate. 9th graders take the NJSLA in English language arts.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely, including practice choosing evidence, revising a paragraph and listening carefully to a speaker's claims. Social studies in ${APP_NAME} covers civics, including how New Jersey governs itself under its 1947 constitution, a look at industry and labor after Reconstruction (including the Paterson Silk Strike), plus economics and personal finance, which New Jersey high school students must study to graduate. 9th graders take the NJSLA in English language arts.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },
