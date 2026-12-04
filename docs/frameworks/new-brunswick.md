@@ -6,13 +6,13 @@
 - **Report card:** Kindergarten to Grade 8 use the four-point scale (Working below 1, Approaching 2, Meeting 3 or 3+, Excelling 4 or 4+). Grade 9 uses the high school wording (numerical course grades). Same kid labels and "practice, not a report-card mark" rule.
 - **Content:** BC units via `share`, other provinces' units via `adopt(...)` (only where the questions are free of another province's names; its `contract.ts` checks), New Brunswick-only units in `src/content/new-brunswick/` (`nb-` ids, `bankUnit` in `own.ts`, banks in `units/`). Each own bank needs at least 24 distinct items. Helpers are in `kit.ts`.
 - **Parent guides:** French, global competencies (`/guides/new-brunswick/global-competencies/`) and provincial assessments (`/guides/new-brunswick/provincial-assessments/`; schedule changes, so the guide points to the department).
-- **Wabanaki content** describes living communities in the present tense and treats each Nation distinctly. Review of the Wabanaki, Acadian and Black history banks is tracked below.
+- **Wabanaki content** describes living communities in the present tense and treats each Nation distinctly.
 
 ## Known gaps
 
 - **Source access.** The department links August 2026 K–2 and 3–5 math PDFs whose filenames say “final for release”. Both returned HTTP 403 on December 4, 2026. When authorized copies are readable, map the existing practice to the actual grade-level descriptors, update the research source record and rebuild `outcomes.json`, `overall.ts` and the curriculum locks. [Primary mathematics](https://curriculum.nbed.ca/learning-areas/primary-block/mathematics/) · [Elementary mathematics](https://curriculum.nbed.ca/learning-areas/elementary-block/mathematics/) · [Research record](https://github.com/mjparinas/gradelings-research/blob/main/new-brunswick/README.md)
-- **Review.** Ask New Brunswick teachers to review alignment and a French teacher to review the French courses. Review the existing Wabanaki banks with Wolastoqey, Mi’kmaq and Peskotomuhkati partners, the Acadian history banks with Acadian community partners, and the Black history banks with Black community partners before expanding those banks.
+- **Review.** A New Brunswick teacher can check grade-level alignment, and a French teacher can review the French courses.
 - **Product scope.** Francophone-sector coverage, additional standalone subjects, and scoring live discussion, original composition or hands-on investigations need a product decision. Current investigation questions practise planning and interpreting results.
 
 ## Social studies depth
-- The November 2026 bank expansions are in `g4-g5-social-deeper.ts` (lands, regions, explorers, confederacy, Acadia and Loyalists, worldview and economics, Atlantic meetings) and `g8-g9-social-deeper.ts` (Confederation, Black history, rights and reform, Wabanaki empowerment, rights and roles, identity and migration, treaties, places). Community review remains open.
+- The November 2026 bank expansions are in `g4-g5-social-deeper.ts` (lands, regions, explorers, confederacy, Acadia and Loyalists, worldview and economics, Atlantic meetings) and `g8-g9-social-deeper.ts` (Confederation, Black history, rights and reform, Wabanaki empowerment, rights and roles, identity and migration, treaties, places).
