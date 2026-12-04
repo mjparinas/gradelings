@@ -1,5 +1,6 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
+import { STRAND_UNITS } from "./social-g9-strands";
 
 // Florida's own Grade 9 social studies units (`fl-` ids). Grade 9 is World History, and Florida's 9 to 12 standards
 // add strands the shared world-history units don't cover: the history of communism (SS.912.HC), economics and
@@ -220,7 +221,7 @@ const SCIENCE_GLOBAL: Q[] = [
   ["When a new technology spreads unevenly, a global effect can be…", "wider gaps between regions that can afford it and those that cannot", ["perfect equality overnight", "no change in daily life", "the end of trade"], "Access shapes impact.", true],
 ];
 export const UNITS: Unit[] = [
-
+  ...STRAND_UNITS,
   bankUnit({
     id: "fl-g9-historical-inquiry",
     title: "How Historians Know",
@@ -258,7 +259,10 @@ export const UNITS: Unit[] = [
     blurb: "From Marx to the fall of the Soviet Union",
     parentNote:
       "The history of communism: Marx and Engels, the Russian Revolution, the Soviet Union under Lenin and Stalin, communist China, the Korean War, Cuba and the Cuban Missile Crisis, the Cold War, the Berlin Wall, and the movements and events that ended communist rule in Europe. It is told factually, with attention to what command economies and one-party rule meant for ordinary people.",
-    standards: ["SS.912.HC.1.1; SS.912.W.8.1; SS.912.W.8.2; SS.912.W.8.5", "the rise, rule and decline of communist governments and their effects on people and the world"],
+    standards: [
+      "SS.912.HC.1.1; SS.912.HC.2.1; SS.912.HC.2.4; SS.912.HC.3.4; SS.912.HC.4.3; SS.912.HC.5.5; SS.912.HC.6.5; SS.912.W.8.1; SS.912.W.8.2; SS.912.W.8.5",
+      "the rise, rule and decline of communist governments and their effects on people and the world",
+    ],
     items: COMMUNISM_HISTORY,
   }),
   bankUnit({
@@ -268,7 +272,10 @@ export const UNITS: Unit[] = [
     blurb: "Markets, money, the Fed and your own budget",
     parentNote:
       "Economics and financial literacy: scarcity and opportunity cost, supply and demand, market structures, GDP, inflation, the business cycle, fiscal and monetary policy and the Federal Reserve, the functions of money, credit, interest, saving and investing, risk and return, and trade.",
-    standards: ["SS.912.E.1.1; SS.912.E.1.3; SS.912.E.1.4; SS.912.E.1.6; SS.912.E.1.11; SS.912.E.1.13; SS.912.E.1.14; SS.912.E.1.15; SS.912.E.2.10; SS.912.E.3.2", "scarcity, markets, money, the Federal Reserve, credit, saving and investing, and trade"],
+    standards: [
+      "SS.912.E.1.1; SS.912.E.1.3; SS.912.E.1.4; SS.912.E.1.6; SS.912.E.1.11; SS.912.E.1.13; SS.912.E.1.14; SS.912.E.1.15; SS.912.E.2.10; SS.912.E.3.2; SS.912.FL.3.1; SS.912.FL.3.4; SS.912.FL.3.8; SS.912.FL.4.1; SS.912.FL.4.3; SS.912.FL.4.7; SS.912.FL.5.1; SS.912.FL.5.5; SS.912.FL.6.1",
+      "scarcity, markets, money, the Federal Reserve, credit, saving and investing, and trade",
+    ],
     items: ECON,
   }),
   bankUnit({

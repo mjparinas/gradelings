@@ -146,6 +146,33 @@ const MATERIAL_CHANGES: Q[] = [
   ["Burning, rusting, cooking and decaying are alike because they…", "can leave materials with new characteristics", ["never change anything", "only change location", "only change names"], "New materials can form.", true],
 ];
 
+const NATURE_OF_SCIENCE: Q[] = [
+  ["Science questions about the natural world should be answered with…", "evidence that can be checked", ["only guesses", "only votes", "secret opinions"], "Scientists cite evidence."],
+  ["Two groups time how fast a toy car rolls but get different times. A good step is to…", "compare tools and methods and seek reasons for the difference", ["hide one group's data", "stop timing forever", "change the car's color"], "Different results need explanations."],
+  ["Science does not always follow one rigid set of steps called “the scientific method,” but science does use…", "observations and empirical evidence", ["only stories", "only luck", "no records"], "Evidence from the natural world matters."],
+  ["Which is an experiment?", "testing which soil type helps bean plants grow tallest while keeping light and water the same", ["reading a book about plants", "drawing a pretty flower", "naming your favorite leaf"], "One variable is tested on purpose."],
+  ["Which is a scientific investigation that is not an experiment?", "counting birds at a feeder each morning and recording what they eat", ["testing three amounts of light on one plant type", "comparing how fast ice melts in sun and shade", "timing how fast different liquids evaporate"], "Observing without changing variables is not an experiment."],
+  ["Keeping a notebook that says “The leaf was 7 cm” instead of only “The leaf was huge” helps you…", "distinguish observations from ideas", ["avoid measuring", "skip evidence", "ignore data"], "Actual observations should be clear."],
+  ["Scientists base explanations on…", "evidence", ["popularity alone", "wishful thinking", "random choices"], "Explanations need support."],
+  ["Designing a fair plant test shows…", "creativity in planning investigations", ["that science never uses ideas", "that records do not matter", "that only adults can design tests"], "Planning takes creative thinking."],
+  ["A drawing of the Sun-Earth-Moon system is…", "a model", ["the real Moon", "a law", "only art with no science use"], "Models can be pictures."],
+  ["A simulation on a computer showing ocean currents is…", "a model", ["fake and useless", "the whole ocean", "not part of science"], "Computer models help explain patterns."],
+  ["Science focuses on…", "the natural world", ["only sports scores", "only fiction stories", "only fashion"], "Science studies nature."],
+  ["Comparing your classmate's investigation results to yours helps you…", "see whether methods and outcomes agree", ["copy homework", "avoid questions", "skip evidence"], "Comparison checks understanding."],
+  ["When you answer a science question, citing what you measured is…", "using evidence", ["avoiding science", "only guessing", "breaking rules"], "Evidence supports answers."],
+  ["Working in a team to investigate can…", "combine ideas and check records", ["stop all questions", "replace evidence", "hide data"], "Teams investigate together."],
+  ["A hypothesis is…", "a testable idea you can investigate", ["a proven law", "a final answer forever", "only a joke"], "You can gather evidence to test it."],
+  ["If your records mix “I saw rust” with “Iron is weak,” you should…", "separate the observation from the inference", ["throw both away", "never write again", "only draw cartoons"], "Keep observations clear."],
+  ["Repeating a classmate's measurement with the same tool should…", "give similar results if done the same way", ["always be impossible", "prove science is magic", "end the investigation"], "Replication checks reliability."],
+  ["An idea in your mind of how electricity flows in a circuit is…", "a kind of model", ["not useful", "the same as a vote", "never tested"], "Mental models are models too.", true],
+  ["Why is “The plant looks sad” weak as a science record?", "sad is a feeling, not a measured observation", ["plants never change", "science bans writing", "only experts may observe"], "Use observable descriptions.", true],
+  ["Which question is about the natural world?", "Why do hurricanes get stronger over warm ocean water?", ["Which song is catchiest?", "What is the best pizza topping?", "Who is the funniest actor?"], "Science studies nature.", true],
+  ["Evidence that two investigations match strengthens…", "confidence in the explanation", ["the need to hide data", "the idea that evidence does not matter", "only opinions"], "Matching results support ideas.", true],
+  ["Science is creative because scientists…", "design new ways to test questions", ["never plan", "avoid tools", "ignore nature"], "Investigations require imagination.", true],
+  ["A three-dimensional ball showing Earth's layers is a model because it…", "represents something hard to see directly", ["is exactly the same size as Earth", "replaces all drilling data", "is not based on evidence"], "Models stand for real things.", true],
+  ["Saying “It rained because the sky was angry” is…", "not a scientific explanation supported by evidence", ["strong evidence", "a law of nature", "a replicated trial"], "Science links evidence to explanations.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g4-plants-and-traits",
@@ -197,6 +224,16 @@ export const UNITS: Unit[] = [
       "Practices the effects of space research and exploration on Florida's economy and culture, tools that extend what people can observe (microscopes and telescopes), and the patterns of the stars, the Moon and Earth's rotation and revolution.",
     standards: ["SC.4.E.5.5; SC.4.E.6.5; SC.4.E.5.1; SC.4.E.5.2; SC.4.E.5.3; SC.4.E.5.4", "space exploration and Florida, tools for observing, star and Moon patterns, and Earth's rotation and revolution"],
     items: SPACE_COAST,
+  }),
+  bankUnit({
+    id: "fl-g4-nature-of-science",
+    title: "How Scientists Investigate",
+    emoji: "🔬",
+    blurb: "Fair tests, evidence, models and what makes an answer scientific.",
+    parentNote:
+      "Practices raising questions about the natural world, comparing results across groups, that science uses observations and evidence rather than one rigid method, keeping records that separate observations from inferences, creativity in designing investigations, models in many forms, and that science focuses on the natural world (Florida benchmarks SC.4.N.1.1 through SC.4.N.1.8, SC.4.N.2.1 and SC.4.N.3.1).",
+    standards: ["SC.4.N.1.1; SC.4.N.1.2; SC.4.N.1.3; SC.4.N.1.4; SC.4.N.1.5; SC.4.N.1.6; SC.4.N.1.7; SC.4.N.1.8; SC.4.N.2.1; SC.4.N.3.1", "questions, investigations, evidence, records, creativity, models and the natural world in science"],
+    items: NATURE_OF_SCIENCE,
   }),
 ];
 /** Put the own units before the planned ones. */

@@ -1,11 +1,12 @@
 import { pick, randInt, shuffle } from "../../random";
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
-import { fmt, linear, mathUnit, num, pickOne, typed, type Maker } from "./math-kit";
+import { eq, frac, fracChoice, fracKey, fmt, linear, mathUnit, num, pickOne, typed, type Maker } from "./math-kit";
 
 // Florida's own Grade 6 math units (`fl-` ids): absolute value (MA.6.NSO.1.3, 1.4), multiplying and dividing integers
 // (MA.6.NSO.4.2), common factors and the distributive property (MA.6.NSO.3.2), writing expressions and inequalities
-// (MA.6.AR.1.1, 1.2, 2.1), statistical questions (MA.6.DP.1.1) and box plots (MA.6.DP.1.3).
+// (MA.6.AR.1.1, 1.2, 2.1), statistical questions (MA.6.DP.1.1), box plots (MA.6.DP.1.3), and unknown decimals or
+// fractions in three-number equations (MA.6.AR.2.4).
 
 const absOf: Maker = (d) => {
   const n = randInt(1, d === 1 ? 12 : 60) * (randInt(0, 1) ? -1 : 1);
@@ -295,6 +296,145 @@ const BOX_PLOTS = mathUnit({
   makers: [boxRange, boxIqr, boxMedian, boxHalf, boxQuarter, boxIqr],
 });
 
-export const UNITS: Unit[] = [ABSOLUTE, MULT_INT, FACTOR, EXPRESSIONS, STAT_UNIT, BOX_PLOTS];
+/** Round to avoid float keypad noise (tenths or hundredths). */
+const roundDec = (n: number, places: number) => Math.round(n * 10 ** places) / 10 ** places;
+
+const decStr = (n: number) => {
+  const s = String(roundDec(n, 2));
+  return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+};
+
+const fracAddUnknown: Maker = (d) => {
+  const den = pick(d === 1 ? [2, 4, 8] : [3, 4, 5, 6, 8, 10]);
+  const a = randInt(1, den - 1);
+  const x = randInt(1, den);
+  const sum = a + x;
+  const show = frac(sum, den);
+  const prompt = `${frac(a, den)} + □ = ${show}`;
+  const hint = `□ is ${frac(x, den)} because ${frac(a, den)} + ${frac(x, den)} = ${show}.`;
+  if (d === 3) return typed(`Find □: ${prompt}`, fracKey(x, den), hint, { keypad: "fraction", accept: [fracKey(x, den), String(x / den)] });
+  return fracChoice(`Find □: ${prompt}`, [x, den], [[x + 1, den], [a, den], [sum, den]], hint, frac, eq(prompt));
+};
+
+const fracSubUnknown: Maker = (d) => {
+  const den = pick(d === 1 ? [2, 4, 8] : [3, 4, 5, 6, 8, 10]);
+  const x = randInt(1, den);
+  const b = randInt(1, den);
+  const a = x + b;
+  const prompt = `${frac(a, den)} − □ = ${frac(b, den)}`;
+  const hint = `□ = ${frac(a, den)} − ${frac(b, den)} = ${frac(x, den)}.`;
+  if (d === 3) return typed(`Find □: ${prompt}`, fracKey(x, den), hint, { keypad: "fraction" });
+  return fracChoice(`Find □: ${prompt}`, [x, den], [[b, den], [a, den], [x + b, den]], hint, frac, eq(prompt));
+};
+
+const fracMulUnknown: Maker = (d) => {
+  const a = pick(d === 1 ? [2, 3, 4] : [2, 3, 4, 5, 6]);
+  const xNum = randInt(1, d === 1 ? 4 : 8);
+  const xDen = pick([2, 3, 4, 5]);
+  const prodNum = a * xNum;
+  const prodDen = xDen;
+  const prompt = `${a} × □ = ${frac(prodNum, prodDen)}`;
+  const hint = `□ = ${frac(prodNum, prodDen)} ÷ ${a} = ${frac(xNum, xDen)}.`;
+  if (d === 3) return typed(`Find □: ${prompt}`, fracKey(xNum, xDen), hint, { keypad: "fraction" });
+  return fracChoice(`Find □: ${prompt}`, [xNum, xDen], [[xNum + 1, xDen], [a, xDen], [prodNum, prodDen]], hint, frac, eq(prompt));
+};
+
+const fracDivUnknown: Maker = (d) => {
+  const xNum = randInt(1, d === 1 ? 4 : 6);
+  const xDen = pick([2, 3, 4, 5]);
+  const q = pick([2, 3, 4]);
+  const aNum = xNum * q;
+  const aDen = xDen;
+  const prompt = `${frac(aNum, aDen)} ÷ □ = ${q}`;
+  const hint = `□ = ${frac(aNum, aDen)} ÷ ${q} = ${frac(xNum, xDen)}.`;
+  if (d === 3) return typed(`Find □: ${prompt}`, fracKey(xNum, xDen), hint, { keypad: "fraction" });
+  return fracChoice(`Find □: ${prompt}`, [xNum, xDen], [[q, xDen], [aNum, aDen], [xNum + 1, xDen]], hint, frac, eq(prompt));
+};
+
+const decAddUnknown: Maker = (d) => {
+  const places = d === 1 ? 1 : 2;
+  const a = roundDec(randInt(1, 40) / 10 ** places, places);
+  const x = roundDec(randInt(1, 40) / 10 ** places, places);
+  const sum = roundDec(a + x, places);
+  const prompt = `${decStr(a)} + □ = ${decStr(sum)}`;
+  const hint = `□ = ${decStr(sum)} − ${decStr(a)} = ${decStr(x)}.`;
+  if (d >= 2) return typed(`Find □: ${prompt}`, decStr(x), hint, { keypad: "decimal", accept: [decStr(x), String(x)] });
+  return pickOne(`Find □: ${prompt}`, decStr(x), [decStr(a), decStr(sum), decStr(roundDec(x + 0.1, places))], hint, eq(prompt));
+};
+
+const decSubUnknown: Maker = (d) => {
+  const places = d === 1 ? 1 : 2;
+  const x = roundDec(randInt(1, 35) / 10 ** places, places);
+  const b = roundDec(randInt(1, 35) / 10 ** places, places);
+  const a = roundDec(x + b, places);
+  const prompt = `${decStr(a)} − □ = ${decStr(b)}`;
+  const hint = `□ = ${decStr(a)} − ${decStr(b)} = ${decStr(x)}.`;
+  if (d >= 2) return typed(`Find □: ${prompt}`, decStr(x), hint, { keypad: "decimal" });
+  return pickOne(`Find □: ${prompt}`, decStr(x), [decStr(b), decStr(a), decStr(roundDec(Math.abs(a - x), places))], hint, eq(prompt));
+};
+
+const decMulUnknown: Maker = (d) => {
+  const a = pick([0.2, 0.5, 1.5, 2.5, 0.25, 0.4]);
+  const x = d === 1 ? pick([2, 3, 4, 5]) : roundDec(randInt(2, 12) / 2, 1);
+  const prod = roundDec(a * x, 2);
+  const prompt = `${decStr(a)} × □ = ${decStr(prod)}`;
+  const hint = `□ = ${decStr(prod)} ÷ ${decStr(a)} = ${decStr(x)}.`;
+  if (d >= 2) return typed(`Find □: ${prompt}`, decStr(x), hint, { keypad: "decimal" });
+  return pickOne(`Find □: ${prompt}`, decStr(x), [decStr(a), decStr(prod), decStr(roundDec(x + 1, 1))], hint, eq(prompt));
+};
+
+const decDivUnknown: Maker = (d) => {
+  const x = d === 1 ? pick([2, 4, 5, 8]) : roundDec(randInt(2, 15) / 2, 1);
+  const q = pick([0.5, 1.5, 2, 2.5, 0.25]);
+  const a = roundDec(x * q, 2);
+  const prompt = `${decStr(a)} ÷ □ = ${decStr(q)}`;
+  const hint = `□ = ${decStr(a)} ÷ ${decStr(q)} = ${decStr(x)}.`;
+  if (d >= 2) return typed(`Find □: ${prompt}`, decStr(x), hint, { keypad: "decimal" });
+  return pickOne(`Find □: ${prompt}`, decStr(x), [decStr(q), decStr(a), decStr(roundDec(x + 0.5, 1))], hint, eq(prompt));
+};
+
+const unknownLeftAdd: Maker = (d) => {
+  // □ + a = b  (unknown first)
+  if (randInt(0, 1) === 0) {
+    const den = pick([2, 4, 5, 8]);
+    const a = randInt(1, den);
+    const x = randInt(1, den);
+    const b = a + x;
+    const prompt = `□ + ${frac(a, den)} = ${frac(b, den)}`;
+    return d === 3
+      ? typed(`Find □: ${prompt}`, fracKey(x, den), `□ = ${frac(b, den)} − ${frac(a, den)}.`, { keypad: "fraction" })
+      : fracChoice(`Find □: ${prompt}`, [x, den], [[a, den], [b, den], [x + 1, den]], `□ = ${frac(b, den)} − ${frac(a, den)}.`, frac, eq(prompt));
+  }
+  const a = roundDec(randInt(1, 20) / 10, 1);
+  const x = roundDec(randInt(1, 20) / 10, 1);
+  const b = roundDec(a + x, 1);
+  const prompt = `□ + ${decStr(a)} = ${decStr(b)}`;
+  return typed(`Find □: ${prompt}`, decStr(x), `□ = ${decStr(b)} − ${decStr(a)}.`, { keypad: "decimal" });
+};
+
+const RATIONAL_UNKNOWNS = mathUnit({
+  id: "fl-g6-rational-unknowns",
+  title: "Unknown Decimals & Fractions",
+  emoji: "⬚",
+  blurb: "Find the missing decimal or fraction",
+  parentNote:
+    "Practises Florida's B.E.S.T. benchmark MA.6.AR.2.4: finding an unknown decimal or fraction in a three-number equation with addition, subtraction, multiplication or division, with the unknown in any position. Positive rational numbers only; reasoning and mental math, not a fixed procedure.",
+  codes: "MA.6.AR.2.4",
+  text: "determining an unknown decimal or fraction in a three-number equation with any of the four operations",
+  makers: [
+    fracAddUnknown,
+    fracSubUnknown,
+    fracMulUnknown,
+    fracDivUnknown,
+    decAddUnknown,
+    decSubUnknown,
+    decMulUnknown,
+    decDivUnknown,
+    unknownLeftAdd,
+    fracAddUnknown,
+  ],
+});
+
+export const UNITS: Unit[] = [ABSOLUTE, MULT_INT, FACTOR, EXPRESSIONS, STAT_UNIT, BOX_PLOTS, RATIONAL_UNKNOWNS];
 /** Put the own units before the planned ones. */
 export const FIRST = false;

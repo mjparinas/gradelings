@@ -860,4 +860,10 @@ export const lessons: GradeLessons = {
     ["Oil formed from ancient living things over millions of years.", "We use it much faster than it forms, so it will run out."],
     "no, it is nonrenewable",
   ),
+  "science/fl-g4-nature-of-science": lesson(
+    ["Science uses observations and evidence. It does not always follow one rigid method.", "Keep records that separate what you saw from what you inferred.", "Models come in many forms and help explain the natural world."],
+    "Is “the ice melted because the room was warm” an observation or an inference?",
+    ["You may observe melting.", "Warmth as the cause is an idea about it."],
+    "an inference",
+  ),
 };

@@ -229,4 +229,10 @@ export const lessons: GradeLessons = {
     ["Look at her actions.", "She practiced every night."],
     "she practiced every night",
   ),
+  "language/fl-g6-writer-craft": lesson(
+    ["Narrative techniques include dialogue, pacing and figurative language.", "Arguments need a clear claim, relevant evidence and transitions.", "Expository drafts explain with logical organization; revise after feedback."],
+    "Which revision makes a verb more precise: change walked to trudged?",
+    ["Trudged shows how the walking felt."],
+    "yes, trudged is more precise",
+  ),
 };

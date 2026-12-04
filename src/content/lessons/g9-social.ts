@@ -1550,4 +1550,34 @@ export const lessons: GradeLessons = {
     ["It is close to 100.", "The state has 95."],
     "95",
   ),
+  "social/fl-g9-communism-origins": lesson(
+    ["Utopian ideas imagined perfect societies. Enlightenment and industrial change shaped later socialist thought.", "The French Revolution offered a revolutionary framework.", "Marx and Engels wrote The Communist Manifesto in 1848."],
+    "In what year was The Communist Manifesto published?",
+    ["Marx and Engels published it in 1848."],
+    "1848",
+  ),
+  "social/fl-g9-communism-regimes": lesson(
+    ["Lenin led the Bolsheviks in 1917. Stalin’s rule used terror and five-year plans.", "Mao’s China faced famine in the Great Leap Forward and upheaval in the Cultural Revolution.", "Solidarity in Poland and 1989–1991 events helped end communist rule in Europe."],
+    "What was collectivization under Stalin?",
+    ["Farmers were forced onto large state-run farms."],
+    "forcing farmers onto large state-run farms",
+  ),
+  "social/fl-g9-financial-literacy": lesson(
+    ["Values shape money choices. Careers and skills affect income.", "Compare credit costs with APR. Diversify investments and match risk to goals.", "Insurance transfers risk for a premium."],
+    "What does APR help a borrower compare?",
+    ["APR shows the yearly cost of credit as a percent."],
+    "the yearly cost of credit",
+  ),
+  "social/fl-g9-african-american-foundations": lesson(
+    ["Slavery existed in many regions before 1619. Africans contributed to science, arts and politics in the Americas.", "Roles shifted in the Civil War and Reconstruction.", "Jim Crow enforced segregation; music and civil rights leaders shaped national life."],
+    "What did Jim Crow laws enforce?",
+    ["They enforced racial segregation."],
+    "racial segregation",
+  ),
+  "social/fl-g9-world-geography": lesson(
+    ["Maps and data describe physical and cultural attributes of regions.", "People migrate for jobs, safety and opportunity.", "Human–environment interaction includes adapting to and changing places."],
+    "What is a common push factor for migration?",
+    ["Danger or lack of opportunity can push people to leave."],
+    "danger or lack of opportunity",
+  ),
 };
