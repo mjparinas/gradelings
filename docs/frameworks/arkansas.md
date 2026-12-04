@@ -12,4 +12,5 @@
 
 ## Known gaps
 
-- Arkansas: Caddo, Osage and Quapaw content is light, and some math and English language arts standards have no unit yet (see `gradelings-research/arkansas/README.md`).
+- Arkansas: Caddo, Osage and Quapaw content is light (partner review required before deepening Nation-specific content; sacred and ceremonial material stays out). Some math and English language arts standards still have no unit yet (see `gradelings-research/arkansas/README.md`).
+- Science and social studies practice covers the former content gaps for Grade 2 habitat diversity (`2-LS4-1`), Grade 3 weather and climate data (`3-ESS2-1`, `3-ESS2-2`), Grade 4 maps of Earth’s features and hazard solutions (`4-ESS2-2`, `4-ESS3-2`), Grade 6 water-cycle and air-mass modeling (`6-ESS2-4`, `6-ESS2-5`), Grade 7 resource distribution and hazard forecasts (`7-ESS3-1`, `7-ESS3-2`), Grade 6 currency (`E.1.6.7`), Grades 5–6 flag etiquette (`G.2.5.1`, `C.1.6.4`), Grade 7 pre-Columbian comparison (`H.3.7.1`), and Grade 9 citizenship, naturalization, Article V, and criminal vs civil law (`C.3.CIV.2`–`C.3.CIV.4`, `C.4.CIV.2`, `C.4.CIV.6`). Field observation, building physical models, and demonstrating flag handling stay offline companions noted in parent notes; the app uses diagrams, datasets and choice scenarios only (no new product features for SEPs or inquiry labs).

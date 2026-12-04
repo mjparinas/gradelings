@@ -955,6 +955,18 @@ export const lessons: GradeLessons = {
     ["Small groups of lawmakers study bills before the full vote.", "These groups are called committees."],
     "a committee",
   ),
+  "social/ar-g9-citizenship": lesson(
+    ["The 14th Amendment makes people born in the United States and subject to its jurisdiction citizens.", "Naturalization is how a non-citizen becomes a citizen: residence, an application, a civics and English test, and an oath.", "Citizens have political rights such as voting in federal elections; non-citizen residents must obey the law and have more limited political rights."],
+    "What is naturalization?",
+    ["It is not the same as buying a house or voting once.", "It is the process by which a non-citizen becomes a US citizen."],
+    "becoming a US citizen",
+  ),
+  "social/ar-g9-amend-and-law": lesson(
+    ["Article V says amendments are proposed by two-thirds of Congress or by a convention of the states, then ratified by three-fourths of the states.", "Criminal law is the government prosecuting crimes; civil law is private disputes such as contracts or injuries.", "Criminal guilt usually needs proof beyond a reasonable doubt; civil cases usually use a preponderance of the evidence."],
+    "Which article explains how to amend the Constitution?",
+    ["It is the amendment article.", "Article V sets proposal and ratification rules."],
+    "Article V",
+  ),
   "social/ar-g9-supreme-court": lesson(
     ["Judicial review, from Marbury v. Madison (1803), lets courts strike down laws that break the Constitution.", "Brown v. Board of Education (1954) ended legal school segregation; Cooper v. Aaron (1958) said states must obey it.", "Epperson v. Arkansas (1968) struck down a state ban on teaching evolution under the First Amendment."],
     "Which case gave the Supreme Court the power of judicial review?",

@@ -511,6 +511,12 @@ export const lessons: GradeLessons = {
     ["You give up some cleaning to save money.", "Giving up one thing for another is a trade-off."],
     "a trade-off",
   ),
+  "science/ar-g6-weather": lesson(
+    ["The sun's energy drives evaporation, and gravity pulls rain and rivers downhill.", "An air mass is a huge body of air with similar temperature and moisture. A front is where two air masses meet.", "Cold fronts often bring storms, then cooler air."],
+    "Warm, moist Gulf air meets a cold front over Arkansas. What often forms?",
+    ["Warm air is forced up quickly.", "Thunderstorms are common along cold fronts."],
+    "thunderstorms",
+  ),
   "science/ak-g6-weather": lesson(
     ["An air mass is a huge body of air with about the same temperature and moisture.", "Where two air masses meet is a front. Fronts bring clouds, rain, snow or a change in temperature.", "The sun's energy drives evaporation, and gravity pulls rain, snow and rivers back down."],
     "Cold, dry arctic air pushes in under warmer air. What usually happens?",
