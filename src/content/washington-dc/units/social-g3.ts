@@ -4,8 +4,9 @@ import { CAPITAL_G3_MORE, CITY_G3_MORE } from "./social-more";
 import { timelineUnit, type Dated } from "./kit";
 
 // Washington, DC Grade 3 social studies, "Washington, DC: Past and Present" (the DC Social Studies Standards, 2023):
-// the District's land, quadrants and wards, and how it compares with the states (3.2; 3.5; 3.6), the Nacotchtank,
-// Piscataway and Pamunkey peoples, whose communities live in the region today, and the coming of Europeans (3.13 to
+// the District's land, quadrants and wards, what map pairs tell us about changes to its landscape, and how it compares
+// with the states (3.2; 3.3; 3.5; 3.6), the Nacotchtank, Piscataway and Pamunkey peoples, the presence of Piscataway
+// and Pamunkey communities today, and the coming of Europeans (3.13 to
 // 3.15), the choice and building of the capital and the enslaved people who helped build it (3.20; 3.21), resisting
 // slavery, a free Black community, the Civil War and DC Emancipation Day (3.22; 3.23), U Street, movements that marched
 // in DC, and go-go, the Smithsonian and the city's culture (3.25; 3.27; 3.40), and how the District is governed today,
@@ -40,6 +41,19 @@ const LAND: Q[] = [
   ["On a map with a scale of 1 inch = 1 mile, two places 3 inches apart are…", "3 miles apart", ["1 mile apart", "30 miles apart", "3 feet apart"], "Multiply the inches by the scale.", true],
   ["Which has more people: Washington, DC or the state of Wyoming?", "Washington, DC", ["Wyoming", "they are exactly equal", "neither has people"], "DC has about 700,000 people; Wyoming has about 590,000.", true],
   ["Which is a physical feature of DC?", "Rock Creek", ["the Metro Red Line", "Ward 3", "K Street"], "Physical features are made by nature.", true],
+  // Short, original descriptions of the same places in maps from different eras (3.3).
+  ["Old map: Tiber Creek. New map: Constitution Avenue in its place. What changed?", "a street covers the creek's old route", ["the creek crosses a new bridge", "the street became a creek", "the creek now runs next to the street"], "Follow the same line on both maps."],
+  ["Old map: Potomac mudflats. New map: parkland by the Tidal Basin. What changed?", "workers filled some of the flats to make dry land", ["workers dug a deeper river in that spot", "workers moved the park into the river", "workers planted trees along an untouched bank"], "Mudflats are often underwater. The park is on dry land."],
+  ["Old map: fields and woods. New map: blocks of homes. How did the land change?", "people built streets and homes on it", ["people turned city blocks back into fields", "people set aside the land as forest", "people widened the river through it"], "Compare how the same land was used."],
+  ["Old DC map: a canal near the Mall. New map: a road in that spot. What changed?", "a route for boats became a route for cars", ["boats and cars now share the canal", "a road was dug out to make a canal", "the canal was widened for larger boats"], "A canal carries boats. A road carries cars and buses."],
+  ["Old DC map: a square across the Potomac. New map: a smaller DC. What is missing?", "the land that went back to Virginia", ["the land between the Capitol and the White House", "the land along the Anacostia", "the land around Rock Creek"], "Look across the Potomac from today's District."],
+  ["Old map: river shallows. New map: East Potomac Park. What happened at Hains Point?", "people built land where there had been water", ["the park was moved to the other bank", "people dug a lake where the park had been", "the river moved away from a hill"], "Workers piled up mud dug from the river.", true],
+  ["Old map: Anacostia mudflats. New map: Kingman Island there. What changed?", "fill raised the flats into an island", ["the island sank below the river", "a bridge cut through the island", "the mudflats became deeper water"], "Workers used mud dug from the river bottom.", true],
+  ["Two old maps mark the same Anacostia dock. The later map shows shallower water. What likely changed?", "mud built up on the river bottom", ["water started flowing up a hill", "the dock moved to a deeper channel", "the river bottom was dug deeper"], "Soil washed from farmland can settle on the bottom.", true],
+  ["Old map: boundary stones mark each side of DC. New map: some stones sit outside DC. What changed?", "the District's border moved", ["all the stones moved to new sites", "the Potomac formed a new island", "the city got new wards"], "The stones still show the original border.", true],
+  ["L'Enfant's plan ends its broad avenue near the Potomac. Today the Mall goes past that old shore. How?", "workers made more dry land to the west", ["the Capitol was moved west with the Mall", "workers shortened the Mall at the river", "a new river cut across the Mall"], "The western end of today's Mall is on filled land.", true],
+  ["Old Rock Creek map: a mill and orchard. New map: a park with trails by the mill. What changed?", "former farmland became part of a park", ["the park was cleared for an orchard", "the creek was filled to build streets", "the mill site became a shipping dock"], "The mill helps you match the place on both maps.", true],
+  ["Old Georgetown waterfront: docks and mills. Today: a park on part of that shore. What changed?", "part of a working waterfront became public green space", ["parkland was replaced by mills and docks", "the waterfront moved to Rock Creek", "the Potomac stopped flowing past Georgetown"], "Look at how people used the same stretch of shore.", true],
 ];
 
 const PEOPLES: Q[] = [
@@ -69,6 +83,21 @@ const PEOPLES: Q[] = [
   ["An indentured servant worked for a set number of years. An enslaved person was…", "held for life with no pay", ["paid a big salary", "free to leave", "a business owner"], "Enslaved people's children were enslaved too.", true],
   ["Which is a way Pamunkey people are still connected to their river today?", "they run a fish hatchery on the Pamunkey River", ["they sold the river", "they moved to the Moon", "they no longer exist"], "The hatchery helps shad come back.", true],
   ["Which word describes Native nations near DC?", "many different peoples", ["one single people", "people only of the past", "people from Europe"], "Each nation has its own history.", true],
+  // Distinct Nations, their responses to colonization, and their connections to the region today.
+  ["What do the Nacotchtank and Piscataway river homelands help explain about trade?", "canoes could carry goods between towns", ["farmers had to cross mountains to reach every town", "rivers kept towns from trading with each other", "trade began when roads replaced rivers"], "Think about how people moved food and other goods along waterways."],
+  ["Who chooses the Pamunkey Indian Tribe's chief and council today?", "the Tribe's voters", ["the voters in DC", "the governor of Virginia", "the Maryland legislature"], "The Tribe elects its own leaders."],
+  ["What did federal recognition in 2015 mean for the Pamunkey Indian Tribe?", "the US formally recognizes its tribal government", ["Maryland chooses its council", "the Tribe became a new town", "DC took charge of its elections"], "Federal means the United States government."],
+  ["Maryland recognized the Piscataway Indian Nation and Piscataway Conoy Tribe in 2012. What do they share?", "Piscataway heritage", ["Pamunkey tribal government", "one neighborhood in DC", "the same federal recognition as the Pamunkey"], "Both have Piscataway roots and are distinct communities."],
+  ["The Pamunkey opened an indoor fish hatchery in 1918. Why did they put young shad back in the river?", "to help keep shad in the river", ["to keep shad away from the river", "to replace their corn crops", "to make it easier for boats to pass"], "The hatchery raises fish to return to the river."],
+  ["What local material do Pamunkey potters use to shape pots?", "clay from near their river", ["sand from the riverbank", "stone from the riverbed", "wood from nearby trees"], "Clay can be shaped and hardened."],
+  ["Who could tell you how the Pamunkey Indian Museum teaches its Tribe's history?", "a Pamunkey museum educator", ["a guide to DC bus routes", "a writer who only studies European castles", "a coach at a nearby school"], "Ask someone who helps the Tribe share its own history."],
+  ["Why does a DC school invite a Native speaker for Indigenous Peoples' Day?", "to hear about Native peoples from someone in a Native community", ["to learn how DC redraws its wards", "to hear how Congress built the Capitol", "to study the schedule for a Metro line"], "A visitor can share the history and life of their own community."],
+  ["How does teaching Piscataway words to children help the community?", "it passes language knowledge to another generation", ["it puts all local Nations under one government", "it changes which rivers are on a map", "it gives the community a new homeland"], "Children can learn words from their elders and share them as they grow."],
+  ["Piscataway Park is near the old Piscataway town of Moyaone. What does that place help us locate?", "part of the Piscataway homeland", ["the Pamunkey reservation", "the first DC ward", "the site of the first US Capitol"], "Moyaone was a Piscataway town near the Potomac.", true],
+  ["As colonists took land, some Nacotchtank likely joined Piscataway neighbors. What does that suggest?", "some Native people responded to pressure by joining neighbors", ["the Nacotchtank and Piscataway had always been one Nation", "the colonists stopped taking land", "the Piscataway gave up governing themselves"], "Joining neighbors was one way communities adapted.", true],
+  ["One map label says Anacostia. Another says Potomac. What do both names help us remember?", "Native names are part of the region's history", ["both rivers were built for trade", "both rivers once had the same name", "both names come from one Nation's name"], "Anacostia comes from Nacotchtank. Potomac has Algonquian roots.", true],
+  ["Why were fields near the Anacostia useful to Nacotchtank farmers?", "families could grow crops near the water", ["the river replaced the need to plant crops", "all crops grew in the river itself", "the river kept them far from fishing places"], "People could farm the nearby land and fish in the river."],
+  ["Colonists urged Piscataway leaders to return to Maryland. They chose to stay on Conoy Island. What does this show?", "Piscataway leaders made decisions for their people", ["the colonists chose where the leaders stayed", "the Pamunkey ruled the island", "the leaders agreed to move as requested"], "The leaders pushed back by deciding to stay put.", true],
 ];
 
 const CAPITAL: Q[] = [
@@ -211,9 +240,9 @@ export const SOCIAL_3: Unit[] = [
     id: "dc-g3-our-district",
     title: "Our District on the Map",
     emoji: "🗺️",
-    blurb: "Rivers, quadrants, wards and how DC compares with the states",
-    parentNote: "Washington, DC on the map: the Potomac and Anacostia rivers, Rock Creek, its neighbors Maryland and Virginia, the four quadrants that meet at the Capitol, the 8 wards, how the street names work, and how the District compares in size and population with the 50 states. It practises reading map scales, legends and directions too.",
-    standards: ["3.2; 3.5; 3.6", "locating DC and its physical features on a map, comparing it with the states, and the features of its wards"],
+    blurb: "Rivers, wards and how DC’s landscape has changed",
+    parentNote: "Washington, DC on the map: the Potomac and Anacostia rivers, Rock Creek, its neighbors Maryland and Virginia, the four quadrants that meet at the Capitol, the 8 wards, how the street names work, and how the District compares in size and population with the 50 states. It practices reading map scales, legends and directions too, and compares old and new maps to see how the land changed: Tiber Creek and its canal covered over, the Tidal Basin and Hains Point built on river mud, and the District's first square shape.",
+    standards: ["3.2; 3.3; 3.5; 3.6", "locating DC and its physical features on a map, how its landscape has changed over time, comparing it with the states, and the features of its wards"],
     items: LAND,
   }),
   bankUnit({
@@ -221,7 +250,7 @@ export const SOCIAL_3: Unit[] = [
     title: "First Peoples of the Potomac",
     emoji: "🛶",
     blurb: "The Nacotchtank, Piscataway and Pamunkey, then and now",
-    parentNote: "The Nacotchtank (Anacostan), Piscataway and Pamunkey peoples, whose homelands include the land around Washington, DC, and whose Piscataway and Pamunkey communities live in the region today. It covers how they lived by the rivers, the arrival of the English in the 1600s, how colonization pushed many Native people from their land, and why colonists' writings tell only part of the story. Everything is in the present tense where it is about today, and nothing sacred or ceremonial is included.",
+    parentNote: "The Nacotchtank (Anacostan), Piscataway and Pamunkey peoples, whose homelands include the land around Washington, DC, and whose Piscataway and Pamunkey communities live in the region today. It covers how they lived by the rivers, the arrival of the English in the 1600s, how colonization pushed many Native people from their land, and why colonists' writings tell only part of the story, then the Nations today: each one distinct, with its own leaders, Pamunkey federal recognition (2015) and Maryland's recognition of Piscataway groups (2012), the Pamunkey shad hatchery and pottery, language work and Indigenous Peoples' Day in DC. Everything is in the present tense where it is about today, and nothing sacred or ceremonial is included.",
     standards: ["3.13; 3.14; 3.15", "the ancestral lands and present-day communities of the Nacotchtank, Piscataway and Pamunkey peoples, and the impact of European colonization"],
     items: PEOPLES,
   }),
