@@ -1,12 +1,91 @@
-import type { Unit } from "../../types";
+import type { Question, Unit } from "../../types";
 import { SCIENCE_COPIES as CALIFORNIA_SCIENCE_2 } from "../../california/units/science-g2";
+import { pick, randInt, sample, textChoice } from "../../random";
 import { SCIENCE_2 as WASHINGTON_SCIENCE_2 } from "../../washington/units/science-k2";
-import { copyOf, from, localCopy } from "./kit";
+import type { Q } from "../own";
+import { copyOf, from, localCopy, mixUnit, type Difficulty } from "./kit";
 
 // Missouri Grade 2 science: copies of Washington's Earth-changes unit and California's land-and-water unit without
-// their own states' places, with Missouri examples added.
+// their own states' places, with Missouri examples added, plus a Missouri unit that analyses motion trial data for
+// 2.PS2.A.1 (how an applied force or an object's mass changes motion).
+
+/** Trial tables where either the push or the mass changes; children must use the results. */
+function motionDataQ(d: Difficulty): Question {
+  const useForce = d === 1 ? true : d === 2 ? randInt(0, 1) === 0 : randInt(0, 2) === 0;
+  if (useForce) {
+    const softDist = randInt(1, 3);
+    const hardDist = softDist + randInt(2, 5);
+    return textChoice(
+      "A class pushed the same toy car with a soft push and a hard push. Which claim matches the data?",
+      "A harder push made the car go farther",
+      ["A softer push made the car go farther", "Both pushes made the car go the same distance", "The car never moved"],
+      "Compare the distances: the harder push went farther.",
+      {
+        type: "table",
+        title: "Toy-car push trials",
+        headers: ["Push", "How far it rolled"],
+        rows: [
+          ["Soft", `${softDist} m`],
+          ["Hard", `${hardDist} m`],
+        ],
+      },
+    );
+  }
+
+  const light = pick([1, 2, 3]);
+  const heavy = light + pick([2, 3, 4]);
+  const lightDist = randInt(4, 8);
+  const heavyDist = Math.max(1, lightDist - randInt(2, 4));
+  return textChoice(
+    "Two carts got the same push. Cart A is lighter than cart B. Which claim matches the data?",
+    "The lighter cart rolled farther",
+    ["The heavier cart rolled farther", "Both carts rolled the same distance", "Mass does not change motion"],
+    "With the same push, less mass means a bigger change in motion.",
+    {
+      type: "table",
+      title: "Same push, different mass",
+      headers: ["Cart", "Mass", "Distance"],
+      rows: [
+        ["A", `${light} kg`, `${lightDist} m`],
+        ["B", `${heavy} kg`, `${heavyDist} m`],
+      ],
+    },
+  );
+}
+
+const MOTION_BANK: Q[] = [
+  ["A push or a pull that changes how something moves is a…", "force", ["color", "sound", "shadow"], "Forces change motion."],
+  ["If you give a ball a harder push, it usually…", "speeds up more or goes farther", ["stops at once", "gets lighter", "changes color"], "A bigger force changes motion more."],
+  ["Two boxes get the same push. The lighter box…", "speeds up more", ["speeds up less", "never moves", "gets heavier"], "Less mass means a bigger change for the same force."],
+  ["A class writes distances in a table after each push. They are…", "collecting data", ["guessing with no trials", "painting the car", "changing the rules"], "Tables hold trial results."],
+  ["To decide whether a harder push changes motion, you should…", "compare the trial results", ["ignore the table", "only look at the car's color", "ask once and stop"], "Use the data."],
+  ["Mass is…", "how much matter is in an object", ["how loud it is", "its color", "how old it is"], "Heavier objects usually have more mass."],
+  ["A soft push and a hard push on the same wagon are a fair test of…", "how force changes motion", ["how color changes mass", "how sound changes temperature", "how light makes shadows"], "Only the push strength changed."],
+  ["Keeping the push the same while changing the load tests…", "how mass changes motion", ["how color changes sound", "how time of day changes mass", "how names change speed"], "Only mass changed.", true],
+  ["If the data show a hard push went 5 m and a soft push went 2 m, the hard push…", "changed the motion more", ["changed the motion less", "did nothing", "made the car lighter"], "Farther means a bigger change.", true],
+  ["Why do scientists record trials in a table?", "so they can compare results", ["to hide the answer", "to make the car heavier", "to change the force later"], "Data must be readable.", true],
+];
+
+function motionMake(d: Difficulty): Question[] {
+  const fromBank = MOTION_BANK.filter((q) => (d === 1 ? !q[4] : true));
+  const bankQs = sample(fromBank, Math.min(3, fromBank.length)).map(([prompt, right, wrong, hint]) =>
+    textChoice(prompt, right, wrong, hint),
+  );
+  const dataQs = Array.from({ length: 5 }, () => motionDataQ(d));
+  return [...dataQs, ...bankQs];
+}
 
 export const SCIENCE_2: Unit[] = [
+  mixUnit({
+    id: "mo-g2-motion-data",
+    title: "Motion from Pushes",
+    emoji: "🚗",
+    blurb: "Read trial data about force, mass and motion",
+    parentNote:
+      "Practices reading short trial tables to explain how a stronger push or a different mass changes an object's motion, matching Missouri's Grade 2 expectation to analyze data about applied force and mass.",
+    standards: ["2.PS2.A.1", "analyzing data to determine how an applied force or an object's mass changes its motion"],
+    make: motionMake,
+  }),
   localCopy(
     from(WASHINGTON_SCIENCE_2, "wa-g2-earth-changes"),
     "mo-g2-earth-changes",
