@@ -895,6 +895,30 @@ export const lessons: GradeLessons = {
     ["The middle is hot and dry.", "The coast has more rain and milder weather."],
     "the coast has a milder climate and more water",
   ),
+  "social/ga-g6-canada": lesson(
+    ["Canada's key features include Hudson Bay, the Great Lakes, the St. Lawrence River, the Canadian Shield and the Rockies.", "Quebec is a mostly French-speaking province with an independence movement.", "Canada is a parliamentary democracy with a mixed economy; USMCA links its trade with the United States and Mexico."],
+    "In Canada's parliamentary democracy, whom do citizens elect?",
+    ["They do not elect a US-style president in the same way.", "They elect members of Parliament.", "The winning party's leader becomes prime minister."],
+    "members of Parliament (whose leader becomes prime minister)",
+  ),
+  "social/ga-g6-europe-australia-government": lesson(
+    ["The United Kingdom and Germany are parliamentary democracies; Russia is taught as a presidential democracy.", "Australia is also a parliamentary democracy with a prime minister.", "Democracies give citizens more real power to choose leaders than autocracies."],
+    "How do Australians mainly choose their head of government?",
+    ["Australia uses a parliamentary system.", "Voters elect Parliament.", "The majority party's leader becomes prime minister."],
+    "by electing Parliament, whose majority leader becomes prime minister",
+  ),
+  "social/ga-g6-latin-america-economies": lesson(
+    ["Specialization and voluntary trade help countries exchange what they make best.", "Tariffs, quotas and embargos are trade barriers; currencies must be exchanged across borders.", "USMCA links the United States, Mexico and Canada; literacy, capital and resources shape growth in Brazil, Cuba and Mexico."],
+    "What does USMCA stand for?",
+    ["It replaced NAFTA.", "Three North American countries are in it."],
+    "United States-Mexico-Canada Agreement",
+  ),
+  "social/ga-g6-europe-economies": lesson(
+    ["The UK and Germany lean mixed market; Russia's mix has a larger command history.", "The European Union lowers trade barriers among many members.", "Human capital, capital goods, resources and entrepreneurship influence growth."],
+    "How does the European Union help trade?",
+    ["Members agree on shared rules.", "Many barriers among members are reduced."],
+    "it reduces trade barriers among member nations",
+  ),
   "social/maps-graphs-8": lesson(
     ["Use the map scale: multiply the map distance by what 1 cm stands for.", "A choropleth map shades areas to show a rate or density, such as people per square kilometre.", "On a scatter graph, look for a trend: as one value rises, does the other rise or fall?"],
     "On a map, 1 cm represents 25 km. Two cities are 3 cm apart. How far apart are they?",

@@ -247,7 +247,7 @@
       "ca-g2-work-and-money text=29d8f69f16 std=608eb6941d q=3daba19f0f",
       "ga-g2-georgia-founders text=30d4d09a91 std=437cc6441a q=ee669ed10d",
       "ga-g2-georgia-regions text=25050e8dff std=e6ff43ae95 q=80c546353f",
-      "ga-g2-creek-cherokee text=c54da95abc std=63cbfab218 q=7e7b439507",
+      "ga-g2-creek-cherokee text=c54da95abc std=63cbfab218 q=f3be91b371",
       "ga-g2-leaders text=03655c8f17 std=70582c36fa q=1b18f9c14b"
     ]
   },
@@ -313,7 +313,7 @@
       "or-g2-world-maps text=8a70a67868 std=4b5243024d q=f54db7af64",
       "ca-g5-thirteen-colonies text=b2ab7c1f74 std=c204f84f1d q=17e62378ec",
       "ny-g3-trade text=e9671f4b33 std=b2fa86a8a5 q=7164350409",
-      "ga-g3-american-indian-regions text=313319cfd5 std=7868c86e0e q=a0c8c18562",
+      "ga-g3-american-indian-regions text=313319cfd5 std=7868c86e0e q=c8a55e8ee4",
       "ga-g3-three-branches text=01233458c9 std=5d31ef4e74 q=17d00a39dc",
       "ga-g3-us-map text=7cad400f9b std=9df3c907d7 q=d0e258a44d",
       "ga-g3-productive-resources text=c5bf472e61 std=da90c67cfe q=045c406b94",
@@ -558,7 +558,7 @@
     ]
   },
   "6/social": {
-    "overview": "2e7e7cbd76",
+    "overview": "cfc9ec726c",
     "units": [
       "tx-g6-economies text=cf80c128fc std=461f528fab q=3a96689cde",
       "tx-g6-governments text=f84e67e470 std=29680db69b q=e3432f65d9",
@@ -570,6 +570,10 @@
       "ga-g6-latin-america text=1a787e3ba2 std=11abf825c3 q=d6e7c77e70",
       "ga-g6-europe text=0a5a447f24 std=7f53ce34c1 q=66235eec8e",
       "ga-g6-australia text=720564c2a5 std=4321d9f811 q=0eeb840bdc",
+      "ga-g6-canada text=6faa757c79 std=6460462db3 q=4b333d3b09",
+      "ga-g6-europe-australia-government text=cedad02d83 std=ee72d9fa2f q=4812d313e1",
+      "ga-g6-latin-america-economies text=996cba6f7c std=d424041740 q=a8a86f060e",
+      "ga-g6-europe-economies text=320d4f8ce7 std=1f0c6b7424 q=7df34fd8e8",
       "ga-g6-cold-war text=1ef5cecab7 std=715e794cb3 q=e19dc81299"
     ]
   },
@@ -641,7 +645,7 @@
     ]
   },
   "7/social": {
-    "overview": "9d87ccd2ef",
+    "overview": "377908cfdb",
     "units": [
       "ny-g6-eastern-hemisphere text=103aa7e4f7 std=4e2c79a12e q=8c66a7f43a",
       "world-beliefs text=8215cfd9f7 std=8ed01676ac q=eaa6186bca",
@@ -651,6 +655,9 @@
       "ga-g7-africa text=787066d64d std=9f7b919205 q=edf7b30e44",
       "ga-g7-southwest-asia text=bd601a3ef6 std=91ce442621 q=115875c92c",
       "ga-g7-southern-eastern-asia text=ff3822bd69 std=d11c97141e q=8096a11c26",
+      "ga-g7-southwest-asia-government text=3f84dd2ab6 std=d00dbeecb0 q=9c8a998d43",
+      "ga-g7-southern-eastern-asia-government text=b722374d9b std=3c35a3f226 q=693d9f1caf",
+      "ga-g7-southern-eastern-asia-economies text=6f3317a273 std=fb9e493cf3 q=63d7b09829",
       "ga-g7-cold-war text=1ef5cecab7 std=daea05071d q=e19dc81299",
       "ga-g7-economies text=3f5b889c85 std=8c05bab359 q=8b13040c05",
       "ga-g7-population text=3573234ea6 std=df79e600d5 q=c2039d5266"
@@ -728,9 +735,9 @@
       "mb-evidence-8 text=29b0073788 std=fc86ae2d05 q=d69f09c163",
       "maps-graphs-8 text=78520d151d std=8d27795f82 q=db3f6f1744",
       "ga-g8-georgia-geography text=cb3a159840 std=54fc17ee2f q=ea3fd44799",
-      "ga-g8-first-peoples-colony text=e123ac0ee6 std=fab658d50b q=537bc59f56",
+      "ga-g8-first-peoples-colony text=e123ac0ee6 std=fab658d50b q=9ba616eda2",
       "ga-g8-revolution text=908aa927e2 std=9923221a84 q=d636e76d46",
-      "ga-g8-growth-removal text=b07542e5f0 std=de7a8c5afd q=2dbe70077f",
+      "ga-g8-growth-removal text=b07542e5f0 std=de7a8c5afd q=391923277a",
       "ga-g8-civil-war-reconstruction text=ca72306088 std=fb835c0854 q=ab5a9e22da",
       "ga-g8-new-south-to-wwii text=2538103de9 std=80243cc3f5 q=64fef65006",
       "ga-g8-modern-georgia text=986b96d6d7 std=f163516d85 q=8a1808e749",
@@ -811,6 +818,7 @@
       "ca-g9-energy-systems text=fc350795a3 std=3f6b75d344 q=89f3453fe5",
       "wa-g9-motion text=322c25c859 std=868c943b54 q=47e7cd3e9b",
       "ca-g9-waves text=a90a3b2cdf std=e2e6f22f1a q=5707fc5952",
+      "circuits-9 text=0dda7abf25 std=37292d1344 q=bf08183eb5",
       "mb-energy-and-magnetism text=bf9645c400 std=2b907eb737 q=bb013f51ee"
     ]
   },
