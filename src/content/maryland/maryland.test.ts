@@ -53,6 +53,25 @@ describe("Maryland", () => {
     expect(cite("md-g8-westward-expansion")).toContain("GE.5");
   });
 
+  it("teaches Algebra I and Geometry in Grade 9 math", () => {
+    const math9 = maryland.filter(({ c }) => c.grade === "9" && c.subject === "math").map(({ u }) => u.id);
+    expect(math9).toEqual(
+      expect.arrayContaining([
+        "multi-step-equations",
+        "wa-g9-quadratics",
+        "geometry-9",
+        "or-g9-coordinate-geometry",
+        "or-g9-trig",
+        "circles-ab",
+        "similarity-and-scale",
+      ]),
+    );
+    const cite = (id: string) => maryland.find(({ u }) => u.id === id)!.u.standards["us-md"];
+    expect(cite("geometry-9")).toMatch(/G\.SRT\.C\.8|G\.MG\.A\.1/);
+    expect(cite("or-g9-trig")).toMatch(/G\.SRT\.C/);
+    expect(cite("multi-step-equations")).toMatch(/A\.REI/);
+  });
+
   it("does not say Maryland recognized the Accohannock and the Pocomoke together in 2017", () => {
     const unit = maryland.find(({ u }) => u.id === "md-g3-early-maryland")!.u;
     const hints = new Set<string>();

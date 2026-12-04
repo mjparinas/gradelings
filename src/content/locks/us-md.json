@@ -765,7 +765,7 @@
     ]
   },
   "9/math": {
-    "overview": "b05681f7aa",
+    "overview": "fd78542e4b",
     "units": [
       "exponent-laws text=14558089af std=1a6ae26cae q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=5d6407f2e4 q=3a3e17fe5c",
@@ -787,6 +787,14 @@
       "ca-g9-graphs-in-context text=e2d9e480a6 std=d6ef24fec4 q=6deb0ccb0c",
       "ca-g9-quadratic-models text=e2431655e9 std=3daf15f62f q=e8e0fc2873",
       "ca-g9-correlation text=ed2bf24b1a std=f41ffa1c33 q=540d564248",
+      "mb-line-rotation-symmetry text=9f105d7003 std=c522a9ec94 q=cc2c198ec8",
+      "similarity-and-scale text=541110d627 std=184fbdbe4c q=f774f576dc",
+      "geometry-9 text=d3083b3128 std=91e977aa88 q=b6754b48f4",
+      "or-g9-coordinate-geometry text=1e3bb96519 std=85fa5d3c88 q=8171a4b9bd",
+      "or-g9-trig text=66898f64a1 std=3863afc5ed q=876facce09",
+      "circles-ab text=5fac69b0c1 std=c08be5d5d7 q=d38bdef60a",
+      "surface-area-ab text=c4da6bfbc4 std=4ca9fca491 q=6490b0cb05",
+      "volume-units-9 text=0c128751c1 std=7d0f7f049c q=da24647e45",
       "md-g9-absolute-value text=6a3a524805 std=4b414b6442 q=fca2cde28c"
     ]
   },
