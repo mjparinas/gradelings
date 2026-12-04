@@ -75,7 +75,10 @@
       "mb-k-build-3d text=14abe64ae2 std=606f0e0f6b q=f61c619fb3",
       "wa-k-count-to-100 text=b022222207 std=bb3b51a267 q=1e585c0398",
       "wa-k-sort-and-count text=110fe72592 std=74fa3b151c q=086bb1c433",
-      "first-next-today-ab text=94e0dece2d std=15ded34dcc q=8b981fd925"
+      "first-next-today-ab text=94e0dece2d std=15ded34dcc q=8b981fd925",
+      "where-is-it text=0471d71100 std=f980fe40af q=3c414527e3",
+      "ca-gk-build-shapes text=a3f0498c0c std=5fe22a8194 q=76259b8a17",
+      "ny-k-coins text=eaa8b25d9b std=9be63ec28a q=3c59df6338"
     ]
   },
   "k/science": {
@@ -213,7 +216,10 @@
       "wa-g2-inches-feet text=7b4c0db007 std=ae0b594216 q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=6479ce58fc q=70d6e124dc",
       "wa-g2-add-1000 text=842b8739c0 std=80f9f5e7fa q=629b08d48f",
-      "wa-g2-data text=b3e74dbcdd std=992b5b8f76 q=26bb73cac0"
+      "wa-g2-data text=b3e74dbcdd std=992b5b8f76 q=26bb73cac0",
+      "fl-g2-perimeter text=e777a65d83 std=01bcfdd2fe q=ce656e41b8",
+      "ar-g2-time-relationships text=4431c4df96 std=80f6b6548a q=e3f9d04bc6",
+      "ar-g2-elapsed-time text=25b4cb2c20 std=da06911c69 q=b32e732286"
     ]
   },
   "2/science": {
@@ -280,7 +286,10 @@
       "wa-g3-times-tens text=07c0951092 std=7682f0e196 q=062d38da85",
       "wa-g3-two-step text=7b9287746b std=c28ade00fa q=2025f14040",
       "wa-g3-inch-ruler text=12e87ec55f std=31977ac190 q=7480c4fd90",
-      "wa-g3-scaled-graphs text=1d69d1621c std=eebb6306f4 q=01f5ae2e8a"
+      "wa-g3-scaled-graphs text=1d69d1621c std=eebb6306f4 q=01f5ae2e8a",
+      "numbers-to-10000 text=6b18002946 std=2c0c027167 q=0c95306c0b",
+      "ar-g3-equal-shares text=36a9cccc9b std=9af9cfe9b9 q=d0092bf19e",
+      "ar-g3-fraction-lines text=a165f9f4a5 std=e745878dae q=00c160d543"
     ]
   },
   "3/science": {
@@ -600,7 +609,9 @@
       "wa-g7-proportional text=c11cf565b3 std=87b45da22e q=f13197f7aa",
       "wa-g7-angles text=73a7a5215c std=f314babbf6 q=1c4acd8aaa",
       "wa-g7-sampling text=194eb9c3c2 std=c164597884 q=d8e6ffaf2a",
-      "wa-g7-scale-drawings text=44f1660d4b std=b1d0d4cfad q=480f217aff"
+      "wa-g7-scale-drawings text=44f1660d4b std=b1d0d4cfad q=480f217aff",
+      "ca-g7-triangles-slices text=84550aecfa std=2de4e66eb6 q=654e355307",
+      "ar-g7-variables-tables text=e7edce4690 std=e25511c443 q=c6344cf76a"
     ]
   },
   "7/science": {
@@ -755,10 +766,15 @@
       "powers-9 text=54fddff77e std=d4892e56fa q=a73a5d3d09",
       "wa-g9-formulas text=eef04c92bf std=c8547ce5de q=56c094d4f8",
       "wa-g9-inequalities text=838f8a24f5 std=4a5bb80cae q=e5b15cfeeb",
+      "ca-g9-absolute-value text=f09bc0f371 std=b1b79595d6 q=8ea617f1e8",
+      "ca-g9-radicals text=cd838d74e4 std=c287dc3f7c q=0f70fd4499",
       "linear-relations text=d5718915ca std=631bac3420 q=5737c7d8a8",
       "lines-9 text=a0d34ff620 std=04f16868d5 q=952170d895",
       "wa-g9-systems text=af9fd1b6dc std=9d758e3613 q=a14aeddb37",
-      "wa-g9-functions text=9916295729 std=876bbe72a2 q=690ab442e5",
+      "wa-g9-functions text=9916295729 std=e09c6edbdc q=690ab442e5",
+      "fl-g9-function-shifts text=d211297401 std=98f496279b q=d117906c9c",
+      "ca-g9-graphs-in-context text=e2d9e480a6 std=8f5ad060ff q=6deb0ccb0c",
+      "ca-g9-quadratic-models text=e2431655e9 std=5b0a1df600 q=e8e0fc2873",
       "wa-g9-sequences text=38d5f69f77 std=7cc3d853f0 q=d2a4642ec5",
       "wa-g9-exponential text=500137f8a0 std=5d7f652d72 q=5f897e7b41",
       "wa-g9-quadratics text=9f8fc6709d std=676db273d6 q=d3022a54a4",
