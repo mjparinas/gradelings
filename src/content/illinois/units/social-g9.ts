@@ -4,8 +4,9 @@ import { bankUnit, type Q } from "../own";
 import { copyOf, from } from "./kit";
 
 // Illinois Grade 9 social studies, civics: how Illinois governs itself under the 1970 constitution next to the federal
-// system (SS.9-12.CV.1 to CV.5), plus copies of Maine's United States government, personal finance and economics units
-// without their Maine items, with Illinois items added (SS.9-12.CV.3 and CV.4, SS.9-12.EC.FL, SS.9-12.EC).
+// system (SS.9-12.CV.1 to CV.5); high-school Asian American history for the TEAACH Act (SS.9-12.H); plus copies of
+// Maine's United States government, personal finance and economics units without their Maine items, with Illinois items
+// added (SS.9-12.CV.3 and CV.4, SS.9-12.EC.FL, SS.9-12.EC).
 
 const GOVERNING: Q[] = [
   ["Illinois's current constitution was adopted in…", "1970", ["1818", "1948"], "It is the state's fourth constitution."],
@@ -58,6 +59,40 @@ const ECONOMICS_EXTRA: Q[] = [
   ["Illinois exports many soybeans to other countries. That shows…", "economic interdependence", ["self-sufficiency", "a command economy"], "Countries rely on each other for goods.", true],
 ];
 
+
+// Supplemental high-school practice for the TEAACH Act (105 ILCS 5/27-20.8): Asian American history in Illinois and
+// the Midwest, and contributions toward civil rights from the 19th century onward.
+const ASIAN_AMERICAN: Q[] = [
+  ["\"Asian American\" is a pan-ethnic term that…", "groups people with roots in many Asian countries while each community keeps its own history", ["means everyone shares one language", "applies only to Chinese Americans"], "Diversity within the label matters."],
+  ["In the 1800s, many Chinese workers in the United States…", "built railroads and faced exclusionary laws", ["held the presidency", "were barred from all work"], "Labor built infrastructure and met prejudice."],
+  ["The Chinese Exclusion Act of 1882 was significant because it…", "was the first major US law to ban immigration by nationality", ["opened unlimited immigration from Asia", "ended all taxes"], "It reshaped Chinese American communities for decades."],
+  ["Angel Island, unlike Ellis Island for many Europeans, often meant…", "long detention and harsh questioning for Asian immigrants", ["an automatic path to Congress", "a holiday resort"], "Processing differed by race and origin."],
+  ["Filipino Americans in Chicago and the Midwest have long worked as…", "nurses, service workers and community builders", ["only seasonal tourists", "only colonial governors"], "Filipino communities are part of Illinois today."],
+  ["Executive Order 9066 (1942) led to…", "the forced removal of about 120,000 Japanese Americans, most of them US citizens, to camps", ["Japanese Americans leading the army high command", "open immigration from Japan only"], "Fear and prejudice, not evidence of disloyalty, drove the policy."],
+  ["After World War II, thousands of Japanese Americans resettled in…", "Chicago and other Midwestern cities", ["only California beach towns", "nowhere in Illinois"], "They rebuilt homes, jobs and organizations such as community service groups."],
+  ["In Korematsu v. United States (1944), the Supreme Court…", "upheld the wartime removal of Japanese Americans", ["banned all camps immediately", "created the TEAACH Act"], "The ruling is widely condemned; the Court later repudiated its reasoning."],
+  ["The Civil Liberties Act of 1988…", "apologized for wartime incarceration and paid reparations to surviving Japanese Americans", ["repealed the Bill of Rights", "banned Asian American history in schools"], "Congress named race prejudice as a cause."],
+  ["The Immigration and Nationality Act of 1965…", "opened more legal paths for immigrants from Asia", ["closed all US borders forever", "applied only to Europe"], "Family reunification and skills visas changed demographics."],
+  ["After 1975, many Vietnamese, Cambodian and Laotian families came to the United States as…", "refugees fleeing war and persecution", ["tourists on short visas", "colonial governors"], "Resettlement agencies and churches helped many reach Illinois."],
+  ["Neighborhoods such as Argyle Street and Devon Avenue in Chicago show how…", "Southeast Asian and South Asian American communities shaped local economies and culture", ["immigration never changed cities", "only farms grew after 1900"], "Places record migration."],
+  ["Korean American and Indian American families in Illinois suburbs illustrate…", "later-20th-century immigration and professional and business networks", ["that Asian Americans live only downtown", "a ban on suburban homes"], "Communities span the metro area."],
+  ["Asian American civil rights organizing has included…", "fighting discriminatory laws, hate crimes and unfair housing or workplace treatment", ["asking to lose citizenship", "ending all public schools"], "Movements built coalitions across communities."],
+  ["The murder of Vincent Chin in 1982 became a national civil rights turning point because…", "activists linked anti-Asian violence to the need for stronger hate-crime responses", ["it ended all immigration", "courts banned Asian American businesses"], "Organizing crossed state lines."],
+  ["Illinois's TEAACH Act requires public schools to teach…", "Asian American history, including Illinois and the Midwest and civil rights contributions", ["only European monarchies", "only sports statistics"], "It took effect with the 2022-23 school year."],
+  ["A high-school inquiry that compares a Chinese Exclusion-era newspaper with a family oral history is strong because…", "it weighs bias and multiple perspectives", ["one source is always enough", "oral histories are never useful"], "SS.9-12 inquiry stresses evaluating sources."],
+  ["Contributions of Asian Americans to the United States include…", "labor, science, arts, business and public service", ["only one industry", "nothing after 1900"], "TEAACH names economic, cultural, social and political development."],
+  ["Tammy Duckworth, a US senator from Illinois, is an example of…", "Asian American leadership in public office", ["a colonial British governor", "a 19th-century railroad owner"], "Filipino American and Thai American heritage is part of her story."],
+  ["Why do historians avoid treating \"Asian American history\" as a single story?", "Chinese, Filipino, Japanese, Korean, Indian, Vietnamese and other communities had different paths", ["all Asian Americans arrived in 1965", "history has no communities"], "Disaggregate when evidence calls for it."],
+  ["How did exclusion laws affect Chinese American families in Illinois?", "they limited new arrivals and kept many families separated for years", ["they doubled Chinatown overnight with no friction", "they had no local effects"], "National policy shaped local life.", true],
+  ["What does Japanese American resettlement in Chicago reveal about the Midwest?", "the region became a place of rebuilding after incarceration", ["Illinois banned all Japanese Americans", "resettlement never happened here"], "Midwest cities mattered after the camps.", true],
+  ["Why was a government apology in 1988 historically important?", "it officially named the injustice of incarceration and offered redress", ["it banned teaching the topic", "it restored the Exclusion Act"], "Acknowledgment is part of civic repair.", true],
+  ["How can students evaluate a claim that \"all immigrants had the same experience at US entry points\"?", "compare Angel Island and Ellis Island evidence and note racial differences in treatment", ["ignore primary sources", "assume every port was identical"], "Evidence can challenge a sweeping claim.", true],
+  ["Which civic skill does TEAACH practice most directly support?", "analyzing how laws and movements expanded or limited rights for Asian Americans", ["memorizing only state capitals", "avoiding all primary sources"], "Civil rights history is about power and participation.", true],
+  ["A photo essay of Argyle Street businesses is useful as a source if students also…", "ask when it was made and whose stories it leaves out", ["treat it as covering every Asian American community", "refuse to read captions"], "Sources have limits.", true],
+  ["How did the 1965 immigration law help change Illinois?", "more families from Asia could join relatives and build new communities", ["it ended Chicago", "it banned English"], "Policy shifts have demographic effects.", true],
+  ["Why might an Asian American civil rights group partner with other communities?", "shared goals against discrimination can build broader coalitions", ["coalitions are illegal", "only one group may ever speak"], "Movements often cross identity lines.", true],
+];
+
 const MAINE = (id: string) => from(MAINE_9, id);
 
 export const SOCIAL_9: Unit[] = [
@@ -69,6 +104,16 @@ export const SOCIAL_9: Unit[] = [
     parentNote: "How Illinois governs itself within the federal system: the 1970 constitution and its Bill of Rights, the six elected executive officers, the General Assembly and vetoes, the courts and retention elections, the flat income tax, amendments and recall, home rule and local government, and voting in Illinois.",
     standards: ["SS.9-12.CV.1; SS.9-12.CV.2; SS.9-12.CV.3; SS.9-12.CV.5", "the roles of citizens, the powers and limits of state and federal government, and how Illinois's government works"],
     items: GOVERNING,
+  }),
+  bankUnit({
+    id: "il-g9-asian-american-history",
+    title: "Asian American History",
+    emoji: "🌏",
+    blurb: "Illinois, the Midwest and civil rights",
+    parentNote:
+      "Supplemental high-school practice for Illinois's TEAACH Act: Asian American communities in Illinois and the Midwest, exclusion and incarceration, the 1965 immigration law and refugee resettlement, civil rights organizing, and weighing primary and secondary sources. Practice, not a report-card mark. Grade 4 has a separate elementary TEAACH unit.",
+    standards: ["SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.10; SS.9-12.H.11; SS.9-12.CV.5", "struggles for safety and rights, key events through multiple perspectives, representation of marginalized communities in sources, and democratic principles and human rights"],
+    items: ASIAN_AMERICAN,
   }),
   copyOf(
     MAINE("me-g9-us-government"),

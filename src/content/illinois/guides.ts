@@ -208,11 +208,12 @@ export const ILLINOIS_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
-      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Illinois's part in it. Most Illinois schools give the Constitution test on the US and Illinois constitutions this year, and students take the Illinois Science Assessment.",
+      overview:
+        "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Illinois's part in it, plus supplemental practice on Native nations of Illinois (sovereignty, treaties and urban communities). Most Illinois schools give the Constitution test on the US and Illinois constitutions this year, and students take the Illinois Science Assessment.",
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies covers civics, the semester every Illinois high school student takes, including how Illinois's government works under its 1970 constitution, plus personal finance and economics. Students take PreACT 9 in the spring.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies covers civics, the semester every Illinois high school student takes, including how Illinois's government works under its 1970 constitution, supplemental high-school practice for the TEAACH Act (Asian American history), plus personal finance and economics. Students take PreACT 9 in the spring.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

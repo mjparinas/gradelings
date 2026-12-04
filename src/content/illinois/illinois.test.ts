@@ -18,7 +18,9 @@ describe("Illinois", () => {
         "il-g4-first-peoples",
         "il-g4-asian-american-history",
         "il-g4-governing-illinois",
+        "il-g8-native-nations",
         "il-g8-constitutions",
+        "il-g9-asian-american-history",
         "il-g9-governing-illinois",
       ]),
     );
@@ -28,7 +30,9 @@ describe("Illinois", () => {
     const social = (grade: string) => illinois.filter(({ c }) => c.grade === grade && c.subject === "social").map(({ u }) => u.id);
     expect(social("4").filter((id) => id.startsWith("il-")).length).toBeGreaterThanOrEqual(7);
     expect(social("4")).toEqual(expect.arrayContaining(["il-g4-first-peoples", "il-g4-asian-american-history", "il-g4-growing-state"]));
-    expect(social("8")).toContain("il-g8-constitutions");
-    expect(social("9")).toEqual(expect.arrayContaining(["il-g9-governing-illinois", "il-g9-us-government"]));
+    expect(social("8")).toEqual(expect.arrayContaining(["il-g8-native-nations", "il-g8-constitutions"]));
+    expect(social("9")).toEqual(
+      expect.arrayContaining(["il-g9-asian-american-history", "il-g9-governing-illinois", "il-g9-us-government"]),
+    );
   });
 });
