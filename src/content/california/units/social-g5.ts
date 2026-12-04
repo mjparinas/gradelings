@@ -235,10 +235,10 @@ const FIRST_PEOPLES_5: Q[] = [
 
 const EXPLORERS_5: Q[] = [
   [
-    "Christopher Columbus sailed for Spain in…",
+    "In what year did Christopher Columbus sail for Spain and reach the Caribbean?",
     "1492",
     ["1776", "1607", "1849"],
-    "He reached the Caribbean.",
+    "It was more than 500 years ago, in the late 1400s. A rhyme helps: \"In fourteen hundred ninety-two, Columbus sailed the ocean blue.\"",
   ],
   [
     "Why did many European explorers sail west?",
