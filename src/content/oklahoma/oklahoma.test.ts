@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "../all";
 import { questionText } from "../locale";
+import { withSeed } from "../random";
 
 // Oklahoma's citations, own units, plan and US rules are checked by the framework and country contracts
 // (src/content/contract.test.ts, with ./contract.ts). This file keeps what is Oklahoma's alone.
@@ -53,8 +54,15 @@ describe("Oklahoma", () => {
   it("compares regions of the Western Hemisphere in 6th grade world maps", () => {
     const maps = oklahoma.find(({ c, u }) => c.grade === "6" && c.subject === "social" && u.id === "ok-g6-world-maps")!.u;
     expect(maps.standards["us-ok"]).toMatch(/6\.C\.1\.3/);
-    const text = Array.from({ length: 20 }, () => maps.generate({ difficulty: 2 }).map(questionText).join("\n")).join("\n");
-    expect(text).toMatch(/Andes|Amazon|Atacama|Pampas|Caribbean|Patagonia/);
+    const questions = Array.from({ length: 20 }, (_, seed) => withSeed(seed + 1, () => maps.generate({ difficulty: 2 }))).flat();
+    expect(questions.map(questionText).join("\n")).toMatch(/Andes|Amazon|Atacama|Pampas|Caribbean|Patagonia/);
+    expect(questions).toContainEqual(expect.objectContaining({
+      prompt: "Which city is higher above sea level?",
+      visual: expect.objectContaining({
+        type: "table",
+        rows: [["Mexico City", 7300], ["Lima, Peru", 500]],
+      }),
+    }));
   });
 
   it("credits Kindergarten's goods questions to K.C.4.3", () => {
