@@ -6,6 +6,8 @@ import { copyOf, from } from "./kit";
 // Colorado Grade 9 social studies, civics: how Colorado governs itself under the 1876 constitution next to the federal
 // and tribal governments (HS.C.1 to HS.C.3), plus copies of Maine's United States government, personal finance and
 // economics units without their Maine items, with Colorado items added (HS.C.2, HS.PF.1 to HS.PF.5, HS.E.1 to HS.E.4).
+// Two bounded high-school pilots add United States history since Reconstruction (HS.H.2.a, HS.H.2.b, HS.H.1.b) and
+// people and places geography (HS.G.1.a, HS.G.2.b, HS.G.2.c).
 
 const GOVERNING: Q[] = [
   ["Colorado's constitution was adopted in…", "1876", ["1970", "1912"], "It is still in force, with many amendments."],
@@ -58,6 +60,66 @@ const ECONOMICS_EXTRA: Q[] = [
   ["Colorado ranchers sell beef to other countries. That shows…", "economic interdependence", ["self-sufficiency", "a command economy"], "Countries rely on each other for goods.", true],
 ];
 
+const US_SINCE_RECONSTRUCTION: Q[] = [
+  ["The 13th Amendment…", "abolished slavery", ["gave women the vote", "created income tax"], "It was ratified in 1865."],
+  ["The 14th Amendment promised…", "citizenship and equal protection of the laws", ["the right to bear arms", "an end to Prohibition"], "It was ratified in 1868."],
+  ["The 15th Amendment said the right to vote could not be denied because of…", "race", ["age", "income"], "It was ratified in 1870."],
+  ["Jim Crow laws…", "enforced racial segregation in the South", ["ended slavery", "gave land to freed people"], "They limited rights long after Reconstruction."],
+  ["Literacy tests and poll taxes were used mainly to…", "keep many Black citizens from voting", ["raise money for schools only", "test new immigrants' English"], "They were voting barriers after Reconstruction."],
+  ["Muckrakers of the Progressive Era were…", "journalists who exposed corruption and social problems", ["soldiers in World War I", "railroad builders"], "Their writing pushed reform."],
+  ["A main goal of Progressive Era reforms was to…", "curb the power of big business and clean up government", ["end all taxes", "close public schools"], "Voters backed new rules and agencies."],
+  ["The Great Migration was…", "the move of millions of African Americans from the South to Northern and Western cities", ["Europeans leaving for Africa", "farmers moving only to Canada"], "It reshaped cities in the 20th century."],
+  ["Franklin Roosevelt's New Deal was a set of programs meant to…", "fight the Great Depression", ["win the Mexican-American War", "build the first railroads"], "It expanded the federal government's role."],
+  ["Social Security, created in 1935, provides…", "retirement and disability benefits funded by payroll taxes", ["free land in the West", "a seat in Congress"], "It is still a major New Deal program."],
+  ["During World War II, Japanese Americans from the West Coast were incarcerated at Amache in…", "southeastern Colorado", ["northern Maine", "coastal Florida"], "Amache was one of ten War Relocation Authority camps."],
+  ["Incarceration at Amache meant Japanese Americans were…", "imprisoned without a criminal trial", ["elected to Congress", "sent as diplomats to Japan"], "Families lost homes, farms and businesses."],
+  ["The Double V Campaign called for…", "victory over fascism abroad and over racism at home", ["two votes for every citizen", "victory in two sports"], "Black Americans pressed for rights while serving in World War II."],
+  ["Brown v. Board of Education (1954) ruled that…", "segregated public schools are unconstitutional", ["states may ban all public schools", "only colleges may be segregated"], "It overturned \"separate but equal\" in education."],
+  ["The Voting Rights Act of 1965…", "banned literacy tests and other barriers to voting", ["ended the New Deal", "closed the Supreme Court"], "Federal oversight helped enforce the 15th Amendment."],
+  ["Keyes v. School District No. 1 (Denver) was about…", "school segregation outside the South", ["closing Denver's airport", "tax rates on gold mines"], "The Supreme Court addressed Denver's schools in 1973."],
+  ["After World War II, many families left city centers for new housing outside them. That process is…", "suburbanization", ["the Columbian Exchange", "Reconstruction"], "Highways and housing loans sped it up."],
+  ["A primary source is…", "a document or object from the time being studied", ["a textbook written decades later", "a made-up story with no evidence"], "Letters, photos and laws from the period count."],
+  ["A secondary source is…", "an account written later that interprets the past", ["a diary from the day of an event", "the original Constitution"], "Historians' books are usually secondary."],
+  ["Why do historians compare Army reports with Cheyenne and Arapaho accounts of Sand Creek?", "the sources tell very different stories", ["they are identical", "only one source exists"], "Weigh each source's point of view."],
+  ["Which change shows continuity in the struggle for voting rights?", "barriers after Reconstruction and later federal protections in the Voting Rights Act", ["the invention of the telephone", "Colorado becoming a territory"], "Rights expanded and were limited again over time.", true],
+  ["A cause of the Great Migration was…", "violence and limited opportunity under Jim Crow in the South", ["the end of all Northern factories", "a ban on living in cities"], "Pull factors included jobs in Northern industry.", true],
+  ["How did the New Deal change the role of the federal government?", "it took a larger role in relief, recovery and reform", ["it ended all state governments", "it banned Social Security"], "Programs like Social Security lasted for generations.", true],
+  ["Amache shows that wartime fear can lead to…", "the violation of civil liberties for a whole group", ["more rights for every citizen", "an end to all military service"], "Japanese Americans were incarcerated without due process.", true],
+  ["Brown and Keyes both dealt with…", "unequal schooling tied to race", ["water rights on the Colorado River", "term limits for governors"], "Courts shaped how schools were organized.", true],
+  ["Suburbanization after 1945 often meant…", "growth on the urban fringe and changes in who lived in city centers", ["everyone moving back onto farms", "the end of highways"], "Patterns of settlement and opportunity shifted.", true],
+  ["Which pairing is cause and effect?", "New Deal programs → a larger federal role in the economy", ["Jim Crow → the Louisiana Purchase", "Amache → the 13th Amendment"], "Match events with what they produced.", true],
+  ["Reading a 1940s camp newspaper next to a later history of Amache helps you…", "compare a primary voice with a later interpretation", ["skip all evidence", "prove sources never disagree"], "Primary and secondary sources answer different questions.", true],
+];
+
+const PEOPLE_AND_PLACES: Q[] = [
+  ["A thematic map is designed mainly to…", "show a topic such as population or rainfall", ["list every street name in a city", "replace the need for a title"], "It highlights one theme across space."],
+  ["GIS (Geographic Information Systems) helps people…", "layer and analyze spatial data on computers", ["print money", "write state constitutions"], "Maps, census counts and satellite images can be combined."],
+  ["Latitude lines measure…", "distance north or south of the Equator", ["height above sea level only", "time zones east of Greenwich"], "The Equator is 0° latitude."],
+  ["Most of Colorado's people live along the…", "Front Range", ["floor of the Grand Canyon", "Pacific coast"], "Cities such as Denver, Colorado Springs and Fort Collins sit there."],
+  ["A pull factor is something that…", "draws people toward a new place", ["forces people to leave home", "erases a map legend"], "Jobs and family can be pull factors."],
+  ["A push factor is something that…", "drives people away from a place", ["only appears on thematic maps", "raises latitude"], "Drought and job loss can push people to move."],
+  ["The Dust Bowl of the 1930s pushed many families to leave…", "the southern Great Plains", ["Hawaii", "downtown Boston"], "Drought and ruined farms drove migration."],
+  ["As a spatial story, the Great Migration shows…", "people moving from Southern rural areas to Northern and Western cities", ["rivers flowing uphill", "continents drifting apart"], "Maps of origin and destination make the pattern clear."],
+  ["Urbanization means…", "a growing share of people living in cities", ["only farming for a living", "closing every highway"], "Towns and cities expand as people arrive."],
+  ["Suburban sprawl describes…", "low-density growth spreading outward from a city", ["taller buildings only in downtown", "the end of all commuting"], "It changes land use and travel patterns."],
+  ["The Continental Divide in Colorado separates…", "rivers that flow to the Pacific from those that flow to the Atlantic and Gulf", ["north from south forever", "every county seat"], "Snowmelt goes to different oceans."],
+  ["Colorado water tunnels under the Divide move water…", "from the wetter West Slope toward Front Range cities and farms", ["only into Mexico", "into outer space"], "People reshape where water goes."],
+  ["The 1922 Colorado River Compact…", "divides Colorado River water among several states", ["bans all farming in the West", "creates a new ocean"], "Scarcity forces agreements."],
+  ["On a choropleth map, the legend tells you…", "what each shade or color stands for", ["who drew the compass rose", "the exact street address of every house"], "Without a legend, the shades are unclear."],
+  ["Satellite images are useful to geographers because they…", "show land cover and change from above", ["replace the need to study history", "list every law in a state"], "They are one kind of geographic representation."],
+  ["Interstate 70 across Colorado is an example of a…", "transportation corridor that links mountain and plains places", ["latitude line at the Equator", "tribal constitution"], "Corridors shape settlement and trade."],
+  ["Long-term drought can influence migration by…", "pushing people to leave places with failing farms or water shortages", ["raising latitude", "ending all maps"], "Climate and settlement are linked."],
+  ["Cultural diffusion is…", "the spread of ideas, technologies or practices from place to place", ["the melting of all glaciers overnight", "a type of compass"], "Migration and trade often carry culture with them."],
+  ["Which tool would best show how Front Range population density differs by county?", "a choropleth map", ["a recipe book", "a single street photo with no scale"], "Shaded areas can show rates or totals.", true],
+  ["Building a tunnel to move water across the Divide is a human–environment trade-off because…", "it helps thirsty cities but changes natural river flows", ["it has no effects on land or water", "it only changes the alphabet"], "Benefits and costs fall unevenly.", true],
+  ["A map claim that \"everyone lives in the mountains\" fails for Colorado because…", "most people cluster along the Front Range, not across every peak", ["Colorado has no mountains", "maps never show population"], "Check claims against spatial data.", true],
+  ["Why might a GIS layer of highways sit on top of a layer of cities?", "to see how transportation links settlements", ["to erase the cities", "to change the state's constitution"], "Layers reveal relationships.", true],
+  ["Dust Bowl migrants and Great Migration movers both show…", "how push and pull factors reshape where people live", ["that no one ever leaves home", "that maps are useless"], "Different causes, similar spatial outcomes.", true],
+  ["Suburban sprawl along the Front Range can create…", "longer commutes and pressure on open land and water", ["more ocean coastline", "a second Equator"], "Growth patterns have costs.", true],
+  ["Using a satellite image next to a 1950s highway map of the I-70 corridor helps you…", "see how land use and connections changed over time", ["prove satellites invent laws", "measure latitude with a ruler only"], "Different representations answer different questions.", true],
+  ["When culture spreads along a corridor like I-70, geographers call that pattern…", "diffusion along a transportation route", ["the end of latitude", "a judicial veto"], "Ideas often follow roads and rails.", true],
+];
+
 const MAINE = (id: string) => from(MAINE_9, id);
 
 export const SOCIAL_9: Unit[] = [
@@ -106,4 +168,30 @@ export const SOCIAL_9: Unit[] = [
     },
     ECONOMICS_EXTRA,
   ),
+  bankUnit({
+    id: "co-g9-us-since-reconstruction",
+    title: "US since Reconstruction",
+    emoji: "📜",
+    blurb: "Rights, reform and change since the 1870s",
+    parentNote:
+      "A high-school history pilot from Reconstruction to recent decades: the Reconstruction amendments, Jim Crow and voting barriers, Progressive reformers, the Great Migration, the New Deal and Social Security, Amache, the Double V Campaign, Brown v. Board, the Voting Rights Act, Keyes v. Denver, suburbanization, and weighing primary and secondary sources.",
+    standards: [
+      "HS.H.2.a; HS.H.2.b; HS.H.1.b",
+      "continuity and change and cause and effect in United States history since Reconstruction, and analyzing primary and secondary sources",
+    ],
+    items: US_SINCE_RECONSTRUCTION,
+  }),
+  bankUnit({
+    id: "co-g9-people-and-places",
+    title: "People & Places",
+    emoji: "🗺️",
+    blurb: "Maps, migration and Colorado's geography",
+    parentNote:
+      "A high-school geography pilot: thematic maps and GIS, latitude, Front Range settlement, push and pull factors, the Dust Bowl and Great Migration as spatial stories, urbanization and sprawl, the Continental Divide and water tunnels, the Colorado River Compact, choropleth legends, satellite images, the I-70 corridor, climate and migration, and cultural diffusion.",
+    standards: [
+      "HS.G.1.a; HS.G.2.b; HS.G.2.c",
+      "geographic tools and spatial patterns, migration and population distribution, and settlement and diffusion of human activities",
+    ],
+    items: PEOPLE_AND_PLACES,
+  }),
 ];

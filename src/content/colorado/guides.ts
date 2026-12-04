@@ -195,7 +195,7 @@ export const COLORADO_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} is civics, the government course Colorado requires for graduation, including how Colorado's government works under its 1876 constitution, plus personal finance and economics. Students take the PSAT in the spring.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} is civics, the government course Colorado requires for graduation, including how Colorado's government works under its 1876 constitution, plus personal finance and economics, with pilot practice in US history since Reconstruction and in geography (people and places). Students take the PSAT in the spring.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },
