@@ -38,6 +38,12 @@ export const LESSONS: GradeLessons = {
     ["1898 is earlier than 1907."],
     "the Curtis Act",
   ),
+  "social/ok-g9-lawmaking": lesson(
+    ["A bill goes from a member of Congress to a committee, then to floor votes in the House and Senate, and finally to the President.", "Leaders shape the path: the Speaker and committee chairs decide which bills move, and the President can recommend laws or threaten a veto.", "Constituents and special interest groups influence lawmakers by contacting them, testifying and lobbying."],
+    "An interest group meets with senators to persuade them to support a bill. What is this called?",
+    ["They are trying to influence lawmakers' votes."],
+    "lobbying",
+  ),
   "social/ok-g9-elections": lesson(
     ["Citizens take part by voting in elections; parties choose candidates in primaries.", "In Oklahoma, if no one wins over half the primary vote, the top two meet in a runoff.", "The president is chosen by the Electoral College; each state gets votes equal to its seats in Congress."],
     "Oklahoma has 5 House members and 2 senators. How many electoral votes does it have?",
