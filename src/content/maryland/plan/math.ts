@@ -3,7 +3,10 @@ import type { Entry } from "../kit";
 // Maryland math: the units Maryland uses from other frameworks, per grade ("<grade>/math"). Maryland's College and
 // Career Ready Standards for Mathematics were revised in 2025 with new domains (Number and Operation Sense, Algebraic
 // Thinking, Geometric Reasoning and Measurement, Reasoning with Data and Statistics), cited by grade, domain, cluster
-// and number ("4.NOS.A.1", "3.GR.C.7"); Grade 9 cites the Algebra I and Geometry standards ("A.SSE.A.1", "F.IF.B.4").
+// and number ("4.NOS.A.1", "3.GR.C.7"); Grade 9 cites Algebra I ("A.SSE.A.1", "F.IF.B.4") and Geometry ("G.CO.A.1",
+// "G.SRT.C.8"). MSDE is moving high school to Integrated Algebra 1 and 2 (IA1 from SY 2027–2028); until those codes
+// are in docs/research/maryland/outcomes.json, Grade 9 practices Algebra I plus Geometry under the current G.*
+// citations, which cover the geometric reasoning IA1 will emphasize.
 // The placement follows California's where Maryland teaches the same idea in the same grade; units for ideas the
 // revision moved to another grade (patterns in Grade 4, angle pairs in Grade 7, volume of cylinders and
 // transformations in Grade 8) are left out.
@@ -188,5 +191,13 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["ca-g9-graphs-in-context", "adopt", "F.IF.B.4; F.IF.C.9; A.CED.A.2", "interpreting key features of functions in context, comparing functions represented in different ways, and creating equations in two variables"],
     ["ca-g9-quadratic-models", "adopt", "F.IF.C.8", "writing quadratic functions in equivalent forms to reveal their properties, and applying quadratics in context"],
     ["ca-g9-correlation", "adopt", "S.ID.C.8", "interpreting the correlation coefficient of a linear fit computed with technology"],
+    ["mb-line-rotation-symmetry", "adopt", "G.CO.A.3; G.CO.A.4", "line and rotation symmetry, and defining rigid motions with angles, circles and lines"],
+    ["similarity-and-scale", "share", "G.SRT.A.2; G.SRT.B.5", "similar figures, scale factors and using similarity to solve problems"],
+    ["geometry-9", "adopt", "G.SRT.C.8; G.MG.A.1", "the Pythagorean Theorem in context, and modeling objects with geometric shapes"],
+    ["or-g9-coordinate-geometry", "adopt", "G.GPE.B.5; G.GPE.B.7", "parallel and perpendicular lines from slopes, and perimeter and area with coordinates"],
+    ["or-g9-trig", "adopt", "G.SRT.C.6; G.SRT.C.8", "sine, cosine and tangent in right triangles, and solving right triangles in context"],
+    ["circles-ab", "adopt", "G.C.A.2", "relationships among inscribed angles, radii and chords"],
+    ["surface-area-ab", "adopt", "G.GMD.A.3; G.MG.A.1", "surface area of solids, and describing objects with geometric measures"],
+    ["volume-units-9", "adopt", "G.GMD.A.3", "volume of pyramids, cones and related solids"],
   ],
 };
