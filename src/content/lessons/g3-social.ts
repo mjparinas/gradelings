@@ -955,6 +955,12 @@ export const lessons: GradeLessons = {
     ["Think of the people who meet in the Capitol to vote on bills.", "That is the Legislature."],
     "the Legislature (legislative branch)",
   ),
+  "social/mi-g3-public-issues": lesson(
+    ["A public issue affects many people, such as Great Lakes water, roads and bridges, parks, fishing limits or library hours.", "Charts and tables help citizens compare facts before they choose a plan.", "People can share democratic values like fairness and still favour different resolutions."],
+    "What is a public issue?",
+    ["It is not a private preference like a favourite colour.", "It is a problem that affects many people in the community or state."],
+    "a problem that affects many people in the community or state",
+  ),
   // Indiana (us-in)
   "social/in-g3-indiana-midwest": lesson(
     ["Indiana is in the Midwest, between Illinois and Ohio, with Michigan and Lake Michigan to the north and Kentucky to the south.", "The Ohio River forms Indiana's southern border.", "Use a map's compass rose and key to find places."],
