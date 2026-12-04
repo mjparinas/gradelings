@@ -161,7 +161,8 @@
       "wa-g1-nature-ideas text=64c8e8787d std=7244c5115a q=7c42e833eb",
       "wa-g1-signals text=34105da354 std=8042ed7490 q=63d260c263",
       "wa-g1-plant-parts text=b103175bb0 std=540334bcbb q=147fc0ae0b",
-      "ca-g1-design text=e0f64c2a1b std=95dec20daa q=754c866eee"
+      "ca-g1-design text=e0f64c2a1b std=95dec20daa q=754c866eee",
+      "nm-g1-science-together text=f0f6a6a322 std=1238c26bf7 q=96ee8fcdab"
     ]
   },
   "1/social": {
@@ -461,7 +462,8 @@
       "or-g5-design text=6302707f88 std=2012268e59 q=5e2f08597c",
       "nm-g5-sun-stars text=72de2f519d std=7e139b10aa q=eae4de2bdc",
       "nm-g5-earth-water text=4409088e4c std=73bf8603fe q=1837476bf8",
-      "nm-g5-ecosystems text=a08e61ff89 std=e7415eb716 q=8f27154876"
+      "nm-g5-ecosystems text=a08e61ff89 std=e7415eb716 q=8f27154876",
+      "nm-g5-science-improves-lives text=8626fd3081 std=b17820cccc q=bf29ac374e"
     ]
   },
   "5/social": {
@@ -825,7 +827,9 @@
       "ca-g9-earth-interior text=5353771af0 std=197d3d87a4 q=ce35f414aa",
       "ca-g9-climate-feedbacks text=294b68d3fa std=37abc57bb4 q=1c06419890",
       "ca-g9-resources text=8c64d966db std=55e8f59000 q=4e2c013ca5",
-      "nm-g9-ecosystems text=635eb532df std=ea327b7624 q=4f67a2a743"
+      "nm-g9-ecosystems text=635eb532df std=ea327b7624 q=4f67a2a743",
+      "nm-g9-national-lab-science text=8aa9b6fa91 std=62b11e9241 q=88cfd71372",
+      "nm-g9-water-decisions text=096c711308 std=012c6000da q=010ebdab6f"
     ]
   },
   "9/social": {
