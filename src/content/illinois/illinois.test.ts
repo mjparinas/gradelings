@@ -21,6 +21,7 @@ describe("Illinois", () => {
         "il-g8-native-nations",
         "il-g8-constitutions",
         "il-g9-asian-american-history",
+        "il-g9-holocaust",
         "il-g9-governing-illinois",
       ]),
     );
@@ -32,7 +33,7 @@ describe("Illinois", () => {
     expect(social("4")).toEqual(expect.arrayContaining(["il-g4-first-peoples", "il-g4-asian-american-history", "il-g4-growing-state"]));
     expect(social("8")).toEqual(expect.arrayContaining(["il-g8-native-nations", "il-g8-constitutions"]));
     expect(social("9")).toEqual(
-      expect.arrayContaining(["il-g9-asian-american-history", "il-g9-governing-illinois", "il-g9-us-government"]),
+      expect.arrayContaining(["il-g9-asian-american-history", "il-g9-holocaust", "il-g9-governing-illinois", "il-g9-us-government"]),
     );
   });
 });
