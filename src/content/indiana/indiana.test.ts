@@ -24,4 +24,20 @@ describe("Indiana", () => {
     expect(social("2")).toContain("in-g2-pledge-harrison");
     expect(social("9")).toEqual(expect.arrayContaining(["in-g9-governing-indiana", "in-g9-economics"]));
   });
+
+  it("practices maps, resources and trade in 7th grade, the land in 8th grade, and elections and economic measures in 9th grade", () => {
+    const social = (grade: string) => indiana.filter(({ c }) => c.grade === grade && c.subject === "social").map(({ u }) => u.id);
+    expect(social("7")).toEqual(expect.arrayContaining(["in-g7-japan", "in-g7-maps-resources", "in-g7-trade-currency"]));
+    expect(social("8")).toContain("in-g8-land-and-growth");
+    expect(social("9")).toEqual(expect.arrayContaining(["in-g9-elections", "in-g9-markets-indicators"]));
+    // Indiana's own lessons ship with its own units.
+    const own = indiana.filter(({ u }) => ["in-g7-maps-resources", "in-g7-trade-currency", "in-g8-land-and-growth", "in-g9-elections", "in-g9-markets-indicators"].includes(u.id));
+    expect(own.filter(({ u }) => !u.lesson).map(({ key }) => key)).toEqual([]);
+  });
+
+  it("practices Algebra I in 9th grade, radicals and quadratic zeros included, and no Geometry", () => {
+    const math = indiana.filter(({ c }) => c.grade === "9" && c.subject === "math");
+    expect(math.map(({ u }) => u.id)).toEqual(expect.arrayContaining(["ca-g9-radicals", "in-g9-quadratic-zeros"]));
+    expect(math.filter(({ u }) => /\bG\.[A-Z]+\.\d/.test(u.standards["us-in"] ?? "")).map(({ key }) => key)).toEqual([]);
+  });
 });
