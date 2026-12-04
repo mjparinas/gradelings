@@ -188,7 +188,7 @@ export const MARYLAND_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {
-      overview: `In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources, and social studies in ${APP_NAME} is world history. Grades 6 and 7 share one framework. Grade 7 takes the world from about 600 through modern themes: industrialization, globalization, apartheid in South Africa and the Middle East, along with earlier empires, trade and revolutions.`,
+      overview: `In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources, and social studies in ${APP_NAME} is world history. Grades 6 and 7 share one framework. 7th grade takes the world from about 600 through modern themes: industrialization, globalization, apartheid in South Africa and the Middle East, along with earlier empires, trade and revolutions.`,
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
