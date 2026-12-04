@@ -314,7 +314,9 @@
       "ca-g5-slavery-and-resistance text=75582d2903 std=e83fa7b71e q=6cc22a069b",
       "or-g5-earn-and-save text=c264e57498 std=66245fcd01 q=9f54445f7e",
       "ia-g3-first-nations text=f796428324 std=10289e21f1 q=69c4b8744b",
-      "ia-g3-explorers text=a2b755c124 std=2c2c2df80f q=97cc7f4b15"
+      "ia-g3-explorers text=a2b755c124 std=2c2c2df80f q=97cc7f4b15",
+      "ia-g3-native-government text=591f15bda9 std=57b4df1d97 q=146dc3a3f8",
+      "ia-g3-credit text=f6cbe70014 std=641ef3d223 q=106744a496"
     ]
   },
   "3/spanish": {
@@ -396,7 +398,8 @@
       "ny-g8-city-immigrants text=404df69c6c std=e632702f61 q=7c69f670c0",
       "or-g5-earn-and-save text=3f858f4d88 std=dc09abc710 q=9f54445f7e",
       "ia-g4-settling-iowa text=6d932cd00b std=321d009e0f q=8994528a80",
-      "ia-g4-immigrants text=5d43d4098c std=e36fbb69b3 q=2642b45e28"
+      "ia-g4-immigrants text=5d43d4098c std=e36fbb69b3 q=2642b45e28",
+      "ia-g4-protect-info text=d3c21a18ac std=edf5d8ce37 q=118c6ff51f"
     ]
   },
   "4/spanish": {
@@ -545,7 +548,8 @@
       "ia-g6-design text=d0b4389208 std=3b31f071bc q=b3756a8805",
       "ia-g6-earth-surface text=a786b42c8e std=ddeb9826cd q=6e8cc4ec77",
       "ia-g6-resources text=95e4746657 std=c2f6541616 q=4933039cdb",
-      "ia-g6-earth-history text=0c1e54139a std=046085a9c9 q=f10514dda8"
+      "ia-g6-earth-history text=0c1e54139a std=046085a9c9 q=f10514dda8",
+      "ia-g6-thermal-devices text=8609dfb074 std=a8d43a38d7 q=0bde97b79f"
     ]
   },
   "6/social": {
@@ -565,7 +569,8 @@
       "ny-g9-crusades-plague text=66370fd7dd std=7ca0ddd754 q=bbbc23b16e",
       "renaissance-and-reformation text=4c8ff6b55a std=0ff66b74be q=6c1b369fe8",
       "ca-g7-exploration-and-empire text=12bafe7e5a std=ab7af33fe4 q=2d3e0d7a38",
-      "wa-g6-time-sources text=73bc1bdf96 std=13ff452484 q=4c68824bdd"
+      "wa-g6-time-sources text=73bc1bdf96 std=13ff452484 q=4c68824bdd",
+      "ia-g6-iowa-geography text=073b08fd30 std=c124ab3523 q=48d87f7850"
     ]
   },
   "6/spanish": {
@@ -634,7 +639,10 @@
       "cycles-succession-7 text=966cbdbe7e std=0c6a5f9e4d q=c45e49da11",
       "ca-g7-design text=e8352f4c89 std=20d3efb944 q=684ce59010",
       "ia-g7-biodiversity text=ba9a169324 std=5acaa04b2e q=c3c0f1f901",
-      "ia-g7-space text=9ca5da50ab std=b491b6c36c q=051aec299a"
+      "ia-g7-space text=9ca5da50ab std=b491b6c36c q=051aec299a",
+      "ia-g7-water-cycle text=818bb1b058 std=3d0ef17201 q=f232aa23c3",
+      "ia-g7-reproduction text=64986a9bc3 std=276c7b3aa2 q=3792399ee4",
+      "ia-g7-thermal text=95430307ce std=df79c0a3f7 q=c786e85ba7"
     ]
   },
   "7/social": {
@@ -721,7 +729,8 @@
       "ca-g8-design text=a660cd8c37 std=09bdac777a q=2d2421bc23",
       "ia-g8-weather text=5f700ed46e std=de23a60cd3 q=b5dbd2e46e",
       "ia-g8-climate text=21dcb35786 std=f406a91480 q=638c1ed865",
-      "ia-g8-growth text=fef2bdf025 std=8019f93a5b q=f4a7cedc74"
+      "ia-g8-growth text=fef2bdf025 std=8019f93a5b q=f4a7cedc74",
+      "ia-g8-fossil-record text=7f52dadbae std=cb7045b2e0 q=6121dba275"
     ]
   },
   "8/social": {
@@ -736,7 +745,8 @@
       "ca-g8-divided-nation text=d7d0c32f41 std=f2349e3a59 q=1308ba94ab",
       "wa-g8-civil-war text=f9c859e052 std=3c507a4417 q=958ab14484",
       "wa-g8-reconstruction text=1edd1a0616 std=ab29f8b2b8 q=9d549444e2",
-      "ia-g8-iowa-and-the-nation text=5bb933afd0 std=8a2eb4f739 q=30bafc64df"
+      "ia-g8-iowa-and-the-nation text=5bb933afd0 std=8a2eb4f739 q=30bafc64df",
+      "ia-g8-personal-finance text=89aa93019e std=ba5063de16 q=05fcf51140"
     ]
   },
   "8/spanish": {
@@ -839,6 +849,29 @@
       "ca-g9-elections text=2e075ddbe7 std=13c234abb0 q=3a9cee2d15",
       "ca-g9-civic-action text=7ff067ec0c std=06bb220d3e q=c1c8ac6d15",
       "ca-g9-media text=67bc186bc5 std=b73b359304 q=0fc3f3ad1e",
+      "ca-g8-divided-nation text=d7d0c32f41 std=5a20c06203 q=1308ba94ab",
+      "ca-g8-civil-war text=01b158a689 std=e1cbebc40f q=538b60ca99",
+      "wa-g8-reconstruction text=db9873167a std=f87073b25c q=9d549444e2",
+      "wa-g8-westward text=1972f22db2 std=0ce7cc68e7 q=8fbee01b9a",
+      "ca-g8-industrial-america text=59fae20492 std=6b9d7683b6 q=14f2ec92f7",
+      "ny-g8-workers-progressives text=03eeff0222 std=9a8d21c650 q=781d4434ec",
+      "ny-g8-expansion-empire text=231ab34b20 std=49aa9327f0 q=3f36b6e0f8",
+      "ny-g8-world-war-i text=27e8a6ecc9 std=ff77602e88 q=b50f9bc37b",
+      "ny-g8-roaring-twenties text=3119d7f8d8 std=83c3495cca q=e9c1aa2909",
+      "ny-g8-great-depression text=0dc204b0d8 std=f69a48ca3b q=81297f54b8",
+      "ny-g8-world-war-ii text=63e972c77f std=13432ecc93 q=8174c186f3",
+      "ny-g8-cold-war text=aa7197de6f std=2eb113c1d6 q=aee201763f",
+      "ny-g8-civil-rights text=553f92ea2c std=2fe2b24b72 q=8f81d3992c",
+      "ny-g8-postwar-america text=08ca026c6b std=df7c8eb717 q=74be350b1c",
+      "ny-g8-great-society text=ce51e11a43 std=f6afc05201 q=2924363d91",
+      "ny-g8-new-era text=dec2504106 std=ab325a43bf q=503ac2b076",
+      "ny-g9-atlantic-world text=2b43352e70 std=1084aab1b1 q=040a2bae94",
+      "or-g7-exploration-and-empire text=a0ba83e2ef std=059b87421a q=fe06fec1c8",
+      "ca-g7-renaissance-cities text=f41a39b429 std=de04340901 q=7b08d9a85a",
+      "ca-g7-reformation-world text=3a973b3509 std=0ece9a3344 q=bf5a54db55",
+      "ca-g7-science-enlightenment text=50f9b9f5fb std=2b4829a6eb q=fad5c3978d",
+      "ny-g9-absolutism-enlightenment text=bfe4be27bc std=3578c9d77e q=7b5381806f",
+      "or-g7-age-of-revolutions text=26a5f40767 std=db4bff4393 q=53220de395",
       "ia-g9-governing-iowa text=45e99c1cfe std=8c94ecbcdf q=7ed350aae0",
       "ia-g9-us-government text=b2b1785d0f std=6ef2a4a92c q=dec935ad77",
       "ia-g9-personal-finance text=f88dcf17a6 std=68e681458f q=42b306e043",

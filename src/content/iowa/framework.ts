@@ -94,7 +94,7 @@ export const IOWA: Framework = {
       },
       {
         title: "State tests are separate",
-        body: "Students take Iowa's state summative assessment (formerly called ISASP) in English language arts and math in 3rd to 11th grade, and in science in 5th grade, 8th grade and high school. Results come in a separate score report, not on the report card. Iowa has proposed four new achievement levels: Below, Approaching, Meeting and Exceeding grade-level expectations.",
+        body: "Students take Iowa's LEAD state summative assessment (formerly called ISASP) in English language arts and math in 3rd to 11th grade, and in science in 5th grade, 8th grade and high school. Results come in a separate score report, not on the report card. The State Board of Education adopted four achievement levels for Iowa LEAD on November 18, 2026: Below, Approaching, Meeting and Exceeding grade-level expectations. The app's first practice step is Beginning, not Below.",
       },
       {
         title: "School Performance Profiles are about schools",
