@@ -98,6 +98,16 @@ const ASIAN_AMERICAN: Q[] = [
 const MAINE = (id: string) => from(MAINE_9, id);
 const ALABAMA = (id: string) => from(ALABAMA_9, id);
 
+/** Illinois items that keep the Holocaust bank deep after copyOf filters out Alabama-named questions. */
+const HOLOCAUST_EXTRA: Q[] = [
+  ["Illinois's Holocaust education law requires schools to teach about…", "the Holocaust and other genocides", ["only Illinois state parks", "only the Civil War", "only ancient Greece"], "It is in the School Code."],
+  ["The Illinois Holocaust Museum & Education Center is in…", "Skokie", ["Cairo", "Galena", "Carbondale"], "A major teaching museum near Chicago."],
+  ["A bystander in Holocaust history is someone who…", "saw persecution and did not act to stop it", ["led a rescue network", "wrote the Nuremberg Laws", "liberated a camp alone"], "Upstanders chose to help."],
+  ["Primary sources about the Holocaust include…", "survivor diaries, letters and photographs from the time", ["only textbooks written last year", "guesses with no evidence", "video games about the war"], "Firsthand records carry the story."],
+  ["Why do Illinois schools teach the Holocaust?", "so students learn the facts and how hatred can grow", ["to replace math class", "to celebrate the Nazi party", "because it has no sources"], "Remembering supports human rights.", true],
+  ["Which action best honors Holocaust remembrance?", "learning accurate history and rejecting antisemitism", ["denying that the camps existed", "ignoring survivor testimony", "treating propaganda as fact"], "Truth and respect for victims.", true],
+];
+
 export const SOCIAL_9: Unit[] = [
   bankUnit({
     id: "il-g9-governing-illinois",
@@ -118,18 +128,22 @@ export const SOCIAL_9: Unit[] = [
     standards: ["SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.10; SS.9-12.H.11; SS.9-12.CV.5", "struggles for safety and rights, key events through multiple perspectives, representation of marginalized communities in sources, and democratic principles and human rights"],
     items: ASIAN_AMERICAN,
   }),
-  copyOf(ALABAMA("al-g9-holocaust"), {
-    id: "il-g9-holocaust",
-    title: "The Holocaust",
-    emoji: "🕯️",
-    blurb: "Persecution and genocide, 1933–1945",
-    parentNote:
-      "Supplemental practice for Illinois's Holocaust education mandate: the state-sponsored persecution and murder of Europe's Jews and other victims by Nazi Germany—antisemitism and propaganda, the Nuremberg Laws, Kristallnacht, ghettos, the Final Solution and the camps—told plainly and respectfully. Practice, not a report-card mark. Elementary coverage and the separate study of other genocides remain distinct follow-ups.",
-    standards: [
-      "SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.11; SS.9-12.H.12; SS.9-12.CV.5",
-      "struggles for safety and freedom, key events through multiple perspectives, primary and secondary sources, causes and effects of global conflict, and human rights",
-    ],
-  }),
+  copyOf(
+    ALABAMA("al-g9-holocaust"),
+    {
+      id: "il-g9-holocaust",
+      title: "The Holocaust",
+      emoji: "🕯️",
+      blurb: "Persecution and genocide, 1933–1945",
+      parentNote:
+        "Supplemental practice for Illinois's Holocaust education mandate: the state-sponsored persecution and murder of Europe's Jews and other victims by Nazi Germany—antisemitism and propaganda, the Nuremberg Laws, Kristallnacht, ghettos, the Final Solution and the camps—told plainly and respectfully. Practice, not a report-card mark. Elementary coverage and the separate study of other genocides remain distinct follow-ups.",
+      standards: [
+        "SS.9-12.H.7; SS.9-12.H.8; SS.9-12.H.11; SS.9-12.H.12; SS.9-12.CV.5",
+        "struggles for safety and freedom, key events through multiple perspectives, primary and secondary sources, causes and effects of global conflict, and human rights",
+      ],
+    },
+    HOLOCAUST_EXTRA,
+  ),
   copyOf(
     MAINE("me-g9-us-government"),
     {
