@@ -391,7 +391,7 @@
       "il-g4-first-peoples text=aa6579cbba std=8aa90773db q=a9d44a04f1",
       "il-g4-early-illinois text=b5e7cff4ca std=e811737f8c q=ab6e426867",
       "il-g4-growing-state text=b0328fbf2f std=edbfb996fa q=5b3f637533",
-      "il-g4-asian-american-history text=6221c15a2d std=8771be4ae3 q=405ab416bb",
+      "il-g4-asian-american-history text=b6513caf0b std=8771be4ae3 q=405ab416bb",
       "il-g4-illinois-timeline text=35f40344cf std=3af20673d6 q=4519bdc2dd",
       "il-g4-governing-illinois text=1cd2672e05 std=9916d0f3c7 q=f935e35127",
       "il-g4-illinois-economy text=a5b2f35c4f std=0350b8ddc5 q=bd394a6e66"
@@ -726,7 +726,7 @@
       "maps-graphs-8 text=78520d151d std=26a8b4b987 q=db3f6f1744",
       "mb-evidence-8 text=29b0073788 std=acea6731b2 q=d69f09c163",
       "il-g8-illinois-and-nation text=8cd9b139f1 std=e1c544ff4a q=946ae1660d",
-      "il-g8-native-nations text=bab1593296 std=49525532df q=49766f8578",
+      "il-g8-native-nations text=9fff17631b std=49525532df q=49766f8578",
       "il-g8-us-timeline text=825588525a std=54cef397f3 q=1e838eeb9f",
       "il-g8-constitutions text=d2592128c5 std=477f63b107 q=4cdeab4b62"
     ]
@@ -831,8 +831,8 @@
       "ca-g9-civic-action text=7ff067ec0c std=682ff838ae q=c1c8ac6d15",
       "ca-g9-media text=67bc186bc5 std=df669320b0 q=0fc3f3ad1e",
       "il-g9-governing-illinois text=4e61e4d805 std=19fbcb14a2 q=88ae4b92d9",
-      "il-g9-asian-american-history text=a083e3bf10 std=9262ae9809 q=e5a933c855",
-      "il-g9-holocaust text=ab7faa1291 std=51f4c829b2 q=c16f8dfae0",
+      "il-g9-asian-american-history text=ff3525c4cd std=9262ae9809 q=e5a933c855",
+      "il-g9-holocaust text=d26a60cbc6 std=51f4c829b2 q=c16f8dfae0",
       "il-g9-us-government text=82a80278e2 std=31cd790e7a q=6e39291bd1",
       "il-g9-personal-finance text=3cd052be69 std=b2b456c060 q=7657767e94",
       "il-g9-economics text=0b2282a741 std=54bdea3a51 q=a7a181429b"

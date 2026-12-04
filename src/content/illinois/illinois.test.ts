@@ -36,4 +36,15 @@ describe("Illinois", () => {
       expect.arrayContaining(["il-g9-asian-american-history", "il-g9-holocaust", "il-g9-governing-illinois", "il-g9-us-government"]),
     );
   });
+
+  it("ships How-it-works lessons for the TEAACH, Native and Holocaust units", () => {
+    const need = [
+      "il-g4-asian-american-history",
+      "il-g8-native-nations",
+      "il-g9-asian-american-history",
+      "il-g9-holocaust",
+    ];
+    const missing = need.filter((id) => !illinois.find(({ u }) => u.id === id)?.u.lesson);
+    expect(missing, "these Illinois units need lessons in the shared grade lesson files").toEqual([]);
+  });
 });
