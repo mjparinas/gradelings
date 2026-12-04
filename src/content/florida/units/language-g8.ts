@@ -89,7 +89,45 @@ const ARGUMENTS: Q[] = [
   ["Which word is a persuasive device?", "must", ["maybe", "perhaps", "somewhat"], "Strong words persuade.", true],
 ];
 
+const WRITER_CRAFT: Q[] = [
+  ["Narrative techniques at Grade 8 include…", "dialogue, pacing, description and shifts in time", ["only counting lines", "only margins", "only fonts"], "Techniques shape the story."],
+  ["Which revision strengthens figurative language?", "Change “loud noise” to “a thunderclap in the gym.”", ["Delete all adjectives", "Remove the scene", "Repeat the same word"], "Thunderclap is vivid."],
+  ["An argumentative claim should be supported by…", "relevant evidence and clear reasoning", ["random facts", "only jokes", "page numbers alone"], "Support must fit the claim."],
+  ["Which sentence shows logical organizational structure?", "First, cities can add lanes; next, they can lower speed limits near schools.", ["Cities are big places with roads.", "I like bikes and cars.", "Yesterday was warm."], "First/next show order."],
+  ["An expository essay that analyzes information should…", "explain relationships among ideas from sources", ["hide the sources", "only list titles", "avoid transitions"], "Analysis explains connections."],
+  ["Which supporting detail is relevant to “Sea level rise threatens coasts?”", "Higher water can flood roads during king tides.", ["Fish have scales.", "The Moon is far.", "Pencils use graphite."], "Flooding relates to sea level."],
+  ["When revising, replacing a weak verb with a stronger one is…", "a craft choice that improves clarity", ["always wrong", "only for poetry", "the same as deleting evidence"], "Strong verbs add precision."],
+  ["Proofreading after revising focuses on…", "grammar, spelling and punctuation", ["changing the thesis randomly", "removing all quotes", "adding new topics"], "Conventions come last."],
+  ["Which transition best introduces an example?", "for instance", ["nevertheless", "finally", "although"], "For instance introduces an example."],
+  ["A writer improves organization by…", "putting related sentences in the same paragraph", ["mixing unrelated facts in one sentence", "deleting topic sentences", "hiding the main idea"], "Paragraphs group ideas."],
+  ["Which opening fits a fictional narrative craft lesson?", "By the third lap, my legs felt like lead.", ["The Civil War ended in 1865.", "Atoms are small.", "Define photosynthesis."], "It shows experience and image."],
+  ["Which claim is appropriate for an argument essay?", "Schools should teach media literacy.", ["The sky is up.", "Two plus two is four.", "Paper is thin."], "It can be debated with reasons."],
+  ["Acknowledging limitations in evidence…", "makes an argument more trustworthy", ["weakens science", "replaces all sources", "means no revision"], "Honest writers note limits."],
+  ["Which revision fixes vague wording?", "Replace “stuff” with “recycling bins and signage.”", ["Replace every noun with “thing”", "Delete details", "Remove transitions"], "Specific nouns help."],
+  ["Peer feedback about unclear order suggests you should…", "reorder sentences or add transitions", ["ignore the reader", "delete the essay", "change the font"], "Clarity is the goal."],
+  ["Which narrative line uses pacing?", "Short sentences: “Door locked. Lights off. Footsteps.”", ["The building was built in 1998.", "Maps show streets.", "Definitions of sound."], "Short lines speed the pace."],
+  ["Which expository pattern compares two solutions?", "advantages and disadvantages of each", ["only alphabetical listing", "only rhyme", "random order"], "Compare–contrast organizes analysis."],
+  ["Which evidence is weakest for a claim about homework time?", "My friend said homework is hard.", ["A survey of 400 students' study hours", "A teacher's log of assignment length", "A school board report on homework policy"], "One friend's view is weak.", true],
+  ["Which revision best improves a claim-and-evidence paragraph?", "Add a sentence explaining how the statistic supports the claim.", ["Remove the statistic", "Add unrelated trivia", "Delete the claim"], "Reasoning links evidence.", true],
+  ["Which is a narrative technique rather than a convention fix?", "starting with in medias res (in the middle of action)", ["fixing a comma splice", "spelling “their” correctly", "capitalizing a name"], "Starting mid-action is craft.", true],
+  ["Cutting repetition during revision…", "tightens the draft", ["removes all voice", "replaces planning", "deletes required sources"], "Tight writing reads better.", true],
+  ["Which thesis fits an expository analyze task?", "Social media algorithms can shape which news people see.", ["Media exists.", "I use a phone.", "Words are long."], "It sets up analysis.", true],
+  ["Which figurative revision fits tone?", "Change “angry” to “a fuse lit in my chest.”", ["Delete all emotion", "List dates only", "Add random numbers"], "Figurative shows feeling.", true],
+  ["After adult feedback on organization, a student should…", "re-outline and move paragraphs to match the plan", ["refuse to change", "erase all sources", "skip editing"], "Organization can be reworked.", true],
+  ["Choosing varied transitions in expository writing helps readers…", "see how each idea connects", ["forget the topic", "avoid evidence", "skip the conclusion"], "Transitions signal relationships.", true],
+];
+
 export const UNITS: Unit[] = [
+  bankUnit({
+    id: "fl-g8-writer-craft",
+    title: "Writer's Craft",
+    emoji: "✏️",
+    blurb: "Narrative craft, argument structure, expository analysis and revision.",
+    parentNote:
+      "Practices narrative techniques with precise and figurative language, claims with evidence and logical structure, expository writing that explains and analyzes from sources, and revising and proofreading after feedback—recognition and editing only (Florida benchmarks ELA.8.C.1.2, ELA.8.C.1.3, ELA.8.C.1.4 and ELA.8.C.1.5).",
+    standards: ["ELA.8.C.1.2; ELA.8.C.1.3; ELA.8.C.1.4; ELA.8.C.1.5", "narrative techniques, argumentative writing, expository analysis and revising writing"],
+    items: WRITER_CRAFT,
+  }),
   bankUnit({
     id: "fl-g8-archetypes-and-perspectives",
     title: "Archetypes & Perspectives",

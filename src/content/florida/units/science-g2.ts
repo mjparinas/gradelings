@@ -141,6 +141,33 @@ const FLORIDA_WEATHER: Q[] = [
   ["If the weather forecast says a hurricane is coming, a good plan is to…", "listen to adults and follow the family plan", ["go to the beach", "ignore the news", "fly a kite"], "Staying safe comes first.", true],
 ];
 
+const NATURE_OF_SCIENCE: Q[] = [
+  ["You see water drops on a cold window. You think the air turned into water there. Your thought is…", "an inference", ["an observation", "a measurement", "a tool reading"], "You did not touch or measure; you explained what you saw."],
+  ["You hear thunder. That is…", "an observation", ["an inference", "a prediction only", "an opinion about music"], "Your senses recorded something that happened."],
+  ["Which is an observation?", "The leaf is green.", ["The plant is happy.", "The plant needs love.", "The plant is the best."], "Color is something you can see."],
+  ["Which is an inference?", "The wet footprints came from someone who walked through the puddle.", ["There are footprints on the floor.", "The floor is brown.", "The puddle is round."], "You explain what the prints mean."],
+  ["Scientists try to keep observations separate from…", "ideas and inferences about them", ["their notebooks", "their partners", "their questions"], "Records should show what was actually seen."],
+  ["Two groups measure the same plant with the same ruler but get different heights. A good next step is to…", "compare methods and seek reasons for the difference", ["hide one group's numbers", "never measure again", "change the plant"], "Different results need an explanation."],
+  ["When classmates repeat the same investigation, they should get…", "similar conclusions if they followed the same steps", ["totally random answers", "no data at all", "only guesses"], "Repeating helps check the work."],
+  ["A team tests whether salt water or fresh water freezes faster. They change only the kind of water. This is…", "a fair test", ["not an investigation", "only an opinion", "a story"], "One thing is changed on purpose."],
+  ["Watching birds at a feeder and writing what each one eats is…", "an investigation through observation", ["not science", "an experiment with variables", "only art"], "Science includes careful observing."],
+  ["Scientists work alone or in groups to…", "find new ways to solve problems", ["avoid questions", "stop investigating", "ignore evidence"], "They keep looking for answers."],
+  ["“The rock is heavy” is safer to record as an observation than…", "“The rock is ugly.”", ["“The rock has mass.”", "“The rock is gray.”", "“The rock is hard.”"], "Ugly is a personal opinion."],
+  ["You smell something sweet near flowers. Saying bees might be nearby is…", "an inference", ["a direct smell", "a temperature reading", "a weight measurement"], "You go beyond what you sensed."],
+  ["Good scientific records list…", "what was actually observed", ["only what you hoped to see", "only cartoons", "no dates"], "Records should be honest."],
+  ["If one group's thermometer reads warmer than another's, they should…", "check how each group used the tool", ["throw the data away", "pick the nicest number", "stop science"], "Tool use can explain differences."],
+  ["Scientists ask “How do you know?” to…", "check whether an answer is based on evidence", ["end the lesson", "make someone sad", "avoid thinking"], "Evidence supports answers."],
+  ["An investigation done again with care should…", "support the same conclusion", ["always be different", "use no tools", "ignore observations"], "Replication builds trust."],
+  ["Which pair is observation then inference?", "The sidewalk is wet; it probably rained.", ["The sidewalk is wet; the sidewalk is gray.", "It rained; the sky is blue.", "I like rain; rain is noisy."], "First you see, then you explain.", true],
+  ["Why should scientists keep trying new approaches?", "problems in the natural world need many kinds of solutions", ["one method solves everything", "questions should stop", "evidence is not needed"], "New tools and ideas help.", true],
+  ["Empirical observation means using…", "what you sense or measure", ["only imagination", "only stories", "only votes"], "Empirical means from experience."],
+  ["Two students see the same caterpillar. One says it is 4 cm long; one says 5 cm. They should…", "compare how each measured and repeat carefully", ["ignore length", "average without checking", "change the caterpillar"], "Seek reasons for differences.", true],
+  ["Which is NOT a scientific observation?", "That cloud looks like a dragon to me.", ["The cloud is gray.", "The wind moved the branch.", "Water dripped from the leaf."], "A shape in your imagination is interpretation.", true],
+  ["Scientists in teams can…", "share ideas and check each other's work", ["never disagree", "skip records", "avoid tools"], "Teams investigate together.", true],
+  ["When you record “The magnet picked up the paper clip,” you are writing…", "an observation", ["only a guess", "a law of nature", "a poem"], "You report what happened.", true],
+  ["Saying “The magnet works because it likes metal” is…", "an inference that needs evidence", ["a careful measurement", "a fair test result", "a replicated trial"], "Liking metal is an explanation to test.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g2-body-parts",
@@ -189,6 +216,16 @@ export const UNITS: Unit[] = [
       "Practices weather patterns that repeat from day to day and season to season, the Sun's energy warming water, land and air, measuring temperature at the same time each day, and preparing for severe weather such as lightning and hurricanes.",
     standards: ["SC.2.E.7.1; SC.2.E.7.2; SC.2.E.7.5; SC.2.P.8.5", "repeating weather patterns, the Sun warming Earth, measuring temperature daily, and preparing for severe weather"],
     items: FLORIDA_WEATHER,
+  }),
+  bankUnit({
+    id: "fl-g2-nature-of-science",
+    title: "Observations & Inferences",
+    emoji: "🔍",
+    blurb: "What you observe, what you infer, and how scientists solve problems.",
+    parentNote:
+      "Practices telling empirical observations from inferences, comparing results across groups, repeating investigations for similar conclusions, and how scientists alone or in teams keep finding new ways to solve problems (Florida benchmarks SC.2.N.1.5 and SC.2.N.1.6).",
+    standards: ["SC.2.N.1.5; SC.2.N.1.6", "empirical observations versus inferences, and scientists investigating new ways to solve problems"],
+    items: NATURE_OF_SCIENCE,
   }),
 ];
 /** Put the own units before the planned ones. */

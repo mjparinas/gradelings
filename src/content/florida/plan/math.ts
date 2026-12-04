@@ -152,7 +152,7 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["dependent-events", "adopt", "MA.7.DP.2.3", "probabilities of independent and dependent events"],
     ["central-tendency-ab", "adopt", "MA.7.DP.1.1; MA.7.DP.1.2", "choosing and comparing measures of center and spread"],
     ["wa-g7-signed-multiply", "adopt", "MA.7.NSO.2.2", "multiplying and dividing positive and negative numbers"],
-    ["wa-g7-proportional", "adopt", "MA.7.AR.4.1; MA.7.AR.4.2; MA.7.AR.4.3; MA.7.AR.4.5", "proportional relationships, unit rates and their graphs"],
+    ["wa-g7-proportional", "adopt", "MA.7.AR.4.1; MA.7.AR.4.2; MA.7.AR.4.3; MA.7.AR.4.4; MA.7.AR.4.5", "proportional relationships, unit rates, and translating among tables, equations and descriptions"],
     ["wa-g7-sampling", "adopt", "MA.7.DP.1.3", "using samples to predict about a population"],
     ["wa-g7-scale-drawings", "adopt", "MA.7.GR.1.5", "scale drawings, scale factors and dimensions"],
     ["wa-g6-nets", "adopt", "MA.7.GR.2.1; MA.7.GR.2.2", "surface area of cylinders and other solids"],

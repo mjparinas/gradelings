@@ -117,6 +117,33 @@ const FLORIDA_WEATHER: Q[] = [
   ["Which factors do forecasters use to predict the weather?", "temperature, pressure, humidity, wind and precipitation", ["only the Moon", "only the stars", "only the clock"], "These measure the air.", true],
 ];
 
+const NATURE_OF_SCIENCE: Q[] = [
+  ["An experiment is different from other investigations because in an experiment you…", "change one variable and compare results", ["only read books", "never record data", "avoid questions"], "Experiments test one change."],
+  ["Counting how many birds visit a feeder each day without changing the feeder is…", "a systematic observation, not an experiment", ["an experiment with a control group", "not science", "a law of nature"], "No variable is manipulated."],
+  ["In a test of which paper towel absorbs more water, the group that uses plain water and no towel brand change might be the…", "control for comparison", ["hypothesis", "conclusion only", "graph title"], "A control stays unchanged for comparison."],
+  ["A control group is important because it…", "shows what happens without the change you are testing", ["makes results random", "replaces evidence", "stops fair tests"], "It is the comparison baseline."],
+  ["Scientists repeat trials in an experiment to…", "see if results are consistent", ["change the hypothesis each time", "avoid data", "skip measuring"], "Repeated trials check reliability."],
+  ["Real scientific work often…", "does not follow one fixed list of steps called “the scientific method”", ["never uses evidence", "never changes", "never uses tools"], "Investigations take many forms."],
+  ["Which belongs in a science notebook as verified observation?", "The liquid reached 100 mL on the graduated cylinder.", ["The experiment was boring.", "The best color is blue.", "My team is awesome."], "Measurements are observations."],
+  ["Which is personal interpretation, not verified observation?", "I think the plant grew because it liked the music.", ["The plant was 12 cm tall on Friday.", "The leaves were green.", "The soil was dry."], "Liking music is interpretation."],
+  ["Science is grounded in observations that…", "can be tested and checked", ["must stay secret", "cannot be repeated", "ignore evidence"], "Testable observations support explanations."],
+  ["Explanations in science must be linked with…", "evidence", ["popularity", "luck", "only opinions"], "Claims need evidence."],
+  ["When another team repeats your investigation and gets similar results, the evidence is…", "replicable", ["useless", "invalid", "only yours"], "Others should be able to repeat the work."],
+  ["If results cannot be replicated, scientists…", "question the methods or explanation", ["declare it a law", "stop all science", "hide the data"], "Replication matters."],
+  ["Planning which variable to change in a seed-germination test shows…", "designing an investigation", ["avoiding evidence", "only guessing", "skipping records"], "Planning is part of science."],
+  ["Using a reference book to learn safe ways to handle chemicals supports…", "scientific understanding with reliable sources", ["guessing", "ignoring safety", "avoiding questions"], "Sources should support understanding."],
+  ["A fair test of insulated cups keeps…", "cup size, starting water temperature and amount the same except the insulation type", ["every factor different", "no records", "only opinions"], "One variable changes at a time."],
+  ["Evidence from an experiment is stronger when…", "trials are repeated and records are clear", ["data are hidden", "only one person looks", "no tools are used"], "Clear, repeated data help."],
+  ["Which pair is observation then opinion?", "The metal turned reddish; I think rust is pretty.", ["The metal turned reddish; the metal feels cold.", "Rust is iron oxide; iron is an element.", "The lab is room 4; science is fun."], "Pretty is personal.", true],
+  ["Why might authentic science not match a poster of “steps of the scientific method”?", "real investigations loop back, use many tools and do not always test one variable", ["scientists never plan", "evidence is not used", "questions are banned"], "Real work is flexible.", true],
+  ["A student says “My idea is true because I feel it.” In science, that is…", "not enough without testable evidence", ["better than data", "a law", "a replicated result"], "Feelings are not evidence.", true],
+  ["Two classes grow plants with the same instructions and get similar heights. That supports…", "replicable evidence", ["that data should vary randomly", "that records do not matter", "only personal views"], "Similar results can be replicated.", true],
+  ["In an experiment on sound and rice on a drum, the control might be…", "rice on the drum with no sound played", ["a different song every second", "no drum at all and no rice", "only drawing the drum"], "Control shows the baseline."],
+  ["Which investigation is an experiment?", "testing whether salt or sugar water evaporates faster under the same lamp", ["watching clouds pass for a week", "reading about weather", "listing favorite storms"], "One variable is tested.", true],
+  ["Scientists prefer evidence that others can…", "repeat and check", ["keep secret", "never see", "only believe"], "Replication builds trust.", true],
+  ["Linking a claim to measurements from repeated trials shows…", "science connecting explanations to evidence", ["science avoiding data", "only storytelling", "no need for records"], "Evidence supports explanations.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g5-structures-and-survival",
@@ -157,6 +184,16 @@ export const UNITS: Unit[] = [
       "Practices the water cycle and the ocean's part in it, the factors that make weather, forms of precipitation, climate zones, and a family preparedness plan for natural disasters, with Florida's weather and hurricanes as the examples.",
     standards: ["SC.5.E.7.1; SC.5.E.7.2; SC.5.E.7.3; SC.5.E.7.4; SC.5.E.7.5; SC.5.E.7.6; SC.5.E.7.7", "the water cycle, weather factors, precipitation, climate zones and a family disaster plan"],
     items: FLORIDA_WEATHER,
+  }),
+  bankUnit({
+    id: "fl-g5-nature-of-science",
+    title: "Experiments, Controls & Evidence",
+    emoji: "🧫",
+    blurb: "Experiments versus other investigations, controls, replication and evidence.",
+    parentNote:
+      "Practices telling experiments from other investigations, using control groups, repeating trials, that real science does not always follow one rigid method, separating observation from personal interpretation, and linking explanations to testable, replicable evidence (Florida benchmarks SC.5.N.1.2, SC.5.N.1.4, SC.5.N.1.5, SC.5.N.1.6, SC.5.N.2.1 and SC.5.N.2.2).",
+    standards: ["SC.5.N.1.2; SC.5.N.1.4; SC.5.N.1.5; SC.5.N.1.6; SC.5.N.2.1; SC.5.N.2.2", "experiments and other investigations, control groups, repeated trials, flexible methods, and testable replicable evidence"],
+    items: NATURE_OF_SCIENCE,
   }),
 ];
 /** Put the own units before the planned ones. */

@@ -751,6 +751,12 @@ export const lessons: GradeLessons = {
     ["The executive branch carries out laws.", "In Florida, the governor leads it."],
     "the governor",
   ),
+  "social/fl-g5-holocaust": lesson(
+    ["The Holocaust was the planned, state-sponsored persecution and murder of six million European Jews by Nazi Germany and its collaborators between 1933 and 1945.", "Hate grew through propaganda and unfair laws. Some people were upstanders who helped others.", "Florida schools teach this history so students learn the facts and how hatred can grow. It is taught carefully, without graphic detail."],
+    "What was the Holocaust?",
+    ["It was planned by the Nazi state.", "About six million Jewish people were murdered.", "It happened from 1933 to 1945."],
+    "the planned persecution and murder of European Jews by Nazi Germany and its collaborators",
+  ),
   "social/wa-g8-bill-of-rights": lesson(
     ["The Bill of Rights is the first ten amendments: the First protects speech, religion, press, assembly and petition; the Second is about keeping and bearing arms.", "Later amendments added rights: the 13th ended slavery, the 14th made people born in the US citizens, the 15th protected voting regardless of race.", "Match each amendment by its number and the right it protects."],
     "Which amendment protects freedom of speech?",

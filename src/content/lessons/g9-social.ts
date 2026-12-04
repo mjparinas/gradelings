@@ -967,6 +967,24 @@ export const lessons: GradeLessons = {
     ["The federal Civil Rights Act came in 1964.", "Alaska's law came almost 20 years earlier."],
     "it was one of the first civil rights laws of its kind in the US",
   ),
+  "social/fl-g9-historical-inquiry": lesson(
+    ["Historical inquiry means asking questions and testing them against evidence, including help from science and archaeology.", "Historiography compares how different historians interpret the same events.", "Shared stories of the past also shape identity and character—what a community chooses to remember."],
+    "What is historiography?",
+    ["It is not only listing dates.", "It studies how historians have interpreted the past."],
+    "the study of how historians interpret the past",
+  ),
+  "social/fl-g9-byzantine-ottoman": lesson(
+    ["Iconoclasm was a fight over religious images. In 1054 the churches of Constantinople and Rome split.", "Plague, attacks, Crusades and internal turmoil weakened Byzantium.", "In 1453 Mehmet II took Constantinople. Later sultans such as Suleyman expanded the Ottoman Empire."],
+    "What happened in Constantinople in 1453?",
+    ["Ottoman forces captured the Byzantine capital.", "Mehmet II led the conquest."],
+    "Ottoman Turks conquered the city",
+  ),
+  "social/fl-g9-science-and-global-challenges": lesson(
+    ["Theodor Herzl helped lead modern Zionism. Late twentieth-century conflicts often mixed religion, territory and politics.", "Breakthroughs such as relativity, antibiotics, DNA and computing changed daily life and power.", "Pandemics—from 1918 influenza to HIV/AIDS and COVID-19—show how disease and inequality travel together."],
+    "Why do pandemics often hit developing regions harder?",
+    ["Germs spread worldwide.", "Health care and resources may be limited where poverty is higher."],
+    "health care and resources may be limited",
+  ),
   "social/fl-g9-history-of-communism": lesson(
     ["Communism, as Marx described it, is a classless society. In practice, communist governments ran command economies with one party in power.", "Examples include the Soviet Union (1922 to 1991), China after 1949, Cuba after 1959 and North Korea.", "The Berlin Wall fell in 1989, and the Soviet Union broke apart in 1991."],
     "What is a command economy?",
@@ -1531,5 +1549,35 @@ export const lessons: GradeLessons = {
     "How many counties does Tennessee have?",
     ["It is close to 100.", "The state has 95."],
     "95",
+  ),
+  "social/fl-g9-communism-origins": lesson(
+    ["Utopian ideas imagined perfect societies. Enlightenment and industrial change shaped later socialist thought.", "The French Revolution offered a revolutionary framework.", "Marx and Engels wrote The Communist Manifesto in 1848."],
+    "In what year was The Communist Manifesto published?",
+    ["Marx and Engels published it in 1848."],
+    "1848",
+  ),
+  "social/fl-g9-communism-regimes": lesson(
+    ["Lenin led the Bolsheviks in 1917. Stalin’s rule used terror and five-year plans.", "Mao’s China faced famine in the Great Leap Forward and upheaval in the Cultural Revolution.", "Solidarity in Poland and 1989–1991 events helped end communist rule in Europe."],
+    "What was collectivization under Stalin?",
+    ["Farmers were forced onto large state-run farms."],
+    "forcing farmers onto large state-run farms",
+  ),
+  "social/fl-g9-financial-literacy": lesson(
+    ["Values shape money choices. Careers and skills affect income.", "Compare credit costs with APR. Diversify investments and match risk to goals.", "Insurance transfers risk for a premium."],
+    "What does APR help a borrower compare?",
+    ["APR shows the yearly cost of credit as a percent."],
+    "the yearly cost of credit",
+  ),
+  "social/fl-g9-african-american-foundations": lesson(
+    ["Slavery existed in many regions before 1619. Africans contributed to science, arts and politics in the Americas.", "Roles shifted in the Civil War and Reconstruction.", "Jim Crow enforced segregation; music and civil rights leaders shaped national life."],
+    "What did Jim Crow laws enforce?",
+    ["They enforced racial segregation."],
+    "racial segregation",
+  ),
+  "social/fl-g9-world-geography": lesson(
+    ["Maps and data describe physical and cultural attributes of regions.", "People migrate for jobs, safety and opportunity.", "Human–environment interaction includes adapting to and changing places."],
+    "What is a common push factor for migration?",
+    ["Danger or lack of opportunity can push people to leave."],
+    "danger or lack of opportunity",
   ),
 };

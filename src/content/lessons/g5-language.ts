@@ -259,4 +259,10 @@ export const lessons: GradeLessons = {
     ["Find what made it happen.", "The river rose."],
     "“The river rose”",
   ),
+  "language/fl-g5-writer-craft": lesson(
+    ["Narratives use sequence, description and a clear ending. Claims need reasons and evidence.", "Expository writing organizes facts with an introduction and transitions.", "Revision means planning, then improving wording and organization."],
+    "Which sentence is a claim you could support with evidence?",
+    ["It states a position.", "School gardens help science learning."],
+    "School gardens help science learning",
+  ),
 };

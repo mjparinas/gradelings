@@ -1,5 +1,6 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
+import { FINANCE_UNITS } from "./social-g8-finance";
 
 // Florida's own Grade 8 social studies units (`fl-` ids). Grade 8 is United States history to Reconstruction, and
 // Florida's standards ask for Florida's part in each era: Florida under Spain and Britain to 1821, the Seminole Wars,
@@ -133,6 +134,7 @@ const FREEDOM: Q[] = [
 ];
 
 export const UNITS: Unit[] = [
+  ...FINANCE_UNITS,
   bankUnit({
     id: "fl-g8-florida-to-1821",
     title: "Florida to Statehood: Spain, Britain & the Territory",

@@ -214,10 +214,10 @@
     "units": [
       "rhyme-time text=ae896f4b4a std=1894275820 q=c228f52fe5",
       "sound-detectives text=46fe6d54db std=3f40f22a75 q=7ad4b9eb0a",
-      "story-builders text=a75b636655 std=d526ade7a8 q=fd192040b1",
+      "story-builders text=a75b636655 std=3fd0a390ff q=fd192040b1",
       "word-power text=b1c58ec0fb std=2d773c67d6 q=0308400322",
       "book-explorers text=efe0a342be std=4423c626c8 q=3e2df22dfc",
-      "joining-sentences text=bc83af99c6 std=5de4b845c3 q=a45f18007f",
+      "joining-sentences text=bc83af99c6 std=6319f7a3af q=a45f18007f",
       "grammar-2 text=8c16265264 std=2f163bbe48 q=1435b2cc3b",
       "word-pictures text=44e4dfbdc5 std=036257bc71 q=870ecab164",
       "reading-detectives text=06d742f348 std=6d9c86942a q=decd73a013",
@@ -280,7 +280,8 @@
       "fl-g2-florida-habitats text=e438d0757f std=841e4df805 q=5605784f3a",
       "fl-g2-rocks-and-soil text=091f91e6d4 std=75a586ffbe q=b9599602de",
       "fl-g2-magnets-and-energy text=26bcde28d9 std=146eca2bf5 q=ad0a1c39b9",
-      "fl-g2-florida-weather text=ea613be353 std=4c1ee31c1e q=1edd45ce57"
+      "fl-g2-florida-weather text=ea613be353 std=4c1ee31c1e q=1edd45ce57",
+      "fl-g2-nature-of-science text=8e0cbc8907 std=b582e58103 q=63bef5937b"
     ]
   },
   "2/social": {
@@ -316,7 +317,7 @@
       "sentence-smarts text=440a0ed7a6 std=df19778a10 q=be609c5403",
       "abc-dictionary text=0dded2dd30 std=fbe9209f05 q=8cac6b9b16",
       "grammar-3 text=a9deaa03d1 std=0499951824 q=4cef04ee6f",
-      "text-patterns text=66f9e7deb8 std=47f3856657 q=2d33abb1d7",
+      "text-patterns text=66f9e7deb8 std=c8df0f3642 q=2d33abb1d7",
       "tx-g3-tales-and-poems text=de307f42f4 std=641b68262b q=36ace37614",
       "devices-3 text=7d654f8f52 std=8cc28e923b q=510abb9c40",
       "mb-wonder-and-find-out text=63150b7959 std=bf288f2a38 q=ef051d1eac",
@@ -365,7 +366,8 @@
       "mb-how-scientists-find-out text=2b6e2b6117 std=f7bca4fb29 q=3a39f0c65e",
       "fl-g3-florida-seasons text=3334e33951 std=ed33c1a255 q=2e3f93ef82",
       "fl-g3-stars-and-gravity text=2e07c0b8c4 std=b6dbaff928 q=fed2b9a555",
-      "fl-g3-sun-heat-water text=635b750b6c std=cb15b90e1a q=22e3f82eea"
+      "fl-g3-sun-heat-water text=635b750b6c std=cb15b90e1a q=22e3f82eea",
+      "fl-g3-nature-of-science text=4d333b209b std=e278865f07 q=ad4c2d2394"
     ]
   },
   "3/social": {
@@ -407,7 +409,7 @@
       "super-sentences text=127a9846e3 std=f7fd0bda1f q=cee1adb645",
       "word-builders text=31c0e4d41e std=6d6dc9d2d1 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=f5eff84853 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=fd8122eb1f q=885b2d81f3",
+      "paragraph-power text=63c57da3d3 std=e6e5dff1df q=885b2d81f3",
       "grammar-4 text=fde06ce4d5 std=34d3d5eb91 q=5f70cefe50",
       "tx-g4-tall-tales-and-plays text=e4d2c44853 std=9765f156dc q=bf3ae6eb94",
       "ny-g4-poems-and-plays text=9ef069bdb6 std=275d7fe173 q=280ca5b616",
@@ -467,7 +469,9 @@
       "fl-g4-plants-and-traits text=9dcd938295 std=cbca66096f q=5ccdfd9044",
       "fl-g4-florida-life text=c1a6e9b1f6 std=dfdbe312d0 q=2efff5256b",
       "fl-g4-florida-earth text=18b5607ea7 std=3c7f7994c9 q=e8bc53bf67",
-      "fl-g4-space-coast text=1e3958ae18 std=42a4698284 q=9f0063a505"
+      "fl-g4-material-changes text=de214f3e17 std=f7b7faf1d9 q=d60b7438a6",
+      "fl-g4-space-coast text=1e3958ae18 std=42a4698284 q=9f0063a505",
+      "fl-g4-nature-of-science text=6d33dc9bf8 std=371b78eeb1 q=04ed9ad622"
     ]
   },
   "4/social": {
@@ -505,9 +509,9 @@
   "5/language": {
     "overview": "6547c6e3c6",
     "units": [
-      "plot-and-conflict text=b917a8e0aa std=551954f341 q=08f95375b8",
+      "plot-and-conflict text=b917a8e0aa std=e211404ce4 q=08f95375b8",
       "figurative-language text=dca8bec883 std=1c4d9bca41 q=5d50f18ae7",
-      "purpose-and-structure text=d1e9ccc6e8 std=14208988e2 q=b07dca097e",
+      "purpose-and-structure text=d1e9ccc6e8 std=3f0fd21a82 q=b07dca097e",
       "context-clues text=022a00b494 std=32e503536d q=2eb1ac232b",
       "word-roots text=2558284043 std=cc2b509901 q=09a2072023",
       "complex-sentences text=ac4c5531ea std=3d5ee567f2 q=541e2d5520",
@@ -520,6 +524,7 @@
       "ca-g5-sentences-and-signals text=d781c99ee1 std=63a348c55b q=9c9b77a174",
       "ca-g5-story-reader text=0d32d6476e std=815660f54d q=de8b37bf89",
       "tx-g5-word-changes text=c86866e7f9 std=0f30c8d192 q=b63d4354c2",
+      "fl-g5-writer-craft text=57bbee648d std=44e5b9109e q=e512792077",
       "fl-g5-tracking-arguments text=05f11add3c std=0756b48184 q=57f4254f4e",
       "fl-g5-poetic-elements text=a6cf74471b std=9afa0ecfe0 q=122821d00d",
       "fl-g5-primary-and-secondary text=e6eb9d3eb4 std=3a65dc34be q=ab2df8e000"
@@ -576,7 +581,8 @@
       "fl-g5-structures-and-survival text=28731cbe6d std=bd8c02b5d1 q=c4f18be361",
       "fl-g5-static-charge text=c603fb57c3 std=44fdf5ef19 q=c634675dec",
       "fl-g5-solar-system text=3c58c51dd7 std=93a2888185 q=285b9aa20e",
-      "fl-g5-florida-weather text=457b6d5bbf std=35941420d6 q=280f7d428c"
+      "fl-g5-florida-weather text=457b6d5bbf std=35941420d6 q=280f7d428c",
+      "fl-g5-nature-of-science text=0f1840fdbf std=8a49d981ce q=b657d9d6f9"
     ]
   },
   "5/social": {
@@ -605,6 +611,7 @@
       "fl-g5-map-the-nation text=d2212d3d75 std=a34716b9be q=c0688284c4",
       "fl-g5-spanish-florida text=ef05b40e95 std=b3aa5497d1 q=a24590b4f2",
       "fl-g5-fort-mose text=e2aca3eb62 std=cc912e584d q=38f3cc160a",
+      "fl-g5-holocaust text=d9b771b308 std=957b9ce3bf q=a38d21dade",
       "fl-g5-florida-and-nation text=a78363465b std=34d3b4389e q=255f3345f1"
     ]
   },
@@ -623,7 +630,7 @@
     "units": [
       "point-of-view text=181ec2a506 std=f6a24333db q=e32473aa03",
       "connotation-tone text=9c068d912c std=760583a253 q=220849e9fa",
-      "persuasive-writing text=143cf3561b std=c019c9af9b q=247878bf5e",
+      "persuasive-writing text=143cf3561b std=e7e0ee81cd q=247878bf5e",
       "agreement text=5714f96d51 std=a4bc2c3b0f q=031995e7f5",
       "sentence-repair text=404e6c9477 std=7e62b1969f q=2784e88c73",
       "commas-clauses text=78c6d03749 std=ac3bb62fae q=afd3a46d44",
@@ -634,9 +641,10 @@
       "wa-g6-media-techniques text=0c6532807f std=695970d9f3 q=a71e484983",
       "wa-g6-spelling-endings text=2d2c30828c std=cf6fad3eb0 q=e8e136285e",
       "ca-g6-info-evidence text=fea5bd073c std=0eae9e62ca q=8f39b45593",
-      "ca-g6-story-evidence text=d7c3d23406 std=48cf6de36c q=a59e7c7310",
+      "ca-g6-story-evidence text=d7c3d23406 std=23043c2af4 q=a59e7c7310",
       "tx-g6-rhetoric text=2a45c5c051 std=f2d59a03c4 q=528b476e23",
       "tx-g6-roots text=61311f34f3 std=890e42b04c q=0b87351788",
+      "fl-g6-writer-craft text=5228e6acc1 std=902a7dc7e0 q=389aa7b449",
       "fl-g6-appeals-and-reasoning text=87d20fc306 std=1d7dafd3a8 q=54cd25e089",
       "fl-g6-poetic-forms-and-narrators text=996bf2fcf1 std=08001070a9 q=09c0ea1769",
       "fl-g6-accounts-across-time text=05723aa0bb std=4eae243aad q=56ef9b62a3"
@@ -671,7 +679,8 @@
       "fl-g6-common-factor text=bf30ddaec7 std=427ca9db99 q=2944a3d51c",
       "fl-g6-expressions-inequalities text=c1cfbf0bd8 std=ebf81b2ab4 q=0407b01618",
       "fl-g6-statistical-questions text=89516ac9a5 std=cdd7b3bbdb q=aeffa0c24f",
-      "fl-g6-box-plots text=84e0fe3bee std=405ba1b836 q=31ccb9d674"
+      "fl-g6-box-plots text=84e0fe3bee std=405ba1b836 q=31ccb9d674",
+      "fl-g6-rational-unknowns text=6f3e144510 std=d8dd6278c6 q=59914df5c4"
     ]
   },
   "6/science": {
@@ -753,6 +762,7 @@
       "wa-g7-spelling-rules text=2551a36a70 std=61eeae6476 q=a7dae53aa2",
       "tx-g7-rhetoric text=8a6a55d845 std=e444f4dad0 q=3f4a5aa3f3",
       "tx-g7-roots text=c1801b57ea std=2be2f9605e q=7b32b40053",
+      "fl-g7-writer-craft text=3255198064 std=cccb163111 q=06bd5b83a8",
       "fl-g7-diction-and-syntax text=38f1065628 std=34774e1147 q=b49bd91363",
       "fl-g7-setting-themes-central-ideas text=b0bf4347aa std=3019af7a97 q=d9ca1a66db",
       "fl-g7-allusions-and-perspectives text=953c09c051 std=df935e95d5 q=3688f105b9"
@@ -775,7 +785,7 @@
       "dependent-events text=ace44e7502 std=05c6e73222 q=bbc6dba981",
       "central-tendency-ab text=b776821b16 std=39b5a82450 q=cc21b8662c",
       "wa-g7-signed-multiply text=61c895d791 std=feb878d955 q=d7c2440ec8",
-      "wa-g7-proportional text=c11cf565b3 std=b4a4e9372c q=f13197f7aa",
+      "wa-g7-proportional text=c11cf565b3 std=df9d3ae191 q=f13197f7aa",
       "wa-g7-sampling text=194eb9c3c2 std=356d79a8f0 q=d8e6ffaf2a",
       "wa-g7-scale-drawings text=44f1660d4b std=1f0b8f0af9 q=480f217aff",
       "wa-g6-nets text=576c671c1a std=de5489d6e5 q=39682e1764",
@@ -864,7 +874,7 @@
       "forms-features-8 text=612838fad2 std=26079911b7 q=bb2163dc62",
       "strategies-8 text=14cb61c3b0 std=35d9817b83 q=e9e599784b",
       "digital-8 text=742bfe22d6 std=8b2b3443cc q=314d5c282f",
-      "writing-8 text=d9bb3a4cad std=99589e37a9 q=0d80919dc4",
+      "writing-8 text=d9bb3a4cad std=ca052e0bbc q=0d80919dc4",
       "mb-word-power-8 text=3f40ceb555 std=535f137ce0 q=37cdbb840c",
       "wa-g8-media-influence text=17e98c9229 std=347f656290 q=d957e11aea",
       "or-g8-weigh-the-evidence text=d58b9eae3f std=a3f1d3a5a0 q=a6a4434e5b",
@@ -873,6 +883,7 @@
       "ca-g8-verbs-voice-mood text=1bfe2d958c std=ffa4307ca1 q=d817db6295",
       "tx-g8-rhetoric text=2c343d4a7d std=e88af7b5e0 q=7300767fbd",
       "tx-g8-roots text=fbb98286e3 std=df916ee7bd q=49b3072f37",
+      "fl-g8-writer-craft text=a654610f38 std=cebbc6db8a q=b7f2c367a2",
       "fl-g8-archetypes-and-perspectives text=804e029983 std=e025037cc0 q=0a52368788",
       "fl-g8-poetry-craft text=ef02e87c58 std=ea32fdd350 q=fe1bbe3013",
       "fl-g8-weighing-arguments text=86c1ca9fd7 std=946d8e5a65 q=0e8215a43e"
@@ -954,6 +965,9 @@
       "maps-graphs-8 text=78520d151d std=0ec0923342 q=db3f6f1744",
       "az-g8-supply-demand text=1c77997248 std=d1abfeb3ae q=46468612cb",
       "az-g8-personal-finance text=901cb5bfef std=3df31a2cf9 q=2b320ea4ea",
+      "fl-g8-careers-and-income text=b13588df2b std=832495a680 q=278ac9d953",
+      "fl-g8-buying-saving-credit text=5f8891104c std=d732325a37 q=578833624a",
+      "fl-g8-investing-and-risk text=358646f476 std=305a8039e3 q=c2740c3176",
       "fl-g8-florida-to-1821 text=47111487a7 std=2bd7ad09b0 q=3148534fb9",
       "fl-g8-florida-war-and-statehood text=0569fb5114 std=8c8b6b49be q=2bd0afb175",
       "fl-g8-holocaust text=1d789bcff4 std=240e0f0b68 q=9b223b80e4",
@@ -981,13 +995,14 @@
       "digital-9 text=a08ac85319 std=2f1c96a4f7 q=f654422b22",
       "forms-features-9 text=4d4a0e13b8 std=b754351d3e q=8b093065a8",
       "mb-summarizing text=a1c214cb62 std=d61ed308e7 q=c42d0bfeb2",
-      "mb-choose-form-and-compose text=b0b438e003 std=e71f368fbf q=cf661011eb",
+      "mb-choose-form-and-compose text=b0b438e003 std=4662d64083 q=cf661011eb",
       "wa-g9-research-and-credibility text=255a2e9598 std=df9461f379 q=447c001fd3",
       "wa-g9-proofreading text=91e8cd490d std=19c6ff1e7e q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=7a95b347a8 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=ac3910213b q=25ec7ee5db",
       "tx-g9-borrowed-phrases text=c31bded5a6 std=11bad08395 q=08d78afd32",
       "tx-g9-drama-and-rhetoric text=42c1d2da9d std=ada0de4d4b q=26cbe6fbb2",
+      "fl-g9-writer-craft text=c8dfafbde1 std=d54705031e q=2871fa2079",
       "fl-g9-epic-poetry text=97b8ca8c45 std=eba6bd8383 q=6c6a999f0f",
       "fl-g9-opposing-arguments text=0f084d30c3 std=b1929ff943 q=57768e724d",
       "fl-g9-adaptations-and-key-elements text=78dbd9c9bd std=b63d9c522e q=b12bee719c"
@@ -1079,6 +1094,7 @@
       "fl-g9-chemistry-reactions text=af6a89931f std=d16929aaf6 q=7bb79d162c",
       "fl-g9-evolution-classification text=22457f4492 std=eaf0f235ef q=35577be435",
       "fl-g9-biology-extras text=69361cdc2f std=b7c54324a4 q=61ec29ac6f",
+      "fl-g9-human-body text=56baf5ae37 std=c53da8d019 q=90fc58b459",
       "fl-g9-nature-of-science text=b9dc5a4b5e std=6ec5673308 q=3e6d89f8c2"
     ]
   },
@@ -1086,14 +1102,14 @@
     "overview": "e2877bcbae",
     "units": [
       "wa-g6-time-sources text=3374634b35 std=b6e8615e92 q=4c68824bdd",
-      "ca-g7-rome-byzantium text=8166ea1dfd std=baa378ed07 q=6ce9a18bea",
-      "ca-g7-church-and-crowns text=0780a3859b std=a758bf36f0 q=787709caa6",
-      "medieval-europe text=b4fe2b0edd std=d0ade9180f q=e0e0a48023",
+      "ca-g7-rome-byzantium text=8166ea1dfd std=f5bc64a5b8 q=6ce9a18bea",
+      "ca-g7-church-and-crowns text=0780a3859b std=0f54a3ec0e q=787709caa6",
+      "medieval-europe text=b4fe2b0edd std=467fe3692f q=e0e0a48023",
       "ny-g9-crusades-plague text=66370fd7dd std=4d154f30e0 q=bbbc23b16e",
       "ca-g7-medieval-japan text=0118a21400 std=b9edb54943 q=b396c3c43c",
       "ca-g7-arabia-islam text=7f26d322b2 std=4bc2bc4915 q=9919f37954",
       "islamic-world text=0a3d409357 std=f95a1d0b5d q=d3b20da097",
-      "or-g7-african-kingdoms text=02d794f28f std=dc7be0554f q=5a669c38d2",
+      "or-g7-african-kingdoms text=02d794f28f std=949b773f89 q=5a669c38d2",
       "ca-g7-aztec-inca text=a23f8c892a std=900a89e414 q=b409112db4",
       "renaissance-and-reformation text=4d7419ec5f std=dfc5a4c390 q=6c1b369fe8",
       "ca-g7-science-enlightenment text=50f9b9f5fb std=a056ef3b32 q=fad5c3978d",
@@ -1108,17 +1124,25 @@
       "al-g9-interwar text=134a3b8b98 std=e8f6e4ae93 q=c5ff1172ef",
       "al-g9-world-war-ii text=f25354c4e5 std=7a6ed3d222 q=ab9ea27893",
       "al-g9-holocaust text=3c946b6f20 std=8d42a7c793 q=8b26e501ce",
-      "al-g9-cold-war text=1ef5cecab7 std=72bac4f669 q=93575a54c9",
-      "al-g9-decolonization text=977d47cf58 std=66323c89d5 q=b398b0a977",
-      "al-g9-world-today text=c7d2bcb032 std=ac375a7d0a q=8f01d3ab83",
+      "al-g9-cold-war text=1ef5cecab7 std=53968d4677 q=93575a54c9",
+      "al-g9-decolonization text=977d47cf58 std=325579a3a9 q=b398b0a977",
+      "al-g9-world-today text=c7d2bcb032 std=cf452d5c59 q=8f01d3ab83",
       "ca-g9-foundations text=7e73500361 std=aeea666018 q=88c273c390",
       "ca-g9-three-branches text=439ea561c4 std=004fc95f6c q=4b4a891d5e",
       "ca-g9-supreme-court text=d497c2ea6b std=4981f29015 q=0110fb9ee8",
       "ca-g9-rights text=593eeeff61 std=60fb441dbd q=064d36f990",
       "ca-g9-media text=67bc186bc5 std=dd031befa5 q=0fc3f3ad1e",
       "az-g8-supply-demand text=1c77997248 std=f2ba7eef9b q=46468612cb",
-      "fl-g9-history-of-communism text=c7737b8949 std=3dc776a993 q=a86eba621f",
-      "fl-g9-economics-finance text=c4ae5e47b0 std=bd16715d21 q=bc822b91ee",
+      "fl-g9-communism-origins text=71f402f255 std=cde81a0004 q=04a2f4e813",
+      "fl-g9-communism-regimes text=25bc81f90e std=4a8a817115 q=c15cc74c3d",
+      "fl-g9-financial-literacy text=300f3e072f std=87980b5900 q=c2bd89c32e",
+      "fl-g9-african-american-foundations text=331e52e180 std=5d523334b7 q=e7c3eb9751",
+      "fl-g9-world-geography text=f2652154f6 std=dc8f192048 q=528ff76c3e",
+      "fl-g9-historical-inquiry text=2d949badba std=a353819fcd q=56ae446e79",
+      "fl-g9-byzantine-ottoman text=4bd6579e1e std=3c58fea30a q=1c73b367ee",
+      "fl-g9-science-and-global-challenges text=4be9862d5f std=67a1f4a723 q=e5ea33c917",
+      "fl-g9-history-of-communism text=c7737b8949 std=55734531e5 q=a86eba621f",
+      "fl-g9-economics-finance text=c4ae5e47b0 std=2e08fe83a3 q=bc822b91ee",
       "fl-g9-florida-civics text=bb20a40845 std=60f13100a8 q=971ae1d538",
       "fl-g9-african-american-florida text=b8cf87c7db std=b5662f93ad q=5d5f8c8918"
     ]
