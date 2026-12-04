@@ -176,13 +176,6 @@ const math: GradeLessons = {
     ["3 times as many as 4 is 3 × 4."],
     "12",
   ),
-  // Virginia (copy of BC time & duration, without Canadian prompts)
-  "math/va-g4-time-and-duration": lesson(
-    ["Duration is how much time passes between a start and an end.", "Count up from the start time to the end time in easy jumps.", "Remember: 60 minutes in an hour and 24 hours in a day."],
-    "A movie starts at 2:45 p.m. and ends at 4:30 p.m. How long is it?",
-    ["2:45 to 3:00 is 15 minutes.", "3:00 to 4:30 is 1 hour 30 minutes.", "15 min + 1 h 30 min = 1 h 45 min."],
-    "1 hour 45 minutes",
-  ),
   // Texas
   "math/tx-g4-money-smarts": lesson(
     ["A fixed expense costs the same each month; a variable expense changes.", "Profit is the money earned minus the costs.", "Banks keep money safe, pay interest on savings and lend money to borrowers."],

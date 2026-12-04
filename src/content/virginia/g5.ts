@@ -18,6 +18,8 @@ import { SPELLING_5 as washingtonUnitsLanguageSpellingSPELLING5 } from "../washi
 import { G5_UNITS as washingtonUnitsMathMiddleG5UNITS } from "../washington/units/math-middle";
 import { SCIENCE_4 as washingtonUnitsScience35SCIENCE4 } from "../washington/units/science-35";
 import { G5 as washingtonUnitsSocial59G5G5 } from "../washington/units/social-59-g5";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g5";
 import { virginiaGrade } from "./kit";
 import { OWN } from "./units/own-g5";
 
@@ -30,4 +32,4 @@ const POOL: Pool = {
   social: [...californiaUnitsSocialG5SOCIAL5, ...californiaUnitsSocialG8SOCIAL8, ...washingtonUnitsSocial59G5G5, ...californiaUnitsSocialG7SOCIAL7],
 };
 
-export const courses: Course[] = virginiaGrade("5", POOL, OWN);
+export const courses: Course[] = withLessons(virginiaGrade("5", POOL, OWN), LESSONS);

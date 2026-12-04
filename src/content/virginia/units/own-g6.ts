@@ -2,7 +2,7 @@ import type { OwnUnits } from "../../placement";
 import type { SubjectId } from "../../types";
 import { SCIENCE_COPIES_6 } from "./copies";
 import { SCIENCE_6 } from "./science";
-import { SOCIAL_6 } from "./social-g78";
+import { SOCIAL_6 } from "./social-g6";
 
 /** Virginia's own Grade 6 units. */
 export const OWN: Partial<Record<SubjectId, OwnUnits>> = {

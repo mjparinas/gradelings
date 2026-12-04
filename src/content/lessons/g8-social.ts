@@ -1263,12 +1263,6 @@ export const lessons: GradeLessons = {
     ["Each centimetre stands for 50 km.", "6 × 50 = 300."],
     "300 km",
   ),
-  "social/va-g8-resources": lesson(
-    ["Natural resources come from nature; human resources are people's skills; capital resources are tools, machines and buildings.", "Resources are unevenly spread, so they shape farming, mining, ports and trade.", "People disagree about using resources: jobs and products versus pollution and conservation."],
-    "Oil fields are not found in every country equally. What does that show?",
-    ["Some places have more of a resource than others.", "That is uneven distribution."],
-    "Resources are unevenly distributed around the world.",
-  ),
   "social/va-g8-united-states": lesson(
     ["The United States has regions: the Northeast, the South, the Midwest and the West.", "Each region's landforms, climate and resources shape its economy.", "Rivers like the Mississippi and the Great Lakes help move goods."],
     "Which mountains run through the eastern United States?",

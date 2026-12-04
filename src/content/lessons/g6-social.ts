@@ -1005,12 +1005,6 @@ export const lessons: GradeLessons = {
     ["Relief helped people in need right away.", "Recovery helped the economy grow again.", "Reform tried to prevent another depression."],
     "relief, recovery and reform",
   ),
-  "social/va-g6-changing-america": lesson(
-    ["Advances in science and technology change daily life: TV, computers, the Internet, phones and medical tools.", "Culture changes too: music, art, media and how people communicate.", "Banking, business and industry adapt with credit, franchises, global trade and new kinds of jobs."],
-    "How did personal computers and the Internet mainly change work and school?",
-    ["They made sharing information faster.", "Email, search and online tools spread."],
-    "They made information and communication faster.",
-  ),
   "social/ny-g8-new-era": lesson(
     ["The Cold War ended when the Soviet Union broke up in 1991.", "On September 11, 2001, terrorist attacks killed nearly 3,000 people.", "Globalization linked the world’s economies; the World Trade Organization, created in 1995, sets rules for trade between nations."],
     "What does the World Trade Organization do?",

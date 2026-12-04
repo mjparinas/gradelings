@@ -76,7 +76,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g3-inch-ruler", "adopt", "3.MG.1", "measuring lengths to the nearest half and fourth of an inch"],
     ["wa-g3-scaled-graphs", "adopt", "3.PS.1", "reading picture graphs and bar graphs with a scale to answer questions"],
     ["numbers-to-10000", "adopt", "3.NS.1; 3.NS.2", "reading, writing, comparing and ordering numbers up to 9,999"],
-    ["tx-g3-coins-and-bills", "adopt", "3.NS.4", "counting US coins and bills, writing amounts in dollars and cents, and making change"],
   ],
   "4/math": [
     ["numbers-to-10000", "share", "4.NS.1; 4.NS.2", "reading, comparing and rounding multi-digit whole numbers"],
@@ -94,7 +93,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g4-times-as-many", "adopt", "4.CE.2", "solving multiplication problems that compare two amounts"],
     ["ca-g4-tenths-hundredths", "adopt", "4.NS.5", "fractions with denominators of 10 and 100 written as decimals"],
     ["wa-g4-customary", "adopt", "4.MG.1", "length, weight and liquid volume in US Customary and metric units, and converting larger units to smaller ones"],
-    // 4.MG.2 (va-g4-time-and-duration) is a Virginia copy of BC's time unit with Canadian prompts left out.
   ],
   "5/math": [
     ["numbers-to-a-million", "share", "5.CE.1", "place value in large whole numbers, used to solve problems"],
@@ -111,7 +109,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g5-add-unlike", "adopt", "5.CE.2", "adding and subtracting fractions and mixed numbers with unlike denominators"],
     ["wa-g5-volume", "adopt", "5.MG.2", "volume of rectangular prisms by counting cubes and by multiplying"],
     ["ca-g5-line-plots", "adopt", "5.PS.1", "answering questions with line plots and other data displays"],
-    // 5.NS.2 (va-g5-prime-factors) is a Virginia copy of California's prime-factor trees with the California parent note rewritten.
     ["central-tendency-ab", "adopt", "5.PS.2", "mean, median, mode and range in context"],
   ],
   "6/math": [
@@ -160,7 +157,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g8-slope", "adopt", "8.PFA.3", "slope as a rate of change and writing lines as y = mx + b"],
     ["ca-g8-linear-models", "adopt", "8.PFA.3", "using a linear function to solve problems and interpreting its slope and y-intercept"],
     ["dependent-events", "adopt", "8.PS.1", "probability of independent and dependent events"],
-    ["data-9", "adopt", "8.PS.2", "box plots and the data cycle of asking, collecting, representing and analyzing"],
   ],
   "9/math": [
     ["polynomials", "share", "A.EO.2", "adding, subtracting, multiplying and factoring polynomials"],
