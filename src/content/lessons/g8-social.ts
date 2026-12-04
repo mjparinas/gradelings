@@ -1102,7 +1102,7 @@ export const lessons: GradeLessons = {
     "Congress",
   ),
   "social/nj-g8-new-jersey-and-nation": lesson(
-    ["New Jersey's 1804 law ended slavery only gradually, so some people were still enslaved in New Jersey until the 13th Amendment in 1865.", "Freedom seekers crossed New Jersey on the Underground Railroad, helped by free Black communities and people like William Still, born in Burlington County.", "New Jersey's factories helped the Union win the war. In 1870, Thomas Mundy Peterson of Perth Amboy was the first Black man to vote under the 15th Amendment."],
+    ["New Jersey's 1804 law ended slavery only gradually, so some people were still enslaved in New Jersey until the 13th Amendment in 1865.", "Freedom seekers crossed New Jersey on the Underground Railroad, helped by free Black communities and people like William Still, born in Burlington County.", "Leaders like John S. Rock, James Still and Paul Robeson shaped civic life. In 1870, Thomas Mundy Peterson was first to vote under the 15th Amendment."],
     "Why did slavery last in New Jersey until 1865 even after the 1804 law?",
     ["The law did not free anyone at once.", "It freed children born after 1804 only after years of service."],
     "the law ended slavery slowly",
