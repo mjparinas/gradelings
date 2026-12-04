@@ -1231,6 +1231,24 @@ export const lessons: GradeLessons = {
     ["They are in southern Asia.", "Mount Everest is part of them."],
     "the Himalayas",
   ),
+  "social/ga-g7-southwest-asia-government": lesson(
+    ["Israel is a parliamentary democracy; Turkey is a presidential democracy.", "Saudi Arabia is an autocratic monarchy with limited citizen choice.", "Compare how much real power citizens have to choose leaders."],
+    "Which Southwest Asian country in this unit is an autocratic monarchy?",
+    ["Democracies hold meaningful elections.", "This country is led by a king."],
+    "Saudi Arabia",
+  ),
+  "social/ga-g7-southern-eastern-asia-government": lesson(
+    ["Japan and India are parliamentary democracies; South Korea is a presidential democracy.", "North Korea is an autocracy; China is a communist state with limited competitive elections.", "Citizen participation is the key comparison."],
+    "Which country is a presidential democracy?",
+    ["Japan and India use parliamentary systems.", "South Korea elects a president."],
+    "South Korea",
+  ),
+  "social/ga-g7-southern-eastern-asia-economies": lesson(
+    ["Japan and South Korea lean market; North Korea leans command; China and India are mixed.", "Specialization, tariffs, quotas, embargos and currency exchange shape Asian trade.", "Literacy, capital goods, resources and entrepreneurship influence growth."],
+    "Why does Japan import many raw materials and export cars and electronics?",
+    ["Japan has few natural resources.", "It specializes in high-value manufactured goods."],
+    "it has few raw materials, so it specializes and trades",
+  ),
   // Indiana (us-in)
 "social/in-g7-japan": lesson(
     ["Japan is a chain of islands; Honshu is the largest of its four main islands.", "Much of the land is mountainous, so most people live on narrow coastal plains.", "Both geography and beliefs, such as Shinto, Buddhism and Confucian ideas, shaped how people in Japan lived and saw the world."],
