@@ -8,8 +8,8 @@ export { ill };
 
 // Helpers shared by the Illinois grade files. An Illinois standard cites the Illinois Learning Standards (mathematics and
 // English language arts 2010, the Common Core; science 2014, the Next Generation Science Standards; social science
-// 2016), then a short plain description. The contract suite checks every citation against
-// docs/research/illinois/outcomes.json.
+// revised and adopted 2021 for 2022-23, the codes in docs/research/illinois/outcomes.json), then a short plain
+// description. The contract suite checks every citation against that outcomes file.
 //
 // Most Illinois units are shared: BC units as they are (`share`), and the other US states' and the provinces' units
 // copied with Illinois standards (`adopt`). Math, English language arts and science follow California's placement,
