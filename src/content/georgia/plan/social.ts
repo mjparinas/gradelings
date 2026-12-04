@@ -8,9 +8,9 @@ import type { Entry } from "../kit";
 // cultures, exploration and the colonies; Grade 4 is United States history from the Revolution to Reconstruction and
 // Grade 5 from 1900 to 2001; Grades 6 and 7 are world geography (Latin America, Europe and Australia; Africa,
 // Southwest Asia and Southern and Eastern Asia); Grade 8 is Georgia Studies; Grade 9 is American Government/Civics
-// with Personal Financial Literacy. Canada (and Quebec) in Grade 6 is left out. Only general units free of Canadian
+// with Personal Financial Literacy. Grade 6 includes Georgia's own Canada unit. Only general units free of Canadian
 // content and other states' places are adopted, never another state's units about its Tribes. Georgia's own units
-// (its figures, regions, government and history) are in ../units.
+// (its figures, regions, government, world regions and history) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["families", "share", "SSKG1", "the customs and celebrations of different families and communities"],
