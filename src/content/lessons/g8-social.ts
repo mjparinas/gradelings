@@ -781,12 +781,6 @@ export const lessons: GradeLessons = {
     ["Maine statehood: 1820. Civil War begins: 1861.", "1861 − 1820 = 41."],
     "41",
   ),
-  "social/me-g8-personal-finance": lesson(
-    ["Scarcity means there isn’t enough for everyone who wants something, so every choice has an opportunity cost.", "A budget compares income with expenses. Fixed expenses stay steady; variable ones change.", "Save regularly, pay yourself first, and keep an emergency fund for surprises."],
-    "You earn $200. Rent is $80 and food is $50. How much is left?",
-    ["Start with income.", "$200 − $80 − $50 = $70."],
-    "$70",
-  ),
   "social/pe-human-rights-6": lesson(
     ["Human rights belong to every person. Every child has the right to food, clean water, a safe home, school and being heard.", "Freedom of speech means people can share ideas and opinions peacefully.", "When someone is treated unfairly, be kind to them and tell a trusted adult."],
     "Is going to school a right of every child?",

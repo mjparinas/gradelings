@@ -511,12 +511,6 @@ export const lessons: GradeLessons = {
     ["Respect means caring about what people tell you.", "Ask and listen instead of guessing."],
     "ask questions and listen",
   ),
-  "social/me-g3-spend-and-save": lesson(
-    ["Income is money you get; spending uses it; saving keeps some for later.", "A need is something you must have; a want is nice but optional.", "A budget is a plan that compares money coming in with money going out."],
-    "Maya wants a bike that costs more than she has. What is a smart choice?",
-    ["She can reach a bigger goal over time.", "Saving a little each week adds up."],
-    "save a little each week until she has enough",
-  ),
   "social/first-farmers": lesson(
     ["Early humans hunted animals and gathered plants for a very long time.", "About 12,000 years ago, people began farming and taming animals, called domestication.", "Extra food (a surplus) let some people do other jobs, and villages grew into cities."],
     "Why could some people in farming villages become potters?",
