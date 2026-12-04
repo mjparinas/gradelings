@@ -665,7 +665,7 @@ export const lessons: GradeLessons = {
   ),
   // South Carolina (us-sc)
   "science/sc-g9-ecosystems": lesson(
-    ["Relationships: predation, parasitism, commensalism, mutualism and competition.", "About 10% of energy passes up each trophic level in a food web; carrying capacity limits populations.", "Density-dependent factors depend on crowding; density-independent ones, like hurricanes, don’t. Invasive species and habitat loss can cut biodiversity."],
+    ["Relationships: predation, parasitism, commensalism, mutualism and competition.", "About 10% of energy is available to the next trophic level. Decomposers return nutrients that producers can use again.", "Food, water and space set carrying capacity. Compare counts over time to see how disturbances affect populations and the number of species."],
     "Cordgrass stores 10,000 energy units. About how much reaches the snails that eat it?",
     ["About 10% passes to the next level.", "10% of 10,000 is 1,000."],
     "1,000 units",

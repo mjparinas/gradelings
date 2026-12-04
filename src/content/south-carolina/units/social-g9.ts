@@ -1,5 +1,5 @@
 import type { Unit } from "../../types";
-import { bankUnit, type Q } from "../own";
+import { bankUnit, type Q, type VisualQ } from "../own";
 
 // South Carolina's own Grade 9 social studies unit (`sc-` id), for United States Government: how governments in South
 // Carolina are organized and how they work within the American constitutional system (USG.2.CC).
@@ -33,7 +33,7 @@ const SC_GOVERNMENT: Q[] = [
   ["The 1895 constitution was written to take the vote from Black citizens. Those parts no longer apply because of…", "federal amendments, court rulings and the Voting Rights Act", ["a vote in Britain", "a governor's order", "a county council rule"], "Federal law protects the right to vote.", true],
 ];
 
-const EPF_CHOICES: Q[] = [
+const EPF_CHOICES: (Q | VisualQ)[] = [
   ["Scarcity means…", "wants are greater than the resources available to meet them", ["everything is free", "nobody ever chooses", "prices never change"], "Limited resources force choices."],
   ["You can spend one Saturday volunteering or working a paid shift, not both. Choosing to work, the opportunity cost is…", "the volunteering you gave up", ["the money you earned", "the day of the week", "nothing at all"], "Opportunity cost is the next-best option given up."],
   ["A production possibilities curve (PPC) shows…", "the combinations of two goods an economy can produce with its resources", ["only what one person wants", "stock prices for a day", "the number of banks in a city"], "Points on the curve use resources fully."],
@@ -54,6 +54,64 @@ const EPF_CHOICES: Q[] = [
   ["If a storm ruins a peach harvest, the supply curve for peaches shifts left and, all else equal, the price…", "rises", ["falls to zero", "cannot change", "is set only by ads"], "Less supply usually raises price."],
   ["If more buyers want electric bikes, demand shifts right and, all else equal, the price…", "rises", ["must fall", "disappears", "is banned"], "More demand usually raises price."],
   ["Choosing one more worker for a shop only if the extra sales cover the extra wage is…", "a marginal decision", ["ignoring all costs", "a production possibilities curve itself", "a price ceiling"], "Compare added benefit with added cost."],
+  [
+    {
+      text: "If the workshop switches from plan A to plan B, what is the opportunity cost of making 5 more chairs?",
+      visual: {
+        type: "table",
+        title: "Daily production possibilities",
+        headers: ["Plan", "Chairs", "Tables"],
+        rows: [["A", 10, 12], ["B", 15, 8], ["C", 20, 2]],
+      },
+    },
+    "4 tables",
+    ["2 tables", "5 tables", "8 tables"],
+    "Table production falls from 12 to 8.",
+  ],
+  [
+    {
+      text: "A club already prints 50 posters. Which statement about printing 10 more is supported by the table?",
+      visual: {
+        type: "table",
+        title: "Expected revenue and cost",
+        headers: ["Posters", "Revenue", "Cost"],
+        rows: [[50, "$125", "$75"], [60, "$145", "$90"], [70, "$150", "$105"]],
+      },
+    },
+    "The extra $20 in revenue is greater than the extra $15 in cost.",
+    ["The extra $5 in revenue is less than the extra $15 in cost.", "The extra $20 in revenue equals the extra $20 in cost.", "The extra $15 in revenue is less than the extra $20 in cost."],
+    "Compare the change in each dollar column between 50 and 60 posters.",
+  ],
+  [
+    {
+      text: "A legal maximum sets the price at $3. What outcome does the table predict?",
+      visual: {
+        type: "table",
+        title: "Local strawberry market",
+        headers: ["Price per carton", "Cartons demanded", "Cartons supplied"],
+        rows: [["$3", 90, 50], ["$4", 70, 70], ["$5", 55, 85]],
+      },
+    },
+    "A shortage of 40 cartons",
+    ["A surplus of 40 cartons", "A shortage of 30 cartons", "No shortage or surplus"],
+    "At $3, buyers want 90 cartons and sellers supply 50.",
+    true,
+  ],
+  [
+    {
+      text: "A legal minimum sets the price at $6. What outcome does the table predict?",
+      visual: {
+        type: "table",
+        title: "Local peach market",
+        headers: ["Price per basket", "Baskets demanded", "Baskets supplied"],
+        rows: [["$4", 80, 50], ["$5", 65, 65], ["$6", 50, 90]],
+      },
+    },
+    "A surplus of 40 baskets",
+    ["A shortage of 40 baskets", "A surplus of 30 baskets", "No shortage or surplus"],
+    "At $6, sellers supply 90 baskets and buyers want 50.",
+    true,
+  ],
   [
     "A PPC for rice and textiles bows outward. Moving from mostly rice to more textiles usually means the opportunity cost of each extra textile…",
     "rises as resources less suited to textiles are used",
@@ -101,7 +159,7 @@ export const UNITS: Unit[] = [
     emoji: "📈",
     blurb: "Scarcity, trade-offs, market structures and price controls",
     parentNote:
-      "Economics and Personal Finance practice: scarcity and opportunity cost, reading a production possibilities curve, marginal decisions, comparing market structures, and how price ceilings and floors move a market away from equilibrium. It does not score an independent policy research project or a full personal financial plan.",
+      "Practices scarcity and opportunity cost, reading production possibilities, weighing extra costs against extra benefits, comparing market structures, and using market data to predict shortages or surpluses under price controls.",
     standards: [
       "EPF.1.ER; EPF.1.CC; EPF.1.IP; EPF.3.IN; EPF.3.CC",
       "scarcity and opportunity cost, production possibilities, marginal decisions, market structures, and how price controls affect market output and price",

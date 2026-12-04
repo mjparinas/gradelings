@@ -1,48 +1,56 @@
-import type { Unit } from "../../types";
-import { bankUnit, type Q } from "../own";
+import type { Unit, Visual } from "../../types";
+import { bankUnit, type Q, type VisualQ } from "../own";
 
 // South Carolina Grade 9 English 1: analyzing an author's argument with fixed-answer practice
 // (ELA.E1.AOR.5.3). Sustained original writing, live discussion and oral fluency stay out of scope.
 
-const PARK: string =
-  "City parks improve health. After Oak Street Park opened, nearby clinic visits for stress fell 12%. Residents who live within a half mile walked outdoors three more days each week than people farther away.";
+const PARK = {
+  type: "passage",
+  paragraphs: [
+    "City parks improve health. After Oak Street Park opened, nearby clinic visits for stress fell 12%. In a survey, residents within a half mile reported walking outdoors three more days each week than people farther away. Volunteers painted the park benches green.",
+  ],
+} satisfies Visual;
 
-const BUS: string =
-  "Later school start times help teenagers. In one district that moved first bell from 7:20 to 8:30, first-period absences fell 14% and average sleep rose by 35 minutes. Coaches still held practices after school.";
+const BUS = {
+  type: "passage",
+  paragraphs: [
+    "Later school start times help teenagers. In one district that moved first bell from 7:20 to 8:30, first-period absences fell 14% and students slept an average of 35 minutes longer. Coaches still held practices after school.",
+  ],
+} satisfies Visual;
 
-const CLAIM_AND_EVIDENCE: Q[] = [
+const CLAIM_AND_EVIDENCE: (Q | VisualQ)[] = [
   [
-    `${PARK}\n\nWhat is the author's main claim?`,
+    { text: "What is the author's main claim?", visual: PARK },
     "City parks improve health.",
     ["Clinic visits rose after the park opened.", "Nobody walks near parks.", "Parks are always expensive."],
     "The first sentence states the position.",
   ],
   [
-    `${PARK}\n\nWhich detail best supports the claim?`,
+    { text: "Which detail most directly supports the claim about stress?", visual: PARK },
     "Nearby clinic visits for stress fell 12%.",
     ["The park has a name.", "Streets can be oak-lined.", "Clinics exist in cities."],
     "A percent change is concrete evidence.",
   ],
   [
-    `${PARK}\n\nWhich sentence is a weak or unrelated detail for this argument?`,
-    "The park benches are green.",
-    ["Stress clinic visits fell 12%.", "Nearby residents walked outdoors more often.", "People within a half mile walked more days each week."],
+    { text: "Which detail is unrelated to the author's claim about health?", visual: PARK },
+    "Volunteers painted the park benches green.",
+    ["Stress clinic visits fell 12%.", "Nearby residents reported walking outdoors more often.", "The author compares walking habits of people who live at different distances from the park."],
     "Bench color does not support a health claim.",
   ],
   [
-    `${BUS}\n\nWhat claim does the author make?`,
+    { text: "What claim does the author make?", visual: BUS },
     "Later school start times help teenagers.",
     ["Coaches cancelled sports.", "Teenagers never sleep.", "First bell should be at dawn."],
     "The opening sentence states the claim.",
   ],
   [
-    `${BUS}\n\nWhich evidence matches the claim best?`,
+    { text: "Which evidence most directly shows an improvement in attendance?", visual: BUS },
     "First-period absences fell 14% after the later start.",
     ["The buses are yellow.", "Coaches held practices.", "Bells make sound."],
     "Attendance data connects to the claimed benefit.",
   ],
   [
-    "An editorial says a recycling plan \"failed\" but gives no numbers. What is missing?",
+    "An editorial says a recycling plan \"failed\" but gives no examples, records or other supporting details. What is missing?",
     "sufficient evidence",
     ["a title", "a claim", "a byline"],
     "Claims need enough support.",
@@ -54,10 +62,10 @@ const CLAIM_AND_EVIDENCE: Q[] = [
     "A precise claim states a clear position and a reason.",
   ],
   [
-    "A claim says later start times improve attendance. Which evidence matches best?",
-    "After one district moved its start time, absences fell by 14 percent.",
-    ["The buses are yellow.", "Mornings can be cold.", "The school has a gym."],
-    "Relevant evidence connects directly to the claim.",
+    "An editorial calls a closed public pool a lifeline for neighborhood kids. What is the effect of the word lifeline?",
+    "It makes the pool sound essential to the children who use it.",
+    ["It explains why the pool closed.", "It calculates the cost of reopening the pool.", "It shows how many children can swim."],
+    "The metaphor compares the pool to something that keeps people safe.",
   ],
   [
     "Which reasoning flaw appears here: \"A famous actor uses this app, so it must be the best study tool\"?",
@@ -140,15 +148,15 @@ const CLAIM_AND_EVIDENCE: Q[] = [
     "Fair development compares strengths and limits.",
   ],
   [
-    `${PARK}\n\nWhy might a reader trust the walking evidence more than a single neighbor's story?`,
-    "It compares groups with a clear measure over time.",
+    { text: "Why is the walking survey stronger evidence than a single neighbor's story?", visual: PARK },
+    "It compares how often two groups reported walking outdoors.",
     ["It uses more adjectives.", "It never names a place.", "It is shorter."],
     "Compared measures are stronger than one anecdote.",
     true,
   ],
   [
-    `${BUS}\n\nA critic says sports will suffer. Which reply best answers that counterclaim with the passage?`,
-    "Practices still happened after school, while absences and sleep improved.",
+    { text: "A critic says sports will suffer. Which reply best answers that counterclaim with the passage?", visual: BUS },
+    "The district kept after-school practices, and students got more sleep.",
     ["Sports do not matter.", "Bells are loud.", "Teenagers dislike coaches."],
     "Use the passage to answer the other side.",
     true,
@@ -161,10 +169,10 @@ const CLAIM_AND_EVIDENCE: Q[] = [
     true,
   ],
   [
-    "Which adult-led follow-up best extends this practice?",
-    "write a short paragraph with a precise claim, two pieces of evidence and one answered counterclaim",
-    ["skip writing and only memorize definitions", "never read the text again", "grade an essay with no draft"],
-    "Practice here prepares a short writing task with a grown-up.",
+    { text: "What does the walking survey leave unanswered about the park's effect?", visual: PARK },
+    "Whether nearby residents already walked more before the park opened.",
+    ["Whether the two groups reported the same walking habits.", "Whether the park opened before clinic visits fell.", "Whether the volunteers painted the benches."],
+    "A comparison after the park opened leaves the groups' earlier habits unknown.",
     true,
   ],
 ];
@@ -176,7 +184,7 @@ export const LANGUAGE_9: Unit[] = [
     emoji: "⚖️",
     blurb: "Judge an author's claim, reasoning and evidence",
     parentNote:
-      "Analyzing an author's argument: finding the claim, matching relevant evidence, spotting weak support and answering a counterclaim. Practice only: it does not score original essays or live speaking. Pair it with a short adult-led writing prompt when you want a full draft.",
+      "Uses short passages and fixed-answer questions to practice identifying claims, evaluating evidence and reasoning, recognizing rhetorical choices, and judging responses to counterclaims.",
     standards: [
       "ELA.E1.AOR.5.3",
       "analyzing an author's argument and judging the effectiveness of the reasoning and rhetoric in an informational text",

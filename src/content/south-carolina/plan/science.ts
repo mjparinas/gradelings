@@ -114,6 +114,6 @@ export const PLAN_SCIENCE: Record<string, Entry[]> = {
     ["wa-g9-motion", "adopt", "P-PS2-1; P-PS2-2", "Newton's second law, and momentum in collisions"],
     ["mb-energy-and-magnetism", "adopt", "P-PS3-1; P-PS2-5", "calculating energy changes, and electric currents and magnetic fields"],
     ["ca-g9-gravity-charge", "adopt", "P-PS2-4; P-PS3-5", "Newton's law of gravitation and Coulomb's law, and forces and energy in fields"],
-    ["ca-g9-waves", "adopt", "P-PS4-1; P-PS4-2; P-PS4-3; P-PS4-4", "wave speed, frequency and wavelength, digital information, wave and particle models of light, and effects of electromagnetic radiation"],
+    ["ca-g9-waves", "adopt", "P-PS4-1; P-PS4-3", "wave speed, frequency and wavelength, and evidence for wave and particle models of light"],
   ],
 };

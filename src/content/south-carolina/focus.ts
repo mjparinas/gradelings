@@ -61,5 +61,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": SOCIAL("World Civilizations", "River valley and classical civilizations, and world religions", "Trade, the Middle Ages and the Atlantic World", "Revolutions, industry and the modern world"),
   "7/social": SOCIAL("World Regional Geography", "Africa, Asia and Europe", "Australia, Oceania, Antarctica and the Americas", "Population, borders, resources and culture in each region"),
   "8/social": SOCIAL("South Carolina and the United States", "Colonial South Carolina and the Revolution", "Nullification, secession, the Civil War and Reconstruction", "The New South, civil rights and modern South Carolina"),
-  "9/social": SOCIAL("United States Government, and Economics and Personal Finance", "The Constitution and how federal and South Carolina government work", "Elections, rights and taking part", "Scarcity, markets, market structures, price controls, money and credit"),
+  "9/social": SOCIAL("United States Government, and Economics and Personal Finance", "The Constitution and how federal and South Carolina government work", "Elections, rights and taking part", "Scarcity, production trade-offs, marginal decisions, market structures, price controls, money and credit"),
 };
