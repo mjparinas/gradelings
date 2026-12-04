@@ -130,8 +130,8 @@ export const LESSONS: GradeLessons = {
     [
       "People from Delaware helped shape the state and the nation.",
       "Caesar Rodney rode to vote for independence, and John Dickinson wrote about the colonists' rights.",
-      "Richard Allen and Absalom Jones, both born enslaved in Delaware, founded churches. Thomas Garrett and Samuel Burris helped people escape slavery.",
-      "Louis Redding won a case that opened schools to Black children, and Joe Biden became the 46th President.",
+      "Richard Allen, born enslaved in Philadelphia then sold to a Delaware plantation, and Absalom Jones, born in Delaware, founded churches.",
+      "Thomas Garrett and Samuel Burris helped people escape slavery. Louis Redding opened schools to Black children, and Joe Biden became president.",
     ],
     "Who rode all night in 1776 to vote for independence?",
     [
