@@ -3,7 +3,8 @@ import type { Entry } from "../kit";
 // Maryland math: the units Maryland uses from other frameworks, per grade ("<grade>/math"). Maryland's College and
 // Career Ready Standards for Mathematics were revised in 2025 with new domains (Number and Operation Sense, Algebraic
 // Thinking, Geometric Reasoning and Measurement, Reasoning with Data and Statistics), cited by grade, domain, cluster
-// and number ("4.NOS.A.1", "3.GR.C.7"); Grade 9 cites the Algebra I and Geometry standards ("A.SSE.A.1", "F.IF.B.4").
+// and number ("4.NOS.A.1", "3.GR.C.7"); Grade 9 cites Algebra I ("A.SSE.A.1", "F.IF.B.4"). Geometry and Integrated
+// Algebra are an owner decision and are not in this plan.
 // The placement follows California's where Maryland teaches the same idea in the same grade; units for ideas the
 // revision moved to another grade (patterns in Grade 4, angle pairs in Grade 7, volume of cylinders and
 // transformations in Grade 8) are left out.

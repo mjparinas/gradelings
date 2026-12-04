@@ -18,7 +18,9 @@ import { units as ontarioG8Social } from "../ontario/g8-social";
 import { LANGUAGE_8 as californiaLanguage8 } from "../california/units/language-g8";
 import { MATH_8 as californiaMath8 } from "../california/units/math-g8";
 import { OWN_SCIENCE as californiaOwnScience8, SCIENCE_COPIES as californiaScienceCopies8 } from "../california/units/science-g8";
+import { withLessons } from "../lessons";
 import { marylandGrade } from "./kit";
+import { LESSONS } from "./lessons/g8";
 import { OWN } from "./units/own-g8";
 
 // Maryland Grade 8. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
@@ -30,4 +32,4 @@ const POOL: Pool = {
   social: [...washingtonSocial59G8G8, oregonSocialCopiesReconstruction8, ...oregonSocialG8OWN_SOCIAL_8, ...californiaSocial8, ...ontarioG8Social],
 };
 
-export const courses: Course[] = marylandGrade("8", POOL, OWN);
+export const courses: Course[] = withLessons(marylandGrade("8", POOL, OWN), LESSONS);
