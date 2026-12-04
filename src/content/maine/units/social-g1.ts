@@ -4,8 +4,8 @@ import { SYMBOLS_MORE } from "./social-more";
 
 // Maine Grade 1 social studies: the state's symbols, leaders and celebrations (Civics & Government 1), and the
 // traditions of the Wabanaki Nations and other families in Maine (Civics & Government 3, History 3). Short prompts and
-// at most four choices, for little readers. Wabanaki content is light, in the present tense, about living communities,
-// with nothing sacred or ceremonial.
+// at most four choices, for little readers. Wabanaki content is Nation-specific and in the present tense, about living
+// communities, with nothing sacred or ceremonial.
 
 const SYMBOLS: Q[] = [
   ["What is the capital city of Maine?", "Augusta", ["Portland", "Bangor"], "Maine's leaders meet in Augusta."],
@@ -68,9 +68,14 @@ const WABANAKI: Q[] = [
   ["Wabanaki Nations hold gatherings with music, dancing and food. These are…", "celebrations", ["tests", "chores"], "Families and visitors come together.", true],
   ["Wabanaki people are part of Maine…", "today and long ago", ["only long ago", "only in stories"], "Wabanaki communities are living communities.", true],
   ["Indian Island in the Penobscot River is home to the…", "Penobscot Nation", ["Maine Governor", "Navy"], "It is near the city of Old Town.", true],
-];
-
-export const SOCIAL_1: Unit[] = [
+  ["Katahdin is a mountain with a… name.", "Wabanaki", ["French", "Spanish"], "Many Maine places keep Wabanaki names."],
+  ["Passamaquoddy communities live near the…", "coast", ["desert", "mountains of Hawaii"], "Sipayik is by the sea."],
+  ["The Houlton Band of Maliseet Indians lives in…", "Aroostook County", ["York County", "Cumberland County"], "Houlton is in northern Maine."],
+  ["Wabanaki leaders help make…", "rules for their Nation", ["the weather", "ocean tides"], "Each Nation chooses its own leaders."],
+  ["Sweetgrass and brown ash are used to make…", "baskets", ["cars", "phones"], "Basket makers share this skill."],
+  ["Wabanaki people fish and gather food from…", "Maine's land and waters", ["only faraway deserts", "only the moon"], "The land and waters still matter.", true],
+  ["When we visit a museum about Wabanaki life, we should…", "listen and show respect", ["run and shout", "guess and joke"], "Museums share real people's stories.", true],
+];export const SOCIAL_1: Unit[] = [
   bankUnit({
     id: "me-g1-maine-symbols",
     title: "Maine's Symbols & Leaders",
@@ -85,7 +90,7 @@ export const SOCIAL_1: Unit[] = [
     title: "Wabanaki & Family Traditions",
     emoji: "🧺",
     blurb: "The People of the Dawnland and traditions we share",
-    parentNote: "The Wabanaki Nations of Maine today (Penobscot, Passamaquoddy, Maliseet and Mi'kmaq), traditions such as basket making and canoes, and how families in Maine share common and different traditions. Light, in the present tense, with nothing sacred or ceremonial.",
+    parentNote: "The Wabanaki Nations of Maine today (Penobscot, Passamaquoddy, Maliseet and Mi'kmaq), place names, languages, basket making and canoes, and how families in Maine share common and different traditions. Nation-specific and in the present tense, with nothing sacred or ceremonial.",
     standards: ["Civics & Government 3; History 3", "the traditions and customs of Maine Native Americans, and traditions shared by families from many places"],
     items: WABANAKI,
   }),
