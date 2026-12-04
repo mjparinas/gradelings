@@ -24,7 +24,7 @@
     "4/language": "2026-10-23",
     "4/math": "2026-11-18",
     "4/science": "2026-10-23",
-    "4/social": "2026-10-23",
+    "4/social": "2026-12-04",
     "4/spanish": "2026-10-31",
     "5/language": "2026-11-08",
     "5/math": "2026-11-19",
@@ -44,12 +44,12 @@
     "8/language": "2026-11-08",
     "8/math": "2026-12-03",
     "8/science": "2026-11-07",
-    "8/social": "2026-10-23",
+    "8/social": "2026-12-04",
     "8/spanish": "2026-10-31",
     "9/language": "2026-11-07",
     "9/math": "2026-11-18",
     "9/science": "2026-11-08",
-    "9/social": "2026-11-05",
+    "9/social": "2026-12-04",
     "9/spanish": "2026-10-31"
   },
   "units": {
@@ -322,6 +322,7 @@
     "4/social/il-g4-first-peoples": "2026-10-23",
     "4/social/il-g4-early-illinois": "2026-10-23",
     "4/social/il-g4-growing-state": "2026-10-23",
+    "4/social/il-g4-asian-american-history": "2026-12-04",
     "4/social/il-g4-illinois-timeline": "2026-10-23",
     "4/social/il-g4-governing-illinois": "2026-10-23",
     "4/social/il-g4-illinois-economy": "2026-10-23",
@@ -556,6 +557,7 @@
     "8/social/maps-graphs-8": "2026-10-23",
     "8/social/mb-evidence-8": "2026-10-23",
     "8/social/il-g8-illinois-and-nation": "2026-10-23",
+    "8/social/il-g8-native-nations": "2026-12-04",
     "8/social/il-g8-us-timeline": "2026-10-23",
     "8/social/il-g8-constitutions": "2026-10-23",
     "8/spanish/verbos-er-ir": "2026-10-31",
@@ -635,6 +637,8 @@
     "9/social/ca-g9-civic-action": "2026-10-23",
     "9/social/ca-g9-media": "2026-11-05",
     "9/social/il-g9-governing-illinois": "2026-10-23",
+    "9/social/il-g9-asian-american-history": "2026-12-04",
+    "9/social/il-g9-holocaust": "2026-12-04",
     "9/social/il-g9-us-government": "2026-10-23",
     "9/social/il-g9-personal-finance": "2026-10-23",
     "9/social/il-g9-economics": "2026-10-23",
@@ -644,5 +648,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-10-29 4f9f5dea09"
+  "guides": "2026-12-04 bcf538d2be"
 }
