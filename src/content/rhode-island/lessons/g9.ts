@@ -58,7 +58,7 @@ export const LESSONS: GradeLessons = {
   ),
   "social/ri-g9-articles": lesson(
     [
-      "The Articles of Confederation were the first US plan of government: a loose league of states with a weak center.",
+      "The Articles of Confederation were the first US plan of government: a loose league of states with a weak centre.",
       "Congress could not reliably tax or regulate interstate trade, and there was no separate national executive or judiciary.",
       "Shays' Rebellion and trade fights between states pushed leaders to revise the Articles—and then to write a new Constitution.",
     ],
@@ -72,7 +72,7 @@ export const LESSONS: GradeLessons = {
   "social/ri-g9-constitutional-compromises": lesson(
     [
       "Large states backed the Virginia Plan (representation by population). Small states backed the New Jersey Plan (equal votes).",
-      "The Great Compromise created a Senate with equal seats and a House by population. The Three-Fifths Compromise counted enslaved people as three-fifths for representation—raising Southern power without ending slavery.",
+      "The Great Compromise made a Senate with equal seats and a House by population. The Three-Fifths Compromise raised Southern House seats without ending slavery.",
       "Federalists wanted ratification; Anti-Federalists demanded clearer rights. Rhode Island ratified last, in 1790.",
     ],
     "What did the Great Compromise create?",
