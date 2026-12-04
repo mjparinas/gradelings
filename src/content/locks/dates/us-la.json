@@ -339,7 +339,7 @@
     "4/spanish/dias-y-meses": "2026-10-31",
     "4/spanish/tiempo": "2026-10-31",
     "4/spanish/ropa": "2026-10-31",
-    "5/core-french/salutations": "2026-12-04",
+    "5/core-french/sons-et-accents": "2026-12-04",
     "5/core-french/nombres": "2026-12-04",
     "5/core-french/genre-et-nombre": "2026-12-04",
     "5/core-french/gouts": "2026-12-04",
@@ -657,5 +657,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-12-04 45d4ea43cc"
+  "guides": "2026-12-04 c3930c4069"
 }

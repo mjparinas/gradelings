@@ -53,7 +53,7 @@ describe("Louisiana", () => {
     const french = louisiana.filter(({ c }) => c.subject === "core-french" || c.subject === "immersion");
     expect(french.map(({ key }) => key).sort()).toEqual([
       "5/core-french/descriptions", "5/core-french/genre-et-nombre", "5/core-french/gouts",
-      "5/core-french/nombres", "5/core-french/salutations",
+      "5/core-french/nombres", "5/core-french/sons-et-accents",
     ]);
     for (const { u } of french) {
       expect(u.lesson, u.id).toBeDefined();
