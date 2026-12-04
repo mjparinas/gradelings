@@ -40,7 +40,9 @@ const french = courseOf("us-la", las, "5", "core-french", [
   "Understand simple questions and responses about age, interests, and people.",
 ], {
   share: {
+    salutations: ["MOD.CLL.NL.1.2; MOD.CLL.NL.2.2", "understanding and using memorized greetings and introductions"],
     nombres: ["MOD.COD.NL.1.1", "recognizing and using French numbers in simple number games"],
+    "genre-et-nombre": ["MOD.CLL.NL.2.3", "recognizing basic vocabulary for gender and number of familiar nouns"],
     gouts: ["MOD.CLL.NL.1.2; MOD.CLL.NL.2.2", "understanding and answering simple questions about likes and dislikes"],
     descriptions: ["MOD.CLL.NL.2.2; MOD.CLL.NL.2.3", "understanding simple descriptions and familiar vocabulary"],
   },
