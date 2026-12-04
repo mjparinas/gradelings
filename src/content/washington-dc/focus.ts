@@ -62,5 +62,11 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["Map projections, borders and regions", "Africa, Asia, Latin America, Europe and Oceania", "Migration, globalization and climate"],
   "7/social": ["Indigenous nations and European colonies", "The Revolution and the capital of a new nation", "Expansion, the Civil War and Reconstruction"],
   "8/social": ["The Constitution, rights and the courts", "Governing the District and statehood", "Protest, media, human rights and personal finance"],
-  "9/social": ["World history: early humans and ancient empires to the world since 1945", "US history from Reconstruction to civil rights, and government and civics", "DC history and government: the Potomac Nations to Home Rule and the statehood debate"],
+  "9/social": [
+    "World History and Geography I covers early humans, ancient civilizations and early modern empires",
+    "World History and Geography II covers Atlantic exchange, revolutions, industrialization, imperialism and the world since 1945",
+    "US History II covers Reconstruction, industrial America, the world wars, the Cold War and civil rights",
+    "Government and Civics covers the Constitution, elections, media and civic participation",
+    "DC History and Government covers the Potomac Nations, the capital, Home Rule and the statehood debate",
+  ],
 };

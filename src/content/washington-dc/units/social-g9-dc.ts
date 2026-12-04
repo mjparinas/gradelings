@@ -3,9 +3,9 @@ import { bankUnit, type Q } from "../own";
 
 // Washington, DC Grade 9 social studies, DC History and Government (DC, the DC Social Studies Standards, 2023), the
 // high school course on the District itself: the Nacotchtank, Piscataway and Pamunkey peoples and the Potomac region
-// (DC.2 to DC.4), the founding of the capital, slavery and freedom to 1865 (DC.7 to DC.17), modern Washington from
+// (DC.1 to DC.4), the founding of the capital, slavery and freedom to 1865 (DC.7 to DC.17), modern Washington from
 // Reconstruction to the 1970s (DC.19 to DC.34), and Home Rule, the statehood debate and the District today (DC.36 to
-// DC.50). Indigenous content is about living Nations, in the present tense where it is about today, never treats them
+// DC.51). Indigenous content is about living Nations, in the present tense where it is about today, never treats them
 // as one people, and includes nothing sacred or ceremonial. Statehood is taught as a debate, not a side.
 
 const NATIONS: Q[] = [
@@ -20,7 +20,8 @@ const NATIONS: Q[] = [
   ["Corn, beans and squash grown in the floodplains were the base of farming for…", "the Piscataway and their neighbors", ["English colonists only", "no one before 1700", "Spanish missionaries"], "Rich river soil made farming possible."],
   ["In the 1600s, the leader of the Piscataway paramount chiefdom was called the…", "tayac", ["king", "governor", "pharaoh"], "Many towns were tied to this leader."],
   ["The Piscataway chiefdom's main town in the early 1600s was…", "Moyaone, near the mouth of Piscataway Creek", ["Jamestown", "St. Augustine", "Georgetown"], "Today the area is part of Piscataway Park in Maryland."],
-  ["English captain John Smith's 1608 map of the Chesapeake is useful evidence because it…", "shows where Native towns stood", ["was drawn by Native mapmakers", "has no errors", "shows the modern city"], "Remember its author was an outsider."],
+  ["John Smith's map from his 1608 Chesapeake survey is useful because it…", "shows where Native towns stood", ["was drawn by Native mapmakers", "has no errors", "shows the modern city"], "Remember its author was an outsider."],
+  ["What can you learn by comparing Smith's map with an early plan of DC?", "how a plan for a federal capital mapped the Potomac differently", ["that Native towns vanished as soon as DC was planned", "which people drew DC's modern ward boundaries", "that both maps were made for the same reason"], "Smith recorded towns and waterways. Andrew Ellicott's 1792 plan laid out streets and public spaces.", true],
   ["Henry Fleet, an English fur trader, lived among the Nacotchtank in the 1620s. His journal is useful but limited because…", "it shows one trader's point of view", ["it was written in 2020", "he never met any Native people", "it is a work of fiction"], "Ask who wrote a source and why."],
   ["Early trade on the Potomac often swapped Native furs and corn for…", "English metal tools, cloth and beads", ["cars", "paper money", "printed books"], "Both sides wanted goods the other had."],
   ["The English colony of Maryland was founded in 1634 at St. Mary's City, on land of the…", "Yaocomaco people", ["Aztec", "Lakota", "Inca"], "They lived near the mouth of the Potomac."],
@@ -78,6 +79,7 @@ const MODERN: Q[] = [
   ["Bolling v. Sharpe (1954) ended school segregation in DC using the…", "Fifth Amendment's due process clause", ["14th Amendment, which applies only to states", "First Amendment", "Second Amendment"], "DC isn't a state, so the 14th Amendment didn't apply."],
   ["In 1953, Mary Church Terrell's case against Thompson's Restaurant led the Supreme Court to…", "enforce old DC laws banning discrimination in restaurants", ["close every restaurant", "allow segregation", "ban women from voting"], "The \"lost laws\" dated from the 1870s."],
   ["Alain Locke, a Howard University professor, edited The New Negro (1925), a key book of the…", "New Negro (Harlem) Renaissance", ["Industrial Revolution", "Gold Rush", "Space Race"], "Washington had its own Black Renaissance too."],
+  ["What helps explain why DC's U Street was called Black Broadway?", "a thriving district of Black businesses and performing arts", ["a replica of New York's theaters built for tourists", "federal offices taking over the neighborhood", "artists leaving DC after every theater closed"], "The Lincoln and Howard theaters drew audiences to the U Street area.", true],
   ["Carter G. Woodson, who lived and worked in DC, started Negro History Week in 1926, which grew into…", "Black History Month", ["Labor Day", "Earth Day", "Flag Day"], "His home in Shaw is a national historic site."],
   ["In the 1930s, DC's Chinatown moved to H Street NW because…", "Federal Triangle buildings replaced the old neighborhood", ["a flood covered it", "the Metro was built", "Congress banned it"], "Government buildings took over Pennsylvania Avenue."],
   ["In 1939, Marian Anderson sang at the Lincoln Memorial after she was turned away from…", "Constitution Hall", ["the White House", "Union Station", "Howard University"], "About 75,000 people came to hear her."],
@@ -119,6 +121,8 @@ const HOME_RULE: Q[] = [
   ["Since 2014, DC voters have elected their own…", "attorney general", ["governor", "senators", "president"], "Before then the mayor appointed one.", true],
   ["A DC resident who wants a stop sign near a school could first go to…", "their Advisory Neighborhood Commission", ["the Supreme Court", "the United Nations", "the Senate"], "ANCs handle very local issues."],
   ["Why might two DC wards have different resources, like grocery stores or parks?", "history, income and past city planning decisions", ["wards have no people", "the Constitution requires it", "only by chance with no causes"], "Look at how neighborhoods developed.", true],
+  ["Why can one DC address appear in different wards on maps from different years?", "ward boundaries are redrawn using new census counts", ["all wards move south each year", "residents pick a new ward each election", "the census moves homes across the city"], "Compare the boundary lines and check when each map took effect.", true],
+  ["How could you compare access to public libraries across DC wards?", "map libraries and transit routes against ward boundaries", ["count only the names in the map legend", "compare ward populations without locating any libraries", "look at a map of the United States"], "Location and travel routes can show who can reach a library easily.", true],
   ["Before trusting a viral post about a DC Council vote, you should…", "check the Council's own records and other reliable sources", ["share it right away", "trust it because it has many likes", "only read the headline"], "Read laterally: leave the post to verify it."],
   ["Two news outlets report the same DC budget vote with different headlines. A careful reader should…", "compare what each includes and leaves out", ["pick the shorter one", "believe the first one", "ignore both"], "Framing shapes how a story feels.", true],
   ["Which is the strongest evidence for a proposal to add a bus route in Ward 7?", "ridership counts and residents' travel times", ["one person's opinion", "a rumor", "a photo of a bus in another city"], "Good proposals use data."],
@@ -133,7 +137,7 @@ export const SOCIAL_9_DC: Unit[] = [
     emoji: "🛶",
     blurb: "The Nacotchtank, Piscataway and Pamunkey, then and now",
     parentNote: "The Nacotchtank (Anacostan), Piscataway and Pamunkey peoples and the Potomac region: what archaeology shows (soapstone and quartzite quarries in today's Rock Creek Park, post molds, shell middens), how the rivers, fall line and floodplains shaped farming and fishing, the Piscataway chiefdom led by the tayac, early trade and conflict with English colonists, and how to weigh colonists' maps and journals against the Nations' own histories. It is in the present tense about today: Maryland's recognition of Piscataway groups (2012), the Pamunkey Indian Tribe's federal recognition (2015), the Pamunkey shad hatchery and pottery, and language revitalization. It treats each Nation as distinct and includes nothing sacred or ceremonial.",
-    standards: ["DC.2; DC.3; DC.4", "the lives of Nacotchtank and Piscataway societies from archival and archaeological evidence, how the Potomac region's environment shaped them, and their first encounters with European colonists"],
+    standards: ["DC.1; DC.2; DC.3; DC.4", "what historical maps show about the Potomac region, the lives of Nacotchtank and Piscataway societies, how the environment shaped them, and their encounters with European colonists"],
     items: NATIONS,
   }),
   bankUnit({
@@ -151,7 +155,7 @@ export const SOCIAL_9_DC: Unit[] = [
     emoji: "🎺",
     blurb: "Suffrage, Jim Crow, renaissance, renewal and go-go",
     parentNote: "Washington, DC from Reconstruction to the 1970s: Black men voting in DC in 1867, the territorial government and the loss of home rule in 1874, Jim Crow and the segregation of federal offices, the New Negro Renaissance at Howard and on U Street, Chinatown's move, the Lavender Scare, Bolling v. Sharpe and the Thompson's Restaurant case, urban renewal in Southwest and the freeway revolt, the growing Latino community, and the rise of go-go and DC punk.",
-    standards: ["DC.19; DC.20; DC.22; DC.23; DC.26; DC.32; DC.33; DC.34", "suffrage and the end of home rule after the Civil War, segregation and the New Negro Renaissance, the Lavender Scare, school desegregation, urban renewal, and DC's music and culture"],
+    standards: ["DC.19; DC.20; DC.22; DC.23; DC.26; DC.27; DC.32; DC.33; DC.34", "suffrage and the end of home rule after the Civil War, segregation and the New Negro Renaissance, the Lavender Scare, school desegregation, urban renewal, and DC's music and culture"],
     items: MODERN,
   }),
   bankUnit({
@@ -160,7 +164,7 @@ export const SOCIAL_9_DC: Unit[] = [
     emoji: "🏛️",
     blurb: "Self-government, the statehood debate and making change in DC",
     parentNote: "The fight for self-government from the 23rd Amendment to the Home Rule Act of 1973, the powers of the mayor, Council, ANCs and attorney general and what Congress keeps, the financial crisis of the 1990s, statehood and retrocession presented as a debate with arguments on each side, and how residents can influence local government, judge sources about DC issues and back a proposal with evidence.",
-    standards: ["DC.36; DC.37; DC.39; DC.42; DC.43; DC.44; DC.49", "the struggle for self-determination, the powers of DC's government under Home Rule, the 1990s financial crisis, the statehood debate, and how residents can influence local government"],
+    standards: ["DC.36; DC.37; DC.39; DC.42; DC.43; DC.44; DC.46; DC.49; DC.50; DC.51", "the powers of DC's government under Home Rule, the 1990s financial crisis, the statehood debate, ward maps and resources, and how residents can check news accounts and support proposals with evidence"],
     items: HOME_RULE,
   }),
 ];

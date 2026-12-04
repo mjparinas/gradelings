@@ -73,7 +73,7 @@ export const LESSONS: GradeLessons = {
   "social/dc-g9-potomac-nations": lesson(
     [
       "The Nacotchtank, Piscataway and Pamunkey are distinct Nations with homelands around the Potomac.",
-      "Archaeology (quarries, post molds, middens), colonists' maps and journals, and the Nations' own histories each tell part of the story.",
+      "Smith mapped Native towns. Ellicott planned the capital. Compare their maps with archaeology and the Nations' own histories.",
       "Rivers, the fall line and rich floodplains shaped fishing, farming and trade.",
       "Today, Maryland recognizes Piscataway groups (2012) and the US recognizes the Pamunkey Indian Tribe (2015).",
     ],
@@ -117,7 +117,7 @@ export const LESSONS: GradeLessons = {
       "The 23rd Amendment (1961) gave DC 3 electoral votes; the Home Rule Act (1973) gave it an elected mayor and Council.",
       "Congress still reviews DC's laws and approves its budget.",
       "Statehood, retrocession and the status quo each have supporters and arguments; weigh the evidence for each.",
-      "Residents act through ANCs, hearings, voting and evidence-backed proposals.",
+      "Census counts shape ward boundaries. Residents use current maps to find their Council member and can offer evidence at hearings.",
     ],
     "What does Congress still approve for DC under Home Rule?",
     [
@@ -137,6 +137,12 @@ export const LESSONS: GradeLessons = {
     "In what year did India become independent from Britain?",
     ["It came soon after World War II.", "The year was 1947."],
     "1947",
+  ),
+  "social/or-g8-reconstruction": lesson(
+    ["Lincoln’s Ten Percent Plan let a state rejoin when 10% of its 1860 voters swore loyalty to the Union.", "Radical Republicans in Congress wanted strong protection of rights for freedpeople.", "Andrew Johnson clashed with Congress over Reconstruction and was impeached, but not removed."],
+    "Why was Lincoln’s plan called the Ten Percent Plan?",
+    ["It set a rule for a state to rejoin the Union.", "Some of the state’s 1860 voters had to swear loyalty.", "The number needed was 10%."],
+    "A state could rejoin when 10% of its 1860 voters swore loyalty.",
   ),
   "social/ny-g8-great-depression": lesson(
     ["The stock market crash of 1929 began the Great Depression, and the Dust Bowl hit farmers on the Plains.", "FDR’s New Deal was a set of programs for relief, recovery and reform. As governor of New York, he had already set up a relief agency.", "Eleanor Roosevelt travelled the country and spoke up for the poor and for civil rights."],

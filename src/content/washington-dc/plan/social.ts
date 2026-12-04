@@ -116,10 +116,13 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-g7-science-enlightenment", "adopt", "WH2.22; WH2.26", "the Scientific Revolution, and the Enlightenment and new political philosophy"],
     ["ny-g9-absolutism-enlightenment", "adopt", "WH2.26; WH2.32; WH2.33", "Enlightenment political ideas, and how absolute rulers expanded and kept power"],
     ["or-g7-age-of-revolutions", "adopt", "WH2.39; WH2.40; WH2.41", "the French and Haitian Revolutions, and revolutions in Latin America"],
+    ["al-g9-industrial-revolution", "adopt", "WH2.42; WH2.45", "why industrialization began in Britain, how factories changed work and cities, and workers' efforts to improve conditions"],
+    ["al-g9-imperialism", "adopt", "WH2.48; WH2.49; WH2.53; WH2.54", "European imperialism in Africa, resistance at Adwa, and the Opium Wars and Boxer Uprising in China"],
     ["ny-g8-world-war-i", "adopt", "WH2.59; WH2.62; US2.35", "the causes of World War I, soldiers' experiences, and the United States in the war"],
-    ["az-g7-world-war-ii", "adopt", "WH2.66; WH2.68; WH2.70", "the causes and events of World War II, the Holocaust, and the war's consequences"],
+    ["az-g7-world-war-ii", "adopt", "WH2.66; WH2.68; WH2.70; US2.43; US2.45", "the causes and events of World War II, the Holocaust, the US entry after Pearl Harbor, and the war on the US home front"],
     ["az-g7-world-since-1945", "adopt", "WH2.76; WH2.77; WH2.97", "independence movements after 1945, and global migration and shared challenges"],
-    // United States History II (US2): industrial America to the civil rights movement.
+    // United States History II (US2): Reconstruction to the civil rights movement.
+    ["or-g8-reconstruction", "adopt", "US2.5; US2.8", "competing plans for Reconstruction and how the 13th, 14th and 15th Amendments changed rights and citizenship"],
     ["ca-g8-industrial-america", "adopt", "US2.14; US2.16; US2.20", "the transformation of the economy in the Industrial Revolution, immigration, and the rise of organized labor"],
     ["ny-g8-workers-progressives", "adopt", "US2.20; US2.24; US2.26", "labor movements, the Progressive response to industrialization, and reform movements and inequality"],
     ["ny-g8-great-depression", "adopt", "US2.39; US2.42", "the causes of the Great Depression, and the New Deal"],
@@ -131,5 +134,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-g9-foundations", "adopt", "GC.2; GC.3; GC.5", "the foundational principles of democracy, the ideas that shaped the Constitution's authors, and its principles"],
     ["ca-g9-three-branches", "adopt", "GC.6; GC.7", "the structures and functions of the three branches, and how a bill becomes a law"],
     ["ca-g9-rights", "adopt", "GC.14; GC.15", "how the Constitution and Bill of Rights protect individual rights, and the amendments that expanded them"],
+    ["ca-g9-media", "adopt", "GC.23; GC.24; GC.26", "checking digital claims through lateral reading, comparing sources, and evaluating how news outlets inform the public"],
+    ["ca-g9-civic-action", "adopt", "GC.30; GC.37", "how people take part in civic life and when to use petitions, public hearings or other forms of action"],
   ],
 };

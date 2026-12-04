@@ -12,7 +12,7 @@ export const contract: FrameworkContract = {
   preK: preKCite("washington-dc", "the District of Columbia"),
   cite: codeCite(OUTCOMES, "Washington, DC"),
   ownPrefix: "dc-",
-  adoptsFrom: ["us-az", "us-ca", "us-ga", "ca-nb", "ca-ns", "ca-mb", "us-or", "us-ny", "us-wa"],
+  adoptsFrom: ["us-al", "us-az", "us-ca", "us-ga", "ca-nb", "ca-ns", "ca-mb", "us-or", "us-ny", "us-wa"],
   plan: PLAN,
   // George Washington, Martha Washington and Washington, DC itself are fine. The District's own units (dc-) name Maryland
   // and Virginia, which gave the land for the capital, and the places DC's story calls for. The United States history and

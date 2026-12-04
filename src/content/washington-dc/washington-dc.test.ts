@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "../all";
+import { withSeed } from "../random";
 import { WASHINGTON_DC } from "./framework";
 
 // Washington, DC's citations, own units, plan and US rules are checked by the framework and country contracts
@@ -55,10 +56,58 @@ describe("Washington, DC", () => {
     // The high school courses in Grade 9: World History and Geography I and II, US History II, Government and Civics,
     // and DC History and Government.
     expect(social("9")).toEqual(expect.arrayContaining(["dc-g9-early-humans", "where-civilizations-grew", "ny-g9-ottoman-ming"]));
-    expect(social("9")).toEqual(expect.arrayContaining(["ny-g9-atlantic-world", "az-g7-world-war-ii", "az-g7-world-since-1945"]));
-    expect(social("9")).toEqual(expect.arrayContaining(["ca-g8-industrial-america", "ny-g8-great-depression", "ny-g8-civil-rights"]));
-    expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-foundations", "ca-g9-three-branches", "dc-g9-elections"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["ny-g9-atlantic-world", "al-g9-industrial-revolution", "al-g9-imperialism", "az-g7-world-war-ii", "az-g7-world-since-1945"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["or-g8-reconstruction", "ca-g8-industrial-america", "ny-g8-great-depression", "ny-g8-civil-rights"]));
+    expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-foundations", "ca-g9-three-branches", "dc-g9-elections", "ca-g9-media", "ca-g9-civic-action"]));
     expect(social("9")).toEqual(expect.arrayContaining(["dc-g9-potomac-nations", "dc-g9-home-rule-today"]));
+  });
+
+  it.each([
+    ["az-g7-world-war-ii", ["WH2.66", "US2.43", "US2.45"]],
+    ["dc-g9-potomac-nations", ["DC.1", "DC.2"]],
+    ["dc-g9-modern-washington", ["DC.23", "DC.27"]],
+    ["dc-g9-home-rule-today", ["DC.46", "DC.50", "DC.51"]],
+  ])("places %s in Grade 9 with the right standards", (id, expectedCodes) => {
+    const unit = dc.find(({ key }) => key === `9/social/${id}`)?.u;
+    const codes = unit?.standards["us-dc"]?.split(" · ")[0].split("; ");
+    expect(codes).toEqual(expect.arrayContaining(expectedCodes));
+  });
+
+  it.each([
+    {
+      key: "3/social/dc-g3-our-district",
+      codes: ["3.3"],
+      core: "a street covers the creek's old route",
+      stretch: "former farmland became part of a park",
+    },
+    {
+      key: "3/social/dc-g3-first-peoples",
+      codes: ["3.13", "3.14", "3.15"],
+      core: "the Tribe's voters",
+      stretch: "Piscataway leaders made decisions for their people",
+    },
+    {
+      key: "8/social/dc-g8-news-and-action",
+      codes: ["8.28", "8.62"],
+      core: "a new bike lane opened",
+      stretch: "add two benches there by June and check whether both are installed",
+    },
+  ])("generates scored core and stretch practice for $key", ({ key, codes, core, stretch }) => {
+    const row = dc.find((entry) => entry.key === key);
+    expect(row).toBeDefined();
+    const unit = row!.u;
+    expect(unit.lesson).toBeDefined();
+    expect(unit.standards["us-dc"]?.split(" · ")[0].split("; ")).toEqual(expect.arrayContaining(codes));
+
+    const answers = (difficulty: 1 | 3) =>
+      Array.from({ length: 20 }, (_, seed) => withSeed(seed, () => unit.generate({ difficulty }))).flat().map((q) => {
+        if (q.kind !== "choice") throw new Error(`${key}: expected multiple choice for ${q.prompt}`);
+        return q.choices.find((choice) => choice.id === q.answer)?.label;
+      });
+    const coreAnswers = answers(1);
+    expect(coreAnswers).toContain(core);
+    expect(coreAnswers).not.toContain(stretch);
+    expect(answers(3)).toContain(stretch);
   });
 
   it("cites social studies standards from the unit's own grade", () => {
