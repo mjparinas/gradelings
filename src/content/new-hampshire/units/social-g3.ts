@@ -5,9 +5,10 @@ import { copyOf, from } from "./kit";
 
 // New Hampshire Grade 3 social studies, New Hampshire communities: the types and patterns of human migration
 // (SS:GE:4:4.2), why groups have come to the United States (SS:HI:4:5.5) and what they have added to New Hampshire
-// (SS:HI:4:5.1), New Hampshire's regions and the land and people that shape them (SS:GE:4:2.1, SS:GE:4:2.3), and local
-// government, taxes and services (SS:CV:4:2.2, SS:EC:4:4.2) in a copy of California's unit without its California
-// places. World maps and cultures are practised with adopted units (see ../plan/social.ts).
+// (SS:HI:4:5.1), New Hampshire's regions and the land and people that shape them (SS:GE:4:2.1, SS:GE:4:2.3), how
+// places and features are arranged on grid and density maps (SS:GE:4:1.4), and local government, taxes and services
+// (SS:CV:4:2.2, SS:EC:4:4.2) in a copy of California's unit without its California places. World maps and cultures are
+// practised with adopted units (see ../plan/social.ts).
 
 const MOVING: Q[] = [
   ["Moving from one place to another to live is called…", "migration", ["vacation", "erosion", "election"], "People migrate within a country or between countries."],
@@ -63,6 +64,12 @@ const REGIONS: Q[] = [
   ["Comparing a Seacoast town with a town in the Great North Woods, the Seacoast town is more likely to have…", "a harbor and fishing boats", ["moose crossing every street", "no roads", "deep snow all year"], "Regions shape how people live and work.", true],
   ["On a map of New Hampshire, the White Mountains are mostly in the…", "north", ["south", "far west", "ocean"], "The land rises toward the north.", true],
   ["New Hampshire has towns and cities. In most towns, people make decisions at a yearly…", "town meeting", ["birthday party", "sports game", "parade"], "Voters gather to decide on rules and spending.", true],
+  ["A community grid map uses lettered columns and numbered rows so you can…", "find where a place is on the map", ["measure the weather", "count how old a building is", "change the season"], "Look across for the letter and down for the number."],
+  ["On a population density map, a dark shade usually means…", "many people live close together there", ["nobody lives there", "it always snows", "the land is underwater"], "Density is how crowded a place is."],
+  ["On a map of New Hampshire towns shown as dots, the Merrimack Valley would look…", "crowded with many dots close together", ["empty of every town", "covered only in ocean waves", "like a single mountain peak"], "Most people live in the southern river valley."],
+  ["Lakes and ponds that appear in many places across the Lakes Region show that those features are…", "spread out across the region", ["only in one tiny spot", "under the ocean", "hidden in deserts"], "Maps show how features are arranged on the land.", true],
+  ["A map with house symbols bunched near Main Street and few houses farther out shows people…", "clustered near the center of town", ["living only on mountaintops", "spread evenly across every mile", "living under the lake"], "Clustered means close together in one area.", true],
+  ["Why do fewer town dots appear on a map of the Great North Woods than on a map of the Merrimack Valley?", "people and towns are more spread out in the north", ["the north has more ocean ports", "the valley has no roads", "maps never show northern towns"], "Sparse settlement looks scattered on a map.", true],
 ];
 
 const MONEY_EXTRA: Q[] = [
@@ -87,8 +94,8 @@ export const SOCIAL_3: Unit[] = [
     title: "New Hampshire's Regions",
     emoji: "🏔️",
     blurb: "Mountains, lakes, valley and seacoast",
-    parentNote: "New Hampshire's regions (the Great North Woods, the White Mountains, the Lakes Region, the Dartmouth-Lake Sunapee and Monadnock regions, the Merrimack Valley and the Seacoast), its neighbors, rivers and lakes, and how the land shapes where people live and work.",
-    standards: ["SS:GE:4:2.1; SS:GE:4:2.3; SS:GE:4:4.1", "the physical and human characteristics of places, regions with shared characteristics, and where people live and why"],
+    parentNote: "New Hampshire's regions (the Great North Woods, the White Mountains, the Lakes Region, the Dartmouth-Lake Sunapee and Monadnock regions, the Merrimack Valley and the Seacoast), its neighbors, rivers and lakes, how places and features are arranged on community grid and population density maps, and how the land shapes where people live and work.",
+    standards: ["SS:GE:4:2.1; SS:GE:4:2.3; SS:GE:4:4.1; SS:GE:4:1.4", "the physical and human characteristics of places, regions with shared characteristics, where people live and why, and how places and features are arranged on maps"],
     items: REGIONS,
   }),
   copyOf(
