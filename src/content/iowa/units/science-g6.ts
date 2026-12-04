@@ -4,9 +4,9 @@ import { SCIENCE_COPIES as OREGON_SCIENCE_COPIES } from "../../oregon/units/scie
 import { SCIENCE_6 as WASHINGTON_SCIENCE_6, SCIENCE_7 as WASHINGTON_SCIENCE_7 } from "../../washington/units/science-68";
 import { copyOf, from, localCopy } from "./kit";
 
-// Iowa Grade 6 science: copies of other states' design, rock-cycle, resources and Earth-history units without their
-// places, with Iowa examples added. Iowa's science standards (2025) place Earth's surface, resources and hazards, and
-// the geologic time scale in Grade 6.
+// Iowa Grade 6 science: copies of other states' design, rock-cycle, resources, Earth-history and thermal-device units
+// without their places, with Iowa examples added. Iowa's science standards (2025) place Earth's surface, resources and
+// hazards, the geologic time scale and chemical thermal devices in Grade 6.
 
 const CA = [...SCIENCE_COPIES, ...OWN_SCIENCE];
 
@@ -81,6 +81,26 @@ export const SCIENCE_6: Unit[] = [
       blurb: "Rock layers, fossils and the geologic time scale.",
       parentNote:
         "Practices how rock layers and fossils let scientists build a time scale of Earth's history, with Iowa examples like the coral fossils of its ancient seas and the glaciers of the Ice Age.",
+    },
+  ),
+  localCopy(
+    from(WASHINGTON_SCIENCE_7, "wa-g7-reactions"),
+    "ia-g6-thermal-devices",
+    ["6-PS1-6", "undertaking a design project to construct, test and modify a device that releases or absorbs thermal energy by chemical processes"],
+    [
+      ["A classroom cold pack cools because the process inside…", "absorbs thermal energy from its surroundings", ["releases heat into the room", "makes electricity", "creates new atoms"], "Endothermic processes take in heat."],
+      ["A hand warmer gets hot because its reaction…", "releases thermal energy", ["absorbs heat from the air", "only changes shape", "freezes the bag"], "Exothermic means heat goes out."],
+      ["Students test two cold-pack recipes. Pack A stays below 10 °C for 8 minutes; Pack B for 14 minutes. Which better meets a “stay cold longer” goal?", "Pack B", ["Pack A", "They are equal", "Neither can be compared"], "Longer cold time better matches the criterion."],
+      ["After a first cold-pack test warms too fast, a fair revision is to…", "change one ingredient amount and retest with the same starting temperature", ["change every variable at once", "skip measuring", "paint the bag a new color"], "Change one thing, then measure again."],
+      ["Why record temperature every minute when testing hot packs in class?", "to compare how designs heat and cool over time", ["to decorate the lab notebook", "to skip the criteria", "to make the reaction faster"], "Data show which design works best."],
+      ["A team wants a warmer hand warmer. The best next classroom test is to…", "try a new amount of reactant and measure the peak temperature", ["guess which looks warmer", "make the bag prettier only", "stop testing after one try"], "Measure the effect of one change.", true],
+      ["Two sealed packs use the same chemicals. Pack 1 reaches 42 °C; Pack 2 reaches 35 °C. What should the class conclude?", "Pack 1 released more usable thermal energy for warming", ["Pack 2 is always better", "Temperature data do not matter", "Both failed every criterion"], "Higher peak temperature better matches a warming goal.", true],
+    ],
+    {
+      title: "Hot & Cold Pack Designs",
+      blurb: "Test and revise devices that release or absorb heat.",
+      parentNote:
+        "Practices interpreting classroom test results for chemical hot and cold packs, then choosing a design revision that better meets the criteria, without building anything in the app.",
     },
   ),
 ];

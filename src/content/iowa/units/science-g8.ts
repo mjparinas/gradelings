@@ -1,9 +1,11 @@
 import type { Unit } from "../../types";
 import { OWN_SCIENCE, SCIENCE_COPIES } from "../../california/units/science-g6";
-import { copyOf, from } from "./kit";
+import { SCIENCE_COPIES as OREGON_SCIENCE_COPIES } from "../../oregon/units/science-copies";
+import { copyOf, from, localCopy } from "./kit";
 
 // Iowa Grade 8 science: copies of California's weather, climate and growth units without their California places,
-// with Iowa examples added. Iowa's science standards (2025) place weather, climate, growth and heredity in Grade 8.
+// plus a fossil-record unit from Oregon. Iowa's science standards (2025) place weather, climate, growth, heredity and
+// fossil-record patterns in Grade 8.
 
 const CA = [...SCIENCE_COPIES, ...OWN_SCIENCE];
 
@@ -70,5 +72,24 @@ export const SCIENCE_8: Unit[] = [
       ["A potato growing from a piece of potato is…", "asexual reproduction", ["sexual reproduction", "pollination", "migration"], "The new plant is a copy of the parent.", true],
       ["Why do farmers plant seeds from plants that grew best?", "offspring inherit useful traits", ["seeds forget their parents", "bigger seeds are always better", "it changes the weather"], "Traits pass from parents to offspring.", true],
     ],
+  ),
+  localCopy(
+    from(OREGON_SCIENCE_COPIES["8"] ?? [], "or-g8-earth-history"),
+    "ia-g8-fossil-record",
+    ["8-LS4-1", "analyzing and interpreting data for patterns in the fossil record that document the existence, diversity, extinction and change of life forms throughout Earth's history"],
+    [
+      ["The fossil record mainly shows that…", "life on Earth has changed over time", ["every species lived at once", "fossils formed last year", "life never changes"], "Older layers hold older forms of life."],
+      ["Coral fossils in Iowa limestone and different fossils in younger layers together show…", "the kinds of life in the area changed over time", ["Iowa never had oceans", "fossils move between layers", "all species are the same age"], "Different layers record different times."],
+      ["A sudden drop in many kinds of fossils in one rock layer is evidence of…", "a mass extinction", ["a rainy weekend", "more biodiversity overnight", "fossils growing"], "Many types vanish together."],
+      ["Comparing fossils from older and younger Iowa rock layers can show…", "which groups of organisms appeared, changed or disappeared", ["tomorrow's weather", "the color of modern cars", "city street names"], "Patterns across layers record change.", true],
+      ["Index fossils help scientists because they…", "lived for a short time over a wide area, so they date layers", ["never lived anywhere", "are always dinosaurs", "predict rainfall"], "They mark the same time in many places.", true],
+      ["Why does finding more kinds of fossils in one layer than another matter for diversity?", "it shows how the variety of life rose or fell at that time", ["fossils do not relate to diversity", "diversity only means rock color", "all layers have identical life"], "Counts of types track diversity.", true],
+    ],
+    {
+      title: "Fossil Record Patterns",
+      blurb: "Diversity, extinction and change in the fossil record.",
+      parentNote:
+        "Practices reading patterns in fossil data for existence, diversity, extinction and change of life over Earth's history, with Iowa examples from ancient sea fossils. Rock-layer time scales are covered in Grade 6 Earth's Long History.",
+    },
   ),
 ];
