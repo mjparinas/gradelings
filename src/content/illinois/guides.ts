@@ -191,7 +191,8 @@ export const ILLINOIS_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on reading comprehension, paragraph writing, multiplication and division facts within 100, and fractions. State test scores are separate from the report card.",
     },
     "4": {
-      overview: "4th grade raises the pace with multi-digit multiplication and division, equivalent fractions and decimals, and longer writing. Social studies (Our State, Our Nation) is a year about Illinois: its regions, Cahokia and the Native nations of Illinois, French villages and statehood, Lincoln, Chicago's growth, and how the state is governed.",
+      overview:
+        "4th grade raises the pace with multi-digit multiplication and division, equivalent fractions and decimals, and longer writing. Social studies (Our State, Our Nation) is a year about Illinois: its regions, Cahokia and the Native nations of Illinois, French villages and statehood, Lincoln, Chicago's growth, Asian American communities in Illinois (supplemental practice for the TEAACH Act), and how the state is governed.",
       lookFor: "Look for comments on reading for meaning, organized paragraphs, fractions and decimals, and research on Illinois history.",
     },
     "5": {
