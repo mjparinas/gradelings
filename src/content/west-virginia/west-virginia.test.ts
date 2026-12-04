@@ -54,6 +54,14 @@ describe("West Virginia", () => {
     expect(science("8")).toEqual(expect.arrayContaining(["wa-g8-heredity", "wa-g7-reactions", "wv-g8-growth"]));
   });
 
+  it("asks third graders to read a supplied route key in World Explorers", () => {
+    const unit = westVirginia.find(({ u }) => u.id === "wv-g3-explorers")!.u;
+    const questions = Array.from({ length: 40 }, (_, i) => withSeed(i + 1, () => unit.generate({ difficulty: 2 }))).flat();
+    const routeQuestions = questions.filter((q) => q.kind === "choice" && q.prompt.startsWith("Map key:"));
+    expect(new Set(routeQuestions.map((q) => q.prompt)).size).toBeGreaterThanOrEqual(2);
+    expect(questions.map(questionText).join("\n")).not.toMatch(/\b(?:Roanoke Island|Florida|Jamestown)\b/);
+  });
+
   it("teaches the four physical regions the State Museum names, in Grades 3 and 8", () => {
     const regions = ["Ohio River Valley", "Allegheny Plateau", "Allegheny Highlands", "Potomac Section"];
     for (const id of ["wv-g3-wv-regions", "wv-g8-wv-geography"]) {
