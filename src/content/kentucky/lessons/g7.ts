@@ -14,6 +14,18 @@ export const LESSONS: GradeLessons = {
     ["Cause and effect shows a result.", "Consequently means as a result."],
     "consequently",
   ),
+  "social/ky-g7-maps-600-1600": lesson(
+    ["Between 600 and 1600, trade routes linked Africa, Asia, Europe and the Americas.", "Mountains, rivers and seas shaped where cities grew and how goods moved.", "Maps show routes, settlements and how geography and trade connect."],
+    "Why did cities along the Silk Road become wealthy?",
+    ["Traders passed through and paid for food, shelter and guards.", "Location on a trade route brings business."],
+    "they supplied and taxed passing traders",
+  ),
+  "social/ky-g7-inquiry-600-1600": lesson(
+    ["Big compelling questions need smaller supporting questions from each discipline.", "Strong claims use evidence from reliable, relevant sources.", "Notice bias, missing details and whether sources agree."],
+    "Which is a geography supporting question for \"How did trade change empires?\"",
+    ["Geography asks where things happen.", "Where did major trade routes run?"],
+    "Where did major trade routes run?",
+  ),
   // Borrowed units Kentucky teaches in a different grade from the one their lesson was written for.
   "science/light-and-radiation": lesson(
     ["The electromagnetic spectrum, from longest to shortest wavelength: radio, microwave, infrared, visible light, ultraviolet, X-ray, gamma.", "Shorter wavelength means higher frequency and more energy.", "Light reflects off mirrors and bends (refracts) when it passes into a new material. Block UV with sunscreen and shade."],
