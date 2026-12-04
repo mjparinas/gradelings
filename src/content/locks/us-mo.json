@@ -234,6 +234,7 @@
       "wa-g2-plant-needs text=2ddd1248e3 std=3295c90f76 q=978c430a04",
       "light-and-sound-ab text=27bb8214d3 std=1ff4e5132f q=9d05390cea",
       "or-g2-design text=8668c19a3e std=1f1a6ac4a5 q=ca2b370907",
+      "mo-g2-motion-data text=f465abc1b0 std=4e9919841d q=afff2bc0ec",
       "mo-g2-earth-changes text=d6d021cc65 std=d7c4413806 q=a669414bb2",
       "mo-g2-land-water text=11e5d944fe std=66d76f817c q=dc4ba2876d"
     ]
@@ -310,8 +311,8 @@
       "mo-g3-missouri-map text=79bf59318e std=6483fa8e1b q=1416d123f1",
       "mo-g3-first-peoples text=a6fbd0b4a3 std=00a93850fc q=73218f9285",
       "mo-g3-explorers-statehood text=1dec68677d std=bfa4e43826 q=a9c3fa8741",
-      "mo-g3-civil-war text=b9eda86d99 std=b45d8d0ae1 q=62f3601bb9",
-      "mo-g3-governing-missouri text=4edfa8a0f2 std=9c578368ca q=9a1d3014b4",
+      "mo-g3-civil-war text=b9eda86d99 std=5ac2480043 q=62f3601bb9",
+      "mo-g3-governing-missouri text=4edfa8a0f2 std=1074ff78de q=9a1d3014b4",
       "mo-g3-symbols-people text=81adc9c1f5 std=74deae9b4c q=d76bfe7821",
       "mo-g3-heritage text=cfa32aec9c std=3adfcb92f5 q=e5ba47606c",
       "mo-g3-economy text=429206fb73 std=48dff68fad q=80b9221766",
@@ -397,7 +398,7 @@
       "ca-g5-colonial-economy text=302c8d93ea std=e909998e95 q=78476c23e0",
       "ca-g5-slavery-and-resistance text=75582d2903 std=6b2c83e9e8 q=6cc22a069b",
       "ca-g5-road-to-revolution text=f43acaa35e std=0bc5266487 q=547def255f",
-      "ca-g5-revolution text=9f9c895b95 std=8b5e6ea405 q=77d806ef60",
+      "ca-g5-revolution text=9f9c895b95 std=bece46d876 q=77d806ef60",
       "ca-g5-home-front text=232384cd25 std=c94e536b5c q=fcc4d2595e",
       "ca-g5-constitution text=f0912d934b std=f7437f062e q=f7d329903c",
       "wa-g8-bill-of-rights text=edcc86640b std=c699857e95 q=6898ac27d5",
@@ -853,6 +854,8 @@
       "ca-g9-earth-interior text=5353771af0 std=fda920579a q=ce35f414aa",
       "ca-g9-climate-feedbacks text=294b68d3fa std=cb12734a77 q=1c06419890",
       "ca-g9-resources text=8c64d966db std=2d45a31714 q=4e2c013ca5",
+      "mo-g9-genes-variation text=ad78f1b959 std=f766e06e67 q=949a534f9e",
+      "mo-g9-embryo-patterns text=fb3e8fb52c std=55ee4b0f4b q=bd9ea9b17d",
       "mo-g9-ecosystems text=2d3c84e529 std=14333ee43f q=703ef7b7a4"
     ]
   },
