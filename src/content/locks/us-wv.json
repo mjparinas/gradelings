@@ -312,10 +312,10 @@
       "meeting-needs text=40a76a9522 std=8b12c07c15 q=3ac35931e2",
       "tx-g3-money-and-voting text=b81bd641d4 std=e07489e369 q=010ee7b55a",
       "mb-working-together text=37a3eb9cfb std=b4c981c572 q=c53402c2aa",
-      "wv-g3-governments text=11fd87c44d std=344a513bbb q=ea689da9d4",
-      "wv-g3-world-maps text=b2f28ce0ef std=533e6b59a8 q=304f59993d",
-      "wv-g3-explorers text=0fee3606d3 std=72e27d3156 q=d3f10e5f2f",
-      "wv-g3-wv-regions text=54ab16125f std=be24f2d660 q=78ea49d106",
+      "wv-g3-governments text=2406b4ecd0 std=344a513bbb q=1867bf014d",
+      "wv-g3-world-maps text=7d8c11e67a std=533e6b59a8 q=1c92ee295f",
+      "wv-g3-explorers text=ef0980553d std=72e27d3156 q=135ee9ba53",
+      "wv-g3-wv-regions text=54ab16125f std=be24f2d660 q=e0706e9a0b",
       "wv-g3-wv-at-work text=da1dfd6bee std=757c0749b9 q=425fd6b908"
     ]
   },

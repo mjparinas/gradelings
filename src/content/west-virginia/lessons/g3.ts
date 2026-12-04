@@ -19,8 +19,8 @@ export const LESSONS: GradeLessons = {
   "social/wv-g3-governments": lesson(
     [
       "Governments make rules, settle arguments and give services like roads and schools.",
-      "In a monarchy a king or queen rules; in a democracy the people hold the power.",
-      "In a constitutional republic, like the United States, people elect representatives who follow a constitution.",
+      "A monarchy has a king or queen. In a democracy, the people hold the power.",
+      "In a constitutional republic, people elect representatives to make laws. The Constitution sets rules for U.S. leaders.",
       "A tribal government is the government of a Native nation, with its own leaders and laws.",
     ],
     "Your class votes to pick a field trip. Which form of government is that like?",
@@ -32,7 +32,7 @@ export const LESSONS: GradeLessons = {
   ),
   "social/wv-g3-world-maps": lesson(
     [
-      "A continent holds countries, a country holds states, and a capital is where a government meets.",
+      "West Virginia is a state in the United States, a country in North America. Charleston is the state capital, where West Virginia's government meets.",
       "The compass rose shows north, south, east and west, and in-between directions like northeast.",
       "The Equator circles Earth's middle; the Prime Meridian runs from pole to pole.",
     ],
@@ -46,8 +46,9 @@ export const LESSONS: GradeLessons = {
   "social/wv-g3-explorers": lesson(
     [
       "European explorers wanted trade with Asia, gold, land and to spread their religion.",
-      "Spain sent Columbus and Cortés, England sent Cabot and Raleigh, and Portugal sailed around Africa.",
-      "Exploration brought new maps and foods, but many Native nations lost people and land.",
+      "Columbus sailed for Spain, Cabot sailed for England, and da Gama sailed around Africa for Portugal. France looked for a route to Asia through North America.",
+      "A map key tells you which line shows each explorer's route.",
+      "Exploration brought new maps and foods. Many Native nations faced disease, war and loss of land.",
     ],
     "Who sailed first: Columbus or John Cabot?",
     [
