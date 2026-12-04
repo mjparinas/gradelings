@@ -6,9 +6,9 @@ import type { FrameworkGuides } from "../guides";
 // Standards, which are the Common Core, adopted 2010): making sense of problems, reasoning, arguing and critiquing,
 // modeling, using tools, precision, structure and repeated reasoning. They are taught inside math lessons, not graded as
 // a subject of their own. The assessment page covers the New Hampshire Statewide Assessment System (NH SAS: language arts
-// and math in grades 3 to 8, science in grades 5, 8 and 11) and the SAT in grade 11. The Department of Education's site
-// refuses automated downloads, so the page keeps to the program's lasting facts and points families to the department
-// for dates. No French here, so no French guide. Record: gradelings-research/new-hampshire/README.md.
+// and math in grades 3 to 8, science in grades 5, 8 and the second year of high school) and the SAT in grade 11. The
+// Department of Education's site refuses automated downloads, so the page keeps to the program's lasting facts and points
+// families to the department for dates. No French here, so no French guide. Record: gradelings-research/new-hampshire/README.md.
 
 export const NEW_HAMPSHIRE_GUIDES: FrameworkGuides = {
   competencies: {
@@ -157,13 +157,13 @@ export const NEW_HAMPSHIRE_GUIDES: FrameworkGuides = {
     slug: "state-tests",
     short: "state tests",
     source: "the New Hampshire Department of Education",
-    hubBlurb: "NH SAS in language arts and math (grades 3 to 8) and science (grades 5, 8 and 11).",
+    hubBlurb: "NH SAS in language arts and math (grades 3 to 8) and science (grades 5, 8 and 10).",
     name: "New Hampshire state tests (NH SAS and SAT)",
     intro:
-      "New Hampshire students take state tests each spring. The New Hampshire Statewide Assessment System (NH SAS) covers language arts and math in grades 3 to 8, and science in grades 5, 8 and 11. Eleventh graders take the SAT for language arts and math. The tests are separate from the report card and from class grades.",
+      "New Hampshire students take state tests each spring. The New Hampshire Statewide Assessment System (NH SAS) covers language arts and math in grades 3 to 8, and science in grades 5, 8 and the second year of high school (typically grade 10 from 2026–27). Eleventh graders take the SAT for language arts and math. The tests are separate from the report card and from class grades.",
     grades: ["3", "4", "5", "6", "7", "8"],
     facts: [
-      { title: "Who takes them", body: "NH SAS language arts and math: grades 3 to 8. NH SAS science: grades 5, 8 and 11. SAT: grade 11. Students with the most significant cognitive disabilities may take an alternate assessment instead, and English learners also take the ACCESS English language test." },
+      { title: "Who takes them", body: "NH SAS language arts and math: grades 3 to 8. NH SAS science: grades 5, 8 and the second year of high school (typically grade 10). SAT: grade 11. Students with the most significant cognitive disabilities may take an alternate assessment instead, and English learners also take the ACCESS English language test." },
       { title: "When", body: "In spring, in a testing window the Department of Education sets each year. Each school sets its own days within it." },
       { title: "The early grades", body: "In kindergarten to 2nd grade there are no state tests, but schools check early reading during the year to plan extra help, and New Hampshire law asks schools to screen young readers for signs of dyslexia. These checks aren't graded." },
       { title: "What they cover", body: "NH SAS checks New Hampshire's language arts and math standards (the Common Core) and its science standards (the Next Generation Science Standards), asking students to explain things they observe and solve problems." },
@@ -180,7 +180,7 @@ export const NEW_HAMPSHIRE_GUIDES: FrameworkGuides = {
     faqs: [
       {
         q: "What is NH SAS?",
-        a: "The New Hampshire Statewide Assessment System is New Hampshire's state test in language arts and math for grades 3 to 8, and in science for grades 5, 8 and 11. It is given on a computer in the spring and checks the grade's standards.",
+        a: "The New Hampshire Statewide Assessment System is New Hampshire's state test in language arts and math for grades 3 to 8, and in science for grades 5, 8 and the second year of high school. It is given on a computer in the spring and checks the grade's standards.",
       },
       {
         q: "What do the four levels mean?",
@@ -188,7 +188,7 @@ export const NEW_HAMPSHIRE_GUIDES: FrameworkGuides = {
       },
       {
         q: "What do high school students take?",
-        a: "Eleventh graders take the SAT, which counts as the state's high school test in language arts and math, and the NH SAS science test.",
+        a: "Students take NH SAS science in the second year of high school (typically grade 10). Eleventh graders take the SAT, which counts as the state's high school test in language arts and math.",
       },
       {
         q: "Are state test scores part of my child's report card?",
