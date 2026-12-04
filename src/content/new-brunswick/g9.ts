@@ -7,14 +7,17 @@ import { governance, identityMigration, placesAndPeople, rightsRoles, treatyRela
 import { solarSystem, ecosystems9 } from "./units/g9-science";
 import { probabilityInEverydayLife } from "./units/g9-probability";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g9";
 import { adopt, course, poolOf } from "./kit";
 
 // New Brunswick Grade 9. Math follows the Grade 9 mathematics outcomes (N, PR, G, SP), English language arts the numbered
 // Grade 9 outcomes, science the four Grade 9 learning bundles and social studies Citizenship 9. Units BC, Ontario, Alberta
-// or Manitoba already has are listed with the New Brunswick outcomes they practise.
+// or Manitoba already has are listed with the New Brunswick outcomes they practise. LESSONS adds how-it-works steps for
+// New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("9", "math", {
     share: {
       "rational-numbers": ["Number: Operations", "operations with rational numbers"],
@@ -79,4 +82,4 @@ export const courses: Course[] = [
     order: ["canadas-landscapes", "nb-places-people-9", "nb-identity-migration-9", "nb-governance-9", "nb-rights-roles-9", "ns-engaged-citizenship-9", "nb-treaty-relationships-9"],
   }),
   ...frenchCourses("9"),
-];
+], LESSONS);

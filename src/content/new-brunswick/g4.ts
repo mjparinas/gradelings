@@ -7,12 +7,15 @@ import { earthResources, rocksMinerals, soils, surfaceChanges } from "./units/g4
 import { exploration, physicalRegions, wabanakiLands } from "./units/g4-social";
 import { whereCanadiansLiveAndWork } from "./units/g4-economics";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g4";
 import { adopt, course, poolOf } from "./kit";
 
 // New Brunswick Grade 4. Math citations provisionally use Grade 6 labels. Other subjects cite Grade 4 strands and big ideas.
+// LESSONS adds how-it-works steps for New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("4", "math", {
     share: {
       "numbers-to-10000": ["Number: Number Sense", "representing, partitioning, comparing and ordering whole numbers to 10 000"],
@@ -72,4 +75,4 @@ export const courses: Course[] = [
     order: ["nb-physical-regions-4", "provinces-and-regions", "environment-4", "nb-where-canadians-live-and-work-4", "nb-wabanaki-lands-4", "nb-exploration-4"],
   }),
   ...frenchCourses("4"),
-];
+], LESSONS);

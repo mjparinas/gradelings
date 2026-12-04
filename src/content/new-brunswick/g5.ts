@@ -9,12 +9,15 @@ import { nervousSystem } from "./units/g5-science";
 import { planningInvestigations } from "./units/g5-investigations";
 import { atlanticMeetings } from "./units/g5-social-meetings";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g5";
 import { adopt, course, poolOf } from "./kit";
 
 // New Brunswick Grade 5. Math citations provisionally use Grade 6 labels. Other subjects cite Grade 5 strands and big ideas.
+// LESSONS adds how-it-works steps for New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("5", "math", {
     share: {
       "numbers-to-a-million": ["Number: Number Sense", "representing and partitioning whole numbers to 1 000 000"],
@@ -82,4 +85,4 @@ export const courses: Course[] = [
     order: ["learning-from-the-past", "explorers-5", "nb-atlantic-meetings-5", "nb-acadia-loyalists-5", "nb-wabanaki-confederacy-5", "nb-worldview-economics-5"],
   }),
   ...frenchCourses("5"),
-];
+], LESSONS);
