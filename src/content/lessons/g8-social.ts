@@ -1057,6 +1057,20 @@ export const lessons: GradeLessons = {
     ["Douglas's Kansas-Nebraska Act let settlers vote on slavery.", "They argued about whether slavery should spread."],
     "whether slavery should spread to new territories",
   ),
+  "social/il-g8-native-nations": lesson(
+    [
+      "Tribal sovereignty means Native nations are governments with their own laws and leaders today.",
+      "Treaties are agreements between nations. Unfair treaties and removal laws pushed many Illinois nations west.",
+      "Black Hawk resisted removal from Saukenuk. The 1832 war ended in forced relocation for Sauk and Meskwaki people.",
+      "Mid-1900s relocation brought many Native people to Chicago, now a large urban Native community. Practice, not a mark.",
+    ],
+    "What does tribal sovereignty mean?",
+    [
+      "Think about who makes a nation's laws.",
+      "Native nations govern themselves.",
+    ],
+    "a Native nation has its own government",
+  ),
   "social/wi-g8-wisconsin-and-nation": lesson(
     ["The Northwest Ordinance banned slavery in the land that became Wisconsin, a free state from 1848.", "In 1854 a crowd in Milwaukee freed Joshua Glover, a freedom seeker. The same year, a meeting in Ripon helped start the Republican Party.", "About 90,000 Wisconsin soldiers served in the Civil War. Ezekiel Gillespie won Black men the vote in Wisconsin in 1866."],
     "Why did the Glover rescue matter to the nation?",
