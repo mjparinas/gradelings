@@ -94,10 +94,11 @@ describe.each(GUIDE_FRAMEWORKS.filter((f) => f.country === "US").map((f) => [f.n
   const g = GUIDES[f.id]!;
   const paths = allGuidePaths().map((p) => p.path);
 
-  it("are built: the hub, every grade, the competencies and the state tests, and no French guide", () => {
+  it("builds the hub, grades, competencies, state tests, and French guide when offered", () => {
     for (const p of [guidePath.hub(f), ...f.grades.map((grade) => guidePath.grade(f, grade)), guidePath.competencies(f), guidePath.assessment(f)]) expect(paths, p).toContain(p);
-    expect(paths).not.toContain(`/guides/${f.slug}/french/`);
-    expect(g.french).toBeUndefined();
+    const offersFrench = f.subjects.some((s) => s === "immersion" || s === "core-french");
+    expect(paths.includes(guidePath.french(f))).toBe(offersFrench);
+    expect(Boolean(g.french)).toBe(offersFrench);
   });
 
   it("have an overview and what to look for in every grade", () => {

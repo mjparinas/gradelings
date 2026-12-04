@@ -49,7 +49,7 @@ export const FOCUS: Record<string, string[]> = {
   "6/science": ["Atoms, forces, energy and waves", "Cells and ecosystems", "The solar system and space"],
   "7/science": ["Chemical reactions and heat", "Body systems, photosynthesis, heredity and biodiversity", "Weather, the water cycle and climate"],
   "8/science": ["Energy, materials and thermal design", "Fossils, natural selection and genes", "Earth's history, plates, resources and hazards"],
-  "9/science": ["Biology: cells, heredity, ecosystems and evolution", "Physical science: matter and chemical reactions", "Physical science: motion, energy and waves"],
+  "9/science": ["Biology: cells, heredity, ecosystems and evolution", "Physical science: matter and chemical reactions", "Physical science: motion, energy and waves", "Environmental science: coastal wetland data and restoration trade-offs"],
 
   "k/social": ["Me, my family, my school and my community", "Needs and wants, jobs and money", "Maps, calendars, and Louisiana's and the nation's symbols and traditions"],
   "1/social": ["Louisiana's symbols, cultures and celebrations", "Maps of Louisiana and its regions", "Goods and services, rules and laws, and Louisiana's government"],
