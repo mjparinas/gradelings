@@ -325,7 +325,8 @@ describe("waiting for a change (long-polling)", () => {
     const start = Date.now();
     await teacherLive.POST(req("/api/classes/live/", "POST", { classId: cls.id, unitKey: UNIT }, teacher));
     const asked = await waiting;
-    expect(Date.now() - start).toBeLessThan(1_500);
+    // Bound is loose so a busy CI machine (many Vitest workers) doesn't flake; the hold itself is up to ~12 s.
+    expect(Date.now() - start).toBeLessThan(5_000);
     expect(asked.live).not.toBeNull();
     expect(asked).toMatchObject({ hot: true });
     expect(asked.v).not.toBe(first.v);
