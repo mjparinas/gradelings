@@ -56,11 +56,11 @@ export const FOCUS: Record<string, string[]> = {
   "k/social": ["My community: roles, rules and leaders", "American and Kentucky symbols", "Maps, jobs, and needs and wants"],
   "1/social": ["Kentucky: its symbols, songs and traditions", "Kentucky's government, leaders and laws", "Kentucky's regions, maps and products"],
   "2/social": ["North America: its peoples, places and events", "How Kentucky's laws change, and civic participation", "Resources, producers and consumers"],
-  "3/social": ["World communities: cultures, customs and inventors", "How governments around the world work", "Trade, prices and how Kentucky connects to the world"],
+  "3/social": ["World communities: cultures, customs, maps and inventors", "How governments around the world work", "Trade, migration and how Kentucky connects to the world"],
   "4/social": ["European exploration and the Thirteen Colonies", "Colonial Kentucky: the Cumberland Gap and the first settlements", "Self-government, and how markets work"],
   "5/social": ["The road to revolution and Kentucky settlers in the war", "The Constitution, the branches and the Bill of Rights", "Statehood in 1792, and being a citizen"],
   "6/social": ["Early humans, farming and River Valley Civilizations", "Classical Greece, Rome, India and China", "World religions, trade, and Greece and Rome in Kentucky's government"],
-  "7/social": ["Empires of Afro-Eurasia and the Americas, 600 to 1600", "Trade, religion and the spread of ideas", "The Renaissance, the Scientific Revolution and the Enlightenment"],
+  "7/social": ["Empires of Afro-Eurasia and the Americas, 600 to 1600", "Maps, trade routes and human settlement in that era", "Inquiry skills: questions, evidence and sources; Renaissance, Scientific Revolution and Enlightenment"],
   "8/social": ["The colonies, the Revolution and the Constitution", "The new nation, expansion and the fight over slavery", "The Civil War, Reconstruction and Kentucky's part in them"],
   "9/social": ["Civics: how government works in Kentucky and the United States", "Rights, citizenship and taking part", "Economics and personal finance"],
 };
