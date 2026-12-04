@@ -55,11 +55,11 @@ export const FOCUS: Record<string, string[]> = {
   "k/social": ["Me, my family and my classroom", "Rules, helpers and fairness", "Money, needs and wants"],
   "1/social": ["Maps of my neighborhood and community", "Maine's symbols and leaders", "The Wabanaki Nations and other traditions"],
   "2/social": ["Maps, globes and directions", "Then and now in our community", "Leaders, symbols and making a difference"],
-  "3/social": ["Maine's land and regions", "How towns and Maine are governed", "The Wabanaki Nations and communities in Maine"],
+  "3/social": ["Maine's land and regions", "How towns and Maine are governed", "Wabanaki Nations, communities and money choices"],
   "4/social": ["Maine's land and its history", "Governing Maine", "Maine's economy and the Wabanaki Nations today"],
   "5/social": ["The thirteen colonies and the Revolution", "The Constitution and the Bill of Rights", "Money, producers and consumers"],
   "6/social": ["World geography and regions", "Early peoples and ancient civilizations", "How early governments and trade worked"],
   "7/social": ["World history from 600 to 1900", "Trade, empires and exchange", "Revolutions and new ideas about government"],
-  "8/social": ["United States history from the founding to Reconstruction", "Maine and the nation, 1820 to 1865", "The Constitution, rights and sources"],
+  "8/social": ["United States history from the founding to Reconstruction", "Maine and the nation, 1820 to 1865", "Personal finance: budgets and choices"],
   "9/social": ["Civics: how government works in Maine and the United States", "Rights, voting and taking part", "Personal finance and economics"],
 };

@@ -5,8 +5,8 @@ import { timelineUnit, type Dated } from "./kit";
 // Maine Grade 4 social studies, a year of Maine studies: the land and the geographic grid (Geography 1 and 2), Maine's
 // history and a timeline (History 1 and 2), how the state is governed under the Constitution of Maine (Civics &
 // Government 1 to 3), Maine's economy (Economics, Personal Finance) and the Wabanaki Nations today (History 2, Global
-// Connections). Wabanaki content is light, in the present tense, about living communities, with nothing sacred or
-// ceremonial.
+// Connections). Wabanaki content is Nation-specific and in the present tense, about living communities, with nothing
+// sacred or ceremonial.
 
 const LAND: Q[] = [
   ["Maine is in which region of the United States?", "New England", ["the Southwest", "the Midwest"], "New England is the six states in the far northeast."],
@@ -191,8 +191,15 @@ const WABANAKI: Q[] = [
   ["Brown ash trees are threatened by an insect called the…", "emerald ash borer", ["honeybee", "monarch butterfly"], "Basket makers are working to protect the trees.", true],
   ["Maine Native Americans and immigrant families both add to Maine's…", "culture and economy", ["weather", "mountains"], "Diverse traditions make communities richer."],
   ["Wabanaki artists sell baskets, jewelry and carvings at markets. This connects culture with the…", "economy", ["weather", "tides"], "Selling art earns money and shares traditions.", true],
+  ["The Penobscot Nation works with partners to restore…", "the Penobscot River and its fish runs", ["a desert highway", "a volcano"], "Healthy rivers support fishing, culture and jobs."],
+  ["Sipayik and Motahkomikuk are homes of the…", "Passamaquoddy Tribe", ["Mi'kmaq Nation", "Penobscot Nation"], "Both communities are in eastern Maine."],
+  ["Tribal citizens are also citizens of…", "the United States", ["only one county", "another country only"], "People can belong to a Nation and to the US."],
+  ["Wabanaki place names help show that…", "Wabanaki languages shaped Maine's map", ["Maine has no rivers", "names never change"], "Rivers and mountains keep those names."],
+  ["A tribal council helps a Nation…", "make decisions for its citizens", ["set the weather", "run every US state"], "Councils are part of Tribal government."],
+  ["Language nests and classes help children…", "learn Wabanaki languages", ["forget their culture", "avoid school"], "Young people keep languages alive.", true],
+  ["Why does the Abbe Museum work with Wabanaki people?", "so exhibits reflect living communities and their voices", ["so the museum can guess alone", "to close the museum"], "Partnerships keep stories accurate.", true],
+  ["Forestry, health clinics and stores run by Tribes are examples of…", "Tribal economies today", ["only the distant past", "state-only businesses"], "Nations build jobs for their communities.", true],
 ];
-
 export const SOCIAL_4: Unit[] = [
   bankUnit({
     id: "me-g4-maine-land",
@@ -245,7 +252,7 @@ export const SOCIAL_4: Unit[] = [
     title: "The Wabanaki Nations",
     emoji: "🛶",
     blurb: "The People of the Dawnland today",
-    parentNote: "The four Wabanaki Tribes in Maine today (Penobscot Nation, Passamaquoddy Tribe, Houlton Band of Maliseet Indians and Mi'kmaq Nation), their communities, governments, languages and arts, Wabanaki place names, and how Wabanaki history is taught in Maine. Light, in the present tense, with nothing sacred or ceremonial.",
+    parentNote: "The four Wabanaki Tribes in Maine today (Penobscot Nation, Passamaquoddy Tribe, Houlton Band of Maliseet Indians and Mi'kmaq Nation), their communities, governments, languages and arts, river restoration, Tribal economies, Wabanaki place names, and how Wabanaki history is taught in Maine. Nation-specific and in the present tense, with nothing sacred or ceremonial.",
     standards: ["History 2; Global Connections", "the cultural traditions, contributions and economic life of Maine Native Americans"],
     items: WABANAKI,
   }),
