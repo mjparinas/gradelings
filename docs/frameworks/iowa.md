@@ -11,7 +11,7 @@
   - **Math** (April 2024, built on the Common Core). Codes carry the cluster letter, as in `4.NBT.A.1`. Grade 9 cites Algebra 1 with the course prefix, as in `A1.A-SSE.A.2`. Iowa moved some Common Core high school standards to Algebra 2, so the units for those are not used.
   - **English language arts** (June 2024, built on the Common Core). Codes look like `RL.4.2`; Grade 9 cites the 9-10 band, as in `RI.9-10.2`.
   - **Science** (May 2025, built on the NGSS). Middle school expectations are each placed in one grade and carry that grade in the code (`6-PS4-1`, `7-LS2-1`, `8-ESS2-5`). Grade 9 cites the high school expectations.
-  - **Social studies** (January 2026). Codes are numbered within each grade, as in `SS.4.14`. Grade 9 cites the high school government, economics and financial literacy courses: `SS.9-12.Gov.13`, `SS.9-12.Econ.5` and `SS.9-12.FL.4`.
+  - **Social studies** (January 2026). Codes are numbered within each grade, as in `SS.4.14`. Grade 9 cites the high school government, economics, financial literacy, US history and world history courses: `SS.9-12.Gov.13`, `SS.9-12.Econ.5`, `SS.9-12.FL.4`, `SS.9-12.US.29` and `SS.9-12.WH.2`.
 - **Citations** are `"CODES · text"` (`ias()` in `src/content/iowa/cite.ts`). `src/content/iowa/contract.ts` checks them against `docs/research/iowa/outcomes.json`.
 - **Sources** are in `gradelings-research/iowa/source/`. `fetch.sh` downloads them again, and `python3 -I build_outcomes.py` rebuilds `outcomes.json` exactly. The full record is in `gradelings-research/iowa/README.md`.
 
@@ -30,13 +30,13 @@
   | K | Me and My Community | rules here and there |
   | 1 | Places Near and Far | Iowa places and festivals |
   | 2 | Our State | Iowa's Native nations, communities and what makes Iowa unique, who runs Iowa |
-  | 3 | America's Early Story | the first nations and explorers of the Upper Mississippi |
-  | 4 | Our New Nation | settling Iowa, immigrants to Iowa |
+  | 3 | America's Early Story | the first nations and explorers of the Upper Mississippi, Native governments, credit |
+  | 4 | Our New Nation | settling Iowa, immigrants to Iowa, protecting personal financial information |
   | 5 | Our Changing Nation | railroads, industry and Iowa's equal-rights cases, borrowing, saving and taxes |
-  | 6 | Ancient and Medieval World Studies | none |
+  | 6 | Ancient and Medieval World Studies | Iowa's geography, resources and climate compared with other regions |
   | 7 | Modern World Studies | Iowa in the world |
-  | 8 | U.S. History and Civics | Iowa and the nation |
-  | 9 | government, economics and financial literacy | governing Iowa, under the 1857 constitution |
+  | 8 | U.S. History and Civics | Iowa and the nation, personal finance |
+  | 9 | government, economics, financial literacy, US and world history | governing Iowa, under the 1857 constitution |
 
 - **Own units:** Iowa-only units (`ia-` ids, `bankUnit` in `own.ts`) are in `src/content/iowa/units/`. Each has a lesson in `src/content/iowa/lessons/`.
 - **What `iowa.test.ts` checks:**
@@ -48,7 +48,7 @@
   - The Meskwaki Nation (the Sac and Fox Tribe of the Mississippi in Iowa, whose Settlement near Tama began in 1857) is named in the present tense as a living nation with its own government.
   - Other nations with homelands in Iowa (the Ioway, Sauk, Ho-Chunk, Dakota and Omaha) are named. Treaties and removal are told plainly and briefly.
   - Nothing sacred or ceremonial is included.
-  - This content is light and needs partner review before it grows.
+  - Keep present-tense living nations and no sacred or ceremonial detail when the content grows (owner waived partner review for the Grade 3 Native government unit).
 
 ## Report card
 
@@ -89,5 +89,6 @@
 
 - Science expectations without a unit: `6-PS1-6`, `7-PS3-4`, `7-LS1-4`, `7-ESS2-4` and `8-LS4-1`.
 - English language arts standards that need independent composition, live discussion or presentation, or passage-level oral fluency have no scored unit. Iowa already cites some writing and speaking/listening standards for skills such as revision, source selection and media analysis; scoring extended responses needs a product decision.
-- Some social studies standards aren't cited yet, for example `SS.3.8`, `SS.3.20`, `SS.4.26` and `SS.6.9`, plus the Grade 8 financial literacy standards and the high school US and world history courses.
-- Native content is light; grow it carefully (present tense for living nations, nothing sacred or ceremonial).
+- High school US history citations cluster eras from the Civil War through the present; many individual `SS.9-12.US.*` ideology and exemplary-American codes remain thin.
+- High school world history covers empires and the Columbian Exchange, revolutions, industrialization/imperialism (lighter), the world wars, the Cold War and globalization; several `SS.9-12.WH.*` items on hierarchies, artistic empires, ideological responses to industry and mass atrocities stay thin.
+- Native content can still grow carefully (present tense for living nations, nothing sacred or ceremonial).

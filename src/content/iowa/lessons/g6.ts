@@ -58,6 +58,19 @@ export const LESSONS: GradeLessons = {
     ],
     "the Cenozoic Era",
   ),
+  "science/ia-g6-thermal-devices": lesson(
+    [
+      "Exothermic reactions release heat; endothermic ones absorb heat.",
+      "Hand warmers and cold packs use chemical processes to change temperature.",
+      "Compare test data, then change one design feature and test again in class.",
+    ],
+    "A cold pack feels cold because the process inside does what to heat?",
+    [
+      "Heat leaves your hand and enters the pack.",
+      "A process that takes in heat is endothermic.",
+    ],
+    "absorbs heat",
+  ),
   "social/ca-g7-exploration-and-empire": lesson(
     [
       "Europeans sailed to find sea routes to Asia; Vasco da Gama reached India by sailing around Africa.",
@@ -71,5 +84,18 @@ export const LESSONS: GradeLessons = {
       "He rounded its tip and crossed to India.",
     ],
     "by sailing around Africa",
+  ),
+  "social/ia-g6-iowa-geography": lesson(
+    [
+      "Iowa is an inland prairie state with deep soil, the Mississippi and Missouri rivers, and a continental climate.",
+      "Continental climates have hotter summers and colder winters than mild coastal regions.",
+      "Compare Iowa with deserts, tropics and mountains to see how land and climate shape work and daily life.",
+    ],
+    "Compared with a coastal region, Iowa's winters are often…",
+    [
+      "Oceans keep nearby temperatures milder.",
+      "Inland plains swing hotter and colder.",
+    ],
+    "colder",
   ),
 };

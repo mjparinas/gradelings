@@ -243,7 +243,7 @@ export const IOWA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} covers government and economics, including how Iowa governs itself under its 1857 constitution and the Meskwaki Nation's own government, plus financial literacy, which Iowa's high school standards include.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} covers government and economics, including how Iowa governs itself under its 1857 constitution and the Meskwaki Nation's own government, plus financial literacy, and high school US and world history from industrialization and global empires through the world wars, the Cold War and today.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

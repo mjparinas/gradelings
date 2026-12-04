@@ -82,6 +82,45 @@ export const LESSONS: GradeLessons = {
     ],
     "Earth’s axis is tilted",
   ),
+  "science/ia-g7-water-cycle": lesson(
+    [
+      "The sun heats water so it evaporates into vapor.",
+      "Cooling vapor condenses into clouds; rain and snow are precipitation.",
+      "Gravity pulls precipitation and runoff downhill toward streams and oceans.",
+    ],
+    "What mainly lifts water into the air in the water cycle?",
+    [
+      "Heat turns liquid water into vapor.",
+      "That energy comes from the sun.",
+    ],
+    "energy from the sun",
+  ),
+  "science/ia-g7-reproduction": lesson(
+    [
+      "Bright petals and nectar attract pollinators so plants can make seeds.",
+      "Behaviors like nest building and feeding chicks help young survive.",
+      "Seed hooks, fluff and fruit help plants spread offspring to new places.",
+    ],
+    "Why do many flowers smell sweet?",
+    [
+      "Smell is a signal to animals.",
+      "Animals that visit can move pollen.",
+    ],
+    "to attract pollinators",
+  ),
+  "science/ia-g7-thermal": lesson(
+    [
+      "Thermal energy flows from warmer objects to cooler ones.",
+      "In a fair test, keep mass and starting temperature the same when comparing designs.",
+      "More mass needs more energy for the same temperature rise.",
+    ],
+    "Two cups of cocoa start at different temperatures. Is that a fair insulation test?",
+    [
+      "Fair tests keep extra variables the same.",
+      "Different starts hide which cup really works better.",
+    ],
+    "no",
+  ),
   "social/ia-g7-iowa-in-the-world": lesson(
     [
       "Iowa sells soybeans, pork, corn, ethanol and tractors around the world. Canada and Mexico are its biggest buyers.",

@@ -58,6 +58,19 @@ export const LESSONS: GradeLessons = {
     ],
     "the environment",
   ),
+  "science/ia-g8-fossil-record": lesson(
+    [
+      "Fossils in stacked rock layers record which life forms existed when.",
+      "Comparing layers shows diversity rising or falling, and which groups went extinct.",
+      "Sudden drops in many fossil types mark mass extinctions.",
+    ],
+    "What does a sudden drop in many fossil types in one layer suggest?",
+    [
+      "Many kinds of life vanish together.",
+      "That pattern is called a mass extinction.",
+    ],
+    "a mass extinction",
+  ),
   "social/ia-g8-iowa-and-the-nation": lesson(
     [
       "Iowa came to the United States in the Louisiana Purchase, became a territory in 1838 and a state on December 28, 1846.",
@@ -71,5 +84,18 @@ export const LESSONS: GradeLessons = {
       "The slave state joined in 1845.",
     ],
     "Florida",
+  ),
+  "social/ia-g8-personal-finance": lesson(
+    [
+      "A budget compares income with expenses so you can plan saving and spending.",
+      "Interest is the cost of borrowing; paying only the minimum on credit often raises the total.",
+      "Insurance shares risk. Career pathways weigh training costs against long-term goals.",
+    ],
+    "You borrow $200 at 10% simple interest for one year. How much interest do you owe?",
+    [
+      "10% of 200 is 20.",
+      "Interest is the extra cost of the loan.",
+    ],
+    "$20",
   ),
 };
