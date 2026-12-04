@@ -47,7 +47,7 @@ export const LESSONS: GradeLessons = {
     "the Amazon rainforest",
   ),
   "social/ok-g6-world-maps": lesson(
-    ["The equator is 0° latitude; the prime meridian is 0° longitude. Oklahoma is north and west of both.", "There are 7 continents and 5 oceans. A thematic map shows one topic, like rainfall or crops.", "Use the scale: multiply inches on the map by the miles each inch stands for."],
+    ["The equator is 0° latitude; the prime meridian is 0° longitude. Oklahoma is north and west of both.", "There are 7 continents and 5 oceans. A thematic map shows one topic, like rainfall or crops.", "Use the scale: multiply inches on the map by the miles each inch stands for.", "Compare regions with maps and data: a rainfall map shows the Amazon is wet and the Atacama is dry."],
     "1 inch = 40 miles. Two Oklahoma towns are 3 inches apart. How far apart are they?",
     ["Each inch is 40 miles.", "3 × 40 = 120."],
     "120 miles",
