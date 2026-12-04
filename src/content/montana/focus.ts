@@ -61,6 +61,6 @@ export const FOCUS: Record<string, string[]> = {
   "5/social": ["Treaties and the sovereignty of Montana's Tribal Nations", "Regions of the United States, the colonies and the Revolution", "The Constitution, and money, saving and interest"],
   "6/social": ["World regions: Latin America and Europe", "Maps, cultures and beliefs", "Economies, trade and well-being"],
   "7/social": ["World regions: Africa and Asia", "Population, migration and the environment", "Economic systems and forms of government"],
-  "8/social": ["Montana's story from contact to today", "The Montana and US constitutions", "United States history, rights and reform"],
+  "8/social": ["Montana's story from contact to today", "The Montana and US constitutions", "Civic involvement and United States history"],
   "9/social": ["Civics: how government works in Montana and the United States", "Tribal sovereignty in Montana", "Rights, taking part, media and economic policy"],
 };
