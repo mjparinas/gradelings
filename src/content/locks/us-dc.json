@@ -307,8 +307,8 @@
     "units": [
       "ny-g3-globes-and-maps text=2d930f5588 std=e2f1f88b37 q=7becb7a790",
       "ny-g3-culture text=31f8c6dcc1 std=72d1a47c74 q=ed4ddf3452",
-      "dc-g3-our-district text=9738b66752 std=84ec7068d8 q=174291bd9c",
-      "dc-g3-first-peoples text=197f52633a std=47109885cd q=1333c7aab3",
+      "dc-g3-our-district text=ee39519e55 std=6d5d5ba480 q=ad206ec1c9",
+      "dc-g3-first-peoples text=c4ccf8e692 std=47109885cd q=94bba0847c",
       "dc-g3-building-the-capital text=a3a5ed9504 std=8fd7edb3d5 q=f5e342994d",
       "dc-g3-freedom-and-civil-war text=722d7d4e0c std=a8dd591fe5 q=89c47d3856",
       "dc-g3-city-culture text=475af90e98 std=8f83637492 q=f97987d8e2",
@@ -736,7 +736,8 @@
       "ca-g9-civic-action text=a2a6e65f8d std=30dff54752 q=c1c8ac6d15",
       "dc-g8-governing-the-district text=d349beb951 std=08d5c24d1a q=7bfbd5b4e4",
       "dc-g8-capital-of-protest text=0ef96d4dea std=4910ac29fc q=74fa5bb76b",
-      "dc-g8-human-rights text=10680b5b3c std=38cd4bc1fd q=3d153ea52b"
+      "dc-g8-human-rights text=10680b5b3c std=38cd4bc1fd q=3d153ea52b",
+      "dc-g8-news-and-action text=2608561bf3 std=e8aedd2286 q=3593e7364e"
     ]
   },
   "8/spanish": {
@@ -833,7 +834,7 @@
     ]
   },
   "9/social": {
-    "overview": "765a06398b",
+    "overview": "9157c1fa2f",
     "units": [
       "where-civilizations-grew text=7faae12117 std=afcd95d682 q=227eb500ef",
       "first-farmers text=4979c3fbcf std=b42eb16af4 q=814e8ced70",
@@ -848,8 +849,37 @@
       "medieval-europe text=b4fe2b0edd std=18198b216d q=e0e0a48023",
       "ca-g7-imperial-china text=74baee3065 std=27ed1586fa q=f511a37acb",
       "ny-g9-ottoman-ming text=a46f6559f1 std=3e0feff381 q=4acf893e49",
+      "ny-g9-atlantic-world text=2b43352e70 std=016231734c q=040a2bae94",
+      "ca-g7-renaissance-cities text=f41a39b429 std=1e47f9c21c q=7b08d9a85a",
+      "ca-g7-science-enlightenment text=50f9b9f5fb std=3cd5eb6656 q=fad5c3978d",
+      "ny-g9-absolutism-enlightenment text=bfe4be27bc std=da878ea448 q=7b5381806f",
+      "or-g7-age-of-revolutions text=26a5f40767 std=b07a22e4c0 q=53220de395",
+      "al-g9-industrial-revolution text=734def1176 std=056e383afe q=dcb8d7a2e4",
+      "al-g9-imperialism text=1d173fb7ea std=b02252d826 q=54d6b5411e",
+      "ny-g8-world-war-i text=27e8a6ecc9 std=f58b4cae53 q=b50f9bc37b",
+      "az-g7-world-war-ii text=323b9b7c95 std=b22ed1412c q=e86b518fb3",
+      "az-g7-world-since-1945 text=270caf882e std=5b72df101a q=e1ff3d45de",
+      "or-g8-reconstruction text=693a3316b8 std=aaf03ab933 q=4c87f1ca5f",
+      "ca-g8-industrial-america text=59fae20492 std=a65b8450ee q=14f2ec92f7",
+      "ny-g8-workers-progressives text=03eeff0222 std=0bdac6adae q=781d4434ec",
+      "ny-g8-great-depression text=a343f3422d std=1b36840d45 q=81297f54b8",
+      "ny-g8-cold-war text=bd69707d3e std=16e885c576 q=aee201763f",
+      "ny-g8-postwar-america text=a1a9826dcb std=de36afd13c q=74be350b1c",
+      "ny-g8-civil-rights text=2a5251702b std=0dcfe9fb48 q=8f81d3992c",
+      "az-g7-civil-rights text=ee8e6a3b95 std=471ca93ffe q=1a095304a9",
+      "ca-g9-foundations text=7e73500361 std=244a2963fa q=88c273c390",
+      "ca-g9-three-branches text=439ea561c4 std=9bad15a4e4 q=4b4a891d5e",
+      "ca-g9-rights text=593eeeff61 std=2d329c39ff q=064d36f990",
+      "ca-g9-media text=67bc186bc5 std=d7e2df095b q=0fc3f3ad1e",
+      "ca-g9-civic-action text=7ff067ec0c std=d90f7fb1a5 q=c1c8ac6d15",
       "dc-g9-early-humans text=48472b3919 std=b877b24c46 q=7c779702c4",
-      "dc-g9-world-heritage text=8f1d645e9d std=d91573a40d q=9036b8c510"
+      "dc-g9-world-heritage text=8f1d645e9d std=d91573a40d q=9036b8c510",
+      "dc-g9-potomac-nations text=37f0dc4c76 std=f2af89b745 q=bcfb5473a7",
+      "dc-g9-capital-and-slavery text=5293afbd3e std=bb37f8a51a q=f56a5c2ac7",
+      "dc-g9-modern-washington text=88b5dec46c std=45deb624e0 q=401397eeeb",
+      "dc-g9-home-rule-today text=1705418c94 std=28a616c5f6 q=b3d2a7f9d6",
+      "dc-g9-elections text=735a26a930 std=b678b3421e q=983bfe2c45",
+      "dc-g9-government-economy text=12fe0b16a5 std=d49147906b q=7ac275ba8d"
     ]
   },
   "9/spanish": {
