@@ -3,9 +3,10 @@ import { bankUnit, type Q } from "../own";
 import { timelineUnit, type Dated } from "./kit";
 
 // West Virginia Grade 8 social studies, West Virginia Studies: civics (SS.8.2 to SS.8.5), economics (SS.8.6 to SS.8.12),
-// geography (SS.8.13 to SS.8.19) and history from the first people to the modern era (SS.8.20 to SS.8.26). The physical
-// regions follow the West Virginia Geological and Economic Survey (the Appalachian Plateau with the Allegheny
-// Mountains, the Valley and Ridge, and a small piece of the Blue Ridge). The Shawnee and the other Native nations whose
+// geography (SS.8.13 to SS.8.19) and history from the first people to the modern era (SS.8.20 to SS.8.26). The four
+// physical regions are the ones the West Virginia State Museum teaches (the Ohio River Valley, the Allegheny Plateau,
+// the Allegheny Highlands and the Potomac Section), as in Grade 3; the Allegheny Mountains, the Allegheny Front and the
+// Blue Ridge come in as landforms inside them. The Shawnee and the other Native nations whose
 // homelands included this land are living nations today; questions about them stay with history and present-day life,
 // with no ceremonial details.
 
@@ -71,11 +72,13 @@ const ECONOMY: Q[] = [
 ];
 
 const GEOGRAPHY: Q[] = [
-  ["Most of West Virginia lies in the… physical region.", "Appalachian Plateau", ["Coastal Plain", "Great Plains"], "Streams have cut the plateau into steep hills and valleys."],
-  ["The highest part of the Appalachian Plateau in West Virginia is the…", "Allegheny Mountains", ["Blue Ridge", "Cumberland Plateau"], "Spruce Knob is in them."],
-  ["The eastern counties, with long parallel ridges and valleys, are in the…", "Valley and Ridge", ["Coastal Plain", "Piedmont"], "The South Branch of the Potomac flows through it."],
-  ["A small part of the Blue Ridge reaches into…", "Jefferson County", ["Kanawha County", "Wood County"], "It is near Harpers Ferry."],
-  ["The steep ridge that separates the plateau from the Valley and Ridge is the…", "Allegheny Front", ["Blue Ridge Parkway", "Ohio Valley"], "It is like a giant step in the land."],
+  ["West Virginia's four physical regions are the Ohio River Valley, the Allegheny Plateau, the Allegheny Highlands and the…", "Potomac Section", ["Piedmont", "Coastal Plain"], "It is named for the river along the Eastern Panhandle."],
+  ["Most of West Virginia lies in the… physical region.", "Allegheny Plateau", ["Potomac Section", "Coastal Plain"], "Streams have cut the plateau into steep hills and valleys."],
+  ["Huntington, Parkersburg and Wheeling lie in the… physical region.", "Ohio River Valley", ["Allegheny Highlands", "Potomac Section"], "River towns grew along the western border."],
+  ["Spruce Knob, the state's highest point, rises in the… physical region.", "Allegheny Highlands", ["Ohio River Valley", "Potomac Section"], "The Allegheny Mountains run through it."],
+  ["The Eastern Panhandle's long ridges and valleys, with a corner of the Blue Ridge near Harpers Ferry, form the…", "Potomac Section", ["Allegheny Plateau", "Ohio River Valley"], "The Potomac River drains it."],
+  ["The steep ridge that separates the high mountains from the long ridges and valleys to the east is the…", "Allegheny Front", ["Blue Ridge Parkway", "Ohio Valley"], "It is like a giant step in the land."],
+  ["Which physical region holds the southern coalfields around Beckley and Bluefield?", "Allegheny Plateau", ["Potomac Section", "Ohio River Valley"], "Thick coal seams lie under its hills."],
   ["The New River and the Gauley River meet to form the…", "Kanawha River", ["Ohio River", "Potomac River"], "They join at Gauley Bridge."],
   ["The Monongahela River flows north into…", "Pennsylvania", ["Kentucky", "Virginia"], "It joins the Allegheny at Pittsburgh to form the Ohio."],
   ["The river that forms West Virginia's western border with Ohio is the…", "Ohio River", ["Kanawha River", "Cheat River"], "Boats and barges use it."],
@@ -239,7 +242,7 @@ export const SOCIAL_8: Unit[] = [
     emoji: "🗺️",
     blurb: "Regions, rivers, cities, borders and location",
     parentNote:
-      "West Virginia's physical regions (the Appalachian Plateau and Allegheny Mountains, the Valley and Ridge and a piece of the Blue Ridge), its rivers and borders, its counties and why its major cities grew where they did, climate and population patterns, its exact and relative location, its travel regions, and how geography shaped its industries.",
+      "West Virginia's four physical regions (the Ohio River Valley, the Allegheny Plateau, the Allegheny Highlands and the Potomac Section), its rivers and borders, its counties and why its major cities grew where they did, climate and population patterns, its exact and relative location, its travel regions, and how geography shaped its industries.",
     standards: ["SS.8.13; SS.8.14; SS.8.15; SS.8.17; SS.8.18; SS.8.19", "West Virginia's regions, rivers, landforms and borders, its counties and major cities, climate, resources and population, geography and industry, its location, and its tourist regions"],
     items: GEOGRAPHY,
   }),

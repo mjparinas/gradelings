@@ -57,7 +57,7 @@ export const LESSONS: GradeLessons = {
   ),
   "social/wv-g8-wv-geography": lesson(
     [
-      "Most of West Virginia is the Appalachian Plateau; the east is the Valley and Ridge.",
+      "The four physical regions are the Ohio River Valley, the Allegheny Plateau, the Allegheny Highlands and the Potomac Section.",
       "The New and Gauley rivers form the Kanawha; the Monongahela flows north to Pittsburgh.",
       "Cities grew at river meeting places, railroad ends and roads, like Charleston, Huntington and Wheeling.",
     ],
