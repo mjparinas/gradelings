@@ -3,7 +3,7 @@ import type { Entry } from "../kit";
 // Massachusetts English language arts: the units Massachusetts uses from other frameworks, per grade ("<grade>/language").
 // The 2017 Massachusetts Curriculum Framework for English Language Arts and Literacy keeps the Common Core's strands and
 // numbering ("RL.4.1", "RF.2.3", "L.5.4"), so it follows California's placement. Grade 9 cites the grades 9 to 10 band
-// ("RL.9-10.1"). Writing, speaking and listening, and fluency need free text or voice, so few units cite them.
+// ("RL.9-10.1"). Selected-response questions cover parts of writing and speaking and listening, such as editing and evaluating evidence.
 export const PLAN_LANGUAGE: Record<string, Entry[]> = {
   "k/language": [
     ["letter-partners", "share", "RF.K.1", "knowing the upper- and lowercase letters"],

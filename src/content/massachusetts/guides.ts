@@ -101,7 +101,7 @@ export const MASSACHUSETTS_GUIDES: FrameworkGuides = {
       },
       {
         q: "What is the 8th grade civics project?",
-        a: "A 2018 Massachusetts law asks schools to give every student a civics project in 8th grade and again in high school. Students choose a local issue, research it and plan informed action, which is the last of the history and social science practices.",
+        a: "A 2018 Massachusetts law asks schools to give every student a civics project in 8th grade and again in high school. Students choose a local issue, research it and plan informed action. To help your child get started, ask who is affected, what evidence they need and which local group or public office can respond.",
       },
       {
         q: `Does ${APP_NAME} practice these skills?`,
@@ -202,7 +202,7 @@ export const MASSACHUSETTS_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math, supporting an argument with evidence and the civics project.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} follows the Algebra I course (expressions, equations, functions and data), and English classes read and write more closely. Science in ${APP_NAME} covers high school biology, chemistry and introductory physics, and social studies is United States History I, from the Revolution through Reconstruction, industry and immigration to World War I, with Massachusetts's part in that story.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} follows the Algebra I course (expressions, equations, functions and data), and English classes read and write more closely. Science in ${APP_NAME} covers high school biology, chemistry and introductory physics, and social studies starts with United States History I, including Massachusetts's part in that story. It also offers practice for United States History II and both World History courses. Schools choose their high school course sequence.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, the high school MCAS tests, explaining reasoning in math and weighing perspectives in history and English.",
     },
   },
