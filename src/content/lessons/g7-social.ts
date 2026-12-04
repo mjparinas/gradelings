@@ -943,6 +943,12 @@ export const lessons: GradeLessons = {
     ["The purchase was in 1803; statehood came in 1836.", "1836 − 1803 = 33."],
     "33 years",
   ),
+  "social/ar-g7-precolumbian": lesson(
+    ["Pre-Columbian means before 1492. Societies across North America differed by place.", "Mississippian towns built mounds and farmed corn, beans and squash. Ancestral Puebloans built stone and cliff dwellings. Maya cities used writing and calendars.", "Compare food, homes and trade with archaeology and other sources; keep sacred practices out of the comparison."],
+    "Mississippian societies are especially known for building what?",
+    ["Towns often included flat-topped earthworks.", "They built large earthen mounds."],
+    "earthen mounds",
+  ),
   "social/ar-g7-westward": lesson(
     ["Manifest Destiny was the belief that the United States should spread across North America.", "The Indian Removal Act of 1830 forced nations west; many people died on the Trail of Tears, and many routes crossed Arkansas.", "The Mexican-American War (1846–1848) added the Southwest, and each new territory raised the question of slavery."],
     "Which president signed the Indian Removal Act of 1830?",

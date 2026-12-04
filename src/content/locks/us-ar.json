@@ -230,6 +230,7 @@
       "mixtures-and-materials text=4690be4cd3 std=b06a411550 q=2ec80e8289",
       "or-g2-design text=8668c19a3e std=456851afde q=ca2b370907",
       "wa-g2-plant-needs text=2ddd1248e3 std=1ef2355b3d q=978c430a04",
+      "ar-g2-habitats text=9a1413efe3 std=1b8d195b39 q=456608a89f",
       "ar-g2-earth-changes text=2af8f80acd std=7f496f20b0 q=878bc0402f"
     ]
   },
@@ -301,7 +302,8 @@
       "wa-g3-hazards text=06e07390fc std=ae6c91ab0b q=b58e997d4c",
       "forces-3 text=8669d537c0 std=e59724ed77 q=85a9f000a8",
       "mb-speed-and-motion text=24296717e3 std=56d4751980 q=44a70ab3dc",
-      "or-g3-magnet-design text=6e359c124e std=6f4c965fb5 q=b0eac72564"
+      "or-g3-magnet-design text=6e359c124e std=6f4c965fb5 q=b0eac72564",
+      "ar-g3-weather-climate text=c509391b56 std=415a6cc55d q=d694dcecab"
     ]
   },
   "3/social": {
@@ -381,6 +383,7 @@
       "wa-g4-waves-info text=47dfa456ce std=3c7d72844a q=50d5b6604f",
       "mb-adaptations text=cbf3ba863e std=3b606565e0 q=817498c8a7",
       "sense-and-respond text=242c1a356d std=c6853b4ce7 q=3ae7716502",
+      "ar-g4-earth-hazards text=f88c7599fe std=61731bfeb3 q=1e50e60384",
       "ar-g4-rocks-erosion text=78139300ed std=30d683cee1 q=e65cafee5a"
     ]
   },
@@ -472,7 +475,8 @@
       "ar-g5-world-maps text=0f3bce9e49 std=1129773372 q=433858b184",
       "ar-g5-population text=e19778cbe5 std=975f4d6d90 q=dbb703051a",
       "ar-g5-global-trade text=7dc53aba23 std=ff6d5f74e8 q=fffd824679",
-      "ar-g5-people-environment text=a6b191d08a std=78648a48ed q=bd6332da83"
+      "ar-g5-people-environment text=a6b191d08a std=78648a48ed q=bd6332da83",
+      "ar-g5-flag-etiquette text=fbf13fa09d std=7154680c4e q=ff3e32aaa1"
     ]
   },
   "5/spanish": {
@@ -535,6 +539,7 @@
       "tx-g7-reproduction text=6239fc4f45 std=b2246214ec q=4d020b17b8",
       "wa-g6-thermal text=fa4c935e2b std=1587ca50bf q=369cdfaaee",
       "tx-g6-resources text=7e5172964d std=d832d2adf3 q=7053aa8394",
+      "ar-g6-weather text=dffa4c36bd std=f10478686a q=80cc3832ca",
       "ar-g6-design text=e679981d4b std=2a277f1025 q=089d728322"
     ]
   },
@@ -552,7 +557,9 @@
       "medieval-europe text=c481f7adac std=8dbc539784 q=e0e0a48023",
       "ny-g9-crusades-plague text=66370fd7dd std=fca0c807aa q=bbbc23b16e",
       "renaissance-and-reformation text=4c8ff6b55a std=7b24689319 q=6c1b369fe8",
-      "ca-g7-aztec-inca text=d2c994043b std=11d34ac6a6 q=b409112db4"
+      "ca-g7-aztec-inca text=d2c994043b std=11d34ac6a6 q=b409112db4",
+      "ar-g6-currency text=e9c5b6ed12 std=41977a2a7f q=327cf9041b",
+      "ar-g6-flag-etiquette text=1068b5b859 std=e730015f5d q=294b50efd0"
     ]
   },
   "6/spanish": {
@@ -608,7 +615,7 @@
     ]
   },
   "7/science": {
-    "overview": "eec3a335f8",
+    "overview": "b553592346",
     "units": [
       "atoms-and-elements text=7c83b3e634 std=8606b86bc9 q=278466d671",
       "wa-g7-reactions text=ab228d4e77 std=ffdba1f9b7 q=cfd3d54d6f",
@@ -621,6 +628,7 @@
       "cycles-succession-7 text=966cbdbe7e std=1c4bee0084 q=c45e49da11",
       "biodiversity-6 text=15a9a74baf std=96213761cb q=1a96e551d4",
       "rock-cycle text=c0862523ac std=2c5f732aba q=6a0197b296",
+      "ar-g7-resources text=1ca44de9ec std=0ad0b76c32 q=09d0fa6e8b",
       "ar-g7-earth-surface text=ad03a13db4 std=19f8081947 q=a5c2a7acc2"
     ]
   },
@@ -638,6 +646,7 @@
       "ar-g7-first-peoples text=e8a1bcbdb4 std=1543e62d5a q=16a7dbf90b",
       "ar-g7-explorers text=d35b7fd869 std=89beaaa1c3 q=314193d14f",
       "ar-g7-territory-statehood text=2983c13b34 std=4558204e2a q=b67f3b7897",
+      "ar-g7-precolumbian text=7ed331f1d8 std=01f408c879 q=966a8abe09",
       "ar-g7-westward text=c81cd1e04c std=079ae07dc3 q=b256227003"
     ]
   },
@@ -803,7 +812,9 @@
       "ar-g9-three-branches text=42d00d23ed std=3dcfcabda0 q=e91a2ea5ec",
       "ar-g9-elections text=4a90d25637 std=bb3c29b4c9 q=a907f76a86",
       "ar-g9-lawmaking text=cd150642fd std=623e345453 q=7f12d441b6",
-      "ar-g9-supreme-court text=54df1fe008 std=5fdad4b049 q=ca2cdb2199"
+      "ar-g9-supreme-court text=54df1fe008 std=5fdad4b049 q=ca2cdb2199",
+      "ar-g9-citizenship text=4e25e722d5 std=79616796bd q=bef145159e",
+      "ar-g9-amend-and-law text=f30e00d190 std=77bd44a127 q=8874dd0d52"
     ]
   },
   "9/spanish": {

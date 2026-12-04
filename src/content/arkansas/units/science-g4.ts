@@ -1,9 +1,32 @@
 import type { Unit } from "../../types";
 import { SCIENCE_COPIES as oregonCopies } from "../../oregon/units/science-copies";
+import { SCIENCE_4 as washingtonScience4 } from "../../washington/units/science-35";
 import { copyOf, from } from "./kit";
 
 /** Arkansas's own Grade 4 science units (`ar-` ids): copies of other states' units without their places, plus Arkansas items. */
 export const UNITS: Unit[] = [
+  // A copy of wa-g4-earth-hazards without its questions about other states' places.
+  copyOf(
+    from(washingtonScience4, "wa-g4-earth-hazards"),
+    {
+      id: "ar-g4-earth-hazards",
+      title: "Maps, Features & Hazards",
+      emoji: "🗺️",
+      blurb: "Earth's features on maps, and staying safer from hazards.",
+      parentNote:
+        "Practices reading maps of mountains, volcanoes, earthquakes and ocean features to find patterns (4-ESS2-2), and comparing solutions that reduce hazard impacts (4-ESS3-2), with Arkansas examples such as levees and tornado shelters. Building physical models of landforms is an offline companion; the app uses map diagrams and datasets only.",
+      standards: ["4-ESS2-2; 4-ESS3-2", "patterns of Earth's features on maps, and solutions that reduce the impacts of natural hazards"],
+    },
+    [
+      ["On a world map, many volcanoes and earthquakes cluster…", "along the edges of plates", ["only in the middle of every continent", "nowhere near coasts", "only at the South Pole"], "Like the Ring of Fire."],
+      ["Levees along the Mississippi River help protect towns from…", "floods", ["volcanoes", "blizzards", "earthquakes in the ocean"], "They hold back high water."],
+      ["A tornado warning in Arkansas tells people to…", "go to a sturdy shelter right away", ["go outside to watch", "open all windows", "ignore it"], "Follow the safety plan."],
+      ["Mountain ranges on a map often form…", "long chains", ["perfect circles", "single dots in oceans only", "squares"], "Look for lines of high land."],
+      ["Deep ocean trenches are often near…", "plate edges", ["the middle of continents", "deserts", "farm fields"], "Plates meet there."],
+      ["Buildings can be made safer from earthquakes by…", "building them to bend and sway", ["making them of loose bricks", "adding only heavy roofs", "removing all supports"], "Flexible designs are safer.", true],
+      ["Which map would best show where earthquakes happen often?", "a map of past earthquakes", ["a road map of one town", "a map of schools", "a bus map"], "Patterns show up in data.", true],
+    ],
+  ),
   // A copy of or-g4-rocks-erosion without its questions about other states' places.
   copyOf(
     from(oregonCopies["4"] ?? [], "or-g4-rocks-erosion"),

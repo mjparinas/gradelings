@@ -1160,4 +1160,16 @@ export const lessons: GradeLessons = {
     ["The Amazon is in South America.", "Most of it lies in the largest South American country."],
     "Brazil",
   ),
+  "social/ar-g6-currency": lesson(
+    ["Barter is trading goods for goods. It needs each person to want what the other has.", "Commodity money, then metal coins, then paper notes made exchange easier.", "Currency works as a medium of exchange when people trust and accept it."],
+    "Barter → commodity money → coins → paper money shows the rise of what?",
+    ["Each step made exchange easier.", "That sequence is the development of currency."],
+    "currency",
+  ),
+  "social/ar-g6-flag-etiquette": lesson(
+    ["Treat the American and Arkansas flags with respect; do not let them touch the ground.", "Half-staff shows mourning. Flags identify nations and groups in world history.", "Practice folding and raising a real flag offline with a grown-up."],
+    "On one pole with two flags, which flag flies at the top under US etiquette?",
+    ["The place of honor is at the top.", "The American flag flies above another flag on the same pole."],
+    "the American flag",
+  ),
 };
