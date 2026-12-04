@@ -107,7 +107,7 @@
       "ca-k-calendar text=21e33a54d0 std=b98303c519 q=82ad20cecd",
       "pe-first-maps-k text=b04702d986 std=bdad678485 q=126a44e9aa",
       "places-near-me text=76b31e159b std=4f404d683c q=36dace6804",
-      "or-k-money-and-work text=779c3d6e1e std=4bd5752e3f q=62e27d59bb"
+      "or-k-money-and-work text=779c3d6e1e std=fbef943d8e q=62e27d59bb"
     ]
   },
   "1/language": {
@@ -549,7 +549,7 @@
   "6/social": {
     "overview": "5c9ab348a5",
     "units": [
-      "ok-g6-world-maps text=391e7eefef std=cc6848f851 q=1fca1c2189",
+      "ok-g6-world-maps text=af5508651b std=58ac20ab9a q=cff3ecfe79",
       "ny-g5-hemisphere-geography text=8947c04047 std=cac81c445c q=e896b27d17",
       "ny-g5-countries-capitals text=564384d615 std=0bded45ebb q=9e95944ac6",
       "ny-g5-cultures text=42261a8532 std=7372baf535 q=c16d8e5921",
@@ -722,7 +722,8 @@
       "ca-g8-industry-reform text=8cfcde45ec std=745abe8273 q=7b6a2b6d3d",
       "ca-g8-divided-nation text=d7d0c32f41 std=ae6419d9d8 q=1308ba94ab",
       "ca-g8-civil-war text=639e5bd6fb std=db377fcec7 q=538b60ca99",
-      "or-g8-reconstruction text=693a3316b8 std=51655fb56b q=4c87f1ca5f"
+      "or-g8-reconstruction text=693a3316b8 std=51655fb56b q=4c87f1ca5f",
+      "ok-g8-lawmaking text=ae2bea224a std=201af29662 q=325f3666c3"
     ]
   },
   "8/spanish": {
@@ -808,6 +809,7 @@
       "ok-g9-oklahoma-government text=e271a45939 std=3ebc37322e q=624f22de36",
       "ok-g9-modern-oklahoma text=6fa85e1069 std=20404b4ce9 q=9a10ce6000",
       "ok-g9-oklahoma-timeline text=58b73c9f39 std=2617694079 q=34f71c8152",
+      "ok-g9-lawmaking text=1870d61f95 std=b7146bd4e1 q=89992d1dd3",
       "ok-g9-elections text=e841e8edec std=2d41c64f77 q=a38614dd3a",
       "ca-g9-foundations text=7e73500361 std=cff57d3f5a q=88c273c390",
       "ca-g9-forms-of-government text=47a5b003ba std=01cb49682d q=46e402dbc2",
