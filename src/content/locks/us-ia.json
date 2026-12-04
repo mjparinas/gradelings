@@ -548,7 +548,8 @@
       "ia-g6-design text=d0b4389208 std=3b31f071bc q=b3756a8805",
       "ia-g6-earth-surface text=a786b42c8e std=ddeb9826cd q=6e8cc4ec77",
       "ia-g6-resources text=95e4746657 std=c2f6541616 q=4933039cdb",
-      "ia-g6-earth-history text=0c1e54139a std=046085a9c9 q=f10514dda8"
+      "ia-g6-earth-history text=0c1e54139a std=046085a9c9 q=f10514dda8",
+      "ia-g6-thermal-devices text=8609dfb074 std=a8d43a38d7 q=0bde97b79f"
     ]
   },
   "6/social": {
@@ -638,7 +639,10 @@
       "cycles-succession-7 text=966cbdbe7e std=0c6a5f9e4d q=c45e49da11",
       "ca-g7-design text=e8352f4c89 std=20d3efb944 q=684ce59010",
       "ia-g7-biodiversity text=ba9a169324 std=5acaa04b2e q=c3c0f1f901",
-      "ia-g7-space text=9ca5da50ab std=b491b6c36c q=051aec299a"
+      "ia-g7-space text=9ca5da50ab std=b491b6c36c q=051aec299a",
+      "ia-g7-water-cycle text=818bb1b058 std=3d0ef17201 q=f232aa23c3",
+      "ia-g7-reproduction text=64986a9bc3 std=276c7b3aa2 q=3792399ee4",
+      "ia-g7-thermal text=95430307ce std=df79c0a3f7 q=c786e85ba7"
     ]
   },
   "7/social": {
@@ -725,7 +729,8 @@
       "ca-g8-design text=a660cd8c37 std=09bdac777a q=2d2421bc23",
       "ia-g8-weather text=5f700ed46e std=de23a60cd3 q=b5dbd2e46e",
       "ia-g8-climate text=21dcb35786 std=f406a91480 q=638c1ed865",
-      "ia-g8-growth text=fef2bdf025 std=8019f93a5b q=f4a7cedc74"
+      "ia-g8-growth text=fef2bdf025 std=8019f93a5b q=f4a7cedc74",
+      "ia-g8-fossil-record text=7f52dadbae std=cb7045b2e0 q=6121dba275"
     ]
   },
   "8/social": {

@@ -1,0 +1,88 @@
+import type { Unit } from "../../types";
+import { bankUnit, type Q } from "../own";
+
+// Extra Iowa Grade 3 social studies own units: Native American government structures (SS.3.8) and what credit is
+// (SS.3.20). America's Early Story copies and adopted units stay in social-g3.ts and ../plan/social.ts.
+
+const GOVERNMENT: Q[] = [
+  ["Many Native nations made decisions in a…", "council of leaders", ["movie theater", "soccer game", "parking lot"], "Councils talked until they agreed."],
+  ["A clan is a large family group that…", "shares ancestors and helps make rules", ["owns the ocean", "prints money", "builds airplanes"], "Clans were building blocks of many nations."],
+  ["In many nations, respected elders…", "gave advice based on experience", ["drove trucks", "wrote state laws", "flew planes"], "Elders helped guide choices."],
+  ["A leader who spoke for a village or band was often chosen because people…", "trusted the leader's wisdom", ["liked the leader's shoes", "saw a magic trick", "heard a loud horn"], "Trust mattered more than force."],
+  ["The Meskwaki Nation today is…", "sovereign and governs itself", ["run by a county only", "gone from Iowa", "a private club"], "It makes many of its own laws."],
+  ["The Meskwaki Nation's government is led by an elected…", "tribal council and its chair", ["king of Iowa", "school principal only", "ship captain"], "Members vote for leaders."],
+  ["The Meskwaki Settlement near Tama shows that the Meskwaki Nation…", "still lives and leads in Iowa today", ["only lived here long ago", "moved to Europe", "has no home"], "Use present tense for living nations."],
+  ["The Ioway people historically organized through…", "clans and councils of leaders", ["state senators", "city mayors", "factory bosses"], "Family groups shaped leadership."],
+  ["Sauk leaders such as Keokuk spoke for their people in…", "councils and talks with other nations", ["space meetings", "stock markets", "sports leagues"], "Leaders represented the nation."],
+  ["Ho-Chunk communities made decisions with help from…", "clan leaders and councils", ["ocean captains", "railroad bosses", "bank tellers"], "Clans shared responsibility."],
+  ["Dakota bands often followed leaders who…", "earned respect through skill and care for the people", ["bought the title", "won a race only", "owned a castle"], "Leadership was earned."],
+  ["Omaha people living along the Missouri historically used…", "clan systems and council talks", ["only written ballots like today", "royal crowns", "factory votes"], "Structures differed from European kings."],
+  ["Native governments were different from European kings because many…", "shared power in councils instead of one ruler alone", ["had no leaders", "never made rules", "used cars"], "Structures varied by nation."],
+  ["When nations met to trade or make peace, leaders often…", "spoke for their council's decision", ["guessed alone with no talk", "ignored everyone", "hid the message"], "Councils prepared the message."],
+  ["A village council might decide where to…", "plant crops or move camp", ["build a skyscraper", "launch a rocket", "print dollars"], "Daily life needed group choices."],
+  ["Women in some nations held important roles in…", "clan leadership and choosing leaders", ["flying alone to the moon", "running the US Senate then", "owning all rivers"], "Roles differed by nation."],
+  ["Calling the Meskwaki Nation \"sovereign\" means it…", "has the right to govern itself", ["has no people", "is a museum only", "is a school club"], "Sovereignty is self-government."],
+  ["Today, Meskwaki citizens take part by…", "voting for tribal council leaders", ["electing Iowa's governor for the Nation", "asking a king", "rolling dice"], "Elections choose leaders."],
+  ["Historical Native governments used spoken agreements and…", "customs passed down in the nation", ["cell-phone apps", "television ads", "airport scanners"], "Custom guided many rules."],
+  ["Why study different Native government structures?", "nations organized power in different ways", ["all nations copied one king", "no nation had rules", "government never mattered"], "Structures were not all the same."],
+  ["A band is a smaller group within a nation that…", "may have its own local leaders", ["owns the planet", "prints stamps", "runs every school"], "Local groups still belonged to the nation."],
+  ["Leaders who failed their people could…", "lose support and be replaced", ["never be questioned", "rule forever by magic", "buy a crown"], "Accountability mattered."],
+  ["How is a tribal council today like councils long ago?", "leaders meet to decide for the community", ["they only play games", "they ignore the people", "they ban talking"], "Talking together continues.", true],
+  ["How did clan membership shape government?", "it linked families to duties and leadership roles", ["it erased families", "it banned councils", "it sold land online"], "Clans organized people.", true],
+  ["Why is it wrong to speak of the Meskwaki Nation only in the past?", "the Nation lives and governs in Iowa now", ["it never existed", "it moved to Mars", "it has no name"], "Living nations are present tense.", true],
+  ["Comparing Sauk, Ioway and Meskwaki leadership shows that…", "nations with Iowa homelands had related but not identical structures", ["every nation used the same king", "no one had leaders", "only settlers had rules"], "Each nation had its own ways.", true],
+  ["A council reaching agreement is an example of…", "shared decision-making", ["one person guessing", "ignoring elders", "ending the nation"], "Many voices shaped the choice.", true],
+  ["Native nations along Iowa's rivers needed leaders who understood…", "hunting, farming and relations with neighbors", ["only video games", "ocean shipping only", "space travel"], "Leaders knew the land and people.", true],
+];
+
+const CREDIT: Q[] = [
+  ["Credit means…", "buying now and paying later", ["getting toys for free forever", "hiding money", "breaking a piggy bank"], "You promise to pay it back."],
+  ["When a family uses a store credit card, the store…", "lets them take goods and pay later", ["gives free candy forever", "erases the price", "pays them"], "The bill comes later."],
+  ["A library card is not the same as store credit because a library card…", "lets you borrow books, not money", ["prints cash", "buys cars", "pays taxes"], "Credit here means money owed."],
+  ["If you use credit, you usually must…", "pay the money back", ["never pay", "pay with leaves", "forget the bill"], "Credit is a promise."],
+  ["Interest is…", "extra money charged for borrowing", ["a free gift", "a kind of stamp", "a school subject only"], "It is the cost of credit."],
+  ["Why do lenders charge interest?", "they take a risk and want to be paid for lending", ["money grows on trees", "laws ban paying back", "interest is a toy"], "Lending is not free."],
+  ["A careful family asks before using credit…", "can we pay this back on time?", ["what color is the card?", "is it raining?", "who has a dog?"], "Borrowing needs a plan."],
+  ["Buying a pack of gum with coins is usually…", "paying now, not using credit", ["a bank loan", "store credit", "interest"], "Cash settles the price today."],
+  ["A big reason people use credit is to…", "buy something needed before they have all the money", ["erase debts by magic", "skip school", "hide from bills"], "Houses and cars often need credit."],
+  ["If you pay a credit bill late, you may…", "owe more because of fees or interest", ["earn a prize", "get free money", "owe nothing ever"], "Late payments cost more."],
+  ["Store credit is different from a gift card because store credit…", "is money you must repay", ["is always free money", "never has a bill", "prints itself"], "Gift cards are prepaid."],
+  ["When parents say \"put it on our account,\" they are often…", "using credit at that store", ["paying with leaves", "bartering rocks", "skipping the price"], "The store keeps a record."],
+  ["Credit can help when used wisely, but too much credit can…", "leave a family owing more than it can pay", ["make money grow trees", "end all prices", "stop time"], "Balance matters."],
+  ["Paying with a debit card usually takes money…", "from money you already have in a bank", ["from a loan you never repay", "from the moon", "from a stranger"], "Debit is not the same as credit."],
+  ["A loan from a bank is a kind of…", "credit", ["gift", "tax refund", "allowance"], "You borrow and repay."],
+  ["Which is the safer habit?", "borrow only what you can repay", ["borrow as much as possible", "never look at the bill", "ignore due dates"], "Plans prevent trouble."],
+  ["Interest makes a $100 loan cost…", "more than $100 to repay", ["exactly $50", "nothing", "only $1"], "Interest adds to the total."],
+  ["Kids might practice the idea of credit by…", "borrowing a small amount and paying it back", ["taking without asking", "hiding the piggy bank", "tearing bills"], "Repaying builds trust."],
+  ["A store may check whether a family…", "pays bills on time before offering more credit", ["likes the color red", "owns a cat", "reads comics"], "Trust affects credit."],
+  ["Why might a family choose not to use credit for a small toy?", "they can wait and save instead", ["credit is required for toys", "toys cannot be bought", "saving is illegal"], "Waiting avoids interest."],
+  ["Credit cards, store accounts and bank loans are all…", "ways to borrow and repay", ["ways to erase money", "kinds of taxes", "school grades"], "They share the same idea."],
+  ["If interest is high, borrowing the same amount…", "costs more over time", ["costs less", "costs nothing", "ends the loan"], "Rates matter."],
+  ["\"Buy now, pay later\" signs are talking about…", "credit", ["free gifts", "barter only", "taxes"], "Pay later means credit."],
+  ["A promise to repay is important because credit works on…", "trust", ["magic", "hiding", "guessing"], "Lenders need to believe you will pay."],
+  ["How is credit different from a gift?", "credit must be paid back", ["gifts must be paid back", "credit is never repaid", "both erase money"], "Gifts are not loans.", true],
+  ["Why should children learn what credit is?", "so they understand buying now and paying later", ["so they can print money", "so they skip math", "so they ban saving"], "Money choices start early.", true],
+  ["A family that pays only a tiny bit each month on a big credit bill…", "may pay much more interest over time", ["pays less in total always", "owes nothing", "earns interest from the store"], "Small payments stretch the cost.", true],
+  ["Choosing to save for a bike instead of using credit means…", "you own it when you have the money, with no loan", ["you must borrow anyway", "the bike costs more forever", "saving is the same as interest"], "Saving avoids borrowing costs.", true],
+];
+
+export const SOCIAL_3_EXTRA: Unit[] = [
+  bankUnit({
+    id: "ia-g3-native-government",
+    title: "Native Governments",
+    emoji: "🪶",
+    blurb: "Councils, clans and living nations",
+    parentNote: "Different structures of Native American government: councils, clans and leaders among nations with Iowa homelands (Ioway, Sauk, Ho-Chunk, Dakota, Omaha), and the Meskwaki Nation's present-day sovereignty with an elected tribal council. No sacred or ceremonial detail.",
+    standards: ["SS.3.8", "examining different structures of Native American government"],
+    items: GOVERNMENT,
+  }),
+  bankUnit({
+    id: "ia-g3-credit",
+    title: "What Is Credit?",
+    emoji: "💳",
+    blurb: "Buy now, pay later",
+    parentNote: "What credit is and how it is used: borrowing to buy now and pay later, store credit, why interest exists, and careful habits like asking whether a family can repay on time.",
+    standards: ["SS.3.20", "describing what credit is and how it is used"],
+    items: CREDIT,
+  }),
+];
