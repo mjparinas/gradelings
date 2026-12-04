@@ -6,10 +6,10 @@ import { ab } from "./kit";
 // Core French is French as a Second Language, Grades 4 to 9 (Alberta's nine-year FSL program, 2004), whose
 // general outcomes are Applications, Language competence, Global citizenship and Strategies.
 // Units the BC French courses also have are shared; Grade 4 Core French shares the Ontario units.
-// Grades 7–9 immersion cite the general learning outcomes (résultats d'apprentissage généraux) of Alberta
-// Learning's Français langue seconde – Immersion program of studies (1998, grade-by-grade edition 2000):
-// V1, CO1–5, CÉ1–5, PO1–5, PÉ1–5. They are checked against docs/research/alberta/outcomes.json. A French
-// teacher should still review which outcome each unit is matched to.
+// Grades 7–9 immersion cite specific outcomes (RAS) from Alberta Learning's Français langue seconde –
+// Immersion grade editions (2000), as "RAG: RAS lead" (for example "PÉ3: vérifier l'accord des participes…").
+// Checked against immersion-ras in docs/research/alberta/outcomes.json. Mapping record:
+// docs/research/alberta/immersion-7-9-audit.md. A French teacher should still review nearest-fit rows.
 
 type Kind = "listen" | "speak" | "read" | "write" | "culture" | "sound" | "story";
 
@@ -82,32 +82,45 @@ const IMMERSION_SNAPSHOT: Record<string, Record<string, string>> = {
 
 type Plan = Record<string, Kind>;
 
-// Grades 7–9 immersion: the general outcomes a kind of unit practises (see docs/research/alberta/outcomes.json),
-// with a few units that fit a different outcome than their kind's default.
-const JH_BY_KIND: Record<Kind, string> = {
-  listen: "CO1; CO2",
-  speak: "PO1; PO3",
-  read: "CÉ1; CÉ2",
-  write: "PÉ3",
-  culture: "CO3; CÉ3",
-  sound: "PO3",
-  story: "CÉ2",
-};
-const JH_BY_UNIT: Record<string, string> = {
-  "paragraphe-argumentatif": "PÉ1",
-  "portrait-de-personnage": "PÉ2",
-  "sequence-descriptive": "PÉ1",
-  "registres-de-langue": "PO3",
-  "registres-et-expose": "PO1; PO3",
-  "structure-des-textes": "CÉ1; CÉ4",
-  "figures-de-style": "CÉ2",
-  poesie: "CÉ2",
-  legende: "CÉ2",
-  theatre: "CÉ2",
-  fable: "CÉ2",
-  roman: "CÉ2",
-  "schema-narratif": "CÉ2",
-  "inferences-et-themes": "CÉ2",
+// Grades 7–9 immersion: specific outcomes (RAS) per unit. Keys are unit ids in IMMERSION below.
+const JH_RAS: Record<"7" | "8" | "9", Record<string, string>> = {
+  "7": {
+    superlatif: "PÉ3: vérifier l'accord des noms et des adjectifs dans les cas de",
+    "concordance-des-temps": "PÉ3: vérifier l'utilisation du conditionnel présent et du futur simple dans les",
+    "figures-de-style": "CÉ2: dégager les images créées par la comparaison ou par la personnification",
+    poesie: "CÉ2: dégager certains éléments qui caractérisent des textes poétiques",
+    "paragraphe-argumentatif": "PÉ1: rédiger un texte dans lequel chaque paragraphe présente une idée",
+    "inferences-et-themes": "CÉ5: faire des inférences pour découvrir l'information implicite et pour",
+    "portrait-de-personnage": "PÉ2: rédiger un récit dans lequel il établit des liens entre les sentiments des",
+  },
+  "8": {
+    "registres-de-langue": "PO3: utiliser des verbes et des expressions qui expriment clairement ses",
+    "communication-verbale": "PO1: participer à des discussions de groupe pour planifier un projet et le",
+    legende: "CÉ2: dégager la dynamique des personnages d'un récit (rôles, rapports,",
+    theatre: "CÉ2: réagir aux valeurs véhiculées dans un texte narratif et poétique",
+    "schema-narratif": "CÉ2: dégager la dynamique des personnages d'un récit (rôles, rapports,",
+    "structure-des-textes": "CÉ5: faire appel à ses connaissances sur l'organisation du texte explicatif",
+    "point-virgule-et-guillemets": "PÉ3: vérifier l'emploi des deux-points et des guillemets qui encadrent les",
+    "subordonnees-relatives": "PÉ3: vérifier l'accord des verbes lorsque le sujet est suivi d'un écran ou",
+    "accord-du-participe":
+      "PÉ3: vérifier l'accord des participes passés employés avec l'auxiliaire être; PÉ3: vérifier l'accord des participes passés accompagnés de l'auxiliaire avoir",
+    complements: "PÉ3: vérifier la place du pronom personnel complément dans la phrase",
+    "futur-et-conditionnel":
+      "PÉ3: vérifier l'utilisation du conditionnel présent et du futur simple dans les; PÉ3: vérifier l'accord des verbes usuels au futur simple et au conditionnel",
+  },
+  "9": {
+    "registres-et-expose":
+      "PO4: sélectionner le contenu en tenant compte de la familiarité du public; PO4: apporter les changements nécessaires au choix et à l'organisation du contenu de son exposé",
+    fable: "CÉ2: dégager la dynamique des personnages d'un récit (rôles, rapports,",
+    roman: "CÉ3: apprécier des romans d'expression française pour adolescents",
+    "figures-de-style": "CÉ2: dégager les images créées par la comparaison ou par la personnification",
+    "sequence-descriptive": "PÉ4: prévoir des procédés descriptifs appropriés au sujet à traiter",
+    "temps-du-passe":
+      "PÉ3: vérifier la concordance des temps des verbes dans l'utilisation du passé composé et de l'imparfait pour assurer la cohésion du texte",
+    "pronoms-complements": "PÉ3: vérifier la relation entre les pronoms possessifs ou démonstratifs et les",
+    "phrases-hypothetiques": "PÉ3: vérifier la concordance des temps de verbes dans les cas usuels avec la conjonction si",
+    "passe-simple": "PÉ5: utiliser la terminologie appropriée : passé simple et types de texte",
+  },
 };
 
 const CORE: Partial<Record<GradeId, Plan>> = {
@@ -138,10 +151,11 @@ function coreShares(plan: Plan): NonNullable<Course["shares"]> {
 
 function immersionShares(grade: GradeId, plan: Plan): NonNullable<Course["shares"]> {
   const lines = IMMERSION_SNAPSHOT[grade];
+  const ras = grade === "7" || grade === "8" || grade === "9" ? JH_RAS[grade] : undefined;
   return Object.fromEntries(
     Object.entries(plan).map(([id, kind]) => {
-      // Kindergarten to Grade 6 cite the official grade snapshot. Grades 7 to 9 cite general outcomes.
-      const citation = lines ? (lines[kind] ?? lines.read) : (JH_BY_UNIT[id] ?? JH_BY_KIND[kind]);
+      // Kindergarten to Grade 6 cite the official grade snapshot. Grades 7 to 9 cite specific outcomes (RAS).
+      const citation = lines ? (lines[kind] ?? lines.read) : ras![id];
       return [id, { standards: ab(citation, KIND_TEXT[kind]) }];
     }),
   );
