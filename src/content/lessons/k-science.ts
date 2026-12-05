@@ -272,4 +272,11 @@ export const lessons: GradeLessons = {
     ["Sound is made by shaking.", "You feel a vibration."],
     "a vibration",
   ),
+  // North Carolina
+  "science/nc-k-position": lesson(
+    ["In front of means closer to you. Behind means farther away.", "Above and on top of are up high. Under and below are down low.", "Beside means next to. Between means in the middle of two things."],
+    "A book is under the desk. Where is the book?",
+    ["Under means below something.", "The book is below the desk."],
+    "below the desk",
+  ),
 };

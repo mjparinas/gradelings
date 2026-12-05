@@ -2823,15 +2823,118 @@ function orderParagraph(d: Level): OrderQuestion {
   };
 }
 
+const REVISE_HINT = "Revision improves ideas and wording. Choose the change that makes the paragraph clearer or more precise.";
+
+const REVISE_BANK: Item[] = [
+  {
+    level: 1,
+    prompt: "Which revision makes this sentence clearer? “The dog was very, very big.”",
+    right: "The dog was huge.",
+    wrong: ["The dog was very, very, very big.", "The dog was a dog.", "Big was the dog very."],
+    hint: REVISE_HINT,
+  },
+  {
+    level: 1,
+    prompt: "A paragraph about recycling ends with “My favourite colour is green.” What should you do?",
+    right: "Cut that sentence or move it to another paragraph",
+    wrong: ["Repeat it twice", "Make it the topic sentence", "Add three more colours"],
+    hint: "Every sentence should support the paragraph's main idea.",
+  },
+  {
+    level: 2,
+    prompt: "Which revision best strengthens “Some people like parks”?",
+    right: "Many families visit the park on weekends to walk and play.",
+    wrong: ["Parks are parks.", "Some people like things.", "Green is a colour."],
+    hint: "Add a specific detail that shows what people do.",
+  },
+  {
+    level: 2,
+    prompt: "Which change improves a paragraph that jumps from bees to soccer to soup?",
+    right: "Give each topic its own paragraph",
+    wrong: ["Add a fourth topic", "Delete every sentence", "Make the font smaller"],
+    hint: "One main idea per paragraph keeps writing clear.",
+  },
+  {
+    level: 2,
+    prompt: "Which revision shows how hard the rain was without only saying “it rained a lot”?",
+    right: "Rain bounced off the steps and soaked our shoes.",
+    wrong: ["It was raining outside.", "The sky looked grey.", "We walked down the steps."],
+    hint: "Show an effect a reader can picture.",
+  },
+  {
+    level: 3,
+    prompt: "A draft says “stuff happened at the fair.” Which revision is more precise?",
+    right: "We rode the Ferris wheel and won a stuffed bear at the ring-toss booth.",
+    wrong: ["Stuff and things happened.", "The fair was a fair.", "We went somewhere fun."],
+    hint: "Name what actually happened.",
+  },
+  {
+    level: 3,
+    prompt: "Which revision removes a wordy phrase? “Due to the fact that it snowed, school closed.”",
+    right: "Because it snowed, school closed.",
+    wrong: ["Due to the fact that snow fell, school closed.", "School closed due to the fact of snow.", "The fact that it snowed closed school due."],
+    hint: "Replace long phrases with shorter ones that keep the meaning.",
+  },
+];
+
+const EDIT_HINT = "Editing checks spelling, punctuation and grammar after the big revisions.";
+
+const EDIT_BANK: Item[] = [
+  {
+    level: 1,
+    prompt: "Which sentence needs a capital letter at the start?",
+    right: "after lunch, we hung up the poster.",
+    wrong: ["We hung up the poster after lunch.", "Lunch ended at noon.", "After lunch, we found the poster."],
+    hint: EDIT_HINT,
+  },
+  {
+    level: 1,
+    prompt: "Which sentence needs a question mark?",
+    right: "Where did you leave the basket.",
+    wrong: ["I know where you left the basket.", "Please leave the basket here.", "The basket is beside the door."],
+    hint: EDIT_HINT,
+  },
+  {
+    level: 2,
+    prompt: "Which sentence needs subject–verb agreement fixed?",
+    right: "The boxes on the shelf is empty.",
+    wrong: ["The boxes on the shelf are empty.", "The box on the shelf is empty.", "The shelf above the boxes is empty."],
+    hint: "Find the subject first. A nearby noun can distract you.",
+  },
+  {
+    level: 2,
+    prompt: "Which draft needs an apostrophe to mean “do not”?",
+    right: "Please dont lean on the drying rack.",
+    wrong: ["Please do not lean on the drying rack.", "Please don't move the drying rack.", "The drying rack is beside the sink."],
+    hint: "The apostrophe goes where a letter is left out.",
+  },
+  {
+    level: 3,
+    prompt: "Which draft is missing a period between two sentences?",
+    right: "The bell rang we picked up our bags.",
+    wrong: ["The bell rang. We picked up our bags.", "When the bell rang, we picked up our bags.", "The bell rang, so we picked up our bags."],
+    hint: "Look for two complete thoughts run together.",
+  },
+  {
+    level: 3,
+    prompt: "Which sentence needs “their” to show ownership?",
+    right: "The players put there bags down.",
+    wrong: ["The players put the bags down over there.", "Their bags are by the door.", "They're getting ready to play."],
+    hint: "Use “their” for something that belongs to a group.",
+  },
+];
+
 function paragraphs(opts?: GenerateOptions): Question[] {
   const d = levelOf(opts);
   return shuffle([
     orderParagraph(d),
     ...mix(d, [
-      [TOPIC_BANK, 2],
+      [TOPIC_BANK, 1],
       [BELONG_BANK, 1],
-      [TRANSITION_BANK, 2],
-      [CAUSE_BANK, 2],
+      [TRANSITION_BANK, 1],
+      [CAUSE_BANK, 1],
+      [REVISE_BANK, 2],
+      [EDIT_BANK, 1],
     ]),
   ]);
 }
@@ -2968,7 +3071,7 @@ export const course: Course = {
         "ca-bc": "Paragraph structure (topic sentence, supporting details, concluding sentence), transition words and cause and effect; writing processes",
       },
       parentNote:
-        "Choosing topic and concluding sentences, finding the sentence that doesn't belong, using transition words, identifying cause and effect, and putting sentences in order.",
+        "Choosing topic and concluding sentences, finding the sentence that doesn't belong, using transition words, identifying cause and effect, putting sentences in order, and choosing clearer revisions and edits. Practice only: it does not score a child's own essay.",
       generate: paragraphs,
     },
   ],

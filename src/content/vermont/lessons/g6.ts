@@ -46,6 +46,20 @@ export const LESSONS: GradeLessons = {
     ],
     "the environment",
   ),
+  "social/vt-g6-ocean-trade-sources": lesson(
+    [
+      "Historians ask compelling questions, then break them into smaller supporting questions.",
+      "Different sources answer different questions: lists name goods, diaries describe travel, maps show monsoon winds.",
+      "Judge a source by its maker, date, place, audience and purpose. Speeches may boast; textbooks summarize many facts.",
+      "Strong answers use several sources and notice what each one leaves out.",
+    ],
+    "Which source type best shows which ports one ship visited on a real voyage?",
+    [
+      "A ship log records stops and dates.",
+      "It is narrow and firsthand.",
+    ],
+    "a ship log",
+  ),
   "science/vt-g6-weather": lesson(
     [
       "Evaporation turns water into vapour; condensation cools vapour into cloud droplets.",

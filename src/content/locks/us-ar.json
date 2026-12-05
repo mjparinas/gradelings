@@ -344,7 +344,7 @@
       "super-sentences text=127a9846e3 std=4cae8e5cb2 q=cee1adb645",
       "word-builders text=31c0e4d41e std=f331eed2b5 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=a55cc9619e q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=c0f98d3199 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=c0f98d3199 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=9d5cff9936 q=5f70cefe50",
       "tx-g4-tall-tales-and-plays text=e4d2c44853 std=dbdc683507 q=bf3ae6eb94",
       "ny-g4-poems-and-plays text=9ef069bdb6 std=ac870f6fe6 q=280ca5b616",
@@ -419,7 +419,7 @@
       "figurative-language text=dca8bec883 std=b94d1156b0 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=83280c5e5e q=b07dca097e",
       "context-clues text=022a00b494 std=5509bc8351 q=2eb1ac232b",
-      "word-roots text=2558284043 std=87f2ef3821 q=09a2072023",
+      "word-roots text=2558284043 std=87f2ef3821 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=0b410016d0 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=437a9e922d q=c61867de33",
       "media-smarts text=e34e2d845a std=39d9bf8e2f q=943a38fda8",
@@ -617,7 +617,7 @@
   "7/science": {
     "overview": "b553592346",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=8606b86bc9 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=8606b86bc9 q=2dedc944bd",
       "wa-g7-reactions text=ab228d4e77 std=ffdba1f9b7 q=cfd3d54d6f",
       "mixtures text=a0c891d276 std=c20bfed5b5 q=36dfdadbba",
       "particles-mixtures-7 text=03fc7e2a6b std=9a44fad5d9 q=f719092f87",
@@ -665,7 +665,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=d9df239a0c q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=8b504ea6d0 q=92bd771be1",
-      "word-study text=e9a31820f1 std=d0653dc4db q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=d0653dc4db q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=e75cdc3220 q=291e5761a1",
       "narrator-8 text=b609477509 std=32cc338fdf q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=b11e1a9505 q=bb2163dc62",
@@ -745,7 +745,7 @@
     "overview": "0a255ea081",
     "units": [
       "close-reading text=1934195db9 std=39b56a9a73 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=dc679930fe q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=dc679930fe q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=24948de45e q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=ae88b7723b q=12c40c9d05",
       "devices-9 text=320de0c79d std=04ee68a7b9 q=2531ff43de",
@@ -768,7 +768,7 @@
       "wa-g9-inequalities text=838f8a24f5 std=4a5bb80cae q=e5b15cfeeb",
       "ca-g9-absolute-value text=f09bc0f371 std=b1b79595d6 q=8ea617f1e8",
       "ca-g9-radicals text=cd838d74e4 std=c287dc3f7c q=0f70fd4499",
-      "linear-relations text=d5718915ca std=631bac3420 q=5737c7d8a8",
+      "linear-relations text=d5718915ca std=631bac3420 q=c2016c0863",
       "lines-9 text=a0d34ff620 std=04f16868d5 q=952170d895",
       "wa-g9-systems text=af9fd1b6dc std=9d758e3613 q=a14aeddb37",
       "wa-g9-functions text=9916295729 std=e09c6edbdc q=690ab442e5",

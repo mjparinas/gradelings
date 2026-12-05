@@ -335,7 +335,7 @@
       "super-sentences text=127a9846e3 std=0eebac5be0 q=cee1adb645",
       "word-builders text=31c0e4d41e std=899f627664 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=4ace214921 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=c337d79a74 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=c337d79a74 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=9d977c63ee q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=2703293dc1 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=a6e92b868c q=aa8d1f716c",
@@ -413,7 +413,7 @@
       "figurative-language text=dca8bec883 std=2ea3615cf4 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=b2789d6f37 q=b07dca097e",
       "context-clues text=022a00b494 std=6e6999c838 q=2eb1ac232b",
-      "word-roots text=2558284043 std=7e3c54bcc3 q=09a2072023",
+      "word-roots text=2558284043 std=7e3c54bcc3 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=19953894ff q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=750bf6ef9d q=c61867de33",
       "media-smarts text=e34e2d845a std=a0d39bab1f q=943a38fda8",
@@ -614,7 +614,7 @@
   "7/science": {
     "overview": "49d346e156",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=b908040aac q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=b908040aac q=2dedc944bd",
       "ecosystems-7 text=7f94e0036b std=a9617188fe q=041251a723",
       "food-chains-7 text=fef8ede051 std=ec484978f0 q=777910f336",
       "cycles-succession-7 text=966cbdbe7e std=ba202303fe q=c45e49da11",
@@ -663,7 +663,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=cdb30e144a q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=dd40551a76 q=92bd771be1",
-      "word-study text=e9a31820f1 std=a564ed3839 q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=a564ed3839 q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=392c88b8a7 q=291e5761a1",
       "narrator-8 text=b609477509 std=173e0bff1c q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=5d99baddc4 q=bb2163dc62",
@@ -749,7 +749,7 @@
     "overview": "181746450e",
     "units": [
       "close-reading text=1934195db9 std=ad7ec975e6 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=54de0fde71 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=54de0fde71 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=50e808fd9c q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=495e37fff0 q=12c40c9d05",
       "devices-9 text=320de0c79d std=2d37a4812e q=2531ff43de",
@@ -769,8 +769,8 @@
     "units": [
       "exponent-laws text=14558089af std=a4f62e1467 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=16a4008ce8 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=d70c115a4d q=4823df05ba",
-      "linear-relations text=d5718915ca std=bd334a3b4f q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=d70c115a4d q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=bd334a3b4f q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=60b2eb6713 q=bae78cb576",
       "number-sets-9 text=2e841b16e4 std=c7f3bf5422 q=0bb5534a95",
       "expressions-9 text=c4cbafb40c std=e4e1adcd52 q=a48fbbb76c",

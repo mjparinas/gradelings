@@ -10,9 +10,9 @@ import type { Entry } from "../kit";
 // 8 is government and civic life. Grade 9 here is the high school Civics course.
 //
 // Only general units free of Canadian content and of other states' places are adopted, and never another state's units
-// about its Tribes. Rhode Island's own units (its flag and symbols, then and now, Rhode Island and the world, the
-// Northeast, states and the nation, the eight Grade 4 Rhode Island units, the new nation, governing Rhode Island and
-// voting rights) are in ../units.
+// about its Tribes. Rhode Island's own units (its flag and symbols, then and now, Rhode Island and the world, the five
+// US regions, states and the nation, the eight Grade 4 Rhode Island units, the new nation, governing Rhode Island,
+// voting rights, the Articles of Confederation and constitutional compromises) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["all-about-me", "share", "SSK.1.1", "members of and roles in families"],

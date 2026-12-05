@@ -355,7 +355,7 @@
       "super-sentences text=127a9846e3 std=0bf6576294 q=cee1adb645",
       "word-builders text=31c0e4d41e std=5272403a8e q=ca7b8000df",
       "sound-alikes text=810d4b50da std=1e61f45600 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=7a70158087 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=7a70158087 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=b1b0bb5652 q=5f70cefe50",
       "tx-g4-tall-tales-and-plays text=e4d2c44853 std=50fde95f3c q=bf3ae6eb94",
       "ny-g4-poems-and-plays text=9ef069bdb6 std=c124fd4ce6 q=280ca5b616",
@@ -436,7 +436,7 @@
       "figurative-language text=dca8bec883 std=dcf24a73ad q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=d4e5bf2711 q=b07dca097e",
       "context-clues text=022a00b494 std=abbcaa30e1 q=2eb1ac232b",
-      "word-roots text=2558284043 std=59679cd44e q=09a2072023",
+      "word-roots text=2558284043 std=59679cd44e q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=76c801a923 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=1be5641cad q=c61867de33",
       "media-smarts text=e34e2d845a std=8b64b52e95 q=943a38fda8",
@@ -548,7 +548,7 @@
   "6/science": {
     "overview": "14b96a9810",
     "units": [
-      "solar-system text=6be0e2dfe8 std=856c550aba q=ec7758be5b",
+      "solar-system text=6be0e2dfe8 std=856c550aba q=7240e18ed2",
       "tx-g7-solar-system text=3b62f9c7f1 std=769e70f38b q=2473ef744e",
       "tx-g8-universe text=2df2e06e75 std=dbf2fa020d q=3ebba05234",
       "ny-g9-stars-universe text=080ebb0b79 std=9f85e660ae q=4056461a05",
@@ -685,7 +685,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=50f1ba310f q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=9ba0dbc20d q=92bd771be1",
-      "word-study text=e9a31820f1 std=6aae6c3b8e q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=6aae6c3b8e q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=8684d60c0e q=291e5761a1",
       "narrator-8 text=b609477509 std=f8074c8b67 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=b17573985b q=bb2163dc62",
@@ -772,7 +772,7 @@
     "overview": "0a255ea081",
     "units": [
       "close-reading text=1934195db9 std=b31a31a527 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=b61a9e5b8e q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=b61a9e5b8e q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=10ac37427e q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=da1a05c726 q=12c40c9d05",
       "devices-9 text=320de0c79d std=7140a8239c q=2531ff43de",
@@ -791,7 +791,7 @@
       "number-sets-9 text=2e841b16e4 std=59e5e3b68c q=0bb5534a95",
       "wa-g9-formulas text=eef04c92bf std=8e0131cfdc q=56c094d4f8",
       "lines-9 text=a0d34ff620 std=cbacb57a2f q=952170d895",
-      "linear-relations text=d5718915ca std=44f31e3a23 q=5737c7d8a8",
+      "linear-relations text=d5718915ca std=44f31e3a23 q=c2016c0863",
       "or-g9-coordinate-geometry text=1e3bb96519 std=ede3c41b39 q=8171a4b9bd",
       "similarity-and-scale text=541110d627 std=afb31268a4 q=f774f576dc",
       "geometry-9 text=d3083b3128 std=5fd78a2b0e q=b6754b48f4",

@@ -119,8 +119,8 @@ export const SOCIAL_9: Unit[] = [
     emoji: "📈",
     blurb: "Economies, the business cycle and economic policy.",
     parentNote:
-      "Practices traditional, command, market and mixed economies, indicators like GDP, unemployment and inflation across the business cycle, how fiscal and monetary policy work, and how taxes and fees pay for government goods and services.",
-    standards: ["EPF.E.1.1; EPF.E.2.1; EPF.E.2.3; EPF.E.3.3", "economic systems, the business cycle, economic policy and taxes"],
+      "Practices traditional, command, market and mixed economies, how incentives and profits guide what is produced, indicators like GDP, unemployment and inflation across the business cycle, how fiscal and monetary policy work, and how taxes and fees pay for government goods and services.",
+    standards: ["EPF.E.1.1; EPF.E.1.4; EPF.E.2.1; EPF.E.2.3; EPF.E.3.3", "economic systems, incentives and profits, the business cycle, economic policy and taxes"],
     items: [
       ["In a market economy, what to produce is decided mostly by…", "buyers and sellers", ["the government alone", "tradition alone"], "Prices guide choices."],
       ["In a command economy, the main economic decisions are made by…", "the government", ["individual buyers", "custom and tradition"], "Central planners set production."],
@@ -147,6 +147,8 @@ export const SOCIAL_9: Unit[] = [
       ["The Federal Reserve's main goals are stable prices and…", "maximum employment", ["higher taxes", "a balanced federal budget"], "This is its dual mandate.", true],
       ["In a mixed economy, why does government regulate some markets?", "to protect consumers, workers and the environment", ["to end all businesses", "to set every price"], "Rules correct market problems.", true],
       ["Real GDP differs from nominal GDP because it…", "adjusts for inflation", ["counts only exports", "ignores services"], "It shows true growth.", true],
+      ["In a market, a high profit on a product usually leads firms to…", "make more of it", ["stop making it", "give it away for free"], "Profit is a signal to produce more."],
+      ["A tax credit for building solar panels is an incentive that can…", "lead firms to produce more solar panels", ["ban all energy production", "set every price in the economy"], "Incentives change what gets produced and sold.", true],
     ],
   }),
   bankUnit({
