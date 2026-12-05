@@ -734,7 +734,8 @@
       "mb-choose-form-and-compose text=b0b438e003 std=6c84f6c5ee q=cf661011eb",
       "wa-g9-research-and-credibility text=255a2e9598 std=e5d48279a3 q=447c001fd3",
       "wa-g9-proofreading text=91e8cd490d std=0da6ac73a5 q=06b9dd8ced",
-      "or-g9-media-analysis text=72d67adead std=6eeae08613 q=e34931ec0d"
+      "or-g9-media-analysis text=72d67adead std=6eeae08613 q=e34931ec0d",
+      "sc-g9-claim-and-evidence text=054c863e47 std=682641a321 q=3a22bf0175"
     ]
   },
   "9/math": {
@@ -756,7 +757,7 @@
     ]
   },
   "9/science": {
-    "overview": "f3ff3d07dc",
+    "overview": "59f1a84a81",
     "units": [
       "cells-from-cells text=bf9b3d6d2e std=0c5f1b308f q=17bf1b2a92",
       "tx-b-dna text=ebdc21299a std=500322865b q=d5b44c9a6b",
@@ -767,13 +768,16 @@
       "mb-evolution-and-selection text=ad74bb913c std=6437182a87 q=2382318afc",
       "periodic-table-9 text=d006b85cec std=6473d8ad6b q=0f98494808",
       "chemical-change-ab text=89d7e56152 std=2a217e7653 q=16a95d55f4",
+      "ca-g9-reaction-energy text=9d579008b2 std=4add10615c q=07d3161e51",
       "wa-g9-motion text=322c25c859 std=fe2fc54207 q=47e7cd3e9b",
       "mb-energy-and-magnetism text=bf9645c400 std=a7ddb6f57b q=bb013f51ee",
-      "sc-g9-ecosystems text=03c882c862 std=a3e53f01a7 q=edf1efdbeb"
+      "ca-g9-gravity-charge text=9891d40bf9 std=7e25802c78 q=991ef8ed8d",
+      "ca-g9-waves text=a90a3b2cdf std=0de79a06b9 q=5707fc5952",
+      "sc-g9-ecosystems text=c1b3efe543 std=5431a3e2fb q=324384d24d"
     ]
   },
   "9/social": {
-    "overview": "8751417644",
+    "overview": "edbb6a98e6",
     "units": [
       "ca-g9-foundations text=7e73500361 std=5233792581 q=88c273c390",
       "me-g9-us-government text=b2b1785d0f std=1a61f45ff2 q=70fdf0e3c3",
@@ -787,7 +791,8 @@
       "az-g8-supply-demand text=1c77997248 std=903ba6ef53 q=46468612cb",
       "me-g9-personal-finance text=f88dcf17a6 std=6a5b684c30 q=16138475e0",
       "me-g9-economics text=bbbee0ce00 std=34ee46164f q=b7fe3bf3cc",
-      "sc-g9-sc-government text=d0ee6864bb std=79c88aa25a q=8ae2e0cb82"
+      "sc-g9-sc-government text=d0ee6864bb std=79c88aa25a q=8ae2e0cb82",
+      "sc-g9-epf-choices text=30bce950c6 std=d0a7e491c1 q=5395d0b053"
     ]
   },
   "9/spanish": {
