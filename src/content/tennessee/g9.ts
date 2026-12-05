@@ -15,7 +15,9 @@ import { SPELLING_9 as washingtonUnitsLanguageSpelling_SPELLING_9 } from "../was
 import { G9_UNITS as washingtonUnitsMathUpper_G9_UNITS } from "../washington/units/math-upper";
 import { SCIENCE_9 as washingtonUnitsScience9_SCIENCE_9 } from "../washington/units/science-9";
 import { G9 as washingtonUnitsSocial59G9_G9 } from "../washington/units/social-59-g9";
+import { withLessons } from "../lessons";
 import { tennesseeGrade } from "./kit";
+import { LESSONS } from "./lessons/g9";
 import { OWN } from "./units/own-g9";
 
 // Tennessee Grade 9. POOL holds the files of the units this grade copies from other frameworks (see ./plan),
@@ -27,4 +29,4 @@ const POOL: Pool = {
   social: [...californiaUnitsSocialG9_SOCIAL_9, ...oregonUnitsSocialG9_OWN_SOCIAL_9, ...washingtonUnitsSocial59G9_G9],
 };
 
-export const courses: Course[] = tennesseeGrade("9", POOL, OWN);
+export const courses: Course[] = withLessons(tennesseeGrade("9", POOL, OWN), LESSONS);

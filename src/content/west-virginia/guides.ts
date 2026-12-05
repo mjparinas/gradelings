@@ -217,7 +217,7 @@ export const WEST_VIRGINIA_GUIDES: FrameworkGuides = {
       lookFor: "Look for fluent reading, longer writing, adding and subtracting with regrouping, and the ability to explain thinking.",
     },
     "3": {
-      overview: "3rd grade is a big year. Students read to learn as well as learning to read, and start multiplication, division and fractions. Science covers weather and climate, life cycles and forces. Social studies introduces the state, nation and world, with West Virginia's regions, resources and jobs. It is also the first year of the WVGSA state tests, and the end of the Third Grade Success Act's reading and math screening.",
+      overview: "3rd grade is a big year. Students read to learn as well as learning to read, and start multiplication, division and fractions. Science covers weather and climate, life cycles and forces. Social studies introduces the state, nation and world: why we have government and how its forms compare, world maps and the age of exploration, and West Virginia's four regions, resources and jobs. It is also the first year of the WVGSA state tests, and the end of the Third Grade Success Act's reading and math screening.",
       lookFor: "Look for comments on reading comprehension, paragraph writing, multiplication and division facts within 100, and fractions. State test scores are separate from the report card.",
     },
     "4": {

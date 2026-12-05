@@ -7255,6 +7255,16 @@
    "idx": "HS-PS4-4",
    "kind": "standard",
    "content": "Evaluate the validity and reliability of claims in published materials regarding the effects that different frequencies of electromagnetic radiation have when absorbed by matter. Emphasis is on the idea that photons associated with different frequencies of light have different energies, and the damage to living tissue from electromagnetic radiation depends on the energy of the radiation. Examples of"
+  },
+  {
+   "idx": "HS-EVS1-1",
+   "kind": "standard",
+   "content": "Analyze and interpret data to identify the factors that affect sustainable development and natural resource management in Louisiana."
+  },
+  {
+   "idx": "HS-EVS1-3",
+   "kind": "standard",
+   "content": "Analyze and interpret data about the consequences of environmental decisions to determine the risk-benefit values of actions and practices implemented for selected issues."
   }
  ],
  "9/social": [
@@ -7327,6 +7337,28 @@
    "idx": "C.14",
    "kind": "standard",
    "content": "Apply economic principles to make sound personal financial decisions, including regarding income, money management, spending and credit, and savings and investing. a. Explain the relationship between education, training, and career options to future earning"
+  }
+ ],
+ "5/core-french": [
+  {
+   "idx": "MOD.CLL.NL.1.2",
+   "kind": "standard",
+   "content": "Ask and respond to questions on very familiar topics with memorized words and phrases using appropriate intonations and gestures."
+  },
+  {
+   "idx": "MOD.CLL.NL.2.2",
+   "kind": "standard",
+   "content": "Identify the overall meaning of the basic messages, texts, and/or expressions on familiar topics and highly predictable contexts."
+  },
+  {
+   "idx": "MOD.CLL.NL.2.3",
+   "kind": "standard",
+   "content": "Recognize basic vocabulary related to concrete objects and actions on familiar topics."
+  },
+  {
+   "idx": "MOD.COD.NL.1.1",
+   "kind": "standard",
+   "content": "Exchange information about topics in other disciplines using basic words and memorized phrases."
   }
  ]
 }
