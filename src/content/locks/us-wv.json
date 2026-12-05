@@ -307,12 +307,15 @@
     ]
   },
   "3/social": {
-    "overview": "7037bb9586",
+    "overview": "d7cbbc28e4",
     "units": [
       "meeting-needs text=40a76a9522 std=8b12c07c15 q=3ac35931e2",
       "tx-g3-money-and-voting text=b81bd641d4 std=e07489e369 q=010ee7b55a",
       "mb-working-together text=37a3eb9cfb std=b4c981c572 q=c53402c2aa",
-      "wv-g3-wv-regions text=7b3e6662eb std=be24f2d660 q=b19f19ccf5",
+      "wv-g3-governments text=2406b4ecd0 std=344a513bbb q=1867bf014d",
+      "wv-g3-world-maps text=7d8c11e67a std=533e6b59a8 q=1c92ee295f",
+      "wv-g3-explorers text=ef0980553d std=72e27d3156 q=135ee9ba53",
+      "wv-g3-wv-regions text=54ab16125f std=be24f2d660 q=e0706e9a0b",
       "wv-g3-wv-at-work text=da1dfd6bee std=757c0749b9 q=425fd6b908"
     ]
   },
@@ -733,7 +736,7 @@
       "wa-g8-bill-of-rights text=edcc86640b std=e59f5a6a84 q=6898ac27d5",
       "wv-g8-wv-government text=a34b2f8cf3 std=51af419f3b q=64930e93d4",
       "wv-g8-wv-economy text=a84389667a std=5efbe3e8a0 q=38a1cbdb62",
-      "wv-g8-wv-geography text=0a7c5aff99 std=03fe002ca9 q=9f8de9cde4",
+      "wv-g8-wv-geography text=c10f85e4a2 std=03fe002ca9 q=4891968b84",
       "wv-g8-early-west-virginia text=12f9f5ebea std=565befd10b q=1dd613a7b4",
       "wv-g8-civil-war-statehood text=3ee3368061 std=0f111f8303 q=0f068ddd77",
       "wv-g8-industry-and-labor text=a386f910ed std=1900fff3eb q=5053b5c1c1",

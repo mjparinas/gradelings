@@ -3,8 +3,8 @@ import { courses as ontario } from "../ontario/k";
 import { kNature, kProvince } from "./units/early";
 import { course, adopt, poolOf } from "./kit";
 
-// New Brunswick Kindergarten. Math and English language arts follow the Kindergarten skill descriptors, cited by strand and big
-// idea. Kindergarten to Grade 2 has no separate science or social studies course: Explore Your World covers inquiry, well-being,
+// New Brunswick Kindergarten. Math citations provisionally use Grade 6 labels. English language arts cites Kindergarten skill
+// descriptors by strand and big idea. Explore Your World covers inquiry, well-being,
 // play and community, so those units practise its skill descriptors. There is no French Immersion in Kindergarten (early
 // entry is Grade 1).
 

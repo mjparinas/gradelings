@@ -20,11 +20,14 @@ import { SOCIAL_9 as soc0 } from "../california/units/social-g9";
 import { SOCIAL_9 as soc1 } from "../georgia/units/social-g9";
 import { SOCIAL_9 as soc2 } from "../maine/units/social-g9";
 import { OWN_SOCIAL_9 as soc3 } from "../oregon/units/social-g9";
+import { withLessons } from "../lessons";
 import { missouriGrade } from "./kit";
+import { LESSONS } from "./lessons/g9";
 import { OWN } from "./units/own-g9";
 
 // Missouri Grade 9. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
-// the download carries those files and not the other frameworks' whole grades.
+// the download carries those files and not the other frameworks' whole grades. LESSONS cover Missouri's own units
+// that the shared lesson files do not yet list.
 const POOL: Pool = {
   math: [...mat0, ...mat1, ...mat2],
   language: [...lan0, ...lan1, ...lan2, lan3, lan4, ...lan5],
@@ -32,4 +35,4 @@ const POOL: Pool = {
   social: [...soc0, ...soc1, ...soc2, ...soc3],
 };
 
-export const courses: Course[] = missouriGrade("9", POOL, OWN);
+export const courses: Course[] = withLessons(missouriGrade("9", POOL, OWN), LESSONS);

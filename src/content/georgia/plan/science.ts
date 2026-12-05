@@ -121,6 +121,7 @@ export const PLAN_SCIENCE: Record<string, Entry[]> = {
     ["ca-g9-energy-systems", "adopt", "SPS7.a; SPS7.b", "energy transformations in a system, and conduction, convection and radiation"],
     ["wa-g9-motion", "adopt", "SPS8.a; SPS8.b", "Newton's laws, and the relationships among force, mass and motion"],
     ["ca-g9-waves", "adopt", "SPS9.a; SPS9.b; SPS9.d", "wavelength, frequency and energy, kinds of waves, and how media change wave speed"],
+    ["circuits-9", "adopt", "SPS10.a; SPS10.b", "voltage, current and resistance, and series and parallel circuits"],
     ["mb-energy-and-magnetism", "adopt", "SPS10.c; SPS7.a", "the link between magnetism and moving charge, and energy transformations"],
   ],
 };

@@ -19,7 +19,9 @@ import { SOCIAL_7 as californiaSocial7 } from "../california/units/social-g7";
 import { LANGUAGE_7 as californiaLanguage7 } from "../california/units/language-g7";
 import { MATH_7 as californiaMath7 } from "../california/units/math-g7";
 import { OWN_SCIENCE as californiaOwnScience7, SCIENCE_COPIES as californiaScienceCopies7 } from "../california/units/science-g7";
+import { withLessons } from "../lessons";
 import { marylandGrade } from "./kit";
+import { LESSONS } from "./lessons/g7";
 import { OWN } from "./units/own-g7";
 
 // Maryland Grade 7. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
@@ -31,4 +33,4 @@ const POOL: Pool = {
   social: [...gradesG8Social.units, ...oregonSocialG67OWN_SOCIAL_7, ...albertaG8Social, ...californiaSocial7],
 };
 
-export const courses: Course[] = marylandGrade("7", POOL, OWN);
+export const courses: Course[] = withLessons(marylandGrade("7", POOL, OWN), LESSONS);

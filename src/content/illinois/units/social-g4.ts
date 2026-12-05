@@ -4,9 +4,10 @@ import { timelineUnit, type Dated } from "./kit";
 
 // Illinois Grade 4 social studies, Our State, Our Nation: Illinois's land and regions (SS.4.G.1 to G.3), the First
 // Peoples and Native nations of Illinois today (SS.4.H.1), early Illinois to statehood and the growing state, with a
-// timeline (SS.4.H.1 to H.3: causes and effects in Illinois history), how Illinois is governed (SS.4.CV.1 to CV.4) and
-// its economy (SS.4.EC.1, SS.4.EC.2, SS.4.EC.FL.2). Native content is light, in the present tense, about living
-// communities, with nothing sacred or ceremonial.
+// timeline (SS.4.H.1 to H.3: causes and effects in Illinois history), Asian American history in Illinois and the Midwest
+// (TEAACH Act; SS.4.H.1 to H.2), how Illinois is governed (SS.4.CV.1 to CV.4) and its economy (SS.4.EC.1, SS.4.EC.2,
+// SS.4.EC.FL.2). Native content is light, in the present tense, about living communities, with nothing sacred or
+// ceremonial. The Asian American unit is supplemental practice for the School Code mandate, not a report-card mark.
 
 const LAND: Q[] = [
   ["Illinois has three main regions. Which is one?", "Southern Illinois", ["the Gulf Coast", "the Rocky Mountain region"], "The regions are Northern, Central and Southern Illinois."],
@@ -114,6 +115,39 @@ const GROWING: Q[] = [
   ["Gwendolyn Brooks of Chicago was the first Black author to win the…", "Pulitzer Prize", ["Super Bowl", "World Series"], "She won it for poetry in 1950.", true],
   ["How did the 1871 fire change Chicago's building rules?", "new buildings had to resist fire better", ["wooden houses were required", "no one could rebuild"], "Disasters change laws.", true],
   ["Why do historians use letters and photos from the Great Migration?", "they show people's own experiences", ["they are made up", "they are shorter than books"], "Primary sources give first-hand views.", true],
+];
+
+// Supplemental practice for the TEAACH Act (105 ILCS 5/27-20.8): Asian American history in Illinois and the Midwest,
+// and contributions toward civil rights. Age-appropriate, source-based, and distinct communities named plainly.
+const ASIAN_AMERICAN: Q[] = [
+  ["Asian Americans are people in the United States with roots in…", "many countries across Asia", ["only one country", "only Europe"], "Chinese, Filipino, Indian, Japanese, Korean, Vietnamese and many other communities are Asian American."],
+  ["Why is it wrong to treat all Asian Americans as one group?", "each community has its own languages, histories and cultures", ["they all came in the same year", "they all speak the same language"], "Never treat every community as the same."],
+  ["Chicago's Chinatown grew as a neighborhood where many Chinese American families…", "lived, worked and opened businesses", ["were banned from living", "only visited on holidays"], "It is one of the oldest Asian American neighborhoods in the Midwest."],
+  ["In the 1800s, many Chinese workers came to the United States to…", "build railroads and find jobs", ["rule the government", "close the ports"], "Hard work built towns and rail lines."],
+  ["The Chinese Exclusion Act of 1882 was a law that…", "stopped most Chinese workers from coming to the United States", ["welcomed all newcomers from Asia", "gave free land to Chinese families"], "It was the first US law to ban a group by nationality."],
+  ["A letter from a Chinese worker in Illinois about unfair treatment is useful because…", "it shows that person's own point of view", ["it is always short", "it has no facts"], "Primary sources give first-hand views."],
+  ["Many immigrants from Asia arriving on the West Coast were held for questioning at…", "Angel Island", ["Ellis Island", "Starved Rock"], "Some waited weeks or months."],
+  ["Filipino Americans have long lived and worked in Chicago as…", "nurses, workers and neighbors", ["only visitors", "only farmers in one town"], "Filipino communities are part of Illinois today."],
+  ["During World War II, the US government forced about 120,000 Japanese Americans to…", "leave their homes and live in camps", ["become governors", "move to Illinois as a vacation"], "Most had done nothing wrong; many were US citizens."],
+  ["After the war, thousands of Japanese Americans resettled in…", "Chicago and nearby towns", ["only California", "only Hawaii"], "They rebuilt homes, jobs and community groups there."],
+  ["A diary from a Japanese American family that moved to Chicago after the camps can help us…", "understand their experiences in their own words", ["prove they never faced hardship", "replace all other sources"], "Use many points of view."],
+  ["In 1965, a new immigration law made it easier for more people from Asia to…", "come to the United States", ["leave the United States forever", "stop speaking their languages"], "Families joined relatives already here."],
+  ["After 1975, many Vietnamese families came to the United States as…", "refugees seeking safety", ["tourists only", "kings and queens"], "War and danger pushed people to leave home."],
+  ["Today, streets like Argyle in Chicago are known for…", "Southeast Asian shops, restaurants and community life", ["only empty warehouses", "only farms"], "Neighborhoods change as communities grow."],
+  ["Devon Avenue in Chicago is known for many…", "South Asian American businesses and families", ["only ski resorts", "only coal mines"], "Indian, Pakistani and other communities shaped the area."],
+  ["Korean American, Indian American and other Asian American families also live in…", "Chicago suburbs and cities across Illinois", ["nowhere in Illinois", "only one small island"], "Communities are found across the state."],
+  ["Asian Americans have worked for civil rights by…", "speaking up for fair laws and equal treatment", ["asking to lose the right to vote", "closing schools"], "Civil rights mean fair treatment under the law."],
+  ["Illinois's TEAACH Act says public schools must teach…", "Asian American history, including Illinois and the Midwest", ["only European history", "only sports scores"], "It also covers Asian Americans' work for civil rights."],
+  ["Why do schools teach Asian American history?", "so students learn the contributions and experiences of these communities", ["because history has only one group", "to replace math class"], "Inclusive history helps everyone understand the state and nation."],
+  ["A photo of a Chicago Asian American parade is a useful source for…", "how a community celebrates and shares culture today", ["what people ate in ancient Egypt", "the height of Monks Mound"], "Photos are one kind of historical source."],
+  ["How did unfair laws like the Chinese Exclusion Act affect Chinese American communities?", "families were kept apart and fewer newcomers could arrive", ["communities grew faster overnight", "nothing changed"], "Laws can help or harm groups of people.", true],
+  ["Why did many Japanese Americans leave the West Coast camps for places like Chicago?", "they needed new homes and jobs after being forced out", ["Chicago banned all other people", "the camps were holidays"], "Push and pull factors move people.", true],
+  ["What is one effect of Asian American communities on Illinois?", "new foods, businesses, languages and civic leaders", ["Illinois lost all its cities", "history stopped"], "Newcomers change places over time.", true],
+  ["Why should historians read sources from Chinese, Filipino, Japanese and Indian Americans, not just one group?", "different communities had different experiences", ["all sources say the same thing", "one source is always enough"], "Multiple perspectives matter.", true],
+  ["A news story about Asian American neighbors joining a fair-housing march is evidence of…", "people working for civil rights", ["people refusing to live in Illinois", "a sports rule"], "Actions for fairness are part of history.", true],
+  ["How is the TEAACH Act connected to Illinois history practice?", "it is a state law that requires this history in school", ["it is a Chicago street name only", "it banned teaching history"], "School Code mandates shape what schools teach.", true],
+  ["Why might two oral histories from the same neighborhood disagree?", "people saw events from different points of view", ["oral histories are never useful", "history has no people"], "Compare several sources.", true],
+  ["Which change helped more Asian families join relatives already in Illinois after the mid-1960s?", "immigration laws that opened more paths from Asia", ["closing all airports", "banning family reunions"], "Laws can open or close doors for newcomers.", true],
 ];
 
 const EVENTS: readonly Dated[] = [
@@ -243,6 +277,16 @@ export const SOCIAL_4: Unit[] = [
     parentNote: "How railroads and industry built Chicago, the 1871 fire and the first skyscrapers, immigrants and the Great Migration, reformers such as Jane Addams and Ida B. Wells, and Illinois in the 20th century.",
     standards: ["SS.4.H.3; SS.4.G.2", "the causes and effects of Illinois's growth, and how its places changed over time"],
     items: GROWING,
+  }),
+  bankUnit({
+    id: "il-g4-asian-american-history",
+    title: "Asian Americans in Illinois",
+    emoji: "🌏",
+    blurb: "Communities, sources and civil rights",
+    parentNote:
+      "Supplemental practice for Illinois's TEAACH Act: Asian American communities in Illinois and the Midwest (Chicago's Chinatown, Filipino neighbors, Japanese American resettlement after World War II, Argyle and Devon, and families across the state), unfair laws such as the Chinese Exclusion Act, civil rights work, and reading letters, diaries and photos as sources. Practice, not a report-card mark. High-school TEAACH coverage is tracked separately.",
+    standards: ["SS.4.H.1; SS.4.H.2; SS.4.H.3; SS.3-5.IS.3", "important people and events from several cultural perspectives, questions about historical sources, causes and effects in Illinois history, and using varied resources"],
+    items: ASIAN_AMERICAN,
   }),
   timelineUnit({
     id: "il-g4-illinois-timeline",

@@ -19,6 +19,7 @@ describe("Nebraska", () => {
     const own = nebraska.filter(({ u }) => u.id.startsWith("neb-"));
     expect(own.map(({ u }) => u.id)).toEqual(
       expect.arrayContaining([
+        "neb-k-coins-and-clocks",
         "neb-k-flag-and-state",
         "neb-g3-people-on-the-move",
         "neb-g4-first-peoples",
@@ -26,9 +27,19 @@ describe("Nebraska", () => {
         "neb-g4-unicameral",
         "neb-g4-us-regions",
         "neb-g8-nebraska-and-the-nation",
+        "neb-g9-climate-feedbacks",
+        "neb-g9-earth-interior",
         "neb-g9-governing-nebraska",
       ]),
     );
+  });
+
+  it("covers Kindergarten coins and clocks and the three Grade 9 science indicators", () => {
+    expect(idsIn("k", "math")).toContain("neb-k-coins-and-clocks");
+    const climate = nebraska.find(({ u }) => u.id === "neb-g9-climate-feedbacks")!;
+    const interior = nebraska.find(({ u }) => u.id === "neb-g9-earth-interior")!;
+    expect(codesOf(climate.u)).toEqual(expect.arrayContaining(["SC.HS.12.2.a", "SC.HS.12.2.d"]));
+    expect(codesOf(interior.u)).toContain("SC.HS.13.3.c");
   });
 
   it("follows Nebraska's grade themes in social studies", () => {
