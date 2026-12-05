@@ -715,7 +715,7 @@
     ]
   },
   "8/social": {
-    "overview": "74a259dbce",
+    "overview": "e2fef0ce3a",
     "units": [
       "or-g8-founding-ideas text=6fa3d530b3 std=99391aafcc q=83494b4253",
       "wa-g8-bill-of-rights text=edcc86640b std=fc266c8b77 q=6898ac27d5",
@@ -724,7 +724,8 @@
       "maps-graphs-8 text=78520d151d std=f0e94e5d72 q=db3f6f1744",
       "mb-evidence-8 text=29b0073788 std=0a806b5405 q=d69f09c163",
       "mt-g8-montana-story text=bf211bf47a std=f2b4e73482 q=f47fb51214",
-      "mt-g8-montana-timeline text=4ece5a7c44 std=723ccf911c q=86174a8be9"
+      "mt-g8-montana-timeline text=4ece5a7c44 std=723ccf911c q=86174a8be9",
+      "mt-g8-taking-part text=9e4309d0ba std=15f962ebfb q=00658f1694"
     ]
   },
   "8/spanish": {
