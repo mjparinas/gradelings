@@ -56,7 +56,7 @@ export const FOCUS: Record<string, string[]> = {
   "k/social": ["Me, my family and my school", "Rules, jobs, needs and wants", "West Virginia's symbols, shape and weather"],
   "1/social": ["Rules, leaders and our community", "Maps, landforms and natural resources", "West Virginia's motto, work, counties and culture"],
   "2/social": ["Fair rules and the levels of government", "Maps, continents and natural resources", "West Virginia's symbols, famous people, counties and neighbors"],
-  "3/social": ["Government, rights and democratic values", "Maps, regions of the United States and early explorers", "West Virginia's regions, travel regions and work"],
+  "3/social": ["Why we have government, and monarchy, democracy, republic and tribal government", "World maps and the explorers who charted them", "West Virginia's four regions, travel regions and work"],
   "4/social": ["The thirteen colonies and the American Revolution", "The new nation and westward expansion", "West Virginia's counties, geography and changes over time"],
   "5/social": ["The Civil War and Reconstruction", "Industry, immigration and a growing world power", "How West Virginia became a state"],
   "6/social": ["World War I, the Great Depression and World War II", "The Cold War, civil rights and today's world", "Government, economics and global connections"],
