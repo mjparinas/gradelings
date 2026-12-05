@@ -18,6 +18,8 @@ import { RML_3 as washingtonUnitsLanguageRmlMiddleRML3 } from "../washington/uni
 import { G3_UNITS as washingtonUnitsMathMiddleG3UNITS } from "../washington/units/math-middle";
 import { SCIENCE_3 as washingtonUnitsScience35SCIENCE3 } from "../washington/units/science-35";
 import { G6 as washingtonUnitsSocial59G6G6 } from "../washington/units/social-59-g6";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g3";
 import { virginiaGrade } from "./kit";
 import { OWN } from "./units/own-g3";
 
@@ -30,4 +32,4 @@ const POOL: Pool = {
   social: [...newYorkUnitsSocialG3UNITS, ...washingtonUnitsSocial59G6G6, ...californiaUnitsSocialG6SOCIAL6],
 };
 
-export const courses: Course[] = virginiaGrade("3", POOL, OWN);
+export const courses: Course[] = withLessons(virginiaGrade("3", POOL, OWN), LESSONS);
