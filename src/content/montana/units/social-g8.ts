@@ -4,7 +4,8 @@ import { timelineUnit, type Dated } from "./kit";
 
 // Montana Grade 8 social studies: how Montana changed from the fur trade to today and how that history shapes the
 // present (SS.H.6-8.5), how events and policies since European contact affected American Indian and settler societies
-// in Montana (SS.H.6-8.3), and the 1972 Montana Constitution and its key principles (SS.CG.6-8.2), with a timeline.
+// in Montana (SS.H.6-8.3), the 1972 Montana Constitution and its key principles (SS.CG.6-8.2), with a timeline, and
+// strategies for civic involvement on state, local or national issues (SS.CG.6-8.7).
 
 const MONTANA_STORY: Q[] = [
   ["Horses reached the Plains Nations of Montana in the 1700s and changed…", "how they hunted bison and traveled", ["the language they spoke", "where the rivers flowed"], "Horses spread north from Spanish colonies."],
@@ -66,6 +67,37 @@ const TIMELINE_ITEMS: Q[] = [
   ["How many years did the Little Shell Chippewa wait between statehood and their recognition?", "130", ["100", "150"], "2019 − 1889 = 130.", true],
 ];
 
+const TAKING_PART: Q[] = [
+  ["What is civic involvement?", "taking part in community and government life to address public issues", ["only voting once in life", "avoiding the news"], "Volunteering, speaking up, researching and voting all count."],
+  ["Which is a way to take part in civic life before you can vote?", "volunteering on a community project", ["serving in Congress", "signing state bills"], "Young people can help without holding office."],
+  ["What is a petition?", "a written request to a government, signed by many people", ["a court verdict", "a tax bill"], "The First Amendment protects petitioning."],
+  ["A Montana family wants safer crosswalks near school. A good first step is to…", "research crash data and present it to the city or county commission", ["skip school until it is fixed", "write only to the President"], "Local streets are a local issue."],
+  ["Which official is the best match for a complaint about a Helena city park?", "the mayor or city commissioners", ["a US senator alone", "the Supreme Court"], "Match the issue to the level that runs parks."],
+  ["A letter about Montana highway funding should go mainly to…", "state legislators and the governor", ["the school principal", "a county dog catcher"], "State roads are a state issue."],
+  ["A letter about a national park entrance fee is most useful when sent to…", "members of Congress or the federal agency that runs the park", ["only the town clerk", "a county assessor"], "National parks are a national issue."],
+  ["What is a public hearing?", "a meeting where the public can speak to officials about a decision", ["a private court trial", "a school dance"], "Cities, counties and agencies hold them."],
+  ["What is a town hall meeting?", "a meeting where officials answer questions from the public", ["a private party", "a court sentence"], "Ask questions and share views."],
+  ["When writing to an elected official, which is most effective?", "a short, respectful letter with facts and a clear request", ["an angry message with no facts", "an anonymous threat"], "Clear and courteous works best."],
+  ["Before taking a position on a Montana issue, you should…", "research it from several reliable sources", ["ask only one friend", "guess from a rumor"], "Check more than one perspective."],
+  ["How can you tell if a news source is reliable?", "it names its sources, corrects mistakes and separates news from opinion", ["it uses all capital letters", "it agrees with you every time"], "Look for evidence and corrections."],
+  ["What is misinformation?", "false or misleading information, shared whether or not the person knows it is false", ["any news you dislike", "a true government report"], "Check before you share."],
+  ["What is the first thing to check about a viral post on a political issue?", "who made it and whether reliable sources confirm it", ["how many likes it has", "how long it is"], "Likes are not proof."],
+  ["What is lateral reading?", "leaving a site to see what other sources say about it", ["reading only one site forever", "skimming headlines once"], "Fact-checkers do this."],
+  ["Which action shows responsible use of social media for civic purposes?", "sharing information only after checking it", ["spreading rumors quickly", "posting insults at officials"], "Verify first."],
+  ["Which is a peaceful way to protest a law?", "a permitted march or rally", ["damaging property", "threatening officials"], "Peaceful assembly is protected."],
+  ["A nonprofit that runs a Bozeman food bank is an example of…", "people organizing outside government to help neighbors", ["a branch of Congress", "a political party only"], "Nonprofits are part of civic life."],
+  ["Why do people join neighborhood associations?", "to work with others on local issues", ["to pass federal laws alone", "to avoid their neighbors"], "Strength in numbers helps local problems."],
+  ["A stakeholder in a community issue is…", "anyone affected by the issue or its outcome", ["only the mayor", "only reporters"], "Neighbors, students and businesses can all be stakeholders."],
+  ["Montana's constitution protects a right of participation so that…", "citizens can take part in agency decisions before they are final", ["only agencies may speak", "courts ban public comment"], "Agencies must allow public comment.", true],
+  ["Students want later school start times. Which strategy best fits SS.CG.6-8.7?", "research the issue and speak at a school board or town hall", ["skip class until the board agrees", "ask a foreign government to decide"], "Match the strategy to the local decision maker.", true],
+  ["Which source is most likely biased on a ballot measure?", "an ad paid for by one side's campaign", ["the official voters' pamphlet's neutral explanation", "the text of the measure itself"], "Ask who paid and why.", true],
+  ["Why might two reliable sources report different numbers on the same Montana wildfire?", "they used different times or methods, so check how each count was gathered", ["one must always be lying", "numbers never matter in news"], "Compare methods, not only headlines.", true],
+  ["What is a primary source for a city council decision in Missoula?", "the official meeting minutes or video", ["a friend's summary", "a meme"], "Go to the original record.", true],
+  ["Confirmation bias is…", "favoring information that agrees with what you already think", ["checking facts carefully every time", "a kind of ballot"], "Watch for it in yourself.", true],
+  ["Why does civil discourse matter when Montanans disagree?", "people with different views can still solve problems together", ["only one view is ever allowed", "disagreement must stop forever"], "Disagree respectfully.", true],
+  ["Volunteering to clean a trail after a wildfire season is civic involvement because it…", "addresses a local public need without waiting to vote", ["replaces the governor", "is only for tourists"], "Action can be local and practical.", true],
+];
+
 export const SOCIAL_8: Unit[] = [
   bankUnit({
     id: "mt-g8-montana-story",
@@ -87,5 +119,15 @@ export const SOCIAL_8: Unit[] = [
     standards: ["SS.H.6-8.5; SS.H.6-8.2", "how Montana changed over time, and how historical events relate to one another"],
     events: EVENTS,
     items: TIMELINE_ITEMS,
+  }),
+  bankUnit({
+    id: "mt-g8-taking-part",
+    title: "Taking Part",
+    emoji: "📣",
+    blurb: "Research, speak up and check sources on public issues",
+    parentNote:
+      "Practice (not a real campaign) for civic involvement: researching local, state and national issues, petitions, public hearings and town halls, letters to officials, volunteering, peaceful protest, matching issues to the right level of government, and checking news and social media before sharing.",
+    standards: ["SS.CG.6-8.7", "employ strategies for civic involvement that address a state or local, or national issues"],
+    items: TAKING_PART,
   }),
 ];
