@@ -585,7 +585,7 @@
       "or-g5-history-detective text=be57c36415 std=87f97164fd q=0a67d0e45b",
       "or-g5-timeline text=d6feb485b6 std=3788169670 q=750a99801f",
       "ca-g5-first-nations text=f796428324 std=9dd0ea86a4 q=d0bc223517",
-      "ca-g5-explorers text=31163461fe std=135f12e7ec q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=135f12e7ec q=dcdb1614ab",
       "ny-g5-columbian-exchange text=18b9dc4878 std=588b8e0b7a q=625d765c55",
       "ca-g5-thirteen-colonies text=b2ab7c1f74 std=1d774a72fc q=17e62378ec",
       "ca-g5-colonial-economy text=469755cd16 std=c08b9bb189 q=78476c23e0",
@@ -936,7 +936,7 @@
     "overview": "4614d715a0",
     "units": [
       "mb-evidence-8 text=29b0073788 std=9ce325493a q=d69f09c163",
-      "ca-g5-explorers text=31163461fe std=6f0c2652ca q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=6f0c2652ca q=dcdb1614ab",
       "ca-g5-thirteen-colonies text=b2ab7c1f74 std=8f6d7bf798 q=17e62378ec",
       "ca-g5-road-to-revolution text=0db76d8612 std=a113c274c1 q=547def255f",
       "ca-g5-revolution text=ef5fd4d37f std=de60428e58 q=77d806ef60",

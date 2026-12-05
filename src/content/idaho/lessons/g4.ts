@@ -4,6 +4,21 @@ import { lesson, type GradeLessons } from "../../lessons";
 // carries a lesson written for Idaho under its own id, and a unit borrowed from another grade carries the lesson it
 // has there, word for word.
 export const LESSONS: GradeLessons = {
+  "language/id-g4-opinion-writing": lesson(
+    [
+      "An opinion piece starts by naming the topic and stating what you believe.",
+      "Support the opinion with facts, details and reasons that stay on topic.",
+      "Use linking words such as because, for example and since.",
+      "End with a concluding sentence that restates the opinion.",
+    ],
+    "Which order makes the strongest opinion paragraph?",
+    [
+      "State the claim first.",
+      "Add reasons next.",
+      "Wrap up at the end.",
+    ],
+    "opinion, reasons with details, concluding sentence",
+  ),
   "science/id-g4-earth-hazards": lesson(
     [
       "Maps show Earth's features: mountains, valleys, rivers and where earthquakes happen.",

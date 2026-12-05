@@ -44,12 +44,12 @@
     "8/language": "2026-12-04",
     "8/math": "2026-12-03",
     "8/science": "2026-11-07",
-    "8/social": "2026-10-24",
+    "8/social": "2026-12-04",
     "8/spanish": "2026-10-31",
     "9/language": "2026-12-04",
     "9/math": "2026-11-18",
     "9/science": "2026-11-08",
-    "9/social": "2026-11-05",
+    "9/social": "2026-12-04",
     "9/spanish": "2026-10-31"
   },
   "units": {
@@ -556,7 +556,7 @@
     "8/social/or-g8-reconstruction": "2026-10-24",
     "8/social/maps-graphs-8": "2026-10-24",
     "8/social/mb-evidence-8": "2026-10-24",
-    "8/social/nj-g8-new-jersey-and-nation": "2026-10-24",
+    "8/social/nj-g8-new-jersey-and-nation": "2026-12-04",
     "8/social/nj-g8-us-timeline": "2026-10-24",
     "8/social/nj-g8-new-jersey-plan": "2026-10-24",
     "8/spanish/verbos-er-ir": "2026-10-31",
@@ -578,6 +578,7 @@
     "9/language/or-g9-media-analysis": "2026-10-24",
     "9/language/ca-g9-world-literature": "2026-11-05",
     "9/language/ca-g9-rhetoric-and-sources": "2026-11-05",
+    "9/language/nj-g9-evidence-and-listening": "2026-12-04",
     "9/math/exponent-laws": "2026-11-05",
     "9/math/polynomials": "2026-10-24",
     "9/math/multi-step-equations": "2026-11-05",
@@ -634,7 +635,8 @@
     "9/social/ca-g9-foundations": "2026-11-05",
     "9/social/ca-g9-civic-action": "2026-10-24",
     "9/social/ca-g9-media": "2026-11-05",
-    "9/social/nj-g9-governing-new-jersey": "2026-10-24",
+    "9/social/nj-g9-governing-new-jersey": "2026-12-04",
+    "9/social/nj-g9-industry-and-labor": "2026-12-04",
     "9/social/nj-g9-us-government": "2026-10-24",
     "9/social/nj-g9-personal-finance": "2026-10-24",
     "9/social/nj-g9-economics": "2026-10-24",
@@ -644,5 +646,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-10-29 1b94f4bd0a"
+  "guides": "2026-12-04 8e86c4b097"
 }

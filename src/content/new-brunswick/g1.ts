@@ -4,7 +4,7 @@ import { g1Nature, g1Community } from "./units/early";
 import { frenchCourses } from "./french";
 import { adopt, course, poolOf } from "./kit";
 
-// New Brunswick Grade 1. Math and English language arts follow the Grade 1 skill descriptors, cited by strand and big idea.
+// New Brunswick Grade 1. Math citations provisionally use Grade 6 labels. English language arts cites Grade 1 skill descriptors.
 // Science and social studies are part of Explore Your World (Kindergarten to Grade 2), so those units practise its skill
 // descriptors. Early French Immersion starts this year.
 

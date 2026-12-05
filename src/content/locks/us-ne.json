@@ -79,7 +79,8 @@
       "wa-k-count-to-100 text=b022222207 std=c6b11d959a q=1e585c0398",
       "wa-k-sort-and-count text=110fe72592 std=ee6c722c37 q=086bb1c433",
       "ca-gk-what-to-measure text=83f9a5e6f2 std=1ad913740a q=14baf722be",
-      "ca-gk-build-shapes text=a3f0498c0c std=a24e25724e q=76259b8a17"
+      "ca-gk-build-shapes text=a3f0498c0c std=a24e25724e q=76259b8a17",
+      "neb-k-coins-and-clocks text=42861e4dac std=deb3da4963 q=a22ec83ee4"
     ]
   },
   "k/science": {
@@ -813,10 +814,10 @@
       "ca-g9-energy-systems text=fc350795a3 std=766d0b2bf3 q=89f3453fe5",
       "ca-g9-waves text=a90a3b2cdf std=e0b08c73f6 q=5707fc5952",
       "ca-g9-stars-universe text=752b7b69fd std=e231b89fdb q=7a758e364a",
-      "ca-g9-earth-interior text=5353771af0 std=abd93447a7 q=ce35f414aa",
-      "ca-g9-climate-feedbacks text=294b68d3fa std=330b5fba88 q=1c06419890",
       "ca-g9-resources text=8c64d966db std=ea292635ce q=4e2c013ca5",
-      "neb-g9-ecosystems text=f91e5128a5 std=d6b8240922 q=7c45bff058"
+      "neb-g9-ecosystems text=f91e5128a5 std=d6b8240922 q=7c45bff058",
+      "neb-g9-climate-feedbacks text=38170acb17 std=7db0b0b168 q=7c6959039a",
+      "neb-g9-earth-interior text=c4277fb8c6 std=f0e1b42f44 q=0de1ffe331"
     ]
   },
   "9/social": {

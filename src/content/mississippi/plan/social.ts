@@ -125,7 +125,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["fl-g8-freedom-struggle", "adopt", "8.7; 8.10", "abolition, the Underground Railroad and the struggle for freedom through Reconstruction"],
   ],
   "9/social": [
-    ["co-g6-world-regions", "adopt", "ITG.1; ITG.3; ITG.5", "maps and spatial terms, how regions organize Earth's surface, and culture across the world's regions"],
+    ["co-g6-world-regions", "adopt", "ITG.1; ITG.2; ITG.3; ITG.5; ITG.9", "maps and spatial terms, the physical and cultural characteristics of places and regions, and how climate and land shape settlement, farming and housing"],
     ["ga-g7-population", "adopt", "ITG.4; ITG.8", "population structures and migration, and how settlements grow"],
     ["quality-of-life-8", "adopt", "ITG.4", "measuring quality of life and the differences between populations"],
     ["tx-g6-economies", "adopt", "ITG.6; ITG.10", "economic systems and resources around the world"],

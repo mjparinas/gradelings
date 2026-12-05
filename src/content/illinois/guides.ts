@@ -191,7 +191,8 @@ export const ILLINOIS_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on reading comprehension, paragraph writing, multiplication and division facts within 100, and fractions. State test scores are separate from the report card.",
     },
     "4": {
-      overview: "4th grade raises the pace with multi-digit multiplication and division, equivalent fractions and decimals, and longer writing. Social studies (Our State, Our Nation) is a year about Illinois: its regions, Cahokia and the Native nations of Illinois, French villages and statehood, Lincoln, Chicago's growth, and how the state is governed.",
+      overview:
+        "4th grade raises the pace with multi-digit multiplication and division, equivalent fractions and decimals, and longer writing. Social studies (Our State, Our Nation) is a year about Illinois: its regions, Cahokia and the Native nations of Illinois, French villages and statehood, Lincoln, Chicago's growth, Asian American communities in Illinois (supplemental practice for the TEAACH Act), and how the state is governed.",
       lookFor: "Look for comments on reading for meaning, organized paragraphs, fractions and decimals, and research on Illinois history.",
     },
     "5": {
@@ -207,11 +208,12 @@ export const ILLINOIS_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
-      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Illinois's part in it. Most Illinois schools give the Constitution test on the US and Illinois constitutions this year, and students take the Illinois Science Assessment.",
+      overview:
+        "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is United States history from the founding to Reconstruction, including Illinois's part in it, plus supplemental practice on Native nations of Illinois (sovereignty, treaties and urban communities). Most Illinois schools give the Constitution test on the US and Illinois constitutions this year, and students take the Illinois Science Assessment.",
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies covers civics, the semester every Illinois high school student takes, including how Illinois's government works under its 1970 constitution, plus personal finance and economics. Students take PreACT 9 in the spring.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies covers civics, the semester every Illinois high school student takes, including how Illinois's government works under its 1970 constitution, supplemental high-school practice for the TEAACH Act (Asian American history) and for Holocaust education, plus personal finance and economics. Students take PreACT 9 in the spring.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

@@ -344,7 +344,8 @@
       "or-g4-firsthand-secondhand text=04414803f7 std=a22e1a8d6d q=e6ba54d512",
       "ca-g4-poems-plays-prose text=ce983dd070 std=91eac83cfc q=8bd481b23e",
       "ca-g4-compare-texts text=a4c26dc69d std=3a725e608b q=e584db769e",
-      "ca-g4-precise-words text=c6e167f8f6 std=7f6dce8b41 q=a29d39f5fe"
+      "ca-g4-precise-words text=c6e167f8f6 std=7f6dce8b41 q=a29d39f5fe",
+      "ks-g4-revision-and-evidence text=80161524d0 std=61ced53825 q=67c4f69a7c"
     ]
   },
   "4/math": {
@@ -474,7 +475,7 @@
       "wa-g5-constitution text=4fce7c7602 std=c56324c81a q=2d1d2c254b",
       "or-g5-timeline text=d6feb485b6 std=afd37bb616 q=750a99801f",
       "ks-g5-eastern-woodland text=6f71570e8e std=b12f92b145 q=dc2725fe14",
-      "ks-g5-explorers text=075ac71ec8 std=9bca6fe198 q=a2cf8a7a6c"
+      "ks-g5-explorers text=075ac71ec8 std=9bca6fe198 q=1797b73a95"
     ]
   },
   "5/spanish": {
@@ -684,6 +685,7 @@
       "numbers-8 text=8bc8425026 std=98adfed48e q=9e9e88cf93",
       "data-8 text=f67cb7cc17 std=946eabec5e q=61afebfaea",
       "angles-8 text=899ecf6fe2 std=6ab4c0f115 q=f4e15bb736",
+      "ca-g4-measure-angles text=676322efb9 std=1d66928be6 q=4454dbc90f",
       "linear-relations-ab text=3ef9188889 std=03480e46ee q=e4d76bdf86",
       "bracket-equations-ab text=d802eb7882 std=444431f7cf q=3719a7ef86",
       "wa-g8-functions text=906e422768 std=d96298469f q=b704358710",

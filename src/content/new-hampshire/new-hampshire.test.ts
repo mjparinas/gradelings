@@ -34,6 +34,15 @@ describe("New Hampshire", () => {
     expect(social("9")).toEqual(expect.arrayContaining(["nh-g9-governing-new-hampshire", "nh-g9-us-government", "nh-g9-personal-finance"]));
   });
 
+  it("covers spatial patterns on maps in Grade 3 regions (SS:GE:4:1.4)", () => {
+    const regions = newHampshire.find(({ u }) => u.id === "nh-g3-regions");
+    expect(regions?.u.standards["us-nh"]).toMatch(/SS:GE:4:1\.4/);
+    expect(regions?.u.parentNote).toMatch(/grid|density maps/i);
+    // Sample until a spatial-map prompt appears (the bank mixes them with region facts).
+    const prompts = Array.from({ length: 80 }, () => regions!.u.generate({ difficulty: 2 }).map((q) => q.prompt)).flat();
+    expect(prompts.some((p) => /grid map|population density|dots close together|clustered|spread out/i.test(p))).toBe(true);
+  });
+
   it("cites social studies by the curriculum framework's grade span", () => {
     // The 2006 framework sets expectations for K-2, 3-4, 5-6, 7-8 and 9-12, so a grade cites its own span.
     const span: Record<string, string> = { k: "2", "1": "2", "2": "2", "3": "4", "4": "4", "5": "6", "6": "6", "7": "8", "8": "8", "9": "12" };

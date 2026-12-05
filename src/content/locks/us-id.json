@@ -343,7 +343,8 @@
       "or-g4-firsthand-secondhand text=04414803f7 std=51470cd805 q=e6ba54d512",
       "ca-g4-poems-plays-prose text=ce983dd070 std=656f09a7dc q=8bd481b23e",
       "ca-g4-compare-texts text=a4c26dc69d std=10d7005f11 q=e584db769e",
-      "ca-g4-precise-words text=c6e167f8f6 std=53803d2c60 q=a29d39f5fe"
+      "ca-g4-precise-words text=c6e167f8f6 std=53803d2c60 q=a29d39f5fe",
+      "id-g4-opinion-writing text=44da8768d8 std=be0f370984 q=e7d0d1b747"
     ]
   },
   "4/math": {
@@ -831,7 +832,7 @@
     ]
   },
   "9/social": {
-    "overview": "de75086b18",
+    "overview": "9f1b17f433",
     "units": [
       "ca-g9-foundations text=7e73500361 std=7fcd0ca42e q=88c273c390",
       "ca-g9-three-branches text=439ea561c4 std=3ad5e909e7 q=4b4a891d5e",
@@ -840,6 +841,9 @@
       "ca-g9-civic-action text=7ff067ec0c std=1494a88c38 q=c1c8ac6d15",
       "ca-g9-media text=67bc186bc5 std=0438104497 q=0fc3f3ad1e",
       "id-g9-governing-idaho text=0e116ac0f0 std=d09698737b q=2acb4dec90",
+      "id-g9-progressive-era text=eb78f6f357 std=e40da9805e q=929d0a0219",
+      "id-g9-greek-polis text=6e20ce2cd8 std=b71d4db2a5 q=534566dbd8",
+      "id-g9-tribal-policy text=169bc28871 std=daa6a3939f q=54c4c9a293",
       "id-g9-us-government text=ab231c5c78 std=0465378192 q=daca1a3c64",
       "id-g9-personal-finance text=f808d6128e std=63a2064ba1 q=19049c2050",
       "id-g9-economics text=8b2942cd6b std=4414b35edf q=76f81ff204",

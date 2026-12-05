@@ -499,6 +499,10 @@
     "7/social/renaissance-and-reformation": "2026-10-25",
     "7/social/or-g7-age-of-revolutions": "2026-10-25",
     "7/social/or-g7-world-timeline": "2026-10-25",
+    "7/social/md-g7-industrialization": "2026-12-05",
+    "7/social/md-g7-globalization": "2026-12-05",
+    "7/social/md-g7-apartheid": "2026-12-05",
+    "7/social/md-g7-middle-east": "2026-12-05",
     "7/social/md-g7-japan": "2026-10-25",
     "7/spanish/verbos-ar": "2026-10-31",
     "7/spanish/describir": "2026-10-31",
@@ -555,6 +559,9 @@
     "8/social/or-g8-reconstruction": "2026-10-25",
     "8/social/maps-graphs-8": "2026-10-25",
     "8/social/md-g8-maryland-and-nation": "2026-10-25",
+    "8/social/md-g8-louisiana-purchase": "2026-12-05",
+    "8/social/md-g8-jacksonian-democracy": "2026-12-05",
+    "8/social/md-g8-westward-expansion": "2026-12-05",
     "8/social/md-g8-slavery-and-resistance": "2026-10-25",
     "8/social/md-g8-us-timeline": "2026-10-25",
     "8/spanish/verbos-er-ir": "2026-10-31",
@@ -596,6 +603,14 @@
     "9/math/ca-g9-graphs-in-context": "2026-10-25",
     "9/math/ca-g9-quadratic-models": "2026-10-25",
     "9/math/ca-g9-correlation": "2026-10-25",
+    "9/math/mb-line-rotation-symmetry": "2026-12-05",
+    "9/math/similarity-and-scale": "2026-12-05",
+    "9/math/geometry-9": "2026-12-05",
+    "9/math/or-g9-coordinate-geometry": "2026-12-05",
+    "9/math/or-g9-trig": "2026-12-05",
+    "9/math/circles-ab": "2026-12-05",
+    "9/math/surface-area-ab": "2026-12-05",
+    "9/math/volume-units-9": "2026-12-05",
     "9/math/md-g9-absolute-value": "2026-10-25",
     "9/science/cells-from-cells": "2026-11-08",
     "9/science/reproduction": "2026-11-08",
@@ -643,5 +658,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-11-01 ac7c9c9617"
+  "guides": "2026-12-05 5fb38a5aa5"
 }

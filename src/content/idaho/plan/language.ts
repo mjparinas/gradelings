@@ -86,6 +86,7 @@ export const PLAN_LANGUAGE: Record<string, Entry[]> = {
     ["word-builders", "share", "4.FR.PH.3; 4.VD.WB.1b", "prefixes, suffixes and roots"],
     ["sound-alikes", "share", "4.VD.WB.1; 4.GC.M.3", "homophones and homographs"],
     ["paragraph-power", "share", "4.W.RW.3; 4.W.RW.1", "topic sentences, details and transitions"],
+    // Grade 4 opinion writing (4.W.RW.2) is Idaho's own unit id-g4-opinion-writing in ../units/language-g4.ts.
     ["grammar-4", "adopt", "4.GC.GU.1", "relative pronouns and verb forms"],
     ["wa-g4-media-and-sources", "adopt", "4.RS.IP.1; 4.ODC.DC.5", "searching, judging sources and reading the purpose of media messages"],
     ["wa-g4-spelling-rules", "adopt", "4.GC.M.3", "spelling words correctly using rules for endings, plurals and common words"],
