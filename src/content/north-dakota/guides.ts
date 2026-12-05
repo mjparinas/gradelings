@@ -83,7 +83,7 @@ export const NORTH_DAKOTA_GUIDES: FrameworkGuides = {
       },
       {
         q: `Does ${APP_NAME} measure the Math Attributes?`,
-        a: `No. ${APP_NAME} practices the math content standards. Hints, a second try and worked examples help children make sense of problems and keep going, but these habits grow best when you talk about math together.`,
+        a: `Only a little, and only in 9th grade for now. Multi-Step Equations and Linear Relations practice a few high school Math Attribute ideas in multiple-choice form: choosing a strategy, matching representations and spotting a sound justification. The Attributes are not graded as a subject of their own, and kindergarten to 8th grade Attributes are not cited yet. Hints and worked examples still help children make sense of problems; talking about math together grows these habits best.`,
       },
       {
         q: "How can I learn more about how my child's school uses them?",

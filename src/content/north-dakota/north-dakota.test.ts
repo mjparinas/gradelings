@@ -62,4 +62,21 @@ describe("North Dakota", () => {
     expect(science.some((code) => /ETS/.test(code))).toBe(false);
     for (const code of ["4-PS4-2", "MS-LS1-8", "HS-PS4-5", "HS-LS2-6", "3-LS4-4"]) expect(science).not.toContain(code);
   });
+
+  it("pilots high school Math Attributes on Grade 9 multi-step equations and linear relations", () => {
+    const cite = (id: string) => codesOf(northDakota.find(({ c, u }) => c.grade === "9" && c.subject === "math" && u.id === id)!.u.standards["us-nd"]!);
+    expect(cite("multi-step-equations")).toEqual(expect.arrayContaining(["9-12.MA.P", "9-12.MA.R"]));
+    expect(cite("linear-relations")).toEqual(expect.arrayContaining(["9-12.MA.C", "9-12.MA.P"]));
+  });
+
+  it("cites Grade 4 paragraph writing-process practice, including revision and editing", () => {
+    const unit = northDakota.find(({ c, u }) => c.grade === "4" && c.subject === "language" && u.id === "paragraph-power")!.u;
+    expect(codesOf(unit.standards["us-nd"]!)).toEqual(expect.arrayContaining(["4.W.3", "4.W.1", "4.W.6"]));
+    const prompts = Array.from({ length: 24 }, (_, seed) => {
+      const d = ((seed % 3) + 1) as 1 | 2 | 3;
+      return unit.generate({ difficulty: d }).map((q) => q.prompt);
+    }).flat();
+    expect(prompts.some((p) => /revision|clearer|strengthens|wordy/i.test(p))).toBe(true);
+    expect(prompts.some((p) => /capital letter|question mark|agreement|apostrophe|period between/i.test(p))).toBe(true);
+  });
 });

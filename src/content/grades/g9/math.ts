@@ -645,6 +645,27 @@ function multiStepEquations(opts?: GenerateOptions): Question[] {
       ),
     );
   }
+
+  // Strategy and justification (Math Attributes: problem-solving and reasoning).
+  {
+    const a = randInt(2, 6);
+    const b = randInt(1, 9);
+    const c = a * randInt(2, 8) + b;
+    qs.unshift(
+      textQ(
+        `To solve ${a}x + ${b} = ${c}, which first step is most useful?`,
+        `Subtract ${b} from both sides`,
+        [`Add ${b} to both sides`, `Multiply both sides by ${a}`, `Divide only the left side by ${a}`],
+        `Undo the adding first: subtract ${b} from both sides, then divide by ${a}.`,
+      ),
+      textQ(
+        `Someone solves 3(x − 2) = 12 by writing “x − 2 = 4” next. Why is that step valid?`,
+        "Dividing both sides by 3 keeps the sides equal",
+        ["You can change only the left side", "3 and 12 cancel each other", "Subtracting 3 from both sides gives x − 2 = 4"],
+        "Doing the same operation to both sides keeps the equation true. Here both sides are divided by 3.",
+      ),
+    );
+  }
   return qs.slice(0, 10);
 }
 
@@ -812,6 +833,36 @@ function linearRelations(opts?: GenerateOptions): Question[] {
   }
 
   qs.push(...conceptsQ(LINE_CONCEPTS, level, 1));
+
+  // Representations and strategy (Math Attributes: connections and problem-solving).
+  {
+    const m = randInt(2, 5);
+    const b = randInt(1, 6);
+    const x = randInt(2, 5);
+    const y = m * x + b;
+    qs.unshift(
+      textQ(
+        `Which representation matches the line y = ${lin(m, b, "x")}?`,
+        `a table where x = ${x} pairs with y = ${y}, and the y-intercept is ${b}`,
+        [
+          `a table where x = ${x} pairs with y = ${m * x - b}, and the y-intercept is ${b}`,
+          `a table where every y-value is ${m}, and the y-intercept is ${x}`,
+          `a table where x = ${x} pairs with y = ${y}, and the y-intercept is ${m}`,
+        ],
+        `In y = mx + b, b is the y-intercept. Substituting x = ${x} gives y = ${m}(${x}) + ${b} = ${y}.`,
+      ),
+      textQ(
+        `You know two points on a line and need its equation. Which plan works?`,
+        "Find the slope from the points, then use one point to find the y-intercept",
+        [
+          "Add the x-coordinates and call that the slope",
+          "Use only the y-intercept and ignore the points",
+          "Guess a slope until a graph looks close",
+        ],
+        "Slope is rise over run between the points. Then plug one point into y = mx + b to find b.",
+      ),
+    );
+  }
   return qs.slice(0, 10);
 }
 
