@@ -3,10 +3,9 @@ import Link from "@/components/PublicLink";
 import { notFound } from "next/navigation";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/site/jsonld";
 import { Crumbs, SitePage } from "@/components/site/SiteChrome";
-import { curriculumPath, resolve } from "@/components/site/curriculum";
+import { curriculumPath, gradeLabel, resolve, say } from "@/components/site/curriculum";
 import { guidePath } from "@/components/site/guides";
 import { guidesFor, GUIDE_FRAMEWORKS } from "@/content/guides";
-import { GRADE_LABEL } from "@/content/subjects";
 import { Disclosure } from "@/components/Disclosure";
 import { guidesUpdated } from "@/content/updated";
 import { JsonLd } from "@/lib/site";
@@ -94,7 +93,7 @@ export default async function FrenchGuidePage({ params }: Props) {
 
       <section aria-labelledby="home" className="mt-10 max-w-3xl">
         <h2 id="home" className="text-2xl font-bold">
-          Ways to practise French at home
+          {say(f, "Ways to practise French at home")}
         </h2>
         <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 font-read text-lg">
           {g.atHome.map((t) => (
@@ -107,7 +106,7 @@ export default async function FrenchGuidePage({ params }: Props) {
             <span key={gr}>
               {i > 0 && ", "}
               <Link href={curriculumPath.grade(f, gr)} className="font-semibold text-[#2f6fd6] underline">
-                {GRADE_LABEL[gr]}
+                {gradeLabel(f, gr)}
               </Link>
             </span>
           ))}

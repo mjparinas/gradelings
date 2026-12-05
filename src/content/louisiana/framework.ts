@@ -76,7 +76,7 @@ export const LOUISIANA: Framework = {
   sourceName: "Louisiana Department of Education",
   sourceUrl: "https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards",
   grades: ["pk", "k", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
-  subjects: ["math", "language", "science", "social"],
+  subjects: ["math", "language", "science", "social", "core-french"],
   scoringFor: (grade) => (grade === "pk" ? preKScale(SCHEME) : SCHEME),
   reportCard: {
     title: "Understanding Louisiana report cards",
