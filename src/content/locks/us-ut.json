@@ -314,7 +314,9 @@
       "mb-working-together text=37a3eb9cfb std=dcb89d8c6e q=c53402c2aa",
       "ny-g3-world-communities text=324e7d4970 std=684c31729d q=8268800b99",
       "communities-compared text=38aa387c10 std=5f7030f010 q=20e81812b4",
-      "ut-g3-money-and-voting text=f39c3ddac4 std=97c00f6465 q=1f5091fd5a"
+      "ut-g3-money-and-voting text=f39c3ddac4 std=97c00f6465 q=1f5091fd5a",
+      "ut-g3-first-amendment text=c7a30208ad std=e960e69fd5 q=c4531bd286",
+      "ut-g3-taxes-and-budgets text=7d63c76a78 std=8f3cdbf4f5 q=6771fa9dbe"
     ]
   },
   "3/spanish": {
@@ -714,7 +716,7 @@
     ]
   },
   "8/science": {
-    "overview": "38155a4643",
+    "overview": "daae5f91a2",
     "units": [
       "particles-and-matter text=5f907e8fe3 std=e244b8a16c q=0be7609581",
       "mixtures text=a0c891d276 std=8c4eecec8f q=36dfdadbba",
@@ -729,7 +731,9 @@
       "ca-g7-food-molecules text=e1df7f815c std=d93c6d692b q=bcca467e71",
       "ca-g8-population-resources text=ad02402e3c std=5464953448 q=7d3a017855",
       "ca-g6-human-impact text=8d04fb23b9 std=1bfe404132 q=e8e81a8802",
-      "ut-g8-resources text=59596366b4 std=0e8f77348c q=7115e76a9f"
+      "ut-g8-resources text=59596366b4 std=0e8f77348c q=7115e76a9f",
+      "ut-g8-carbon-energy-flow text=6b58a8bd3d std=1ab41ac956 q=fd2086d205",
+      "ut-g8-global-temperatures text=d410c8108d std=14c477ac40 q=35b538e469"
     ]
   },
   "8/social": {
