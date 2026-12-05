@@ -34,7 +34,8 @@ afterEach(() => vi.restoreAllMocks());
 describe("PrivacyPanels", () => {
   it("says what is stored, and that there are no ads or data sales", () => {
     render(<PrivacyPanels />);
-    expect(screen.getByText(/No free text, photos or voice recordings\./)).toBeInTheDocument();
+    expect(screen.getByText(/No photos or voice recordings\./)).toBeInTheDocument();
+    expect(screen.getByText(/Grades 5 to 9 a child may type a short answer/)).toBeInTheDocument();
     expect(screen.getByText("No ads, and we never sell data.")).toBeInTheDocument();
   });
 

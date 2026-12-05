@@ -50,6 +50,7 @@ Look at `src/content/grades/g2/*.ts` for complete working examples (generated ma
 | `order` | sequencing (3–6 items) | list `items` in the correct order |
 | `sort` | sort into 2–3 baskets | ≤ 8 items; `sortQuestion()` from `bank.ts` helps |
 | `input` | type a number on a keypad | Not for Kindergarten. `keypad`: `number`, `integer`, `decimal` or `fraction`. Put equivalent answers in `accept`. |
+| `write` | type a short word or phrase on the device keyboard | Grades 5–9 only. Closed `answer` + optional `accept` (≤ 30 characters each). Matching ignores case, punctuation, spaces and CA/US/UK spelling. |
 
 ## Visuals (`visual` on any question)
 
