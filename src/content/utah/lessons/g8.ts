@@ -4,6 +4,18 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "science/ut-g8-carbon-energy-flow": lesson(
+    ["Carbon moves from air to plants, through food webs, and back via respiration and decay.", "Fire, drought and land use can speed up or slow down parts of the cycle.", "Energy from the sun enters ecosystems when producers photosynthesize; only some energy passes to each next level."],
+    "A wildfire burns pine trees in a Utah canyon. What happens to carbon that was in those trees?",
+    ["Burning releases much of it as carbon dioxide gas.", "The carbon vanishes from Earth forever."],
+    "much of it returns to the atmosphere as CO₂",
+  ),
+  "science/ut-g8-global-temperatures": lesson(
+    ["Many factors affect Earth's temperature: greenhouse gases from fossil fuels, the Sun, volcanoes and land use.", "Scientists compare graphs of gases, ice, sea level and temperature over time.", "Warming can change Utah's snowpack, water supply and drought risk."],
+    "Why do scientists look at several graphs instead of just one?",
+    ["Together they show whether patterns support an explanation.", "One graph always proves everything alone."],
+    "patterns across data sets give stronger evidence",
+  ),
   "science/ut-g8-resources": lesson(
     ["Minerals, fuels and groundwater are found only where past geologic processes put them, like copper at Bingham Canyon.", "Scientists forecast hazards from data, such as sensors along the Wasatch Fault.", "Good designs reduce human impact by using less and polluting less."],
     "Why are some minerals found in only a few places?",

@@ -306,7 +306,8 @@
       "wa-g3-two-step text=7b9287746b std=30ff6d7c07 q=2025f14040",
       "wa-g3-inch-ruler text=12e87ec55f std=11247fa173 q=7480c4fd90",
       "wa-g3-scaled-graphs text=1d69d1621c std=dc1cf87ec6 q=01f5ae2e8a",
-      "numbers-to-10000 text=6b18002946 std=4e1884af63 q=0c95306c0b"
+      "numbers-to-10000 text=6b18002946 std=4e1884af63 q=0c95306c0b",
+      "va-g3-money-and-change text=e41acf42cb std=20e1a20f6e q=dcf7f17272"
     ]
   },
   "3/science": {
@@ -359,7 +360,7 @@
       "super-sentences text=127a9846e3 std=bb3615db03 q=cee1adb645",
       "word-builders text=31c0e4d41e std=cca13a0fa1 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=518029f3ed q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=ae271f522c q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=ae271f522c q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=fa46b8b558 q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=e23df5b273 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=58dc18d5d0 q=aa8d1f716c",
@@ -385,7 +386,9 @@
       "primes-composites-ab text=b4e1b26250 std=9125c3f912 q=e52f588c0f",
       "wa-g4-line-plots text=ec0f6b9a41 std=c7e82afb7a q=87786a4f46",
       "wa-g4-times-as-many text=417e0833be std=b323a91a67 q=42781d57e4",
-      "ca-g4-tenths-hundredths text=8f100be049 std=2fbf529544 q=d496ce3de8"
+      "ca-g4-tenths-hundredths text=8f100be049 std=2fbf529544 q=d496ce3de8",
+      "wa-g4-customary text=634a43f8dd std=81e44b5232 q=41050250e3",
+      "va-g4-time-and-duration text=e5b730e347 std=a8ff054271 q=4f05eb7038"
     ]
   },
   "4/science": {
@@ -466,7 +469,9 @@
       "wa-g5-fraction-multiply text=abe32d522c std=88ff96dffd q=6bb8746fbb",
       "wa-g5-add-unlike text=d91aaa636d std=818967d3e2 q=0e37f49389",
       "wa-g5-volume text=499dc41e93 std=a9464dbfcc q=da1550d472",
-      "ca-g5-line-plots text=85ee6fa6dc std=33faa04a30 q=893a5cc5ac"
+      "ca-g5-line-plots text=85ee6fa6dc std=33faa04a30 q=893a5cc5ac",
+      "central-tendency-ab text=f299f8b213 std=817a724060 q=cc21b8662c",
+      "va-g5-prime-factors text=d5e0afe4b5 std=89407fab07 q=c981190c9a"
     ]
   },
   "5/science": {
@@ -585,7 +590,8 @@
       "ny-g8-cold-war text=bd69707d3e std=767104f586 q=aee201763f",
       "ny-g8-civil-rights text=2a5251702b std=d5234119c3 q=8f81d3992c",
       "ny-g8-postwar-america text=a1a9826dcb std=98e544d178 q=74be350b1c",
-      "ny-g8-new-era text=47f408325e std=518c758291 q=503ac2b076"
+      "ny-g8-new-era text=47f408325e std=518c758291 q=503ac2b076",
+      "va-g6-changing-america text=8209b2b5c2 std=386953395c q=c0f7a6ad45"
     ]
   },
   "6/spanish": {
@@ -714,7 +720,9 @@
       "wa-g8-functions text=906e422768 std=fb75a4e990 q=b704358710",
       "wa-g8-round-volume text=46d3a6210c std=5f0ef6d0ce q=32ed0fcc91",
       "wa-g8-slope text=5956a66b16 std=9570a596d5 q=2c900999a3",
-      "ca-g8-linear-models text=184aa29541 std=6101e6a6fe q=75e8287d42"
+      "ca-g8-linear-models text=184aa29541 std=6101e6a6fe q=75e8287d42",
+      "dependent-events text=ace44e7502 std=d2135d32c9 q=bbc6dba981",
+      "va-g8-box-plots text=5e534ee3c3 std=a099747ba8 q=d10f448de8"
     ]
   },
   "8/science": {
@@ -745,7 +753,8 @@
       "va-g8-population text=240cc7bf9a std=671fa64c57 q=95bc888933",
       "va-g8-global-trade text=f7116513c1 std=72107c91e0 q=c419a5d03c",
       "va-g8-united-states text=e7574a6683 std=1dd946d571 q=78d514d365",
-      "va-g8-world-regions text=6b513c1ef5 std=fdb478e305 q=bb80f5e6df"
+      "va-g8-world-regions text=6b513c1ef5 std=fdb478e305 q=bb80f5e6df",
+      "va-g8-resources text=9668be5c43 std=42f0de788f q=113fcc6fc5"
     ]
   },
   "8/spanish": {
@@ -781,7 +790,7 @@
     "overview": "51e11c2f26",
     "units": [
       "polynomials text=608ddf33d1 std=8947fd153c q=3a3e17fe5c",
-      "linear-relations text=d5718915ca std=e0b9740f4e q=5737c7d8a8",
+      "linear-relations text=d5718915ca std=e0b9740f4e q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=4db7b46126 q=bae78cb576",
       "expressions-9 text=c4cbafb40c std=3caee4a01e q=a48fbbb76c",
       "lines-9 text=a0d34ff620 std=04032c9bba q=952170d895",
@@ -805,13 +814,18 @@
       "ca-g9-earth-and-life text=4fdc28b68c std=a3cb782db7 q=6b7bd2236d",
       "ca-g9-resources text=8c64d966db std=eeb9690d18 q=4e2c013ca5",
       "ca-g9-climate-feedbacks text=294b68d3fa std=15ea9439b1 q=1c06419890",
+      "rock-cycle text=b49d3d62ea std=f3a29f9271 q=6a0197b296",
       "cells-from-cells text=bf9b3d6d2e std=58ef71806b q=17bf1b2a92",
       "photosynthesis-respiration-9 text=aa7d1dc3bb std=735db35f83 q=a8703c2a22",
       "ca-g9-dna-proteins text=84bb9cac1c std=44cfd66967 q=4575b20e9f",
       "reproduction text=d702789bd4 std=e1f4d8ce81 q=c9637838d5",
       "microbes-and-immunity text=32d95f5719 std=3be41f729e q=408a5e3641",
       "ca-g9-populations text=e3ef475f95 std=4a1870d737 q=c047ae9c38",
-      "mb-evolution-and-selection text=ad74bb913c std=8e27882ab4 q=2382318afc"
+      "mb-evolution-and-selection text=ad74bb913c std=8e27882ab4 q=2382318afc",
+      "va-g9-earth-unique text=b6db76ac7c std=51aef6fb3e q=3b709a5b0d",
+      "va-g9-minerals text=26458dfe15 std=29759b9fe8 q=1294b1ab1a",
+      "va-g9-freshwater text=a451aaa7d2 std=78316275a3 q=8e5c6aed9f",
+      "va-g9-oceans text=3efd8b7b9c std=76b124aebd q=8ed6a773d5"
     ]
   },
   "9/social": {

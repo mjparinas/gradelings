@@ -1,4 +1,5 @@
 import type { Unit } from "../../types";
+import { SOCIAL_6 as GEORGIA_SOCIAL_6, SOCIAL_7 as GEORGIA_SOCIAL_7 } from "../../georgia/units/social-g67";
 import { SCIENCE_6 as WASHINGTON_SCIENCE_6 } from "../../washington/units/science-68";
 import { from, localCopy } from "./kit";
 
@@ -50,6 +51,36 @@ export const SCIENCE_COPIES: Unit[] = [
         ["only ocean waves", "no weather at all"],
         "Conditions are part of the constraints.",
         true,
+      ],
+    ],
+  ),
+];
+
+/** World-geography adopts that name another US state in a prompt or distractor. */
+export const SOCIAL_COPIES: Unit[] = [
+  localCopy(
+    from(GEORGIA_SOCIAL_7, "ga-g7-africa"),
+    "sd-g6-africa",
+    ["6.SS.3", "the geography of Africa: deserts, rivers, mountains and countries"],
+    [
+      [
+        "Africa's largest lake is…",
+        "Lake Victoria",
+        ["Lake Chad", "the Dead Sea"],
+        "It is a source of the Nile.",
+      ],
+    ],
+  ),
+  localCopy(
+    from(GEORGIA_SOCIAL_6, "ga-g6-latin-america"),
+    "sd-g6-latin-america",
+    ["6.SS.3", "the geography of Latin America: rainforests, mountains, countries and coasts"],
+    [
+      [
+        "The largest island country in the Caribbean Sea is…",
+        "Cuba",
+        ["Panama", "Brazil"],
+        "It lies south of the mainland United States.",
       ],
     ],
   ),

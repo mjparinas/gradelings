@@ -84,6 +84,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ny-g8-postwar-america", "adopt", "USII.8", "how American society changed after World War II"],
     ["ny-g8-new-era", "adopt", "USII.7; USII.8", "the end of the Cold War and the September 11, 2001 attacks"],
   ],
+  // USII.9 (va-g6-changing-america) and WG.2 (va-g8-resources) are Virginia own units.
   "7/social": [
     ["ca-g9-foundations", "adopt", "CE.1", "the ideas behind American constitutional democracy, from the Magna Carta to Locke"],
     ["ca-g9-three-branches", "adopt", "CE.2", "how the national government's three branches work and check one another"],

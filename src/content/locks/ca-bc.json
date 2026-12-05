@@ -323,7 +323,7 @@
       "punctuation-power text=4d8fc1b29b std=dfb152884f q=becd5bff7e",
       "word-builders text=31c0e4d41e std=59c62f78f1 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=ace649b70e q=8f260eb511",
-      "paragraph-power text=63c57da3d3 std=dbcca180e5 q=ef7adfdbc7"
+      "paragraph-power text=0b05312fed std=dbcca180e5 q=2a24acad34"
     ]
   },
   "4/math": {
@@ -773,8 +773,8 @@
       "rational-numbers text=023c4c6316 std=099f3f52b9 q=29cdd814c4",
       "exponent-laws text=14558089af std=1c7b9bc730 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=8d74a9e843 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=4bf8247e1d q=4823df05ba",
-      "linear-relations text=d5718915ca std=690fa819b8 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=4bf8247e1d q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=690fa819b8 q=c2016c0863",
       "similarity-and-scale text=541110d627 std=85d9e62be4 q=85409fefdf",
       "statistics-in-society text=9e4081b498 std=cbf4dae59a q=bae78cb576",
       "budgets-and-transactions text=b5dce1dca5 std=0f126730ff q=a16fc579b8"

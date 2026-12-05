@@ -12,7 +12,7 @@ import { SCIENCE_6 as washingtonScience68SCIENCE_6 } from "../washington/units/s
 import { LANGUAGE_6 as californiaLanguage6 } from "../california/units/language-g6";
 import { MATH_6 as californiaMath6 } from "../california/units/math-g6";
 import { OWN_SCIENCE as californiaOwnScience6, SCIENCE_COPIES as californiaScienceCopies6 } from "../california/units/science-g6";
-import { SOCIAL_7 as georgiaUnitsSocialG67_SOCIAL7 } from "../georgia/units/social-g67";
+import { SOCIAL_6 as georgiaUnitsSocialG67_SOCIAL6, SOCIAL_7 as georgiaUnitsSocialG67_SOCIAL7 } from "../georgia/units/social-g67";
 import { G6 as washingtonUnitsSocial59G6_G6 } from "../washington/units/social-59-g6";
 import { SOCIAL_6 as californiaUnitsSocialG6_SOCIAL6 } from "../california/units/social-g6";
 import { course as gradesG8Social_course } from "../grades/g8/social";
@@ -30,7 +30,15 @@ const POOL: Pool = {
   math: [...ontarioG6Math, ...albertaG6Math, ...washingtonMathUpperG6_UNITS, ...californiaMath6],
   language: [...ontarioG6Language, ...washingtonLanguageRmlUpperRML_6, washingtonLanguageSpellingSPELLING_6, ...californiaLanguage6],
   science: [newBrunswickG6ScienceSenses, ...washingtonScience68SCIENCE_6, ...ontarioG8Science, ...californiaOwnScience6, ...californiaScienceCopies6],
-  social: [...georgiaUnitsSocialG67_SOCIAL7, ...washingtonUnitsSocial59G6_G6, ...californiaUnitsSocialG6_SOCIAL6, ...gradesG8Social_course.units, ...newYorkUnitsSocialG9_UNITS, ...oregonUnitsSocialG67_OWNSOCIAL7],
+  social: [
+    ...georgiaUnitsSocialG67_SOCIAL6,
+    ...georgiaUnitsSocialG67_SOCIAL7,
+    ...washingtonUnitsSocial59G6_G6,
+    ...californiaUnitsSocialG6_SOCIAL6,
+    ...gradesG8Social_course.units,
+    ...newYorkUnitsSocialG9_UNITS,
+    ...oregonUnitsSocialG67_OWNSOCIAL7,
+  ],
 };
 
 export const courses: Course[] = withLessons(southDakotaGrade("6", POOL, OWN), LESSONS);
