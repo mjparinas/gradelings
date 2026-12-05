@@ -110,7 +110,10 @@ export const PLAN_SCIENCE: Record<string, Entry[]> = {
     ["mb-evolution-and-selection", "adopt", "B-LS4-1; B-LS4-2; B-LS4-4", "evidence of common ancestry, and natural selection changing populations"],
     ["periodic-table-9", "adopt", "C-PS1-1", "using the periodic table to predict the properties of elements"],
     ["chemical-change-ab", "adopt", "C-PS1-2; C-PS1-7", "chemical reactions, and the conservation of atoms and mass"],
+    ["ca-g9-reaction-energy", "adopt", "C-PS1-4; C-PS1-6", "energy changes in reactions from bond energies, and changing conditions to get more product at equilibrium"],
     ["wa-g9-motion", "adopt", "P-PS2-1; P-PS2-2", "Newton's second law, and momentum in collisions"],
     ["mb-energy-and-magnetism", "adopt", "P-PS3-1; P-PS2-5", "calculating energy changes, and electric currents and magnetic fields"],
+    ["ca-g9-gravity-charge", "adopt", "P-PS2-4; P-PS3-5", "Newton's law of gravitation and Coulomb's law, and forces and energy in fields"],
+    ["ca-g9-waves", "adopt", "P-PS4-1; P-PS4-3", "wave speed, frequency and wavelength, and evidence for wave and particle models of light"],
   ],
 };
