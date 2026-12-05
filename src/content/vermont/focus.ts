@@ -58,7 +58,7 @@ export const FOCUS: Record<string, string[]> = {
   "3/social": ["Africa, Asia, Europe and Oceania", "Why people move, and who has come to Vermont", "World maps, cultures, money, taxes and voting"],
   "4/social": ["Vermont's land and the Abenaki", "The Green Mountain Boys, the Revolution and statehood", "The Constitution, the Civil War, and how Vermont works"],
   "5/social": ["The first farmers and river valley civilizations", "Africa and southwest Asia, past and present", "World beliefs and trade networks"],
-  "6/social": ["Ancient Greece, Rome, India and China", "Latin America, the Aztec and the Inca", "Europe, Asia and Oceania today"],
+  "6/social": ["Ancient Greece, Rome, India and China", "Latin America, the Aztec and the Inca", "Europe, Asia and Oceania today", "Judging sources about Indian Ocean trade"],
   "7/social": ["Reconstruction, industry and immigration", "World wars, the 1920s and the Depression", "Civil rights, and Vermont from 1865 to 1970"],
   "8/social": ["The Constitution, rights and the courts", "Citizens in action, in Vermont and the nation", "Personal finance, supply and demand"],
   "9/social": ["Governing Vermont and the nation", "Economics and markets", "Personal finance"],
