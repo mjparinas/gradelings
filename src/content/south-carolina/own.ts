@@ -1,6 +1,6 @@
 import { fromBank, type BankItem } from "../bank";
 import { sample } from "../random";
-import type { GenerateOptions, Question, Unit } from "../types";
+import type { GenerateOptions, Question, Unit, Visual } from "../types";
 import { sca } from "./cite";
 
 // Units written for South Carolina from hand-written multiple-choice banks. The same bank feeds every difficulty: easy
@@ -8,13 +8,16 @@ import { sca } from "./cite";
 // 24 distinct items (coverage.test.ts).
 
 /** prompt, right answer, wrong answers, hint, and `true` for a stretch item. */
-export type Q = readonly [
-  prompt: string,
+type BankQuestion<Prompt> = readonly [
+  prompt: Prompt,
   right: string,
   wrong: string[],
   hint: string,
   hard?: true,
 ];
+
+export type Q = BankQuestion<string>;
+export type VisualQ = BankQuestion<{ text: string; visual: Visual }>;
 
 interface Spec {
   id: string;
@@ -24,13 +27,13 @@ interface Spec {
   parentNote: string;
   /** South Carolina standards codes ("4.2.CX; 4.2.CO"), then a short plain description. */
   standards: readonly [codes: string, text: string];
-  items: Q[];
+  items: (Q | VisualQ)[];
   /** Questions per set (8 by convention). */
   size?: number;
 }
 
-const toBank = ([prompt, right, wrong, hint]: Q): BankItem => ({
-  prompt,
+const toBank = ([prompt, right, wrong, hint]: Q | VisualQ): BankItem => ({
+  ...(typeof prompt === "string" ? { prompt } : { prompt: prompt.text, visual: prompt.visual }),
   right,
   wrong,
   hint,
