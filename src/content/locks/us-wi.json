@@ -631,7 +631,7 @@
     ]
   },
   "7/social": {
-    "overview": "1ffe996295",
+    "overview": "25dc617eca",
     "units": [
       "medieval-europe text=e168f1071c std=00fba0c69d q=e0e0a48023",
       "islamic-world text=1f09d059f3 std=2255d5132e q=d3b20da097",
@@ -641,6 +641,7 @@
       "renaissance-and-reformation text=e5d4fca376 std=021832219d q=6c1b369fe8",
       "or-g7-age-of-revolutions text=bb22392eb0 std=da37305601 q=53220de395",
       "or-g7-world-timeline text=a66fed5e6f std=2e9a3022fa q=5316365f7d",
+      "al-g9-holocaust text=3c946b6f20 std=2a4ac31241 q=8b26e501ce",
       "wi-g7-japan text=490a5fc02e std=27fdd97896 q=b3ff2d05e0"
     ]
   },
@@ -740,7 +741,7 @@
     ]
   },
   "9/language": {
-    "overview": "11aa4334d3",
+    "overview": "8d0b794b6d",
     "units": [
       "close-reading text=1934195db9 std=181366ac38 q=f9de480cb6",
       "literary-elements text=c987189fb1 std=2b10be50f6 q=6bb0625bc1",
@@ -755,7 +756,8 @@
       "wa-g9-proofreading text=91e8cd490d std=3be58f18ff q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=e255fdbd88 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=4ed6cafb30 q=25ec7ee5db",
-      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=2a8c499653 q=d33b2c131f"
+      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=2a8c499653 q=d33b2c131f",
+      "wi-g9-speaker-evidence text=d31081c9b2 std=26f67a2556 q=babbad7264"
     ]
   },
   "9/math": {
@@ -823,11 +825,12 @@
     ]
   },
   "9/social": {
-    "overview": "27548a505c",
+    "overview": "887feff26e",
     "units": [
       "ca-g9-foundations text=7e73500361 std=63d942e773 q=88c273c390",
       "ca-g9-civic-action text=7ff067ec0c std=90158f5983 q=c1c8ac6d15",
       "ca-g9-media text=67bc186bc5 std=dbb2ff1bd3 q=0fc3f3ad1e",
+      "al-g9-holocaust text=3c946b6f20 std=9e434ba1a7 q=8b26e501ce",
       "wi-g9-governing-wisconsin text=d2dd63d9d2 std=9dc670abb1 q=0582291b87",
       "wi-g9-us-government text=82a80278e2 std=3220fee48e q=9c8cec787c",
       "wi-g9-personal-finance text=3cd052be69 std=fcaab7fb81 q=d9a7b22f2b",
