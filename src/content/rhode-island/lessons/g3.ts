@@ -42,6 +42,58 @@ export const LESSONS: GradeLessons = {
     ],
     "factories",
   ),
+  "social/ri-g3-southeast": lesson(
+    [
+      "The Southeast has an Atlantic and Gulf coast, warm humid weather, the Appalachian Mountains and landmarks like the Everglades.",
+      "Native nations such as the Cherokee, Muscogee (Creek), Choctaw and Seminole live in the region today.",
+      "Jamestown began in 1607. Today big cities, ports, farms and tourism shape life there.",
+    ],
+    "Which warm body of water borders many Southeast states to the south?",
+    [
+      "It is south of Florida, Alabama, Mississippi, Louisiana and Texas.",
+      "Ships sail from ports along that coast.",
+    ],
+    "the Gulf of Mexico",
+  ),
+  "social/ri-g3-midwest": lesson(
+    [
+      "The Midwest has rich soil, the Great Plains, the Great Lakes and farms that grow corn, wheat and soybeans.",
+      "Native nations such as the Ojibwe, Dakota, Ho-Chunk and Potawatomi live in the Midwest today.",
+      "Cities like Chicago grew with factories, railroads and river trade.",
+    ],
+    "Why is the Midwest often called America's breadbasket?",
+    [
+      "Bread needs grain.",
+      "The region grows a lot of wheat, corn and soybeans.",
+    ],
+    "it grows much of the country's grain",
+  ),
+  "social/ri-g3-southwest": lesson(
+    [
+      "The Southwest has deserts, the Grand Canyon, the Rio Grande and a hot, dry climate in many places.",
+      "Native nations such as the Navajo (Diné), Apache, Pueblo peoples and Hopi live there today.",
+      "Spanish place names and adobe buildings show layers of history. Cities, ranching, energy and tourism matter now.",
+    ],
+    "Which river helps mark the border between Texas and Mexico?",
+    [
+      "It is a long river in the Southwest.",
+      "Its name means \"big river\" in Spanish.",
+    ],
+    "the Rio Grande",
+  ),
+  "social/ri-g3-west": lesson(
+    [
+      "The West reaches the Pacific Ocean, the Rocky Mountains, Alaska and Hawaiʻi.",
+      "Native nations live across the West today. The Gold Rush and later immigration changed California and other states.",
+      "Tech, ports, parks, fishing and tourism are big parts of life in the West now.",
+    ],
+    "Which ocean borders California, Oregon and Washington?",
+    [
+      "It is on the country's west coast.",
+      "Hawaiʻi also sits in that ocean.",
+    ],
+    "the Pacific Ocean",
+  ),
   "social/ri-g3-states-and-nation": lesson(
     [
       "The United States has 50 states, plus Washington, D.C., the capital.",
