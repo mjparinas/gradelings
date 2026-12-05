@@ -24,6 +24,18 @@ const linesOf = (u: (typeof utah)[number]["u"]) =>
   [u.title, u.blurb, u.parentNote ?? "", ...sampleOf((o) => u.generate(o)).map(questionText)].join("\n").split("\n");
 
 describe("Utah", () => {
+  it("includes own units for Utah gap standards in Grade 8 science and Grade 3 social", () => {
+    const ids = utah.map(({ u }) => u.id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "ut-g8-carbon-energy-flow",
+        "ut-g8-global-temperatures",
+        "ut-g3-first-amendment",
+        "ut-g3-taxes-and-budgets",
+      ]),
+    );
+  });
+
   it("teaches Utah studies in its own units", () => {
     const own = utah.filter(({ u }) => u.id.startsWith("ut-"));
     expect(own.map(({ u }) => u.id)).toEqual(

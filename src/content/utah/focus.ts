@@ -48,7 +48,7 @@ export const FOCUS: Record<string, string[]> = {
   "5/science": ["Earth's systems, water and natural hazards", "Matter and its changes", "Ecosystems, food webs and energy from the sun"],
   "6/science": ["The Sun, Earth and Moon, gravity and the solar system", "Molecules, heat and states of matter", "Weather, climate and ecosystems"],
   "7/science": ["Forces, motion and fields", "Earth's changing surface, rocks and fossils", "Cells, body systems, heredity and evolution"],
-  "8/science": ["Atoms, molecules and chemical reactions", "Energy, waves and photosynthesis", "Earth's resources and human impact"],
+  "8/science": ["Atoms, molecules and chemical reactions", "Energy, waves and photosynthesis", "Carbon cycling, global temperatures and human impact on Earth"],
   "9/science": ["Biology: cells, heredity, ecosystems and evolution", "Earth and space science: stars, Earth's history and plates", "Climate, resources and people's impact on Earth"],
 
   "k/social": ["Families, traditions and how life has changed", "Maps, the globe and places near me", "Rules, good citizens, needs and wants"],
