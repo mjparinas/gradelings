@@ -286,7 +286,7 @@
       "punctuation-power text=4d8fc1b29b std=13932518bf q=becd5bff7e",
       "word-builders text=31c0e4d41e std=58b227e11e q=ca7b8000df",
       "sound-alikes text=810d4b50da std=eab8f461b5 q=8f260eb511",
-      "paragraph-power text=63c57da3d3 std=f0c6a847f3 q=ef7adfdbc7",
+      "paragraph-power text=0b05312fed std=f0c6a847f3 q=2a24acad34",
       "listening-speaking-ab text=93bdfb462c std=7dedcddeba q=721b6760ea",
       "sharing-information-ab text=9eca0ce700 std=916184084b q=2eab14a56b"
     ]
@@ -705,8 +705,8 @@
       "rational-numbers text=023c4c6316 std=4630621e3a q=29cdd814c4",
       "exponent-laws text=14558089af std=b0c75370db q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=758e3baf21 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=a0b688418f q=4823df05ba",
-      "linear-relations text=d5718915ca std=a58b6f67ad q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=a0b688418f q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=a58b6f67ad q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=32c345f567 q=bae78cb576",
       "surface-area-ab text=c4da6bfbc4 std=ea1376e3b0 q=6490b0cb05"
     ]
