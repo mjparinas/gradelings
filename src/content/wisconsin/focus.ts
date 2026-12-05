@@ -38,7 +38,12 @@ export const FOCUS: Record<string, string[]> = {
   "6/language": ELA("analyzing arguments and sources", "argument writing with evidence"),
   "7/language": ELA("evaluating claims and media", "argument and research writing"),
   "8/language": ELA("analyzing how authors build meaning", "writing that weighs evidence and counterclaims"),
-  "9/language": ELA("complex literature and information texts", "argument, analysis and research"),
+  "9/language": [
+    "Reading: complex literature and information texts",
+    "Writing: argument, analysis and research",
+    "Speaking and listening: evaluating a speaker's point of view, reasoning and evidence",
+    "Language: grammar, vocabulary and conventions",
+  ],
 
   "k/science": ["Pushes and pulls", "Weather and climate", "What plants and animals need"],
   "1/science": ["Light and sound", "How plants and animals survive and grow", "Patterns of the sun, moon and stars"],
@@ -58,7 +63,7 @@ export const FOCUS: Record<string, string[]> = {
   "4/social": ["Wisconsin's land and regions", "Wisconsin history, and the eleven First Nations of Wisconsin today", "Governing Wisconsin, and how its people earn a living"],
   "5/social": ["The thirteen colonies and the Revolution", "The Constitution and the Bill of Rights", "Trade, saving and interest"],
   "6/social": ["World geography and regions", "Early peoples and ancient civilizations", "How early governments and trade worked"],
-  "7/social": ["World history from 600 to 1900", "Trade, empires and exchange", "Revolutions and new ideas about government"],
+  "7/social": ["World history from 600 to 1900", "Trade, empires and exchange", "Revolutions, new ideas about government, and the Holocaust (Act 30)"],
   "8/social": ["United States history from the founding to Reconstruction", "Wisconsin and the nation, from territory to Reconstruction", "The United States and Wisconsin constitutions"],
-  "9/social": ["Civics: how government works in Wisconsin and the United States", "Rights, voting and taking part", "Personal finance and economics"],
+  "9/social": ["Civics: how government works in Wisconsin and the United States", "Rights, voting and taking part", "Personal finance, economics, and the Holocaust (Act 30)"],
 };

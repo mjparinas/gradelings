@@ -23,4 +23,12 @@ describe("Wisconsin", () => {
     expect(social("8")).toContain("wi-g8-constitutions");
     expect(social("9")).toEqual(expect.arrayContaining(["wi-g9-governing-wisconsin", "wi-g9-us-government"]));
   });
+
+  it("teaches Act 30 Holocaust practice in Grades 7 and 9 and evaluating speakers in Grade 9", () => {
+    const ids = (grade: string, subject: string) =>
+      wisconsin.filter(({ c }) => c.grade === grade && c.subject === subject).map(({ u }) => u.id);
+    expect(ids("7", "social")).toContain("al-g9-holocaust");
+    expect(ids("9", "social")).toContain("al-g9-holocaust");
+    expect(ids("9", "language")).toContain("wi-g9-speaker-evidence");
+  });
 });

@@ -30,6 +30,32 @@ export const LESSONS: GradeLessons = {
     ],
     "succession",
   ),
+  "science/neb-g9-climate-feedbacks": lesson(
+    [
+      "The sun's energy moves among Earth's systems: sunlight warms land and ocean, which then warm the air; plants store solar energy that animals use.",
+      "A feedback amplifies or reduces a change. Melting ice that exposes dark water is an amplifying feedback.",
+      "Scientists judge climate models by comparing projections with observations; a match builds trust.",
+    ],
+    "A model's winter forecast matches decades of records. What does that support?",
+    [
+      "Projections that match observations are more reliable.",
+      "Evidence checks the model.",
+    ],
+    "that the model's projection is more reliable",
+  ),
+  "science/neb-g9-earth-interior": lesson(
+    [
+      "Seismic waves and Earth's layers show a hot, flowing mantle under the crust.",
+      "Plates move because of more than one process: mantle convection, slab pull and ridge push.",
+      "Earthquake and volcano belts mark where plates interact.",
+    ],
+    "A sinking ocean plate tugs the rest of the plate. What is that process called?",
+    [
+      "The dense slab sinks into the mantle.",
+      "That tug is slab pull.",
+    ],
+    "slab pull",
+  ),
   "social/neb-g9-economics": lesson(
     [
       "When price rises, quantity demanded falls and quantity supplied rises.",

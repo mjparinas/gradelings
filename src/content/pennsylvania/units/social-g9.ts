@@ -128,6 +128,12 @@ const FOREIGN: Q[] = [
 ];
 
 const ECONOMICS: Q[] = [
+  ["If a government wants to reduce its yearly deficit, which is a fiscal policy option?", "reduce spending while keeping revenue the same", ["have the central bank change its policy rate", "change the size of banknotes", "adjust the timing of a private firm's payroll"], "The deficit is the amount by which government spending exceeds revenue."],
+  ["A factory’s smoke raises neighbors’ cleaning costs. Who bears a cost outside the sale?", "nearby households", ["only the factory owners", "only the people who buy its goods", "only the factory’s suppliers"], "An external cost falls on people outside the transaction."],
+  ["Which policy makes factories pay more when they release more pollution?", "a fee per unit of pollution", ["a discount for every product sold", "a fee based only on roof size", "a grant for increasing output"], "Paying per unit makes reducing pollution save money.", true],
+  ["Why might a town pay for an outdoor flood warning siren?", "many people can hear the warning at once", ["one person's use prevents everyone else hearing it", "only people who buy a key can hear it", "a siren replaces all private insurance"], "It is hard to limit an outdoor warning to paying customers."],
+  ["A bridge is unsafe and money covers one project. Which addresses the urgent risk?", "repair the bridge", ["paint an office", "buy decorations", "build a second fountain"], "Governments weigh how necessary each public service is."],
+  ["A park adds shade that cools a public sidewalk. Who may benefit without paying?", "people walking past the park", ["only the building contractor", "only the people who planted the trees", "only people who buy park passes"], "An external benefit can reach people outside the transaction.", true],
   ["Opportunity cost is…", "the value of the next best choice you give up", ["the price on a tag", "the tax added to a sale", "a type of loan"], "Every choice has one."],
   ["A student can spend one hour studying or working at a job. Choosing to work, the opportunity cost is…", "the studying she gave up", ["the money she earned", "the time she saved", "nothing at all"], "It is what you give up."],
   ["Scarcity means…", "wants are greater than the resources available", ["there is too much of everything", "prices never change", "money is free"], "It forces choices."],
@@ -159,6 +165,12 @@ const ECONOMICS: Q[] = [
 ];
 
 const FINANCE: Q[] = [
+  ["Jobs pay the same. One covers a required course. How does that benefit help?", "it reduces what the worker pays for training", ["it automatically raises base pay", "it replaces every other benefit", "it makes the training shorter"], "Compare what employers cover as well as what they pay."],
+  ["A job deposits $50 a month in retirement savings. How much does it add in a year?", "$600", ["$50", "$300", "$1,200"], "Multiply 12 months by $50."],
+  ["Two plans cover the same car damage. Which detail tells the cost before coverage pays?", "the deductible", ["the car color", "the payment date", "the policy number"], "A deductible is the part the policyholder covers before insurance pays its share."],
+  ["Which choice transfers some risk of a large covered repair bill to an insurer?", "buying an insurance policy", ["keeping all the risk and saving nothing", "setting aside cash in a personal account", "getting a repair quote"], "Insurance shares covered costs according to the policy."],
+  ["Plan A costs $300 a year with a $500 deductible. B costs $500 with a $250 deductible. With one fully covered $1,000 loss, which costs less in total?", "Plan B, by $50", ["Plan A, by $200", "Plan A, by $250", "they cost the same"], "Add premium and deductible: $750 for B and $800 for A.", true],
+  ["With no claims, which costs less that year: a $300 or a $500 annual premium?", "the $300 premium", ["the $500 premium", "both cost $0", "the cost depends on the deductible"], "Without a claim, the premium is still due.", true],
   ["Net worth is…", "assets minus liabilities", ["income plus taxes", "savings plus interest", "what you earn in a year"], "What you own minus what you owe."],
   ["A person has $12,000 in assets and $5,000 in debts. Net worth is…", "$7,000", ["$17,000", "$5,000", "$60,000"], "12,000 − 5,000."],
   ["Gross pay is…", "pay before deductions", ["pay after deductions", "a tax refund", "a bonus only"], "Net pay is what you take home."],
@@ -240,8 +252,8 @@ export const UNITS: Unit[] = [
     emoji: "💹",
     blurb: "Choices, markets, trade, banks and the policies governments use.",
     parentNote:
-      "Practices opportunity cost and scarcity, market, command and mixed economies, specialization and comparative advantage, trade barriers, monopolies and antitrust laws, forms of business, the circular flow, GDP, recessions and inflation, fiscal and monetary policy, the Federal Reserve, exchange rates, deficits and the role of banks.",
-    standards: ["6.1.9-12.A; 6.1.9-12.G; 6.1.9-12.I; 6.1.9-12.K; 6.1.9-12.M; 6.2.9-12.A; 6.2.9-12.C; 6.2.9-12.H; 6.2.9-12.J; 6.3.9-12.A; 6.3.9-12.B; 6.3.9-12.C; 6.3.9-12.D; 6.4.9-12.A; 6.4.9-12.B; 6.4.9-12.D", "economic systems, opportunity cost, comparative advantage, business organization, macroeconomic indicators, government policy, money and banking"],
+      "Practices opportunity cost and scarcity, market, command and mixed economies, specialization and comparative advantage, trade barriers, monopolies and antitrust laws, forms of business, the circular flow, GDP, recessions and inflation, fiscal and monetary policy, the Federal Reserve, exchange rates, deficits and the role of banks. Uses examples to compare how policies address pollution and how governments prioritize public services.",
+    standards: ["6.1.9-12.A; 6.1.9-12.G; 6.1.9-12.I; 6.1.9-12.K; 6.1.9-12.M; 6.2.9-12.A; 6.2.9-12.C; 6.2.9-12.H; 6.2.9-12.J; 6.3.9-12.A; 6.3.9-12.B; 6.3.9-12.C; 6.3.9-12.D; 6.3.9-12.H; 6.3.9-12.I; 6.4.9-12.A; 6.4.9-12.B; 6.4.9-12.D", "economic systems, opportunity cost, comparative advantage, business organization, macroeconomic indicators, government policy, money and banking"],
     items: ECONOMICS,
   }),
   bankUnit({
@@ -250,8 +262,8 @@ export const UNITS: Unit[] = [
     emoji: "💳",
     blurb: "Pay, budgets, interest, investing, insurance, credit and staying safe from scams.",
     parentNote:
-      "Practices personal finance for a young adult: gross and net pay, payroll deductions and tax forms, budgeting, emergency savings, simple and compound interest, deposit insurance, stocks, bonds and index funds, retirement accounts, credit scores and the total cost of credit, insurance deductibles and premiums, fraud and where to report it.",
-    standards: ["17.2.9-12.H; 17.2.9-12.I; 17.3.9-12.E; 17.4.9-12.A; 17.4.9-12.B; 17.4.9-12.C; 17.4.9-12.E; 17.4.9-12.I; 17.5.9-12.C; 17.5.9-12.H; 17.5.9-12.I; 17.6.9-12.B; 17.6.9-12.C; 17.6.9-12.E", "income and taxes, budgeting, saving and investing, insurance, protection from fraud and the use and cost of credit"],
+      "Practices personal finance for a young adult: gross and net pay, payroll deductions and tax forms, budgeting, emergency savings, simple and compound interest, deposit insurance, stocks, bonds and index funds, retirement accounts, credit scores and the total cost of credit, employee benefits, insurance trade-offs, fraud and where to report it.",
+    standards: ["17.2.9-12.F; 17.2.9-12.H; 17.2.9-12.I; 17.3.9-12.E; 17.4.9-12.A; 17.4.9-12.B; 17.4.9-12.C; 17.4.9-12.E; 17.4.9-12.I; 17.5.9-12.B; 17.5.9-12.C; 17.5.9-12.D; 17.5.9-12.H; 17.5.9-12.I; 17.6.9-12.B; 17.6.9-12.C; 17.6.9-12.E", "income and taxes, budgeting, saving and investing, insurance, protection from fraud and the use and cost of credit"],
     items: FINANCE,
   }),
 ];

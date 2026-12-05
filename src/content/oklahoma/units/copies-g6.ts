@@ -40,10 +40,33 @@ export const SCIENCE_COPIES: Unit[] = [
 ];
 
 export const SOCIAL_COPIES: Unit[] = [
-  localCopy(OREGON_WORLD_MAPS, "ok-g6-world-maps", ["6.C.1.1; 6.C.1.2", "geography as the why of where, and reading maps and other visual information"], [
+  localCopy(OREGON_WORLD_MAPS, "ok-g6-world-maps", ["6.C.1.1; 6.C.1.2; 6.C.1.3", "geography as the why of where, reading maps and other visual information, and comparing regions of the Western Hemisphere"], [
     ["Oklahoma City is at about 35° N, 97° W. It is in which two hemispheres?", "Northern and Western", ["Southern and Eastern", "Northern and Eastern"], "North latitude and west longitude."],
     ["A map that shows where Oklahoma grows wheat is called a…", "thematic map", ["globe", "compass rose"], "A thematic map shows one topic."],
     ["On a map, 1 inch = 50 miles. Tulsa and Oklahoma City are about 2 inches apart. About how far is that?", "100 miles", ["25 miles", "52 miles"], "2 × 50 = 100."],
     ["Which ocean is closest to Oklahoma?", "the Atlantic Ocean, through the Gulf of Mexico", ["the Indian Ocean", "the Arctic Ocean"], "The Gulf of Mexico opens into the Atlantic."],
-  ], { parentNote: "Practises continents and oceans, hemispheres, latitude and longitude, map scale and kinds of maps, with Oklahoma examples." }),
+    // Comparing regions of the Western Hemisphere with maps and data (6.C.1.3).
+    ["A rainfall map shows the Amazon Basin in dark green and the Atacama Desert in pale yellow. The key says darker means more rain. What does the map show?", "the Amazon Basin gets far more rain than the Atacama Desert", ["the Atacama Desert gets more rain", "both get the same rain"], "Read the map key."],
+    ["Each dot is 1,000 people. A coastal region has 30 dots and an inland region has 5. What does this South America map show?", "the coastal region shown has more people", ["the inland region shown has more people", "the two regions have equal populations"], "Both regions use the same number of people per dot."],
+    ["An elevation map shows a long band of high land down the west side of South America. Which mountains are they?", "the Andes", ["the Appalachians", "the Alps"], "They run along the Pacific coast."],
+    ["A climate graph for a city near the equator shows warm temperatures in every month. Which region is it most likely in?", "the Amazon rainforest", ["Patagonia", "the Arctic"], "Places near the equator stay warm all year."],
+    ["Which city is higher above sea level?", "Mexico City", ["Lima", "they are at the same height"], "Compare the two elevations.", undefined, {
+      type: "table", title: "Approximate city elevations", headers: ["City", "Elevation (ft)"], rows: [["Mexico City", 7300], ["Lima, Peru", 500]],
+    }],
+    ["Which statement compares a Caribbean coast and a high Andean valley?", "the island coast is warm year-round and the high valley is cooler", ["the high valley is surrounded by warm sea", "both are low coastal plains"], "The mountain valley is far above sea level.", undefined, {
+      type: "table", title: "Two places in the Americas", headers: ["Place", "Land", "Climate"], rows: [["Caribbean coast", "Island shore", "Warm all year"], ["Andean valley", "High mountains", "Cool all year"]],
+    }],
+    ["A physical map shows Central America as a narrow strip of land. What does it connect?", "North America and South America", ["Europe and Africa", "Asia and Australia"], "A narrow land bridge is called an isthmus."],
+    ["Oklahoma's plains and the Pampas of Argentina are both…", "grasslands used for farming and ranching", ["tropical rainforests", "high mountain ranges"], "Compare their vegetation and how people use the land."],
+    ["A river map shows the Amazon River flowing from the Andes east across Brazil. Which ocean does it empty into?", "the Atlantic Ocean", ["the Pacific Ocean", "the Indian Ocean"], "Follow the river east to the coast."],
+    ["Which region is more likely to contain Site B?", "the Atacama Desert", ["the Amazon rainforest", "a Central American rainforest"], "Site B receives very little rain.", true, {
+      type: "table", title: "Example rainfall records", headers: ["Site", "Annual rain (in.)"], rows: [["A", 80], ["B", 1]],
+    }],
+    ["What can the population map tell you about both highlighted areas?", "both highlighted areas have low population density", ["both are sparsely populated for the same reason", "both have the same total population"], "A density map shows how many people live per unit of area.", true, {
+      type: "table", title: "Key and readings from a population map", headers: ["Area", "People per square mile"], rows: [["Part of the Amazon Basin", "Fewer than 10"], ["Part of Patagonia", "Fewer than 10"]],
+    }],
+    ["A vegetation map shows the Great Plains and the Pampas as grassland, far apart. Which conclusion fits?", "regions on different continents can share the same physical traits", ["the two regions touch each other", "every grassland is a desert"], "A region is defined by shared traits, not by distance.", true],
+    ["To compare where wheat is grown in Oklahoma and in Argentina, which map is most useful?", "a land use map", ["a road map of one city", "a time zone map"], "A thematic map compares one topic across places.", true],
+    ["A climate graph for a city high in the Andes near the equator shows cool temperatures all year. What explains this?", "its high elevation", ["its distance from the equator", "its location on an island"], "Air gets cooler as you go higher.", true],
+  ], { parentNote: "Practises continents and oceans, hemispheres, latitude and longitude, map scale and kinds of maps, and comparing regions of the Western Hemisphere, such as the Amazon, the Andes, the Caribbean and the Pampas, with rainfall, elevation, climate and population maps and data, with Oklahoma examples." }),
 ];

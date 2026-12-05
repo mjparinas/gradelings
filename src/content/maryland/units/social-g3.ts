@@ -99,7 +99,7 @@ const FIRST_PEOPLES: Q[] = [
   ["Potomac, Patuxent and Choptank are names that come from…", "Native languages", ["English cities", "Greek words"], "They are rivers in Maryland."],
   ["The Piscataway people have lived for a long time near the…", "Potomac River", ["Rocky Mountains", "Pacific Ocean"], "Their homeland is in southern Maryland."],
   ["Which Native nation does Maryland recognize today?", "the Piscataway Indian Nation", ["the Inca", "the Aztec"], "Maryland recognized it in 2012."],
-  ["The Accohannock Indian Tribe and the Pocomoke Indian Nation live today on the…", "Eastern Shore", ["Appalachian Plateau", "Western Shore"], "Maryland recognized both in 2017."],
+  ["The Accohannock Indian Tribe and the Pocomoke Indian Nation live today on the…", "Eastern Shore", ["Appalachian Plateau", "Western Shore"], "Maryland recognized the Accohannock in 2017. The Pocomoke are listed separately."],
   ["Native nations in Maryland today…", "have their own leaders and gatherings", ["no longer exist", "all live in one city"], "They are living communities."],
   ["Native peoples traded goods with each other along…", "rivers and the bay", ["highways", "railroads"], "Canoes carried goods and people."],
   ["Oyster shells piled up near the bay show that early people…", "ate oysters", ["did not eat seafood", "lived in the desert"], "Archaeologists study what people left behind."],
