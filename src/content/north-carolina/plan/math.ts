@@ -194,5 +194,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["ca-g9-quadratic-models", "adopt", "NC.M1.F-IF.8; NC.M1.A-REI.11", "writing quadratic functions in equivalent forms to reveal their properties, applying quadratics to the motion of objects, and solving a system of a linear and a quadratic equation"],
     ["ca-g9-inverse-growth", "adopt", "NC.M1.F-LE.3", "finding inverse functions, and observing that exponential growth eventually exceeds linear and quadratic growth"],
     ["ca-g9-correlation", "adopt", "NC.M1.S-ID.8", "interpreting the correlation coefficient of a linear fit computed with technology"],
+    ["or-g9-coordinate-geometry", "adopt", "NC.M1.G-GPE.4; NC.M1.G-GPE.5; NC.M1.G-GPE.6", "distance, midpoint and slope on the coordinate plane, and slopes of parallel and perpendicular lines"],
   ],
 };

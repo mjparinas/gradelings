@@ -6,6 +6,7 @@ import { OWN_SCIENCE as californiaUnitsScienceG9OWNSCIENCE } from "../california
 import { PHYSICAL_SCIENCE as californiaUnitsScienceG9PhysicalPHYSICALSCIENCE } from "../california/units/science-g9-physical";
 import { SOCIAL_6 as californiaUnitsSocialG6SOCIAL6 } from "../california/units/social-g6";
 import { SOCIAL_7 as californiaUnitsSocialG7SOCIAL7 } from "../california/units/social-g7";
+import { course as gradesG5ScienceCourse } from "../grades/g5/science";
 import { course as gradesG7SocialCourse } from "../grades/g7/social";
 import { course as gradesG8ScienceCourse } from "../grades/g8/science";
 import { course as gradesG8SocialCourse } from "../grades/g8/social";
@@ -20,6 +21,8 @@ import { RML_9 as washingtonUnitsLanguageRmlUpperRML9 } from "../washington/unit
 import { SPELLING_9 as washingtonUnitsLanguageSpellingSPELLING9 } from "../washington/units/language-spelling";
 import { G9_UNITS as washingtonUnitsMathUpperG9UNITS } from "../washington/units/math-upper";
 import { G6 as washingtonUnitsSocial59G6G6 } from "../washington/units/social-59-g6";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g9";
 import { virginiaGrade } from "./kit";
 import { OWN } from "./units/own-g9";
 
@@ -28,8 +31,8 @@ import { OWN } from "./units/own-g9";
 const POOL: Pool = {
   math: [...washingtonUnitsMathUpperG9UNITS, ...californiaUnitsMathG9MATH9, ...ontarioG9MathUnits],
   language: [...ontarioG9LanguageUnits, ...californiaUnitsLanguageG9LANGUAGE9, ...manitobaUnitsG9MoreLanguageUnits, washingtonUnitsLanguageSpellingSPELLING9, oregonUnitsLanguageMEDIAANALYSIS, ...washingtonUnitsLanguageRmlUpperRML9],
-  science: [...californiaUnitsScienceG9PhysicalPHYSICALSCIENCE, ...californiaUnitsScienceG9OWNSCIENCE, ...manitobaUnitsG9ScienceUnits, ...gradesG8ScienceCourse.units, ...ontarioG9ScienceUnits],
+  science: [...californiaUnitsScienceG9PhysicalPHYSICALSCIENCE, ...californiaUnitsScienceG9OWNSCIENCE, ...manitobaUnitsG9ScienceUnits, ...gradesG8ScienceCourse.units, ...ontarioG9ScienceUnits, ...gradesG5ScienceCourse.units],
   social: [...californiaUnitsSocialG7SOCIAL7, ...californiaUnitsSocialG6SOCIAL6, ...gradesG8SocialCourse.units, ...gradesG7SocialCourse.units, ...newYorkUnitsSocialG9UNITS, ...washingtonUnitsSocial59G6G6],
 };
 
-export const courses: Course[] = virginiaGrade("9", POOL, OWN);
+export const courses: Course[] = withLessons(virginiaGrade("9", POOL, OWN), LESSONS);

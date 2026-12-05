@@ -31,7 +31,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 | Request logs (IP address, browser type, time) | Both | Security and operation | Host logs (Vercel) | 1 day on Vercel Pro by default (up to 30 days with Observability Plus; no external log drain configured) |
 | Attempt counters per IP address and class code, and a site-wide count of wrong codes | Both | Blocking code guessing | Database | Minutes to an hour |
 
-**Not collected from students:** email address, birth year (class accounts never have one), surname, photos, voice, location, free text, device identifiers, advertising identifiers.
+**Not collected from students:** email address, birth year (class accounts never have one), surname, photos, voice, location, chat or free-form writing, device identifiers, advertising identifiers. Practice results may include a short typed answer (up to 30 characters) when a Grades 5–9 student misses a closed type-in question.
 
 **Not shared with other students.** There are no leaderboards, chat or any way for a student to see another student's data.
 

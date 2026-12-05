@@ -27,6 +27,10 @@ export const SASKATCHEWAN_GUIDES: FrameworkGuides = {
       { title: "Francophone schools are different", body: "The Conseil des écoles fransaskoises is Saskatchewan's French first-language school division. It teaches in French for families whose children are entitled to Francophone education. That is a different program from Core French and French Immersion, and it is not built in this app." },
       { title: "How report cards describe French", body: `Saskatchewan has no single provincial report-card scale, so your school division decides the wording. French is reported the way other subjects are in your division. ${APP_NAME} shows practice, not a report-card mark, so ask your child's teacher what the level means for your child.` },
       { title: "Helping if you don't speak French", body: "You don't need French to help. Ask your child to teach you a word each day, listen while they read aloud, and celebrate effort over accuracy. Mistakes are a normal part of learning a language." },
+      {
+        title: "Language goals and French works at home",
+        body: "Immersion outcomes about valuing French and enjoying French works (VC.1 and VC.2) are better practised at home than scored in an app. Help your child set a small weekly French goal they choose (one song, one short video, or a few pages of a book), and notice what they liked without marking it. Talk about French stories, films or plays for children: what felt funny, surprising or hard. Creativity and sticking with a French project matter more than a quiz score.",
+      },
       { title: `How ${APP_NAME} fits in`, body: "French is off by default. A parent can switch on Immersion, Core French or both for each child in Settings, under Subjects. French is not counted toward the Grade Champion trophy, and French lessons are read aloud with a French voice from your device. You can pick that voice in Settings. Core French in Saskatchewan is organized by level, so a child who started French later than Grade 1 may find their grade's lessons a step ahead. Ask your child's teacher which level fits." },
     ],
     atHome: [
@@ -35,6 +39,7 @@ export const SASKATCHEWAN_GUIDES: FrameworkGuides = {
       "Listen to French songs or watch a short French video together and talk about what you noticed.",
       "Ask your child to read a page aloud in French, then retell it to you in English.",
       "Learn the French names of some Saskatchewan places, such as Gravelbourg or Île-à-la-Crosse, and look them up on a map.",
+      "Set a small weekly French goal together (one song, one short video or a few pages), and talk about what your child enjoyed—no score needed.",
     ],
     faqs: [
       { q: "When does Core French start in Saskatchewan?", a: "The Core French curriculum has Levels 1 to 9, and Level 1 is the beginning level regardless of grade. Each school division decides which grade starts, so ask your school how much time French gets each week." },
