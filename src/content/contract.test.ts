@@ -5,6 +5,7 @@ import { canadianWords, localeOf, localizeUnit, questionText } from "./locale";
 import type { FrameworkManifest } from "./manifest";
 import { withSeed } from "./random";
 import { REGISTRY } from "./registry";
+import { CORE_SUBJECTS } from "./subjects";
 import type { FrameworkId, Question, Unit } from "./types";
 
 // The framework contract: the checks every province and state must pass, run once per framework in the registry. What
@@ -121,7 +122,8 @@ describe.each(US.map((m) => [m.framework.name, m] as const))("%s keeps the US co
 
   it("is in US English, with the four core subjects and the plain practice scale in every grade", () => {
     expect(localeOf(m.framework)).toBe("en-US");
-    expect(m.framework.subjects).toEqual(["math", "language", "science", "social"]);
+    const french = (["immersion", "core-french"] as const).filter((subject) => m.french[subject].length > 0);
+    expect(m.framework.subjects).toEqual([...CORE_SUBJECTS, ...french]);
     for (const g of m.framework.grades) expect(m.framework.scoringFor(g).levels.map((l) => l.label), g).toEqual(US_LEVELS);
   });
 

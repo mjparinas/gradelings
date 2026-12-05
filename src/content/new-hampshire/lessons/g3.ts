@@ -59,13 +59,14 @@ export const LESSONS: GradeLessons = {
     [
       "A region is an area that shares something in common, like its land or how people live.",
       "New Hampshire's regions include the Seacoast, the Merrimack Valley, the Lakes Region, the White Mountains and the Great North Woods.",
+      "Maps show how places are arranged: a grid helps you find a spot, and crowded dots or dark shades show where many people live close together.",
       "New Hampshire is one of the six New England states. Massachusetts is to the south, Maine to the east and Vermont to the west.",
     ],
-    "Which New Hampshire region has a harbor and fishing boats?",
+    "On a population density map, what does a dark shade usually mean?",
     [
-      "It is beside the Atlantic Ocean.",
-      "Portsmouth is there.",
+      "Density is how crowded a place is.",
+      "Dark often means more people in a small area.",
     ],
-    "the Seacoast",
+    "many people live close together there",
   ),
 };

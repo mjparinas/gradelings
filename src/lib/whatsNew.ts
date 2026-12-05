@@ -24,6 +24,67 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-03",
+    headline: "Lots of new practice for Arkansas, Iowa, Florida and more, plus a clearer Grade 8 box question",
+    items: [
+      {
+        kind: "new",
+        title: "Arkansas gets more math, science and social studies",
+        body: "Arkansas families will find new practice from Kindergarten to Algebra I, including shapes, perimeter, elapsed time, fractions, radicals and graph reading. There are also new science topics such as habitats, weather and the water cycle. New social studies topics cover currency, flag etiquette and citizenship.",
+      },
+      {
+        kind: "new",
+        title: "New reading units for Arkansas Grades 6–9",
+        body: "Students in Grades 6 to 9 can now practise reading world, American and Arkansas regional literature. Each unit uses original passages written for Gradelings.",
+      },
+      {
+        kind: "new",
+        title: "New Iowa science, social studies and Grade 9 history",
+        body: "Iowa students in the middle grades get new science units, and Grades 3 to 8 get new social studies practice, including Grade 8 financial literacy. Grade 9 students can now practise high school US and world history.",
+      },
+      {
+        kind: "new",
+        title: "More Florida practice from Grade 2 to Grade 9",
+        body: "New practice covers writing craft in Grades 5 to 9, how science works in Grades 2 to 5, and the human body in Grade 9. Grade 9 also adds new topics in several social studies areas.",
+      },
+      {
+        kind: "new",
+        title: "Michigan: public issues and population maps",
+        body: "Michigan Grade 3 students can practise reading simple tables and graphs about public issues. Grade 6 students can practise reading population pyramids and climographs.",
+      },
+      {
+        kind: "new",
+        title: "Colorado Grade 9 US history and geography",
+        body: "Colorado Grade 9 students can now practise US history since Reconstruction. They can also practise the geography of migration and settlement.",
+      },
+      {
+        kind: "new",
+        title: "Delaware Grade 9 personal finance and more",
+        body: "Grade 9 students get personal finance practice built around Delaware's financial literacy standards, covering payment options, insurance trade-offs and consumer protection. There is also new Grade 9 practice on weighing evidence and revising, and Grade 3 practice on learning from historical artifacts.",
+      },
+      {
+        kind: "fixed",
+        title: "Grade 8 box surface-area question is clearer",
+        body: "A child told us this question was confusing. It now says it is a closed box and reminds students to count all 6 faces, and the hint lists each face. We also moved the width label next to the edge it belongs to on every box drawing.",
+      },
+      {
+        kind: "fixed",
+        title: "Delaware details corrected",
+        body: "We corrected Richard Allen's birthplace in Delaware content. The Delaware state test window information now matches the state's calendar.",
+      },
+      {
+        kind: "teachers",
+        title: "Alberta Immersion Grades 7–9 linked to specific outcomes",
+        body: "Every Alberta Immersion practice unit in Grades 7 to 9 now points to the specific program-of-studies outcomes it supports. This makes it easier to see what each unit covers.",
+      },
+      {
+        kind: "teachers",
+        title: "Iowa guides use the state's new level names",
+        body: "Iowa's state test and report card guides now use the achievement level names the State Board adopted in November. Practice in the app still uses its own step names.",
+      },
+    ],
+  },
+  {
     day: "2026-12-01",
     headline: "Games and other screens open more reliably",
     items: [

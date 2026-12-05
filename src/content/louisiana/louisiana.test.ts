@@ -38,6 +38,36 @@ describe("Louisiana", () => {
     expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-three-branches", "la-g9-louisiana-government"]));
   });
 
+  it("places the 9th grade reading and science pilots with their lessons and citations", () => {
+    for (const [key, code] of [
+      ["9/language/la-g9-argument-revision", "W.9-10.1b"],
+      ["9/science/la-g9-coastal-wetland-data", "HS-EVS1-1; HS-EVS1-3"],
+    ]) {
+      const unit = louisiana.find((entry) => entry.key === key)?.u;
+      expect(unit?.standards["us-la"]?.split(" · ")[0], key).toBe(code);
+      expect(unit?.lesson, key).toBeDefined();
+    }
+  });
+
+  it("offers the beginner Core French units with French read-aloud in 5th grade", () => {
+    const french = louisiana.filter(({ c }) => c.subject === "core-french" || c.subject === "immersion");
+    expect(french.map(({ key }) => key).sort()).toEqual([
+      "5/core-french/descriptions", "5/core-french/genre-et-nombre", "5/core-french/gouts",
+      "5/core-french/nombres", "5/core-french/sons-et-accents",
+    ]);
+    for (const { u } of french) {
+      expect(u.lesson, u.id).toBeDefined();
+      expect(sampleOf(u.generate).some((q) => q.choicesLang === "fr" || q.prompt.includes("«")), u.id).toBe(true);
+    }
+  });
+
+  it("teaches the four federally recognized nations in the Louisiana civics lesson", () => {
+    const lesson = louisiana.find(({ key }) => key === "9/social/la-g9-louisiana-government")?.u.lesson;
+    const text = JSON.stringify(lesson);
+    expect(text).toMatch(/Chitimacha.*Coushatta.*Jena Band of Choctaw Indians.*Tunica-Biloxi/);
+    expect(text).toContain("sovereign");
+  });
+
   it("says “the Gulf” in its own units, never naming it", () => {
     for (const { u, key } of louisiana.filter(({ u }) => u.id.startsWith("la-"))) {
       expect(linesOf(u).find((line) => /Gulf of (Mexico|America)/.test(line)) ?? "", key).toBe("");

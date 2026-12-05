@@ -725,7 +725,7 @@
       "or-g8-reconstruction text=693a3316b8 std=97dfdfb951 q=4c87f1ca5f",
       "maps-graphs-8 text=78520d151d std=87ba463783 q=db3f6f1744",
       "mb-evidence-8 text=29b0073788 std=20489c15f8 q=d69f09c163",
-      "nj-g8-new-jersey-and-nation text=7f57b79923 std=22d4a35692 q=11d01b32ad",
+      "nj-g8-new-jersey-and-nation text=fc6103fec3 std=22d4a35692 q=d09752f849",
       "nj-g8-us-timeline text=c166dc438a std=e84f25f22f q=41ed0ad7fb",
       "nj-g8-new-jersey-plan text=3e1f073ffb std=3de6fb28ef q=648b280250"
     ]
@@ -741,7 +741,7 @@
     ]
   },
   "9/language": {
-    "overview": "7d45d1cb72",
+    "overview": "690e702adf",
     "units": [
       "close-reading text=1934195db9 std=09c63a07e3 q=f9de480cb6",
       "literary-elements text=c987189fb1 std=c8e815b634 q=6bb0625bc1",
@@ -756,7 +756,8 @@
       "wa-g9-proofreading text=91e8cd490d std=7452dccc9e q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=d072454ca0 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=61fc4b4b83 q=25ec7ee5db",
-      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=feec4015f7 q=d33b2c131f"
+      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=feec4015f7 q=d33b2c131f",
+      "nj-g9-evidence-and-listening text=e22efa7123 std=280bcd3c6d q=2317f45c27"
     ]
   },
   "9/math": {
@@ -823,12 +824,13 @@
     ]
   },
   "9/social": {
-    "overview": "b3f0220284",
+    "overview": "65d6e93309",
     "units": [
       "ca-g9-foundations text=7e73500361 std=eba4315aed q=88c273c390",
       "ca-g9-civic-action text=7ff067ec0c std=fd651ba95d q=c1c8ac6d15",
       "ca-g9-media text=67bc186bc5 std=c132c31291 q=0fc3f3ad1e",
-      "nj-g9-governing-new-jersey text=df8f348d7a std=d7f36bf1d4 q=05ffc30ab3",
+      "nj-g9-governing-new-jersey text=47c1a8e514 std=1123ecbdd7 q=78650a15a4",
+      "nj-g9-industry-and-labor text=eac852f6a1 std=457b1ec8a9 q=bf30905610",
       "nj-g9-us-government text=7fc665a7aa std=1f7a183e31 q=0803c01c6f",
       "nj-g9-personal-finance text=3cd052be69 std=f0263e949d q=d41af634b9",
       "nj-g9-economics text=87a2dbe779 std=38b4853c8d q=326b557a6a"

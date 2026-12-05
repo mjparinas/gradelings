@@ -5,15 +5,17 @@ import { courses as ontario } from "../ontario/g4";
 import { courses as novaScotia } from "../nova-scotia/g4";
 import { earthResources, rocksMinerals, soils, surfaceChanges } from "./units/g4-science";
 import { exploration, physicalRegions, wabanakiLands } from "./units/g4-social";
+import { whereCanadiansLiveAndWork } from "./units/g4-economics";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g4";
 import { adopt, course, poolOf } from "./kit";
 
-// New Brunswick Grade 4. Math follows the Grade 4 mathematics outcomes (N, PR, M, G, SP), English language arts the Grade 4 ELA
-// strand outcomes (A1 to D1), science the four Grade 4 learning bundles and social studies the six Grade 4 outcomes. Units
-// BC, Ontario, Alberta or Manitoba already has are listed with the New Brunswick outcomes they practise.
+// New Brunswick Grade 4. Math citations provisionally use Grade 6 labels. Other subjects cite Grade 4 strands and big ideas.
+// LESSONS adds how-it-works steps for New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("4", "math", {
     share: {
       "numbers-to-10000": ["Number: Number Sense", "representing, partitioning, comparing and ordering whole numbers to 10 000"],
@@ -69,8 +71,8 @@ export const courses: Course[] = [
     adopted: adopt(poolOf("social", ontario, manitoba, novaScotia), {
       "environment-4": ["Geography: Human Systems and Interactions", "how people use the land and are affected by the physical environment"],
     }),
-    own: [wabanakiLands, physicalRegions, exploration],
-    order: ["nb-physical-regions-4", "provinces-and-regions", "environment-4", "nb-wabanaki-lands-4", "nb-exploration-4"],
+    own: [wabanakiLands, physicalRegions, exploration, whereCanadiansLiveAndWork],
+    order: ["nb-physical-regions-4", "provinces-and-regions", "environment-4", "nb-where-canadians-live-and-work-4", "nb-wabanaki-lands-4", "nb-exploration-4"],
   }),
   ...frenchCourses("4"),
-];
+], LESSONS);
