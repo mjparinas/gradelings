@@ -18,7 +18,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-k-calendar", "adopt", "K.C.2.4", "words for chronology: before and after, yesterday, today and tomorrow, days, weeks and months"],
     ["pe-first-maps-k", "adopt", "K.C.3.2; K.C.3.3; K.C.3.4; K.C.3.5", "maps as drawings from above, simple maps, directions and telling land from water"],
     ["places-near-me", "adopt", "K.C.3.1; K.C.3.7", "where places are, and how communities are alike and different"],
-    ["or-k-money-and-work", "adopt", "K.C.4.2; K.C.4.4; K.C.4.5; K.C.4.6", "goods and services, the link between work and money, and spending and saving"],
+    ["or-k-money-and-work", "adopt", "K.C.4.2; K.C.4.3; K.C.4.4; K.C.4.5; K.C.4.6", "goods and services, examples of goods such as food and clothing, the link between work and money, and spending and saving"],
   ],
   "1/social": [
     ["my-community", "share", "1.C.1.4", "how citizens in a community work together on common tasks"],

@@ -15,6 +15,7 @@ import { OWN_SOCIAL_8 as oregonSocialG8OWN_SOCIAL_8 } from "../oregon/units/soci
 import { G8 as washingtonSocial59G8G8 } from "../washington/units/social-59-g8";
 import { SOCIAL_8 as californiaSocial8 } from "../california/units/social-g8";
 import { LANGUAGE_8 as californiaLanguage8 } from "../california/units/language-g8";
+import { ANGLES_4 as californiaAngleMeasure } from "../california/units/math-g4";
 import { MATH_8 as californiaMath8 } from "../california/units/math-g8";
 import { OWN_SCIENCE as californiaOwnScience8, SCIENCE_COPIES as californiaScienceCopies8 } from "../california/units/science-g8";
 import { units as ontarioG8Social } from "../ontario/g8-social";
@@ -28,7 +29,7 @@ import { OWN } from "./units/own-g8";
 // the download carries those files and not the other frameworks' whole grades. LESSONS adds the lessons for Kansas's own
 // units and for units it teaches in a different grade from the original.
 const POOL: Pool = {
-  math: [...ontarioG8Math, ...albertaG8Math, ...washingtonMathUpperG8_UNITS, ...californiaMath8],
+  math: [...ontarioG8Math, ...albertaG8Math, ...washingtonMathUpperG8_UNITS, ...californiaMath8, californiaAngleMeasure],
   language: [...ontarioG8Language, ...manitobaG8MoreLanguage, ...washingtonLanguageRmlUpperRML_8, oregonLanguageWEIGH_THE_EVIDENCE, ...californiaLanguage8],
   science: [newBrunswickG8ScienceMotionForces, ...washingtonScience68SCIENCE_8, ...(oregonScienceCopiesSCIENCE_COPIES["8"] ?? []), ...californiaOwnScience8, ...californiaScienceCopies8],
   social: [...washingtonSocial59G8G8, oregonSocialCopiesReconstruction8, ...oregonSocialG8OWN_SOCIAL_8, ...californiaSocial8, ...ontarioG8Social, ...manitobaG8MoreSocialB],
