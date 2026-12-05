@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { COURSES } from "../all";
+import { research } from "../contract";
+import { withSeed } from "../random";
+import { readAloudText } from "../../lib/readaloud";
 
 // Kansas's citations, own units, plan and US rules are checked by the framework and country contracts
 // (src/content/contract.test.ts, with ./contract.ts). This file keeps what is Kansas's alone.
@@ -55,8 +58,36 @@ describe("Kansas", () => {
     expect(idsIn("4", "math")).not.toContain("ca-g4-measure-angles");
     expect(idsIn("8", "math")).toContain("angles-8");
     expect(idsIn("8", "math")).not.toContain("wa-g8-systems");
+    expect(idsIn("9", "math")).toContain("wa-g9-systems");
+    const angle = kansas.find(({ key }) => key === "8/math/ca-g4-measure-angles")?.u;
+    expect(angle?.standards["us-ks"]).toMatch(/^8\.G\.1; 8\.G\.2; 8\.G\.3 · /);
+    expect(angle?.lesson).toBeDefined();
     for (const { u, key } of kansas.filter(({ c }) => c.subject === "language")) {
       expect(u.standards["us-ks"], `${key} cites a Language strand code`).not.toMatch(/(^|; )L\.\d/);
     }
+  });
+
+  it("practices Grade 4 revisions and a speaker’s evidence in every set", () => {
+    const unit = kansas.find(({ key }) => key === "4/language/ks-g4-revision-and-evidence")!.u;
+    expect(unit.standards["us-ks"]).toMatch(/^W\.4\.5; SL\.4\.3 · /);
+    expect(unit.lesson).toBeDefined();
+    for (const difficulty of [1, 2, 3] as const) {
+      const questions = withSeed(difficulty, () => unit.generate({ difficulty }));
+      const drafts = questions.filter((q) => q.visual?.type === "passage" && q.visual.title === "Draft");
+      const speeches = questions.filter((q) => q.visual?.type === "passage" && q.visual.title === "Speaker’s words");
+      expect(drafts).toHaveLength(4);
+      expect(speeches).toHaveLength(4);
+      for (const q of speeches) {
+        if (q.visual?.type === "passage") expect(readAloudText(q)).toContain(q.visual.paragraphs[0]);
+      }
+    }
+  });
+
+  it("cites every high-school science expectation somewhere in Grade 9", () => {
+    const outcomes = research<Record<string, { idx: string }[]>>("kansas/outcomes.json");
+    const codes = kansas
+      .filter(({ c }) => c.grade === "9" && c.subject === "science")
+      .flatMap(({ u }) => u.standards["us-ks"]!.split(" · ")[0].split("; "));
+    expect(new Set(codes)).toEqual(new Set(outcomes["9/science"].map(({ idx }) => idx)));
   });
 });

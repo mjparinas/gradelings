@@ -14,6 +14,12 @@ import { timelineUnit, type Dated } from "./kit";
 export const FIRST = false;
 
 const FIRST_PEOPLES: Q[] = [
+  ["Munsee and Unami are varieties of which language?", "Lenape", ["Shawnee", "Seneca", "English"], "Delaware Nation describes Munsee in the north and Unami farther south."],
+  ["What does the Shawnee Tribe’s language program help its citizens do today?", "learn to speak Shawnee", ["learn to read a road map", "learn to build a dam", "learn to grow crops"], "Learners practice speaking Shawnee with others."],
+  ["How does the Seneca Nation help people use the Seneca language today?", "it supports classes and language teachers", ["it only labels old maps", "it teaches only the names of rivers", "it only keeps records of dams"], "Its language departments work with community members and schools."],
+  ["Why was the Susquehanna River important to Susquehannock towns?", "it linked the towns to trade routes", ["it kept traders away", "it was a railroad route", "it connected the towns by road"], "People traveled and traded along the river."],
+  ["Where was a Susquehannock town that was also called Conestoga?", "near present-day Conestoga", ["at the source of the Delaware River", "on the shore of Lake Erie", "in the middle of Chesapeake Bay"], "It was near the lower Susquehanna River."],
+  ["A map shows river towns. Which other source can explain daily life there?", "evidence from the Susquehannock village site", ["a chart of modern airline flights", "a drawing of a future city", "a list of modern highways"], "Evidence from a village can tell us about the people who lived there.", true],
   ["Which Native peoples are historically tied to the land that is now Pennsylvania?", "the Susquehannock, Lenape, Shawnee and Nanticoke", ["the Aztec and Maya", "the Inuit and Aleut", "the Apache and Navajo"], "Many peoples lived here, each with its own history."],
   ["The Lenape are also known as the…", "Delaware", ["Susquehanna", "Seneca", "Shawnee"], "They lived in the Delaware Valley."],
   ["Which river valley did the Susquehannock call home?", "the Susquehanna River valley", ["the Hudson River valley", "the Mississippi River valley", "the Columbia River valley"], "Harrisburg sits where they once lived."],
@@ -329,6 +335,8 @@ const IMMIGRATION: Q[] = [
 ];
 
 const MARKETS: Q[] = [
+  ["Why could trading apples for bread work during a power outage?", "the two people can trade without a working card reader", ["all bread costs the same", "money is illegal during a power outage", "every baker wants apples"], "A direct trade can work when both people want what the other has."],
+  ["Money makes trade easier. What can make it harder to use?", "a seller may not be able to make change", ["buyers must find someone who wants their apples", "all prices must be numbers less than ten", "money can only buy food"], "A direct trade does not require cash or change if both people agree."],
   ["The three basic economic questions are what to make, how to make it and…", "who will get it", ["when to sleep", "where to play", "why to vote"], "Every economy answers them."],
   ["Bartering means…", "trading goods or services without money", ["paying with a card", "borrowing money", "saving money"], "It has no coins or bills."],
   ["One problem with bartering is…", "you need someone who wants what you have", ["money is too common", "everyone has the same goods", "it is too easy"], "Money solves this."],
@@ -465,6 +473,18 @@ const TIMELINE: Dated[] = [
   ["The anthracite coal strike", 1902],
   ["The Pennsylvania Turnpike opens", 1940],
   ["Pennsylvania's current constitution takes effect", 1968],
+  ["An accident at Three Mile Island leads to new safety rules", 1979],
+  ["Congress designates a national heritage area for steel history", 1996],
+  ["Flight 93 crashes near Shanksville", 2001],
+];
+
+const RECENT_HISTORY: Q[] = [
+  ["What did officials improve after the accident at Three Mile Island?", "training and emergency plans", ["railroad crossings", "library hours", "farm markets"], "Nuclear plants needed stronger safety preparation."],
+  ["What happened to many steel mills near Pittsburgh in the 1970s and 1980s?", "they closed", ["they moved onto boats", "they all became coal mines", "they all doubled in size"], "Mill closures changed jobs in the region."],
+  ["If a steel mill closes, why might a nearby lunch shop lose customers?", "fewer mill workers come by at lunch", ["the mill makes the shop's bread", "the shop becomes a mill", "workers get more time to eat there"], "One business can affect the people who shop at another."],
+  ["Why preserve an old steel mill site after it closes?", "it shows how earlier generations worked", ["it automatically brings back all the jobs", "it makes the steel easier to sell", "it hides what happened there"], "Historic places give clues about people's work."],
+  ["What do old mill photos and later closure records show together?", "how work changed in a community", ["how much iron is left in every mine", "who will live there next year", "what all towns were like"], "Sources from different times help us trace change.", true],
+  ["What does the memorial near Shanksville help people remember?", "the passengers and crew of Flight 93", ["the opening of the Turnpike", "the first oil well", "the first state election"], "The site remembers the people on the flight."],
 ];
 
 export const UNITS: Unit[] = [
@@ -604,8 +624,9 @@ export const UNITS: Unit[] = [
     emoji: "⏳",
     blurb: "Put Pennsylvania's history in order",
     parentNote:
-      "Ordering events in Pennsylvania's history from William Penn's charter and the founding of Philadelphia to the Declaration, the Constitution, Gettysburg, oil, steel, coal, the Turnpike and the Constitution of 1968.",
+      "Ordering events in Pennsylvania's history from William Penn's charter and the founding of Philadelphia to the Declaration, the Constitution, Gettysburg, oil, steel, coal, the Turnpike, Three Mile Island and how the steel industry changed.",
     standards: ["8.1.4.A; 8.2.4.C", "putting events in order and seeing how geography, resources and technology led to change over time in Pennsylvania"],
     events: TIMELINE,
+    items: RECENT_HISTORY,
   }),
 ];

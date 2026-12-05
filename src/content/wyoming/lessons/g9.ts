@@ -17,6 +17,19 @@ export const LESSONS: GradeLessons = {
     ],
     "x = −2 or x = 8",
   ),
+  "math/wy-g9-sample-spaces": lesson(
+    [
+      "The sample space is the list of every possible outcome.",
+      "An event is a subset of that list: the outcomes that match a description.",
+      "\"Or\" is the union, \"and\" is the intersection, and \"not\" is the complement.",
+    ],
+    "A six-sided die is rolled. Event A is even ({2, 4, 6}) and event B is greater than 4 ({5, 6}). What is A and B?",
+    [
+      "Intersection keeps only outcomes in both events.",
+      "Both lists include 6, and only 6.",
+    ],
+    "6",
+  ),
   "science/wy-g9-ecosystems": lesson(
     [
       "A population levels off at carrying capacity on a logistic growth curve.",
@@ -29,6 +42,19 @@ export const LESSONS: GradeLessons = {
       "Gradual change in a community is succession.",
     ],
     "succession",
+  ),
+  "science/wy-g9-evaluating-claims": lesson(
+    [
+      "A valid claim is one the evidence actually supports.",
+      "A reliable result is one that repeats under the same methods.",
+      "Check methods, sample size, bias and whether the conclusion matches its data.",
+    ],
+    "A blog uses one mild January in one town to claim all Wyoming winters are warming. Why is the claim weak?",
+    [
+      "One month in one place is a tiny sample.",
+      "Strong claims need enough data for their scope.",
+    ],
+    "too little data from too few places",
   ),
   "social/wy-g9-economics": lesson(
     [

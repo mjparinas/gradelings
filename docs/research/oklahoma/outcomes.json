@@ -2260,6 +2260,11 @@
    "content": "Solve one- and two-step problems using categorical data represented with a frequency table, pictograph, or bar graph with scaled intervals."
   },
   {
+   "idx": "3.GM.1.1",
+   "kind": "standard",
+   "content": "Sort three-dimensional shapes based on attributes."
+  },
+  {
    "idx": "3.GM.1.2",
    "kind": "standard",
    "content": "Build a three-dimensional figure using unit cubes when shown a picture of a three-dimensional shape."
@@ -7707,6 +7712,11 @@
    "idx": "USG.C.1.5",
    "kind": "standard",
    "content": "Examine the role of government in a nation’s economy."
+  },
+  {
+   "idx": "USG.C.2.1",
+   "kind": "standard",
+   "content": "Evaluate the extent to which historical ideas and principles of human nature and authority have"
   },
   {
    "idx": "USG.C.2.2",

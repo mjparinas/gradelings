@@ -17,6 +17,7 @@ describe("New Hampshire parent guides", () => {
     expect(tests).toContain("New Hampshire Statewide Assessment System");
     expect(tests).toContain("four achievement levels");
     expect(tests).toContain("SAT");
+    expect(tests).toMatch(/second year of high school|grades 5, 8 and 10/);
     expect(tests).not.toMatch(/Smarter Balanced|CAASPP|NM-MSSA|NM-ASR|NSCAS|STAAR|MCAS|Milestones|TCAP|LEAP|M-STEP|KAP/);
     expect(JSON.stringify(g.competencies)).toMatch(/not graded/);
     expect(g.competencies.items.map((i) => i.name.split(".")[0])).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"]);

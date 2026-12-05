@@ -8,9 +8,27 @@ import type { FrameworkGuides } from "../guides";
 // The assessment page covers LEAP 2025 (English language arts, math, science and social studies in grades 3 to 8, and
 // English I and II, Algebra I, Geometry, Biology, Civics and U.S. History in high school) and the 3rd grade literacy
 // law (Act 422 of 2023, R.S. 17:24.11). Dates change each year, so the page points to the Louisiana Department of
-// Education. No French here, so no French guide. Record: gradelings-research/louisiana/README.md.
+// Education. Record: gradelings-research/louisiana/README.md.
 
 export const LOUISIANA_GUIDES: FrameworkGuides = {
+  french: {
+    title: "Beginner French in Louisiana",
+    intro: `${APP_NAME} offers optional beginner Core French in 5th grade. Short activities use Louisiana's Novice Low Modern Language Standards to practice familiar words and phrases. Schools choose how to offer world languages and immersion.`,
+    metaTail: "Explore optional 5th grade beginner practice and how it differs from school immersion.",
+    browse: ["5"],
+    compare: [
+      { title: "How children learn", core: "Children practice French sounds, numbers, gender words, descriptions, and likes and dislikes.", immersion: "Children learn part of the school curriculum through French." },
+      { title: `In ${APP_NAME}`, core: "Turn on Core French in Settings > Subjects for a 5th grader.", immersion: "Ask your school system about its immersion programs." },
+    ],
+    sections: [
+      { title: "What practice looks like", body: "Children notice French sounds and accents, recognize number words, masculine and feminine forms, work out simple descriptions, and choose phrases that express likes or dislikes. Activities use English instructions and French vocabulary, with French read-aloud for the French text." },
+    ],
+    atHome: ["Say a few French letter sounds together.", "Count a few objects together in French.", "Ask your child to teach you one phrase for something they like."],
+    faqs: [
+      { q: "Does a child need to have studied French already?", a: "No. The practice starts at the beginner level." },
+      { q: "Is Core French part of the school report card?", a: `${APP_NAME} reports practice progress. Your school decides what appears on its report card.` },
+    ],
+  },
   competencies: {
     slug: "math-practices",
     label: "Mathematical Practices",

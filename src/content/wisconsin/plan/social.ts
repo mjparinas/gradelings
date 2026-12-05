@@ -82,6 +82,7 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["renaissance-and-reformation", "adopt", "SS.Hist2", "the Renaissance and the Reformation and how new ideas spread"],
     ["or-g7-age-of-revolutions", "adopt", "SS.Hist2; SS.PS1", "Enlightenment ideas and the revolutions that shaped democratic government"],
     ["or-g7-world-timeline", "adopt", "SS.Hist1", "putting major events in world history from 600 to 1900 in order and linking causes and effects"],
+    ["al-g9-holocaust", "adopt", "SS.Hist2.a.m; SS.Hist2.b.m; SS.Hist3.a.m", "the Holocaust as state-sponsored persecution and genocide, and linking that history to issues today"],
   ],
   "8/social": [
     ["or-g8-founding-ideas", "adopt", "SS.PS1; SS.Hist2", "the ideas behind the Declaration of Independence and the Constitution"],
@@ -95,5 +96,6 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-g9-foundations", "adopt", "SS.PS1", "the roots of democratic ideals and the principles of the Constitution"],
     ["ca-g9-civic-action", "adopt", "SS.PS3; SS.Inq5", "how citizens take part, from voting and elections to challenging laws and civic action"],
     ["ca-g9-media", "adopt", "SS.PS3", "how political parties, the media and interest groups influence and reflect public opinion"],
+    ["al-g9-holocaust", "adopt", "SS.Hist2.a.h; SS.Hist2.b.h; SS.Hist3.a.h", "the Holocaust as state-sponsored persecution and genocide, and linking that history to present issues"],
   ],
 };

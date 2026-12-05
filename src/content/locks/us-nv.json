@@ -475,7 +475,7 @@
       "wa-g5-constitution text=4fce7c7602 std=0a97edaa93 q=2d1d2c254b",
       "or-g5-timeline text=d6feb485b6 std=ef9e1ce485 q=750a99801f",
       "nv-g5-eastern-woodland text=82484a5384 std=cbd0e8ad6c q=cc6d2ee4ce",
-      "nv-g5-explorers text=57545751db std=5e56aae05f q=8b91b01c58"
+      "nv-g5-explorers text=57545751db std=5e56aae05f q=a74333a7bd"
     ]
   },
   "5/spanish": {
@@ -757,7 +757,8 @@
       "wa-g9-proofreading text=91e8cd490d std=1d4ee31268 q=06b9dd8ced",
       "or-g9-media-analysis text=72d67adead std=8d604ad9b2 q=e34931ec0d",
       "ca-g9-world-literature text=5c986bd78c std=d0885bfddf q=25ec7ee5db",
-      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f"
+      "ca-g9-rhetoric-and-sources text=9868a8e5a1 std=a496dd33c8 q=d33b2c131f",
+      "nv-g9-argument-moves text=7aec9683a6 std=81a2a32b77 q=0c61ab2250"
     ]
   },
   "9/math": {

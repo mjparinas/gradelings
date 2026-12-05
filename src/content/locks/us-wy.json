@@ -426,7 +426,7 @@
       "wa-g5-constitution text=4fce7c7602 std=915e91edaa q=2d1d2c254b",
       "or-g5-timeline text=d6feb485b6 std=f5da4fe9f5 q=750a99801f",
       "wy-g5-trails-west text=7d7c714ff2 std=0d16c927e4 q=19f9894a26",
-      "wy-g5-explorers text=b2af8fe6d8 std=b6621664a0 q=65e3e7029a"
+      "wy-g5-explorers text=b2af8fe6d8 std=b6621664a0 q=bd836b4664"
     ]
   },
   "5/spanish": {
@@ -715,7 +715,8 @@
       "ca-g9-graphs-in-context text=e2d9e480a6 std=814d20719d q=6deb0ccb0c",
       "ca-g9-quadratic-models text=e2431655e9 std=62bafa1e4e q=e8e0fc2873",
       "ca-g9-inverse-growth text=b6db555d6a std=bf13f38d32 q=ae63bc9c28",
-      "wy-g9-absolute-value text=6a3a524805 std=f3b123d18b q=fca2cde28c"
+      "wy-g9-absolute-value text=6a3a524805 std=f3b123d18b q=fca2cde28c",
+      "wy-g9-sample-spaces text=14abe074de std=66b598632b q=31828255ce"
     ]
   },
   "9/science": {
@@ -744,7 +745,8 @@
       "ca-g9-stars-universe text=752b7b69fd std=06d25643f4 q=7a758e364a",
       "ca-g9-climate-feedbacks text=294b68d3fa std=37abc57bb4 q=1c06419890",
       "ca-g9-resources text=8c64d966db std=55e8f59000 q=4e2c013ca5",
-      "wy-g9-ecosystems text=b6fbd460c5 std=ef8dd329fc q=0cb37b2b7c"
+      "wy-g9-ecosystems text=b6fbd460c5 std=ef8dd329fc q=0cb37b2b7c",
+      "wy-g9-evaluating-claims text=b43f4239ac std=c8a59f7ac7 q=182e416b11"
     ]
   },
   "9/social": {

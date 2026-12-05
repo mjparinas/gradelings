@@ -55,4 +55,17 @@ export const LESSONS: GradeLessons = {
     ],
     "6 years",
   ),
+  "social/mt-g8-taking-part": lesson(
+    [
+      "Civic involvement means researching an issue and choosing a peaceful strategy that fits the level of government.",
+      "Match local issues to city or county leaders, state issues to Helena, and national issues to Congress or federal agencies.",
+      "Petitions, hearings, letters, volunteering and peaceful protest all count; check sources before you share or decide.",
+    ],
+    "Students want safer crosswalks near school. Where should they start?",
+    [
+      "Crosswalks are a local issue.",
+      "Research the facts and speak to the city or county commission.",
+    ],
+    "the city or county commission",
+  ),
 };
