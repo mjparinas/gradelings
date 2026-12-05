@@ -344,7 +344,7 @@
       "reading-detectives text=03648abb93 std=556a661f5f q=f97168e8e1",
       "point-of-view text=317d5169eb std=f831ba1422 q=c401cf50e0",
       "figurative-language text=cc806294d3 std=93a87ac9bd q=a5d0debf76",
-      "paragraph-power text=63c57da3d3 std=952d67c699 q=ef7adfdbc7",
+      "paragraph-power text=0b05312fed std=952d67c699 q=2a24acad34",
       "sharing-information-ab text=9eca0ce700 std=f4f3ace979 q=2eab14a56b"
     ]
   },
@@ -841,8 +841,8 @@
     "units": [
       "exponent-laws text=14558089af std=0a0e7e9cb0 q=8fb7aa1d0b",
       "rational-numbers text=023c4c6316 std=09743c2ee5 q=29cdd814c4",
-      "linear-relations text=d5718915ca std=009b9c92dd q=5737c7d8a8",
-      "multi-step-equations text=834b6c0c60 std=8357637e7e q=4823df05ba",
+      "linear-relations text=d5718915ca std=009b9c92dd q=c2016c0863",
+      "multi-step-equations text=834b6c0c60 std=8357637e7e q=b8b374bbc8",
       "polynomials text=608ddf33d1 std=ebc6aff1bb q=3a3e17fe5c",
       "surface-area-ab text=c4da6bfbc4 std=c65fa8998f q=6490b0cb05",
       "circles-ab text=0bfecda34b std=c4282d465e q=92547dc066",

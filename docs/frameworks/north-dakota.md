@@ -32,9 +32,8 @@
 
 ## Known gaps
 
-- English language arts standards that need writing, speaking or fluency have no unit.
-- The Math Attributes (`K-2.MA.P` and so on) aren't cited by units.
-- Grade 9 science covers the high school life science, physical science and Earth science topics that other states' units teach; not every high school performance expectation is cited.
-- High school United States and world history eras after those taught in Grades 5 to 8 aren't cited; Grade 9 is government, civics and personal finance.
-- The Department is drafting new social studies standards (first draft April 2026, `source/social-draft-2026-04-24.pdf`); the codes will change when they are adopted.
+- English language arts units practice parts of writing, including paragraph structure, ordering, revision and editing (*Paragraph Power*). Independent composition, live speaking and discussion, and connected-text fluency remain outside scored practice.
+- Grade 9 *Multi-Step Equations* and *Linear Relations* cite selected high school Math Attributes (`9-12.MA.P`, `9-12.MA.C`, `9-12.MA.R`) for choosing a strategy, matching representations and spotting a sound justification. Kindergarten to Grade 8 Math Attributes are not cited yet.
+- High school United States and world history eras after those taught in Grades 5 to 8 aren't cited; Grade 9 is government, civics and personal finance. Wait for an owner decision before adding later eras to the Pre-K–9 offering.
+- The Department is reviewing social studies standards (Draft 3 open for public comment through January 15, 2027). Keep citing the published 2019 standards, revised 2023, until a replacement is adopted; codes will change at adoption (`gradelings-research/north-dakota/source/`).
 - Tribal content needs review by the tribal nations' educators before it grows.
