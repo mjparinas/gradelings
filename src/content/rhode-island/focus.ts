@@ -57,11 +57,11 @@ export const FOCUS: Record<string, string[]> = {
   "k/social": ["Families, schools and neighborhoods", "Rules, fair choices and community helpers", "Maps, our flag and state, and needs and wants"],
   "1/social": ["Our community, and Rhode Island then and now", "Maps, land and natural resources", "Jobs, money, cultures and community leaders"],
   "2/social": ["Maps, globes, continents and oceans", "Cultures and communities around the world", "Rhode Island and the world: moving, trade and leaders"],
-  "3/social": ["The geography of the United States", "The Northeast and the other regions", "States, territories and the national government"],
+  "3/social": ["The geography of the United States", "The Northeast, Southeast, Midwest, Southwest and West", "States, territories and the national government"],
   "4/social": ["Rhode Island's land, bay and cities and towns", "Native peoples, Roger Williams and the colony", "The Revolution, the mills and governing Rhode Island"],
   "5/social": ["Explorers and the thirteen colonies", "The Revolution, the Constitution and the new nation", "The Civil War and Reconstruction"],
   "6/social": ["Early humans and the first farmers", "River valley and classical civilizations", "World beliefs, trade networks and African kingdoms"],
   "7/social": ["Exploration, the Renaissance and the Reformation", "Revolutions, industry and empires", "The World Wars, the Cold War and globalization"],
   "8/social": ["Natural rights, the Declaration and the Constitution", "The three branches and Rhode Island's government", "Rights, civil rights and taking part"],
-  "9/social": ["Civics: the foundations of American government", "How the nation governs, and who gets to vote", "Elections, civic action and human rights"],
+  "9/social": ["Civics: foundations, the Articles and constitutional compromises", "How the nation governs, and who gets to vote", "Elections, civic action and human rights"],
 };
