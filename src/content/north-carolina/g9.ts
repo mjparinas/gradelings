@@ -14,6 +14,7 @@ import { units as ontarioG9LanguageUnits } from "../ontario/g9-language";
 import { units as ontarioG9MathUnits } from "../ontario/g9-math";
 import { units as ontarioG9ScienceUnits } from "../ontario/g9-science";
 import { MEDIA_ANALYSIS as oregonUnitsLanguageMEDIAANALYSIS } from "../oregon/units/language";
+import { G9_UNITS as oregonUnitsMathG9UNITS } from "../oregon/units/math-g9";
 import { OWN_SOCIAL_9 as oregonUnitsSocialG9OWNSOCIAL9 } from "../oregon/units/social-g9";
 import { OWN as texasCoursesScience9OWN } from "../texas/courses/science-9";
 import { RML_9 as washingtonUnitsLanguageRmlUpperRML9 } from "../washington/units/language-rml-upper";
@@ -26,7 +27,7 @@ import { OWN } from "./units/own-g9";
 // North Carolina Grade 9. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
 // the download carries those files and not the other frameworks' whole grades.
 const POOL: Pool = {
-  math: [...ontarioG9MathUnits, ...washingtonUnitsMathUpperG9UNITS, ...californiaUnitsMathG9MATH9],
+  math: [...ontarioG9MathUnits, ...washingtonUnitsMathUpperG9UNITS, ...californiaUnitsMathG9MATH9, ...oregonUnitsMathG9UNITS],
   language: [...ontarioG9LanguageUnits, ...manitobaUnitsG9MoreLanguageUnits, ...washingtonUnitsLanguageRmlUpperRML9, washingtonUnitsLanguageSpellingSPELLING9, oregonUnitsLanguageMEDIAANALYSIS, ...californiaUnitsLanguageG9LANGUAGE9],
   science: [...texasCoursesScience9OWN, ...californiaUnitsScienceG9OWNSCIENCE, ...ontarioG9ScienceUnits, ...manitobaUnitsG9ScienceUnits, ...albertaG9ScienceUnits, ...californiaUnitsScienceG9PhysicalPHYSICALSCIENCE, ...washingtonUnitsScience9SCIENCE9, ...manitobaUnitsG9MoreScienceUnits],
   social: [...californiaUnitsSocialG9SOCIAL9, ...oregonUnitsSocialG9OWNSOCIAL9, ...arizonaUnitsCopiesG8COPIES8],

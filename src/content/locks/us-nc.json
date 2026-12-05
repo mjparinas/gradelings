@@ -83,7 +83,7 @@
     ]
   },
   "k/science": {
-    "overview": "5d774c4f83",
+    "overview": "c6fa6ee7a3",
     "units": [
       "five-senses-ab text=94c70d1fae std=566649c35e q=5c55feef59",
       "materials text=a6e37e45b8 std=581bccd43a q=5e4959deaa",
@@ -94,7 +94,8 @@
       "animal-features text=e31e19246b std=19a284b570 q=c486921a14",
       "wa-g1-plant-parts text=7ed00c1334 std=6af930ca1c q=147fc0ae0b",
       "weather-and-seasons text=347adb4f03 std=118e57d2a1 q=9e856a1ef8",
-      "wa-gk-weather-safety text=d51a97a4e6 std=3faf1fdd0d q=bd1dab6057"
+      "wa-gk-weather-safety text=d51a97a4e6 std=3faf1fdd0d q=bd1dab6057",
+      "nc-k-position text=1e10a7e908 std=ebe23a956e q=8965ec4cae"
     ]
   },
   "k/social": {
@@ -178,7 +179,8 @@
       "respect-and-inclusion text=2f7448bf67 std=d0411d3f0d q=2bd238d5a9",
       "changes-in-my-life text=d5ee1318f1 std=819918ea70 q=d9a4ad3785",
       "ca-g1-long-ago text=1bee06737a std=73dd675e52 q=71a2f5957a",
-      "wa-g1-earn-save-share text=ff3274fdf3 std=d81a0b26d3 q=2bb7ea855e"
+      "wa-g1-earn-save-share text=ff3274fdf3 std=d81a0b26d3 q=2bb7ea855e",
+      "nc-g1-supply-demand text=2cbc4bd6a7 std=84f0347f74 q=2270f1ecaa"
     ]
   },
   "2/language": {
@@ -405,7 +407,7 @@
       "or-g5-earn-and-save text=3f858f4d88 std=59c86495a8 q=9f54445f7e",
       "or-g5-history-detective text=919878e133 std=f9167be087 q=0a67d0e45b",
       "nc-g4-regions text=4986b35438 std=3c1a4621a0 q=f8ab3219ef",
-      "nc-g4-first-peoples text=b398b485f1 std=19a29d74d2 q=71c5715f6d",
+      "nc-g4-first-peoples text=cc7aee8d26 std=19a29d74d2 q=a3707c3592",
       "nc-g4-colony text=65c8ee1433 std=8f899fed94 q=8601fb076c",
       "nc-g4-revolution-statehood text=dcadb4ab84 std=37794dc9ca q=38d31cd3c9",
       "nc-g4-civil-war-reconstruction text=4e4e0a7312 std=00bb32496e q=9ada7262e9",
@@ -780,7 +782,7 @@
       "nc-g8-nc-economy text=f89dd8de86 std=0af47f6975 q=6fd1a50451",
       "nc-g8-government-ideals text=8178f58c9b std=bc0590a327 q=62a91a1cfc",
       "nc-g8-innovation text=9ae238f315 std=f1ecfb0860 q=1ed06504c3",
-      "nc-g8-peoples text=99d5a68e4c std=f0819419aa q=fe85e59139"
+      "nc-g8-peoples text=99d5a68e4c std=f0819419aa q=80f15e83e2"
     ]
   },
   "8/spanish": {
@@ -813,7 +815,7 @@
     ]
   },
   "9/math": {
-    "overview": "a71db2397c",
+    "overview": "a6038a9030",
     "units": [
       "exponent-laws text=14558089af std=48ca54cbe4 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=0f1f6bb63b q=3a3e17fe5c",
@@ -835,7 +837,9 @@
       "ca-g9-graphs-in-context text=e2d9e480a6 std=cd16bacf0d q=6deb0ccb0c",
       "ca-g9-quadratic-models text=e2431655e9 std=c6fc4a2116 q=e8e0fc2873",
       "ca-g9-inverse-growth text=b6db555d6a std=5eb01ffbbb q=ae63bc9c28",
-      "ca-g9-correlation text=ed2bf24b1a std=296d5e857a q=540d564248"
+      "ca-g9-correlation text=ed2bf24b1a std=296d5e857a q=540d564248",
+      "or-g9-coordinate-geometry text=1e3bb96519 std=b8260da310 q=8171a4b9bd",
+      "nc-g9-segment-endpoints text=23026422c3 std=cd9ab507e7 q=3dc99b093d"
     ]
   },
   "9/science": {
@@ -884,7 +888,7 @@
       "nc-g9-nc-government text=e36c4903f0 std=432c400582 q=eeef6c3d57",
       "nc-g9-money-plan text=5a58aaf8f0 std=aff87e7ebe q=76744d7511",
       "nc-g9-credit-insurance text=c560e6d182 std=a47e95bee8 q=1a5d8ed937",
-      "nc-g9-economics text=f5c4c4607a std=af72ada7d9 q=4e6566cf1e",
+      "nc-g9-economics text=8717dac372 std=d47587af58 q=1f7195f056",
       "nc-g9-consumer text=c198b34cbe std=8a9b9bdd5f q=d2214f7db0",
       "nc-g9-careers-investing text=7fb1a43280 std=3e6796f379 q=2303fd8507"
     ]

@@ -213,6 +213,13 @@ const math: GradeLessons = {
     ["Change in x: 6. Change in y: 8.", "√(6² + 8²) = √100."],
     "10",
   ),
+  // North Carolina
+  "math/nc-g9-segment-endpoints": lesson(
+    ["The midpoint is the average of the two endpoints.", "A missing endpoint is twice the midpoint minus the known endpoint.", "Parallel lines have equal slopes. Perpendicular slopes multiply to −1."],
+    "A is (1, 2) and the midpoint is (4, 5). What is endpoint B?",
+    ["Go the same distance past the midpoint.", "x = 2×4 − 1 = 7. y = 2×5 − 2 = 8."],
+    "(7, 8)",
+  ),
   // California
   "math/ca-g9-absolute-value": lesson(
     ["|x − a| is the distance between x and a on the number line.", "|x − a| = b means x − a = b or x − a = −b, so there are two answers (none if b is negative).", "|x − a| < b means x is between a − b and a + b. |x − a| > b means x is outside them."],
