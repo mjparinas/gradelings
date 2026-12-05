@@ -71,6 +71,7 @@ describe("Montana", () => {
         "mt-g4-governing-montana",
         "mt-g5-treaties",
         "mt-g8-montana-story",
+        "mt-g8-taking-part",
         "mt-g9-governing-montana",
       ]),
     );
@@ -90,12 +91,21 @@ describe("Montana", () => {
     }
   });
 
+  it("cites SS.CG.6-8.7 civic involvement on a Montana own unit", () => {
+    const cited = montana.some(
+      ({ u }) => u.id.startsWith("mt-") && u.standards["us-mt"]!.split(" · ")[0].split("; ").includes("SS.CG.6-8.7"),
+    );
+    expect(cited).toBe(true);
+  });
+
   it("follows the Montana Social Studies Content Standards (2021) in its grade themes", () => {
     const social = (grade: string) => montana.filter(({ c }) => c.grade === grade && c.subject === "social").map(({ u }) => u.id);
     // Grade 4 is Montana studies: mostly Montana's own units.
     expect(social("4").filter((id) => id.startsWith("mt-")).length).toBeGreaterThanOrEqual(5);
     expect(social("5")).toEqual(expect.arrayContaining(["mt-g5-treaties", "wa-g5-thirteen-colonies", "wa-g5-constitution"]));
-    expect(social("8")).toEqual(expect.arrayContaining(["mt-g8-montana-story", "or-g8-founding-ideas", "or-g8-reconstruction"]));
+    expect(social("8")).toEqual(
+      expect.arrayContaining(["mt-g8-montana-story", "mt-g8-taking-part", "or-g8-founding-ideas", "or-g8-reconstruction"]),
+    );
     // Grade 9 is civics and government.
     expect(social("9")).toEqual(expect.arrayContaining(["mt-g9-governing-montana", "mt-g9-us-government", "ca-g9-civic-action"]));
   });

@@ -8,7 +8,7 @@ Dear families,
 
 This year our class is using **Gradelings** for extra practice in `[math, reading and writing, science and social studies]`. It is matched to the `[BC / Ontario / Alberta]` curriculum. It is a practice tool, so it does not give report-card marks. I decide how your child is doing.
 
-**What your child will do.** Sign in with two short codes on a card I give them, then practise questions I assign and play short learning games. There is no email address, no password and no chat. Your child never types free text, and the app has no ads.
+**What your child will do.** Sign in with two short codes on a card I give them, then practise questions I assign and play short learning games. There is no email address, no password and no chat. In Grades 5 to 9 some questions ask for a short typed answer (a word or phrase matched to a known right answer); there is no free-form writing. The app has no ads.
 
 **What is kept about your child.** A first name or nickname (`[for example: first name only]`), our class's grade, an avatar and practice results. Nothing else.
 

@@ -19,6 +19,5 @@ export const manifest = defineFramework({
   },
   guides: () => import("./guides").then((m) => m.LOUISIANA_GUIDES),
   schools: () => import("./schools").then((m) => m.SCHOOLS),
-  // Louisiana: no French subject in the app (see gradelings-research/louisiana/README.md).
-  french: { immersion: [], "core-french": [] },
+  french: { immersion: [], "core-french": ["5"] },
 });

@@ -554,4 +554,11 @@ export const lessons: GradeLessons = {
     ["It is the country's birthday.", "Families watch fireworks."],
     "Independence Day",
   ),
+  // North Carolina
+  "social/nc-g1-supply-demand": lesson(
+    ["Supply is how much is for sale. Demand is how much people want.", "Lots for sale and few buyers: people can choose it more easily.", "Little for sale and many buyers: some people wait or pick something else."],
+    "Many children want the last ball. Demand is…",
+    ["Demand is how much people want.", "Many children want it, so demand is high."],
+    "high",
+  ),
 };

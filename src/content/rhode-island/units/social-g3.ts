@@ -1,10 +1,10 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
 
-// Rhode Island Grade 3 social studies, living and working together in the regions of the United States: the Northeast,
-// Rhode Island's own region, its geography, states, peoples over time and life today (SS3.2.1 to SS3.2.4), and the
-// states and territories and the national government (SS3.1.3, SS3.1.4). The other regions are practised with adopted
-// units (see ../plan/social.ts).
+// Rhode Island Grade 3 social studies, living and working together in the regions of the United States: the Northeast
+// (SS3.2.1 to SS3.2.4), Southeast (SS3.3.1 to SS3.3.4), Midwest (SS3.4.1 to SS3.4.4), Southwest (SS3.5.1 to SS3.5.4) and
+// West (SS3.6.1 to SS3.6.4), plus the states and territories and the national government (SS3.1.3, SS3.1.4). A borrowed
+// five-region overview stays in the plan (see ../plan/social.ts).
 
 const NORTHEAST: Q[] = [
   ["Rhode Island is in which region of the United States?", "the Northeast", ["the Southwest", "the West", "the Midwest"], "It is in the northeast corner of the country."],
@@ -32,6 +32,118 @@ const NORTHEAST: Q[] = [
   ["The rocky soil of New England made farming hard, so many people turned to…", "fishing, shipping and trade", ["growing rice", "mining gold", "herding camels"], "The sea gave other ways to earn a living.", true],
   ["How is the Northeast today different from 200 years ago?", "more people live in cities", ["it has no cities", "no one lives there", "it is now a desert"], "Cities grew as factories and jobs grew.", true],
   ["Rhode Island's neighbors are Massachusetts and…", "Connecticut", ["New York", "Vermont", "Maine"], "Connecticut is to the west.", true],
+];
+
+const SOUTHEAST: Q[] = [
+  ["Which region includes Florida, Georgia and the Carolinas?", "the Southeast", ["the Midwest", "the Southwest", "the West"], "It is in the southeastern corner of the country."],
+  ["Which ocean borders much of the Southeast?", "the Atlantic Ocean", ["the Pacific Ocean", "the Arctic Ocean", "the Indian Ocean"], "The east coast of the Southeast faces the Atlantic."],
+  ["The warm body of water south of many Southeast states is the…", "Gulf of Mexico", ["Great Lakes", "Hudson Bay", "Bering Sea"], "It shapes the region's warm, humid climate."],
+  ["The old mountains that run through parts of the Southeast are the…", "Appalachian Mountains", ["Rocky Mountains", "Cascade Range", "Sierra Nevada"], "They continue south from the Northeast."],
+  ["A huge wetland in Florida that is home to alligators and many birds is the…", "Everglades", ["Grand Canyon", "Great Plains", "Death Valley"], "It is a landmark of the Southeast."],
+  ["Which river forms a long border and flows to the Gulf of Mexico?", "the Mississippi River", ["the Colorado River", "the Columbia River", "the Hudson River"], "It is one of the country's major rivers."],
+  ["Summers in much of the Southeast are usually…", "hot and humid", ["freezing and dry", "snowy all summer", "dark all day"], "Warm ocean air brings moisture."],
+  ["Which crop has long been important on Southeast farms?", "cotton", ["maple syrup", "wheat only", "pineapples"], "The climate suited cotton growing."],
+  ["Oranges and other citrus fruits grow well in…", "Florida", ["Maine", "North Dakota", "Alaska"], "Warm winters help the trees."],
+  ["Which Southeast state is a long peninsula surrounded by water on three sides?", "Florida", ["Tennessee", "Kentucky", "West Virginia"], "It sticks out into the ocean and gulf."],
+  ["Washington, D.C., the nation's capital, sits near the edge of the…", "Southeast and Northeast", ["West only", "Southwest desert", "Great Plains"], "It is along the Potomac River."],
+  ["Long before Europeans came, Native nations of the Southeast included the Cherokee, Creek (Muscogee), Choctaw and…", "Seminole", ["Inuit", "Navajo", "Lakota"], "Many of these nations live in the region today."],
+  ["In 1607, English settlers started a lasting colony at…", "Jamestown", ["Plymouth", "Santa Fe", "San Diego"], "Jamestown is in today's Virginia."],
+  ["Enslaved Africans were forced to work on many Southeast…", "plantations", ["ski resorts", "ice factories", "whale ships"], "Cotton and other crops were grown there."],
+  ["After the Civil War, many Southeast communities rebuilt farms, towns and…", "railroads", ["igloos", "volcanoes", "glaciers"], "The region changed over time."],
+  ["Today, Atlanta, Miami, Charlotte and Nashville are…", "large Southeast cities", ["desert towns only", "Canadian provinces", "Pacific islands"], "People work in services, tourism and industry."],
+  ["Tourists visit the Southeast for beaches, theme parks and…", "warm weather", ["northern lights", "glacier climbing", "arctic ice"], "Warm winters draw visitors."],
+  ["Hurricanes that form over warm Atlantic or Gulf waters often threaten the…", "Southeast coast", ["Rocky Mountains only", "Great Plains farms only", "Alaska glaciers"], "Coastal communities prepare for storms."],
+  ["Which Southeast crop needs a long, warm growing season?", "rice or sugarcane in some areas", ["pineapples from Alaska", "maple syrup trees only", "arctic berries only"], "Warm, wet places suit these crops.", true],
+  ["Why do many people move to the Southeast today?", "jobs, lower heating costs and warmer winters", ["it has no cities", "it never rains", "it is always frozen"], "Climate and work draw newcomers.", true],
+  ["How is the Southeast different from the Northeast in winter?", "much of the Southeast stays milder", ["it is always colder", "it has more glaciers", "it has no trees"], "Latitude and ocean air matter.", true],
+  ["Which detail best shows the Southeast's geography on a map?", "a peninsula, a gulf coast and the Appalachians", ["only deserts and canyons", "only the Great Lakes", "only the Rocky Mountains"], "Land and water features define the region.", true],
+  ["Why was the Mississippi River important to peoples over time?", "it was a highway for travel and trade", ["it blocked all movement", "it is in the Pacific only", "it has no water"], "Rivers connect communities.", true],
+  ["A port city on the Gulf helps the Southeast by…", "shipping goods in and out", ["making snow", "growing maple syrup", "mining only gold"], "Harbors support trade.", true],
+  ["Which is true of Native nations in the Southeast today?", "they are living peoples with their own governments and communities", ["they lived only in the past", "they live only in Europe", "they have no history"], "Native nations continue in the present.", true],
+];
+
+const MIDWEST: Q[] = [
+  ["Which region is often called America's breadbasket?", "the Midwest", ["the Southwest", "the Northeast", "the West coast"], "It grows much of the country's grain."],
+  ["The flat, grassy land that covers much of the Midwest is called the…", "Great Plains", ["Everglades", "Appalachians", "Grand Canyon"], "The plains stretch for hundreds of miles."],
+  ["The five huge lakes on the eastern side of the Midwest are the…", "Great Lakes", ["Finger Lakes", "Salt Lakes", "Glacier Lakes"], "They hold a lot of the world's fresh water."],
+  ["Which crops grow on many Midwest farms?", "corn, wheat and soybeans", ["bananas and coffee", "oranges and lemons", "pineapples"], "The soil is rich and deep."],
+  ["Which natural resource helps the Midwest grow so much food?", "rich, dark soil", ["coral reefs", "volcanoes", "palm oil"], "Grasses built up the soil over thousands of years."],
+  ["Midwest winters are usually…", "cold and snowy", ["hot and dry", "warm all year", "rainless"], "Snow covers much of the region."],
+  ["Midwest summers are usually…", "warm or hot", ["freezing all day", "dark all summer", "snowy every day"], "Crops grow in summer."],
+  ["Chicago, Detroit and Minneapolis are…", "large Midwest cities", ["Pacific islands", "Southwest deserts", "Northeast fishing villages only"], "Factories and services are important there."],
+  ["Many factories in Midwest cities have made…", "cars, machines and food products", ["surfboards only", "palm oil only", "coral jewelry only"], "The region has a lot of manufacturing."],
+  ["Grain from Midwest farms is often shipped by…", "train, truck and river barge", ["camel caravan only", "submarine only", "hot-air balloon only"], "Railroads and rivers cross the plains."],
+  ["Which long river flows through the middle of the country and helps Midwest trade?", "the Mississippi River", ["the Rio Grande only", "the Columbia River only", "the Hudson River only"], "Barges carry goods on it."],
+  ["On a map of the United States, the Midwest is…", "in the north-central part", ["along the Pacific only", "in the far southeast only", "in the far southwest only"], "It sits between the Rockies and the Northeast."],
+  ["Long before farms covered the plains, Native nations such as the Ojibwe, Dakota, Ho-Chunk and… lived across the Midwest.", "Potawatomi", ["Maori", "Aztec", "Inca"], "Many Native nations live in the Midwest today."],
+  ["Bison once roamed the Great Plains in herds of…", "millions", ["ten", "a hundred", "none"], "They ate the prairie grasses."],
+  ["Why did so many farmers settle in the Midwest?", "the land was flat and the soil was good for crops", ["it was full of tropical beaches", "it had no winters", "it was closest to Hawaii"], "Good farmland drew settlers."],
+  ["Tall grain elevators by the railroad are used to…", "store grain before it is shipped", ["serve as lighthouses", "hold seawater", "make ski slopes"], "Grain moves by train.", true],
+  ["Wind turbines on the plains make…", "electricity", ["bread", "snow", "cotton"], "The plains are windy.", true],
+  ["How does the Midwest's economy differ from a region with many ocean ports?", "it depends more on farming and land transport", ["it depends only on lobster fishing", "it has no economy", "it only makes surfboards"], "Natural resources shape an economy.", true],
+  ["Why does the Midwest have colder winters than the Southeast?", "it is farther north and farther from warm oceans", ["it is closer to the equator", "it has more volcanoes", "it is always cloudy"], "Location shapes climate.", true],
+  ["A drought on the Great Plains can raise the price of bread because…", "less wheat is grown", ["more wheat is grown", "bakers go on vacation", "bread is made of oil"], "Supply affects price.", true],
+  ["Which Midwest feature is a major source of fresh water?", "the Great Lakes", ["the Sonoran Desert", "Death Valley", "the Everglades only"], "They border several Midwest states.", true],
+  ["Today, many Midwest towns still depend on…", "farming, factories and transportation hubs", ["only coral reefs", "only gold mining", "only tropical fruit"], "Work follows the land and cities.", true],
+  ["Which statement about Midwest Native nations today is true?", "they are living peoples with communities across the region", ["they disappeared centuries ago", "they live only in Europe", "they have no governments"], "Present-tense history matters.", true],
+  ["Illinois, Ohio, Iowa and Minnesota are states in the…", "Midwest", ["Southwest", "Southeast", "West coast"], "They share plains, lakes or farmland.", true],
+  ["Tornadoes are more common in parts of the Midwest because…", "warm and cold air masses often meet over flat land", ["the ocean is always calm", "mountains block all storms", "it never gets warm"], "Open land and colliding air can spin storms.", true],
+];
+
+const SOUTHWEST: Q[] = [
+  ["Which region includes Arizona, New Mexico, Texas and Oklahoma?", "the Southwest", ["the Northeast", "the Midwest", "New England"], "It is in the south-central and southwestern United States."],
+  ["A huge canyon carved by the Colorado River in Arizona is the…", "Grand Canyon", ["Everglades", "Niagara Falls", "Empire State Building"], "It is a famous Southwest landmark."],
+  ["Much of the Southwest has a climate that is…", "hot and dry", ["cold and rainy all year", "snowy every day", "frozen year-round"], "Deserts cover large areas."],
+  ["The Sonoran and Chihuahuan are…", "deserts", ["Great Lakes", "rainforests", "glaciers"], "They are in the Southwest."],
+  ["Which plant is common in Southwest deserts?", "cactus", ["maple trees", "palm trees of Maine", "mangroves of Alaska"], "Cacti store water."],
+  ["Which river forms part of the border between Texas and Mexico?", "the Rio Grande", ["the Hudson River", "the Missouri River", "the Connecticut River"], "It is important for water and borders."],
+  ["Oil and natural gas are major resources in parts of…", "Texas and Oklahoma", ["Rhode Island only", "Vermont only", "Maine only"], "Energy industries matter there."],
+  ["Cattle ranching has long been important in the…", "Southwest", ["Northeast fishing towns only", "Great Lakes islands only", "Florida Everglades only"], "Open land suited herds."],
+  ["Phoenix, Albuquerque, Houston and Dallas are…", "large Southwest cities", ["Northeast fishing villages", "Midwest farm towns only", "Pacific islands"], "Many people live in urban areas today."],
+  ["Long before European settlers, Native nations of the Southwest included the Navajo (Diné), Apache, Pueblo peoples and…", "Hopi", ["Inuit", "Maori", "Sami"], "Many Native nations live in the Southwest today."],
+  ["Spanish explorers and settlers brought new towns, missions and the Spanish language to parts of the…", "Southwest", ["Great Lakes only", "New England only", "Pacific Northwest only"], "Spanish place names remain."],
+  ["Adobe buildings use sun-dried bricks that suit a…", "dry climate", ["rainforest", "arctic ice field", "coral reef"], "Local materials match the land."],
+  ["Tourists visit the Southwest to see canyons, deserts and…", "Native and Spanish heritage sites", ["lobster docks only", "maple syrup farms only", "glacier cruises only"], "History and land draw visitors."],
+  ["Water is scarce in much of the Southwest, so communities carefully manage…", "rivers, reservoirs and groundwater", ["only snow machines", "only ocean tides", "only maple sap"], "Dry lands need careful water use."],
+  ["Which landform covers much of western Texas and New Mexico?", "plateaus and desert basins", ["coral reefs", "glaciers", "tropical rainforests"], "High, dry land is common.", true],
+  ["Why do many Southwest cities grow so quickly today?", "jobs, warm weather and space to build", ["they have no airports", "they are underwater", "they have endless rainforests"], "People move for work and climate.", true],
+  ["How did Native peoples of the Southwest adapt to dry land?", "they farmed with careful irrigation and used local materials", ["they only hunted whales", "they lived only on ice", "they never used water"], "Adaptation fits the environment.", true],
+  ["Which map clue best shows you are looking at the Southwest?", "deserts, the Rio Grande and the Grand Canyon", ["only the Great Lakes", "only the Appalachians", "only New England harbors"], "Physical features mark the region.", true],
+  ["Why is the Rio Grande important today?", "it supplies water and marks an international border", ["it is in Canada only", "it is a Great Lake", "it has no water"], "Rivers still shape life.", true],
+  ["Ranching, energy and tourism are all parts of the Southwest's…", "economy", ["alphabet", "constellation", "grammar"], "People earn a living in different ways.", true],
+  ["Which is true of Native nations in the Southwest today?", "they are living peoples with governments, lands and cultures", ["they exist only in museums", "they live only in Europe", "they have no communities"], "Present-tense wording matters.", true],
+  ["Dust storms can happen in the Southwest when…", "strong winds blow across dry soil", ["glaciers melt into harbors", "maple trees drop syrup", "coral reefs grow"], "Dry land and wind combine.", true],
+  ["Santa Fe and San Antonio show the Southwest's…", "Spanish colonial history in place names and buildings", ["only Viking history", "only Inuit history", "only Pacific island history"], "Layers of history remain visible.", true],
+  ["Compared with the Northeast, the Southwest generally has…", "less rain and more desert land", ["more lobster fishing", "more maple syrup", "more Appalachian ports"], "Climate and land differ by region.", true],
+  ["Oklahoma is part of the Southwest region and also sits near the…", "southern Great Plains", ["Arctic Circle", "Amazon rainforest", "Alps"], "Regions can share border lands.", true],
+];
+
+const WEST: Q[] = [
+  ["Which region includes California, Oregon, Washington, Alaska and Hawaiʻi?", "the West", ["the Southeast", "the Midwest", "New England"], "It stretches to the Pacific and beyond."],
+  ["Which ocean borders the West Coast of the mainland United States?", "the Pacific Ocean", ["the Atlantic Ocean", "the Arctic Ocean only", "the Indian Ocean"], "California, Oregon and Washington face the Pacific."],
+  ["The tall mountains that run through much of the West are the…", "Rocky Mountains", ["Appalachian Mountains", "Alps", "Andes of Rhode Island"], "They stretch from Canada into New Mexico."],
+  ["A famous bridge over San Francisco Bay is the…", "Golden Gate Bridge", ["Brooklyn Bridge", "London Bridge", "Tower Bridge"], "It is a West Coast landmark."],
+  ["Volcanoes and earthquakes are more common in parts of the West because of…", "moving tectonic plates", ["maple syrup", "flat farmland only", "coral reefs only"], "The Pacific Rim is geologically active."],
+  ["Alaska is in the West and is the…", "largest state by area", ["smallest state by area", "only Southeast state", "capital of the United States"], "It is far to the northwest."],
+  ["Hawaiʻi is a group of…", "islands in the Pacific Ocean", ["Great Lakes", "desert plateaus", "Appalachian valleys"], "It is not connected to the mainland."],
+  ["Forests, fishing and technology companies are important in parts of the…", "West", ["only the Great Plains farms", "only the Everglades", "only New England mills"], "The region's economy is mixed."],
+  ["Silicon Valley in California is known for…", "technology and computers", ["lobster fishing only", "cotton plantations only", "maple syrup only"], "Many tech companies started there."],
+  ["Long before statehood, Native nations of the West included peoples of the Pacific Coast, the Plateau, California and…", "Alaska", ["only Europe", "only Australia", "only Antarctica"], "Native nations live across the West today."],
+  ["The Gold Rush of 1849 brought many newcomers to…", "California", ["Rhode Island", "Maine", "Vermont"], "People hoped to find gold."],
+  ["Chinese, Japanese, Filipino and many other immigrants helped build…", "railroads, farms and cities in the West", ["only the Statue of Liberty", "only the Erie Canal", "only Boston Common"], "Many cultures shaped the region."],
+  ["National parks such as Yellowstone and Yosemite protect…", "mountains, forests and wildlife", ["only city parking lots", "only factories", "only harbors"], "People visit for nature."],
+  ["Today, Los Angeles, Seattle, Denver and Honolulu are…", "major West cities", ["Midwest farm towns only", "Southeast wetlands only", "Northeast fishing villages only"], "Large urban areas sit across the region."],
+  ["Which West state is made of islands formed by volcanoes?", "Hawaiʻi", ["Nebraska", "Ohio", "Delaware"], "Volcanic activity built the islands.", true],
+  ["Why do so many people live along the West Coast?", "jobs, harbors and a mild climate in many areas", ["it has no mountains", "it never has earthquakes", "it is closest to Europe"], "Coastal cities grew with trade and work.", true],
+  ["How did the transcontinental railroad change the West?", "it linked West communities to the rest of the country", ["it removed the Pacific Ocean", "it created the Great Lakes", "it ended all farming"], "Travel and trade sped up.", true],
+  ["Which map clue best shows the West?", "the Pacific Coast, the Rockies and Alaska", ["only the Atlantic Coast of New England", "only the Everglades", "only the Rio Grande desert"], "Oceans and mountains mark it.", true],
+  ["Native nations in the West today…", "are living peoples with diverse languages and governments", ["exist only in the past", "live only in Europe", "have no communities"], "Use the present tense.", true],
+  ["Earthquakes in California remind people that the West…", "sits on active faults", ["has no geology", "is always frozen", "has only flat plains"], "Geology shapes daily life.", true],
+  ["Fishing, shipping and tourism are important along…", "West Coast harbors", ["only the Great Plains grain elevators", "only desert dunes", "only Appalachian coal mines"], "The ocean supports work.", true],
+  ["Compared with the Midwest, the West has more…", "high mountains and Pacific coastline", ["flat cornfields only", "Great Lakes shoreline only", "Appalachian foothills only"], "Landforms differ by region.", true],
+  ["Denver is a large West city near the…", "Rocky Mountains", ["Everglades", "Atlantic beaches of Maine", "Gulf of Mexico only"], "The Rockies rise nearby.", true],
+  ["Why is water carefully managed in much of the dry West?", "cities, farms and ecosystems share limited rivers", ["there is endless rain everywhere", "oceans supply every farm directly", "no one needs water"], "Arid lands need planning.", true],
+  ["Which statement about Alaska and Hawaiʻi is true?", "both are West states that are not part of the lower 48 mainland", ["both are in New England", "both border the Great Lakes", "both are Southeast territories"], "Geography sets them apart.", true],
 ];
 
 const STATES: Q[] = [
@@ -71,6 +183,42 @@ export const SOCIAL_3: Unit[] = [
     parentNote: "The Northeast region, where Rhode Island is: its coast and mountains, its states (including the six New England states), the Native nations who have lived there for thousands of years, the Pilgrims and the Dutch, early factories, and life in its cities and towns today.",
     standards: ["SS3.2.1; SS3.2.2; SS3.2.3; SS3.2.4", "the geography, environment, states, peoples over time and life today in the Northeast"],
     items: NORTHEAST,
+  }),
+  bankUnit({
+    id: "ri-g3-southeast",
+    title: "The Southeast",
+    emoji: "🌴",
+    blurb: "Land, states, peoples and life in the Southeast",
+    parentNote: "The Southeast region: its Atlantic and Gulf coasts, the Appalachians and the Everglades, its states, Native nations who live there today, Jamestown and later change, and life in its cities and coastal communities now.",
+    standards: ["SS3.3.1; SS3.3.2; SS3.3.3; SS3.3.4", "the geography, environment, states and territories, peoples over time and life today in the Southeast"],
+    items: SOUTHEAST,
+  }),
+  bankUnit({
+    id: "ri-g3-midwest",
+    title: "The Midwest",
+    emoji: "🌾",
+    blurb: "Land, states, peoples and life in the Midwest",
+    parentNote: "The Midwest region: the Great Plains and Great Lakes, rich soil and farms, its states, Native nations who live there today, settlement and industry, and life in its cities and farm communities now.",
+    standards: ["SS3.4.1; SS3.4.2; SS3.4.3; SS3.4.4", "the geography, environment, states, peoples over time and life today in the Midwest"],
+    items: MIDWEST,
+  }),
+  bankUnit({
+    id: "ri-g3-southwest",
+    title: "The Southwest",
+    emoji: "🌵",
+    blurb: "Land, states, peoples and life in the Southwest",
+    parentNote: "The Southwest region: deserts, the Grand Canyon and the Rio Grande, its states, Native nations who live there today, Spanish colonial history told briefly, and life in its cities and dry lands now.",
+    standards: ["SS3.5.1; SS3.5.2; SS3.5.3; SS3.5.4", "the geography, environment, states, peoples over time and life today in the Southwest"],
+    items: SOUTHWEST,
+  }),
+  bankUnit({
+    id: "ri-g3-west",
+    title: "The West",
+    emoji: "🏔️",
+    blurb: "Land, states, peoples and life in the West",
+    parentNote: "The West region: the Pacific Coast, the Rockies, Alaska and Hawaiʻi, its states, Native nations who live there today, the Gold Rush and immigration told briefly, and life in its cities and parks now.",
+    standards: ["SS3.6.1; SS3.6.2; SS3.6.3; SS3.6.4", "the geography, environment, states and territories, peoples over time and life today in the West"],
+    items: WEST,
   }),
   bankUnit({
     id: "ri-g3-states-and-nation",

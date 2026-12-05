@@ -324,7 +324,7 @@
   "3/social": {
     "overview": "2d6f9cb6f2",
     "units": [
-      "ca-g5-explorers text=31163461fe std=a57af39fe4 q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=a57af39fe4 q=dcdb1614ab",
       "wa-g5-thirteen-colonies text=268bab3377 std=16726d2458 q=dd5f1aba73",
       "ca-g5-colonial-economy text=302c8d93ea std=407006a456 q=78476c23e0",
       "ca-g5-road-to-revolution text=f43acaa35e std=01ab96d872 q=547def255f",
@@ -440,7 +440,7 @@
       "figurative-language text=dca8bec883 std=7858976ab4 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=c7a6999970 q=b07dca097e",
       "context-clues text=022a00b494 std=ad9a2ef2b6 q=2eb1ac232b",
-      "word-roots text=2558284043 std=8abc8bbb26 q=09a2072023",
+      "word-roots text=2558284043 std=8abc8bbb26 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=3191ea249f q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=d02f9256e0 q=c61867de33",
       "media-smarts text=e34e2d845a std=cc6780ea7b q=943a38fda8",
@@ -647,7 +647,7 @@
   "7/science": {
     "overview": "b3c5f34a91",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=048abe8cac q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=048abe8cac q=2dedc944bd",
       "wa-g7-reactions text=ab228d4e77 std=98cee243ae q=cfd3d54d6f",
       "particles-heat-ab text=6901bc2124 std=19afe90026 q=26cfcc3a0f",
       "ca-g7-food-molecules text=e1df7f815c std=3cd6ada069 q=bcca467e71",
@@ -693,7 +693,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=9a444b641a q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=0ad84546f8 q=92bd771be1",
-      "word-study text=e9a31820f1 std=164b05d4ea q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=164b05d4ea q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=2e3dc57c0a q=291e5761a1",
       "narrator-8 text=b609477509 std=452883703d q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=273c4efcb3 q=bb2163dc62",
@@ -782,7 +782,7 @@
     "overview": "27bd448f29",
     "units": [
       "close-reading text=1934195db9 std=648982ff93 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=b0b2df2914 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=b0b2df2914 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=54e33f8958 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=12a4a82d30 q=12c40c9d05",
       "devices-9 text=320de0c79d std=6b783a417b q=2531ff43de",
@@ -856,7 +856,8 @@
       "or-g9-supply-demand text=7ec267d851 std=9008c3adf3 q=bc22a4bd51",
       "or-g9-economics text=009db6a5a1 std=495bfc1afb q=14485c1613",
       "wa-g9-government-economy text=ea6a81c599 std=c406370d29 q=477df425fe",
-      "tn-g9-governing-tennessee text=d23d8bbd6b std=118d33c549 q=5e58ef071d"
+      "tn-g9-governing-tennessee text=d23d8bbd6b std=118d33c549 q=5e58ef071d",
+      "tn-g9-inflation-jobs-policy text=8fa8df8ca8 std=133f9461c4 q=c4dc0b9051"
     ]
   },
   "9/spanish": {

@@ -445,8 +445,8 @@
       "figurative-language text=dca8bec883 std=bdeefd4ee3 q=b4536542fa",
       "purpose-and-structure text=d1e9ccc6e8 std=ae642af7fa q=8fd8837f55",
       "context-clues text=022a00b494 std=2a8833eae5 q=1fa090fae4",
-      "word-roots text=2558284043 std=3dbb48dcee q=f41c90a8a3",
-      "verb-tenses text=584119bb1d std=a82804b881 q=19a2201812",
+      "word-roots text=2558284043 std=3dbb48dcee q=55ec1b10b5",
+      "verb-tenses text=584119bb1d std=a82804b881 q=d5368462c3",
       "complex-sentences text=ac4c5531ea std=8eb8806f9e q=e9b1d0fa47",
       "punctuation-power text=fb7f3d7d02 std=b720884b66 q=c61867de33",
       "media-smarts text=e34e2d845a std=4084fdb932 q=06204a9b34"
@@ -572,7 +572,7 @@
       "static-electricity-6 text=ec58626304 std=54c5221040 q=79cb8b85db",
       "circuits-6 text=27c1c49ae7 std=a8119a3987 q=b13f95ae26",
       "flight-6 text=11653360ba std=eae1b0a0e1 q=6c940cc325",
-      "solar-system text=6be0e2dfe8 std=c35b4d4f2a q=80b6cb3757",
+      "solar-system text=6be0e2dfe8 std=c35b4d4f2a q=220545a1e2",
       "earth-moon-sun-6 text=c2c46cb4eb std=a0c82366c8 q=e8ec6a4bf9",
       "weight-and-space-tech-6 text=b331f772e6 std=f7bc8570fe q=8a90828d65",
       "sk-electricity-use text=ec67a661ec std=a72cd09b7b q=a05054b1a7"
@@ -730,7 +730,7 @@
       "argument-and-media text=38bdc7838c std=666bbc1a10 q=e3455a12dd",
       "digital-8 text=742bfe22d6 std=bb1f111c57 q=a25584c75b",
       "forms-features-8 text=612838fad2 std=d814b11a31 q=d9c6eb4303",
-      "word-study text=e9a31820f1 std=a2d5a170ad q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=a2d5a170ad q=d5161b7efe",
       "grammar-and-style text=4cac16a8c8 std=bb72623629 q=19aa427fa0",
       "writing-8 text=d9bb3a4cad std=30a22e4bbd q=1d05d6ba80"
     ]
@@ -819,7 +819,7 @@
     "overview": "aae79d5369",
     "units": [
       "close-reading text=1934195db9 std=7db4e677d1 q=95e83bca39",
-      "literary-elements text=c987189fb1 std=e12396dac1 q=3f207a363a",
+      "literary-elements text=c987189fb1 std=e12396dac1 q=44fd38f912",
       "devices-9 text=320de0c79d std=2929f86745 q=37465042ac",
       "voices-and-perspectives text=4a64b8eb2c std=446ec4246c q=bcac63bd34",
       "argument-and-rhetoric text=b5525b0494 std=ba2b23f06a q=ce069191ec",

@@ -382,7 +382,7 @@
       "plot-and-conflict text=b917a8e0aa std=1d4cec8ba8 q=08f95375b8",
       "purpose-and-structure text=d1e9ccc6e8 std=dd9ae14e13 q=b07dca097e",
       "context-clues text=022a00b494 std=c678f5f7c7 q=2eb1ac232b",
-      "word-roots text=2558284043 std=0ec02a70ef q=09a2072023",
+      "word-roots text=2558284043 std=0ec02a70ef q=5b9a7b3f7d",
       "figurative-language text=dca8bec883 std=103831f81c q=5d50f18ae7",
       "complex-sentences text=ac4c5531ea std=c614dc079d q=541e2d5520",
       "mb-multimodal-texts-5 text=adf27e7e3d std=78f37a1cbc q=afd9881eca",
@@ -569,7 +569,7 @@
   "7/science": {
     "overview": "92c170ce05",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=0e67da3a21 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=0e67da3a21 q=2dedc944bd",
       "ecosystems-7 text=7f94e0036b std=5b34a7034f q=041251a723",
       "food-chains-7 text=fef8ede051 std=29137fe6ea q=777910f336",
       "cycles-succession-7 text=966cbdbe7e std=ff6026d16b q=c45e49da11",
@@ -613,7 +613,7 @@
       "narrator-8 text=b609477509 std=8889e990b8 q=6c18973e7e",
       "strategies-8 text=14cb61c3b0 std=5278103ee2 q=e9e599784b",
       "forms-features-8 text=612838fad2 std=8167f33742 q=bb2163dc62",
-      "word-study text=e9a31820f1 std=235f80b33f q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=235f80b33f q=d5161b7efe",
       "mb-word-power-8 text=3f40ceb555 std=9b71324c5d q=37cdbb840c",
       "writing-8 text=d9bb3a4cad std=4fb4cd7620 q=0d80919dc4",
       "digital-8 text=742bfe22d6 std=91625ff1ac q=314d5c282f",
@@ -685,7 +685,7 @@
     "overview": "1f8f4dc8cc",
     "units": [
       "close-reading text=1934195db9 std=e25627e6dc q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=362f510762 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=362f510762 q=c7e8aa4405",
       "devices-9 text=320de0c79d std=e5500f3e83 q=2531ff43de",
       "mb-summarizing text=a1c214cb62 std=5e4eb47336 q=c42d0bfeb2",
       "forms-features-9 text=4d4a0e13b8 std=b66237d25c q=8b093065a8",

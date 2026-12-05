@@ -1099,6 +1099,34 @@ export const lessons: GradeLessons = {
     ["Congress needs two-thirds.", "Illinois's constitution sets three-fifths."],
     "three-fifths of each house",
   ),
+  "social/il-g9-asian-american-history": lesson(
+    [
+      "Asian American history includes many communities with different languages and paths to Illinois.",
+      "Exclusion laws, Angel Island, wartime incarceration and later immigration rules shaped who could arrive and stay.",
+      "After World War II, many Japanese Americans rebuilt lives in Chicago. Organizers later fought discrimination.",
+      "Illinois's TEAACH Act requires this history, including Midwest stories and civil rights. Practice, not a mark.",
+    ],
+    "What does Illinois's TEAACH Act require high schools to teach?",
+    [
+      "It is a School Code mandate.",
+      "It includes Illinois, the Midwest and civil rights contributions.",
+    ],
+    "Asian American history, including Illinois and the Midwest",
+  ),
+  "social/il-g9-holocaust": lesson(
+    [
+      "The Holocaust was the Nazi German government's planned persecution and murder of about six million Jews.",
+      "Laws, propaganda and violence stripped rights step by step, from boycotts and the Nuremberg Laws to Kristallnacht.",
+      "Ghettos, killing squads and camps carried out the Final Solution. Roma, disabled people and others were also murdered.",
+      "Study it to remember the victims and see where hatred can lead. This unit is practice, not a report-card mark.",
+    ],
+    "What does it mean that the Holocaust was state-sponsored?",
+    [
+      "Think about who planned and carried it out.",
+      "The German government used laws, police and camps.",
+    ],
+    "the German government planned and carried it out",
+  ),
   "social/wi-g9-governing-wisconsin": lesson(
     ["Wisconsin's constitution of 1848 is its only one. It is changed when two Legislatures in a row pass an amendment and voters approve it.", "Voters elect six statewide officers, 132 lawmakers and seven Supreme Court justices for ten-year terms.", "The governor's partial veto can strike parts of a spending bill. Two-thirds of the members present in each house can override a veto."],
     "What must happen before an amendment is added to the Wisconsin Constitution?",

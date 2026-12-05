@@ -7,6 +7,7 @@ import { BuildQuestion } from "../questions/BuildQuestion";
 import { ChoiceQuestion } from "../questions/ChoiceQuestion";
 import { CoinsQuestion } from "../questions/CoinsQuestion";
 import { InputQuestion } from "../questions/InputQuestion";
+import { WriteQuestion } from "../questions/WriteQuestion";
 import { OrderQuestion } from "../questions/OrderQuestion";
 import { PlaceQuestion } from "../questions/PlaceQuestion";
 import { ShadeQuestion } from "../questions/ShadeQuestion";
@@ -43,6 +44,8 @@ function Body(props: QuestionProps<Question>) {
       return <SortQuestion {...props} q={q} />;
     case "input":
       return <InputQuestion {...props} q={q} />;
+    case "write":
+      return <WriteQuestion {...props} q={q} />;
     case "shade":
       return <ShadeQuestion {...props} q={q} />;
     case "place":

@@ -14,6 +14,12 @@ export const LESSONS: GradeLessons = {
     ["The plants are the same kind; the water changed."],
     "the environment",
   ),
+  "social/ok-g8-lawmaking": lesson(
+    ["A bill is a proposed law. A member of Congress introduces it, and a committee studies it, holds hearings and can change it.", "The full House and Senate debate and vote. Both must pass the same version before it goes to the President.", "The President signs it or vetoes it. Congress can override a veto with a two-thirds vote in both chambers."],
+    "The President vetoes a bill. How can it still become law?",
+    ["The veto goes back to Congress.", "Both chambers need a supermajority."],
+    "a two-thirds vote in both the House and the Senate",
+  ),
   // Adopted here from another grade, so its lesson ships with Oklahoma's grade.
   "math/wa-g7-sampling": lesson(
     ["The population is the whole group. A sample is part of it.", "A random sample gives everyone an equal chance to be picked.", "Use the sample's fraction to estimate for the population."],

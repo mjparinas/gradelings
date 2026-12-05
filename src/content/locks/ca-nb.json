@@ -384,6 +384,7 @@
       "nb-physical-regions-4 text=8fa1cd02b6 std=28548999f6 q=3c35b36df6",
       "provinces-and-regions text=57d19f24c1 std=1254273532 q=383103dd3d",
       "environment-4 text=c995c5d534 std=ef54cba7e9 q=223eb62473",
+      "nb-where-canadians-live-and-work-4 text=391dc447e5 std=e403ba640f q=cc5a328579",
       "nb-wabanaki-lands-4 text=6771cfdec3 std=41afc8fd00 q=fca7537751",
       "nb-exploration-4 text=93f1238d5a std=6c8015c09a q=4a50616aa6"
     ]
@@ -429,8 +430,8 @@
       "group-talk-ab text=11c2211e75 std=9f9d13b927 q=623518f5ee",
       "spelling-ab text=3147b604d9 std=dd05b382d3 q=32a7b0125e",
       "context-clues text=022a00b494 std=9d5e5fc544 q=1fa090fae4",
-      "word-roots text=2558284043 std=05a9db1e19 q=f41c90a8a3",
-      "verb-tenses text=584119bb1d std=ebf41021ce q=19a2201812",
+      "word-roots text=2558284043 std=05a9db1e19 q=55ec1b10b5",
+      "verb-tenses text=584119bb1d std=ebf41021ce q=d5368462c3",
       "complex-sentences text=ac4c5531ea std=42676d926f q=e9b1d0fa47",
       "punctuation-power text=fb7f3d7d02 std=18c1e01aba q=c61867de33",
       "purpose-and-structure text=d1e9ccc6e8 std=d65210e6c3 q=8fd8837f55",
@@ -469,6 +470,7 @@
       "simple-machines text=c8b9b81cdd std=40a432afea q=34c5735966",
       "digestion-and-breathing text=bed5d3e98c std=fb80d356ee q=54a0769e97",
       "heart-bones-muscles text=f69ade8e4b std=6ec6303022 q=ba4397e8f6",
+      "nb-planning-investigations-5 text=99a1b21eff std=db7bc41566 q=ef9e70a8e0",
       "changes-of-state-5 text=4f3e9cb274 std=0a1473fccb q=0408a7ba7a",
       "matter-changes-5 text=4909d1b862 std=ef90eaa447 q=7f862c4a41"
     ]
@@ -563,7 +565,7 @@
       "circuits-6 text=27c1c49ae7 std=903087a57f q=b13f95ae26",
       "flight-6 text=11653360ba std=bbea212400 q=6c940cc325",
       "earth-moon-sun-6 text=c2c46cb4eb std=8e4e1d5ea7 q=e8ec6a4bf9",
-      "solar-system text=6be0e2dfe8 std=55feb57108 q=80b6cb3757",
+      "solar-system text=6be0e2dfe8 std=55feb57108 q=220545a1e2",
       "galaxies-and-space text=a968869b94 std=ae160b9a64 q=c47b6e7282",
       "weight-and-space-tech-6 text=b331f772e6 std=a6170cd1ac q=8a90828d65",
       "classifying-life-6 text=f18d17f8bb std=1876db4d0d q=c30b8171b9",
@@ -723,7 +725,7 @@
   "8/language": {
     "overview": "abeb7ba251",
     "units": [
-      "word-study text=e9a31820f1 std=c6befb80fd q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=c6befb80fd q=d5161b7efe",
       "strategies-8 text=14cb61c3b0 std=a6917613b6 q=7ec3688b00",
       "forms-features-8 text=612838fad2 std=90ee15a44e q=d9c6eb4303",
       "close-reading text=b5e48e1704 std=e799a3a1d1 q=9ae7c5a9fa",
@@ -747,7 +749,7 @@
       "linear-equations text=1e22122340 std=44728ea325 q=4ba669b446",
       "surface-area-volume text=a5298071b5 std=5619a27839 q=56eeacd2e4",
       "nets-views-ab text=6df5a9626c std=4d9a170165 q=e097fdbb09",
-      "probability-and-data text=49496b876e std=0a4f6c26a1 q=6bec01e463"
+      "probability-and-data text=49496b876e std=7dda702870 q=6bec01e463"
     ]
   },
   "8/science": {
@@ -824,7 +826,7 @@
       "word-parts-9 text=2f90f3f2bb std=e9e1a2942c q=12c40c9d05",
       "forms-features-9 text=507223d4ab std=05b96d5e0a q=58dfee8ebc",
       "close-reading text=1934195db9 std=1488893039 q=95e83bca39",
-      "literary-elements text=c987189fb1 std=cb78ddf0e8 q=3f207a363a",
+      "literary-elements text=c987189fb1 std=cb78ddf0e8 q=44fd38f912",
       "devices-9 text=320de0c79d std=2890a2aa27 q=37465042ac",
       "voices-and-perspectives text=4a64b8eb2c std=4ef362f97c q=bcac63bd34",
       "argument-and-rhetoric text=b5525b0494 std=acd5cf07f3 q=ce069191ec",
@@ -843,7 +845,9 @@
       "multi-step-equations text=834b6c0c60 std=8357637e7e q=4823df05ba",
       "polynomials text=608ddf33d1 std=ebc6aff1bb q=3a3e17fe5c",
       "surface-area-ab text=c4da6bfbc4 std=c65fa8998f q=6490b0cb05",
-      "statistics-in-society text=9e4081b498 std=ad297c564e q=bae78cb576"
+      "circles-ab text=0bfecda34b std=c4282d465e q=92547dc066",
+      "statistics-in-society text=9e4081b498 std=ad297c564e q=bae78cb576",
+      "nb-probability-in-everyday-life-9 text=2195364c81 std=f898ced26c q=5cccda1efb"
     ]
   },
   "9/science": {

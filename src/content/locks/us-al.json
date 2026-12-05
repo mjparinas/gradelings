@@ -436,7 +436,7 @@
       "figurative-language text=dca8bec883 std=dcf24a73ad q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=d4e5bf2711 q=b07dca097e",
       "context-clues text=022a00b494 std=abbcaa30e1 q=2eb1ac232b",
-      "word-roots text=2558284043 std=59679cd44e q=09a2072023",
+      "word-roots text=2558284043 std=59679cd44e q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=76c801a923 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=1be5641cad q=c61867de33",
       "media-smarts text=e34e2d845a std=8b64b52e95 q=943a38fda8",
@@ -548,7 +548,7 @@
   "6/science": {
     "overview": "14b96a9810",
     "units": [
-      "solar-system text=6be0e2dfe8 std=856c550aba q=ec7758be5b",
+      "solar-system text=6be0e2dfe8 std=856c550aba q=7240e18ed2",
       "tx-g7-solar-system text=3b62f9c7f1 std=769e70f38b q=2473ef744e",
       "tx-g8-universe text=2df2e06e75 std=dbf2fa020d q=3ebba05234",
       "ny-g9-stars-universe text=080ebb0b79 std=9f85e660ae q=4056461a05",
@@ -573,7 +573,7 @@
       "wa-g8-bill-of-rights text=150e2d6e01 std=ccc7bb56aa q=6898ac27d5",
       "ca-g9-civic-action text=bc3968c62e std=280fadacb2 q=c1c8ac6d15",
       "al-g6-before-contact text=71ec4c7507 std=4fb2fd40f4 q=a25dca0f11",
-      "al-g6-explorers text=c95d5d6974 std=7c5a83cf9a q=e95d57c4b1",
+      "al-g6-explorers text=c95d5d6974 std=7c5a83cf9a q=57500a30e7",
       "al-g6-elections text=a0e04dbff9 std=b23620132f q=9113553b3f",
       "al-g6-federalism text=50936fa89a std=b46a5b8334 q=0d23b7b799",
       "al-g6-new-nation text=bd3526590d std=4b160f67c1 q=92ae73075e"
@@ -685,7 +685,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=50f1ba310f q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=9ba0dbc20d q=92bd771be1",
-      "word-study text=e9a31820f1 std=6aae6c3b8e q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=6aae6c3b8e q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=8684d60c0e q=291e5761a1",
       "narrator-8 text=b609477509 std=f8074c8b67 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=b17573985b q=bb2163dc62",
@@ -772,7 +772,7 @@
     "overview": "0a255ea081",
     "units": [
       "close-reading text=1934195db9 std=b31a31a527 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=b61a9e5b8e q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=b61a9e5b8e q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=10ac37427e q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=da1a05c726 q=12c40c9d05",
       "devices-9 text=320de0c79d std=7140a8239c q=2531ff43de",

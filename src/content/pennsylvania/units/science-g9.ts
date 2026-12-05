@@ -66,6 +66,10 @@ const TECHNOLOGY_AND_SOCIETY: Q[] = [
 ];
 
 const DESIGN_THINKING: Q[] = [
+  ["A bridge model must hold 8 kg and use at most 30 sticks. Which passes both tests?", "holds 9 kg with 28 sticks", ["holds 10 kg with 33 sticks", "holds 7 kg with 24 sticks", "holds 6 kg with 34 sticks"], "Check the load and the material limit."],
+  ["A box must stay dry for 5 minutes. A leaks at 3 minutes. B stays dry for 6. Which meets the goal?", "B only", ["A only", "both boxes", "neither box"], "B stays dry for longer than the required time."],
+  ["Models A and B both pass a strength test. A costs $8 and B costs $5. If cost is the only other criterion, which is better?", "B because it costs less", ["A because it costs more", "A because it must be stronger", "either one because price does not matter"], "Once both meet the required strength, compare cost.", true],
+  ["A bag strap tears at its seam. What change should the team test first?", "reinforce the seam", ["change the bag color", "replace its label", "measure a different bag without testing"], "Use the observed failure to choose the next change."],
   ["The first stage of many design processes is to…", "define the problem and the people it affects", ["build the final product", "ship the product", "pick a name"], "Understand the need first."],
   ["Human-centered design starts by…", "learning what the users need and how they use things", ["ignoring users", "choosing the cheapest part", "making it look strange"], "Designs should fit people."],
   ["A designer interviews a group of older adults before designing a pill organizer. This is…", "a human-centered design step", ["wasted time", "the final test", "a marketing step"], "Learn from users."],
