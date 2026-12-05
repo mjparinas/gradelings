@@ -419,7 +419,8 @@
       "gouts text=be0812c122 std=b5c930a22a q=51ab4a36e1",
       "descriptions text=66785fc698 std=621e9d308f q=8607aadf86",
       "communautes-francophones text=86bfbbfa4b std=c15bd4fc1b q=7aff41852e",
-      "respect text=d02cfdf800 std=daaf295793 q=a0feb345ec"
+      "respect text=d02cfdf800 std=daaf295793 q=a0feb345ec",
+      "sk-cf5-predire text=d12d83aa9c std=71e222c2d2 q=3e7e0065da"
     ]
   },
   "5/immersion": {
@@ -432,6 +433,7 @@
       "bande-dessinee text=39408874d4 std=bf36848252 q=5e51b9d597",
       "biographie text=5657db047e std=bf36848252 q=2d05ec729d",
       "fait-ou-opinion text=125aecb360 std=bf36848252 q=917bb0c7ce",
+      "sk-imm5-ecoute text=921c30dbc4 std=50cd0f1f44 q=bd17503074",
       "sk-imm5-cultures text=35147677a0 std=d6d5ae7a1f q=a5776ed952"
     ]
   },
@@ -698,7 +700,7 @@
       "histoires text=8017f84d91 std=eec5a7ff9f q=78f5cc8700",
       "monde-francophone text=cf85dc9873 std=868eca18bc q=504f08976c",
       "culture-et-respect text=be0e54b470 std=6548d1aed8 q=a4be45297f",
-      "sk-cf8-contributions text=dc2c098cb2 std=1d018beeb7 q=7b8351f623"
+      "sk-cf8-contributions text=dc2c098cb2 std=1d018beeb7 q=5b5eca3b20"
     ]
   },
   "8/immersion": {
