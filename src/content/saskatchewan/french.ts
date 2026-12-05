@@ -1,6 +1,6 @@
 import type { Course, GradeId, Unit } from "../types";
 import { course as ontarioCoreFrench4 } from "../ontario/g4-core-french";
-import { cf1, cf2, cf3, cf4, cf6, cf8, imm5, imm8 } from "./french-units";
+import { cf1, cf2, cf3, cf4, cf5, cf6, cf8, imm5, imm8 } from "./french-units";
 import { SK_FRENCH_OUTCOMES } from "./french-outcomes";
 import { reuse, share, sk } from "./kit";
 
@@ -254,7 +254,7 @@ export function frenchCourses(grade: GradeId): Course[] {
     const own = CORE_UNITS[grade]!;
     out.push({ grade, subject: "core-french", bigIdeas: { "ca-sk": overview?.["core-french"] ?? CORE_IDEAS }, units: own, order: { "ca-sk": ids(undefined, own) } });
   } else if (corePlan) {
-    const own = grade === "6" ? cf6 : grade === "8" ? cf8 : [];
+    const own = grade === "5" ? cf5 : grade === "6" ? cf6 : grade === "8" ? cf8 : [];
     out.push({
       grade,
       subject: "core-french",
