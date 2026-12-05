@@ -5,15 +5,19 @@ import { courses as ontario } from "../ontario/g9";
 import { courses as novaScotia } from "../nova-scotia/g9";
 import { governance, identityMigration, placesAndPeople, rightsRoles, treatyRelationships } from "./units/g9-social";
 import { solarSystem, ecosystems9 } from "./units/g9-science";
+import { probabilityInEverydayLife } from "./units/g9-probability";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g9";
 import { adopt, course, poolOf } from "./kit";
 
 // New Brunswick Grade 9. Math follows the Grade 9 mathematics outcomes (N, PR, G, SP), English language arts the numbered
 // Grade 9 outcomes, science the four Grade 9 learning bundles and social studies Citizenship 9. Units BC, Ontario, Alberta
-// or Manitoba already has are listed with the New Brunswick outcomes they practise.
+// or Manitoba already has are listed with the New Brunswick outcomes they practise. LESSONS adds how-it-works steps for
+// New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("9", "math", {
     share: {
       "rational-numbers": ["Number: Operations", "operations with rational numbers"],
@@ -25,8 +29,10 @@ export const courses: Course[] = [
     },
     adopted: adopt(poolOf("math", alberta, ontario, manitoba), {
       "surface-area-ab": ["Shape and Space: 3D Objects and 2D Shapes", "surface area of composite 3-D objects"],
+      "circles-ab": ["Shape and Space: Measurement", "solving problems using chords, tangents, central angles and inscribed angles"],
     }),
-    order: ["exponent-laws", "rational-numbers", "linear-relations", "multi-step-equations", "polynomials", "surface-area-ab", "statistics-in-society"],
+    own: [probabilityInEverydayLife],
+    order: ["exponent-laws", "rational-numbers", "linear-relations", "multi-step-equations", "polynomials", "surface-area-ab", "circles-ab", "statistics-in-society", "nb-probability-in-everyday-life-9"],
   }),
   course("9", "language", {
     share: {
@@ -76,4 +82,4 @@ export const courses: Course[] = [
     order: ["canadas-landscapes", "nb-places-people-9", "nb-identity-migration-9", "nb-governance-9", "nb-rights-roles-9", "ns-engaged-citizenship-9", "nb-treaty-relationships-9"],
   }),
   ...frenchCourses("9"),
-];
+], LESSONS);

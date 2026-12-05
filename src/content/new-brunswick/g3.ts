@@ -7,9 +7,7 @@ import { citizens, governmentNb, ourProvince, peoplesOfNb, resources, treaties, 
 import { frenchCourses } from "./french";
 import { adopt, course, poolOf } from "./kit";
 
-// New Brunswick Grade 3. Math follows the Grade 3 mathematics outcomes (N, PR, M, G, SP), English language arts the Grade 3 ELA
-// strand outcomes (A1 to D1), science the four Grade 3 learning bundles and social studies the four Grade 3 outcomes. Units
-// BC, Ontario, Alberta or Manitoba already has are listed with the New Brunswick outcomes they practise.
+// New Brunswick Grade 3. Math citations provisionally use Grade 6 labels. Other subjects cite Grade 3 strands and big ideas.
 
 
 export const courses: Course[] = [
