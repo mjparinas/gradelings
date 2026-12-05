@@ -387,6 +387,17 @@ export function checkQuestion(q: Question, course: Pick<Course, "grade">) {
       checkMath(q, q.answer);
       break;
     }
+    case "write": {
+      expect(band, `write answers are for Grades 5–9, not ${course.grade}`).toBe("big");
+      expect(q.answer.trim(), `empty write answer in "${q.prompt}"`).not.toBe("");
+      expect(q.answer.length, `write answer too long in "${q.prompt}"`).toBeLessThanOrEqual(30);
+      for (const a of q.accept ?? []) {
+        expect(a.trim()).not.toBe("");
+        expect(a.length, `write accept too long: "${a}"`).toBeLessThanOrEqual(30);
+        expect(a, `write accept repeats the answer`).not.toBe(q.answer);
+      }
+      break;
+    }
     case "build":
       expect(Number.isInteger(q.target)).toBe(true);
       expect(q.target).toBeGreaterThanOrEqual(1);

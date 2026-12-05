@@ -423,7 +423,7 @@
       "figurative-language text=dca8bec883 std=4e6b2a823c q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=2f8f945a9e q=b07dca097e",
       "context-clues text=022a00b494 std=38f5b35bf4 q=2eb1ac232b",
-      "word-roots text=2558284043 std=156f00f040 q=09a2072023",
+      "word-roots text=2558284043 std=156f00f040 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=5bc0524faa q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=2afdab3129 q=c61867de33",
       "media-smarts text=e34e2d845a std=0f9ef91b68 q=943a38fda8",
@@ -545,7 +545,7 @@
     "overview": "c77db219a7",
     "units": [
       "ny-g9-stars-universe text=080ebb0b79 std=55ab4e34c0 q=4056461a05",
-      "solar-system text=6be0e2dfe8 std=0485ece865 q=ec7758be5b",
+      "solar-system text=6be0e2dfe8 std=0485ece865 q=7240e18ed2",
       "tx-g6-earth-systems text=9aa0271c8d std=aac7590b44 q=411cb8438d",
       "rock-cycle text=c0862523ac std=5924580da1 q=6a0197b296",
       "tx-g6-resources text=7e5172964d std=50a6b80af4 q=7053aa8394",
@@ -671,7 +671,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=e7370f96ee q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=9271bb6959 q=92bd771be1",
-      "word-study text=e9a31820f1 std=576720847e q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=576720847e q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=3179c2d1ca q=291e5761a1",
       "narrator-8 text=b609477509 std=70c7c6cb6e q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=1b812260db q=bb2163dc62",
@@ -752,7 +752,7 @@
     "overview": "430ab3e8a5",
     "units": [
       "close-reading text=1934195db9 std=13c6335f22 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=dfc3369605 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=dfc3369605 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=367635af28 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=020987e89d q=12c40c9d05",
       "devices-9 text=320de0c79d std=dba615d004 q=2531ff43de",

@@ -381,7 +381,7 @@
       "figurative-language text=dca8bec883 std=aafa4cbe70 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=93797bab42 q=b07dca097e",
       "context-clues text=022a00b494 std=6aeee4c645 q=2eb1ac232b",
-      "word-roots text=2558284043 std=fd025d19a7 q=09a2072023",
+      "word-roots text=2558284043 std=fd025d19a7 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=89ec8a5fd4 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=c031e312df q=c61867de33",
       "media-smarts text=e34e2d845a std=ea66bcb02b q=943a38fda8",
@@ -487,7 +487,7 @@
   "6/science": {
     "overview": "6493a4087b",
     "units": [
-      "solar-system text=6be0e2dfe8 std=6bb905a7ee q=ec7758be5b",
+      "solar-system text=6be0e2dfe8 std=6bb905a7ee q=7240e18ed2",
       "rock-cycle text=c0862523ac std=4900e4cec3 q=6a0197b296",
       "mn-g6-plate-tectonics text=c060119be2 std=63972823f9 q=a22dde157d",
       "mn-g6-earth-surface text=72923a1f5e std=974dcfc774 q=89a6f83ed4",
@@ -602,7 +602,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=14f08ebbc6 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=fdbf179dca q=92bd771be1",
-      "word-study text=e9a31820f1 std=1501dadd0d q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=1501dadd0d q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=68db7c5463 q=291e5761a1",
       "narrator-8 text=b609477509 std=1fb075b746 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=b6029646db q=bb2163dc62",
@@ -671,7 +671,7 @@
     "overview": "7d6e4523b9",
     "units": [
       "close-reading text=1934195db9 std=b18f177537 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=356a145309 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=356a145309 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=632bcf4ab6 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=9991cd76ef q=12c40c9d05",
       "devices-9 text=320de0c79d std=9b32c8bc49 q=2531ff43de",

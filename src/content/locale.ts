@@ -261,6 +261,13 @@ export function localizeQuestion(q: Question, locale: Locale): Question {
       });
     case "input":
       return clean({ ...q, ...base, suffix: q.suffix === undefined ? undefined : t(q.suffix) });
+    case "write":
+      return clean({
+        ...q,
+        ...base,
+        answer: t(q.answer),
+        accept: q.accept === undefined ? undefined : q.accept.map(t),
+      });
     default:
       return clean({ ...q, ...base });
   }

@@ -1,6 +1,6 @@
 import { pick, randInt, sample, shuffle } from "../random";
 import type { Question, Visual } from "../types";
-import { aName, fill, highlight, match, mistake, multi, say, tiles } from "./make";
+import { aName, fill, highlight, match, mistake, multi, say, tiles, write } from "./make";
 
 // ---------- Language ----------
 
@@ -61,6 +61,7 @@ const PAST = [
 ];
 export const verbTenses = (): Question[] => [
   highlight("Tap the verb that shows the action already happened.", pick(PAST), "A past tense verb tells about something that already happened. Many end in -ed."),
+  write("Type the word for a verb that shows the action already happened.", "Many past-tense verbs end in -ed.", "past", { accept: ["past tense"] }),
 ];
 
 const SENTENCES: string[][] = [
@@ -575,9 +576,25 @@ const ROOTS: [string, string][] = [
   ["port", "carry"],
   ["chron", "time"],
 ];
-export const rootMeanings = (): Question[] => [
-  match("Match each word root to its meaning.", "Think of a word you know with that root, like biology, geography or telephone.", sample(ROOTS, 4).map(([l, r]) => ({ left: l, right: r }))),
+export const rootMeanings = (): Question[] => {
+  const [root, meaning] = pick(ROOTS);
+  return [
+    match("Match each word root to its meaning.", "Think of a word you know with that root, like biology, geography or telephone.", sample(ROOTS, 4).map(([l, r]) => ({ left: l, right: r }))),
+    write(`Type what the root "${root}" means.`, "Think of a word you know with that root, like biology, geography or telephone.", meaning),
+  ];
+};
+
+const G5_ROOTS: [string, string][] = [
+  ["bio", "life"],
+  ["geo", "earth"],
+  ["aqua", "water"],
+  ["tele", "far"],
+  ["port", "carry"],
 ];
+export const wordRootWrite = (): Question[] => {
+  const [root, meaning] = pick(G5_ROOTS);
+  return [write(`Type what the root "${root}" means.`, "Think of a word that uses this root.", meaning)];
+};
 
 const ELEMENTS: [string, string][] = [
   ["protagonist", "The main character"],
@@ -588,16 +605,24 @@ const ELEMENTS: [string, string][] = [
 ];
 export const storyElements = (): Question[] => [
   match("Match each story element to what it means.", "Think about how each word is used when we talk about a story.", sample(ELEMENTS, 4).map(([l, r]) => ({ left: l, right: r }))),
+  write("Type the story word for the main character.", "This is the person the story mostly follows.", "protagonist", { accept: ["main character"] }),
 ];
 
-export const gasGiants = (): Question[] => [
-  multi(
-    "Tap every planet that is a gas giant.",
-    "Gas giants are the big outer planets without a solid surface to stand on.",
-    sample(["Jupiter", "Saturn", "Uranus", "Neptune"], 2).map((n) => [n] as [string]),
-    sample(["Mars", "Venus", "Mercury", "Earth"], 2).map((n) => [n] as [string]),
-  ),
-];
+const GAS_GIANTS = ["Jupiter", "Saturn", "Uranus", "Neptune"] as const;
+export const gasGiants = (): Question[] => {
+  const answer = pick([...GAS_GIANTS]);
+  return [
+    multi(
+      "Tap every planet that is a gas giant.",
+      "Gas giants are the big outer planets without a solid surface to stand on.",
+      sample([...GAS_GIANTS], 2).map((n) => [n] as [string]),
+      sample(["Mars", "Venus", "Mercury", "Earth"], 2).map((n) => [n] as [string]),
+    ),
+    write("Type the name of one gas giant planet.", "Gas giants are the big outer planets without a solid surface.", answer, {
+      accept: GAS_GIANTS.filter((n) => n !== answer),
+    }),
+  ];
+};
 
 export const newtonsLaws = (): Question[] => [
   match("Match each of Newton's laws to its idea.", "The first law is about things staying as they are. The second links force and acceleration. The third is about pairs of forces.", [
@@ -615,9 +640,13 @@ const SYMBOLS: [string, string][] = [
   ["C", "Carbon"],
   ["Au", "Gold"],
 ];
-export const elementSymbols = (): Question[] => [
-  match("Match each symbol to its element.", "Some symbols come from the element's old Latin name, like Na for sodium and Fe for iron.", sample(SYMBOLS, 4).map(([l, r]) => ({ left: l, right: r }))),
-];
+export const elementSymbols = (): Question[] => {
+  const [symbol, name] = pick(SYMBOLS);
+  return [
+    match("Match each symbol to its element.", "Some symbols come from the element's old Latin name, like Na for sodium and Fe for iron.", sample(SYMBOLS, 4).map(([l, r]) => ({ left: l, right: r }))),
+    write(`Type the name of the element with symbol ${symbol}.`, "Some symbols come from the element's old Latin name.", name),
+  ];
+};
 
 export const heatAdded = (): Question[] => [
   multi(

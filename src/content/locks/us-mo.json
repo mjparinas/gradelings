@@ -427,7 +427,7 @@
       "figurative-language text=dca8bec883 std=1966220c74 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=03fe8d02e4 q=b07dca097e",
       "context-clues text=022a00b494 std=36f6797a23 q=2eb1ac232b",
-      "word-roots text=2558284043 std=34ee0e702d q=09a2072023",
+      "word-roots text=2558284043 std=34ee0e702d q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=da8f23cb0c q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=0a4c9df94f q=c61867de33",
       "media-smarts text=e34e2d845a std=3a07c34b4b q=943a38fda8",
@@ -636,7 +636,7 @@
   "7/science": {
     "overview": "a40dcb7ffe",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=645609ce45 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=645609ce45 q=2dedc944bd",
       "ecosystems-7 text=7f94e0036b std=0ec2b00227 q=041251a723",
       "food-chains-7 text=fef8ede051 std=84b915e60a q=777910f336",
       "cycles-succession-7 text=966cbdbe7e std=f96b110c3f q=c45e49da11",
@@ -689,7 +689,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=6fd0efde80 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=4eded07bcf q=92bd771be1",
-      "word-study text=e9a31820f1 std=41080e472a q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=41080e472a q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=e584ec1fb8 q=291e5761a1",
       "narrator-8 text=b609477509 std=8ad795a9bb q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=da3b70a8a8 q=bb2163dc62",
@@ -779,7 +779,7 @@
     "overview": "27bd448f29",
     "units": [
       "close-reading text=1934195db9 std=875ce8de14 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=0f608611d9 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=0f608611d9 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=b6ef45a535 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=7456a92fb2 q=12c40c9d05",
       "devices-9 text=320de0c79d std=6d608837de q=2531ff43de",
