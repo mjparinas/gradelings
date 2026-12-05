@@ -1195,6 +1195,20 @@ export const lessons: GradeLessons = {
     ["Look for push and pull reasons.", "They came for factory jobs and to escape unfair laws in the South."],
     "for jobs and to escape unfair laws",
   ),
+  "social/il-g4-asian-american-history": lesson(
+    [
+      "Asian Americans have roots in many countries. Each community has its own languages, histories and cultures.",
+      "In Illinois, Asian American families built neighborhoods and businesses from Chinatown to Argyle, Devon and the suburbs.",
+      "Laws like the Chinese Exclusion Act hurt communities. After World War II, many Japanese Americans rebuilt lives in Chicago.",
+      "Illinois's TEAACH Act requires schools to teach this history, including civil rights. This unit is practice, not a mark.",
+    ],
+    "What does Illinois's TEAACH Act require schools to teach?",
+    [
+      "It is a School Code mandate about Asian American history.",
+      "It includes Illinois, the Midwest and civil rights contributions.",
+    ],
+    "Asian American history, including Illinois and the Midwest",
+  ),
   "social/wi-g4-growing-state": lesson(
     ["A cause makes something happen. An effect is what happens.", "Worn-out soil for wheat (cause) led farmers to switch to dairy cows (effect).", "Cutting the northern forests (cause) brought lumber jobs, then fires and cut-over land (effects)."],
     "Why did many Wisconsin farmers switch from wheat to dairy farming?",

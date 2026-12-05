@@ -41,6 +41,9 @@ export function reportDetails(q: Question): ReportDetails {
     case "input":
       out.answer = [q.answer, q.suffix].filter(Boolean).join(" ");
       break;
+    case "write":
+      out.answer = q.answer;
+      break;
     case "build":
       out.answer = String(q.target);
       break;

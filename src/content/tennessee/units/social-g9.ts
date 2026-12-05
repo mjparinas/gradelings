@@ -35,6 +35,39 @@ const GOVERNING: Q[] = [
   ["A Tennessee voter who disagrees with a state law can…", "contact their state legislators or vote in the next election", ["ignore it with no consequence", "veto it personally"], "Citizens take part in many ways.", true],
 ];
 
+// Economics E.33: how price stability, full employment and economic growth shape fiscal (Congress/president:
+// taxes and spending) and monetary (Federal Reserve: interest rates) policy. Scenario practice beyond the
+// adopted units that introduce those tools.
+
+const INFLATION_JOBS: Q[] = [
+  ["Inflation means…", "prices across the economy keep rising", ["only one product gets cheaper", "everyone gets a raise with no price change"], "A general rise in the price level."],
+  ["Full employment means…", "almost everyone who wants a job can find one", ["nobody ever changes jobs", "the government hires every worker"], "Some short-term job changes still happen."],
+  ["Economic growth usually means…", "the economy's output rises over time", ["prices fall to zero", "banks close"], "GDP is one common measure."],
+  ["Fiscal policy is set mainly by…", "Congress and the president, through taxes and spending", ["the Federal Reserve alone", "city mayors alone"], "Budgets and tax laws are fiscal tools."],
+  ["Monetary policy is set by…", "the Federal Reserve", ["state legislatures", "school boards"], "It steers interest rates and the money supply."],
+  ["If inflation is rising fast, the Federal Reserve often…", "raises interest rates to slow borrowing and spending", ["cuts every tax to zero", "orders stores to lower prices"], "Higher rates cool demand."],
+  ["Raising interest rates usually makes loans…", "more expensive", ["free", "illegal"], "Borrowers pay more."],
+  ["When borrowing costs more, people and businesses often…", "spend and invest less", ["buy more on credit", "ignore prices"], "That can slow inflation."],
+  ["If unemployment is high in a recession, Congress and the president might…", "cut taxes or increase spending to boost demand", ["raise interest rates", "ban all hiring"], "Fiscal stimulus aims to create jobs."],
+  ["Cutting income taxes in a downturn is an example of…", "expansionary fiscal policy", ["monetary policy by the Fed", "a tariff on imports"], "Taxes and spending are fiscal."],
+  ["Increasing federal spending on roads during high unemployment is…", "fiscal policy meant to support jobs and growth", ["the Fed setting bank rates", "a state sales-tax holiday only"], "Congress passes spending bills."],
+  ["If the Fed lowers interest rates, borrowing usually becomes…", "cheaper", ["impossible", "more expensive"], "Lower rates can encourage spending and hiring."],
+  ["Lowering interest rates is often used when…", "unemployment is high and growth is weak", ["inflation is already runaway", "prices are falling too slowly for no reason"], "Easy money can support demand."],
+  ["Price stability as a policy goal means leaders try to…", "keep inflation low and steady", ["freeze every wage forever", "ban all price tags"], "Stable prices help planning."],
+  ["When inflation is the bigger worry, policy makers often…", "tighten money (higher rates) rather than add big stimulus", ["print money with no limit", "cut every interest rate to zero"], "Stimulus can heat prices further."],
+  ["When joblessness is the bigger worry, policy makers often…", "ease credit or use tax cuts and spending to support demand", ["raise rates to slow hiring", "raise every tax at once"], "They trade off growth and price goals."],
+  ["Who can change the federal funds interest-rate target?", "the Federal Reserve", ["Tennessee's governor alone", "a county commission"], "Monetary policy is the Fed's job."],
+  ["Who can pass a federal tax cut?", "Congress, with the president's role in lawmaking", ["the Federal Reserve's board alone", "a state supreme court"], "Tax law is fiscal."],
+  ["A rising inflation report is most likely to push the Fed to…", "consider higher interest rates", ["order Congress to hire more workers", "erase the national debt overnight"], "Rates are its main tool."],
+  ["High unemployment with weak growth is most likely to push Congress toward…", "tax cuts or more public spending", ["raising the Fed's interest-rate target itself", "banning overtime"], "Fiscal tools aim at demand and jobs."],
+  ["Why might leaders hesitate to cut taxes when inflation is already high?", "extra demand could push prices up further", ["taxes never affect spending", "interest rates cannot change"], "Goals can conflict.", true],
+  ["Why might the Fed hesitate to raise rates when unemployment is already high?", "tighter credit can cost more jobs even as it cools prices", ["rates never affect hiring", "Congress sets every bank rate"], "Policy trades off goals.", true],
+  ["Tennessee has no state wage tax and leans on the sales tax. A temporary state sales-tax holiday is closest to…", "a state fiscal choice about taxes and spending", ["the Federal Reserve raising rates", "a US Supreme Court ruling"], "States use fiscal tools too.", true],
+  ["If prices rise quickly while jobs are plentiful, which mix fits best?", "the Fed raises rates; Congress avoids big new stimulus", ["the Fed cuts rates and Congress spends much more", "nobody changes policy"], "Fight inflation first when the labor market is strong.", true],
+  ["If jobs are scarce and inflation is mild, which mix fits best?", "lower rates and/or tax cuts or spending to support demand", ["raise rates sharply and cut all public hiring", "freeze every price by court order"], "Support employment and growth.", true],
+  ["\"Economic growth influences policy\" means leaders watch…", "whether output and incomes are rising, then adjust fiscal or monetary tools", ["only the weather in Nashville", "stock tips from classmates"], "Growth is one of the three goals in E.33.", true],
+];
+
 export const SOCIAL_9: Unit[] = [
   bankUnit({
     id: "tn-g9-governing-tennessee",
@@ -45,5 +78,15 @@ export const SOCIAL_9: Unit[] = [
       "Tennessee's two US senators and nine US representatives, the General Assembly, the governor and the Tennessee Supreme Court, how state officials and judges are chosen, and the county, city and metro governments of Tennessee and how they relate to the state. Officials are taught by office, so look up your own representatives together.",
     standards: ["GC.16; GC.39; GC.40; GC.41", "Tennessee in Congress, the three departments of Tennessee's government, local governments in Tennessee, and finding current officials"],
     items: GOVERNING,
+  }),
+  bankUnit({
+    id: "tn-g9-inflation-jobs-policy",
+    title: "Inflation, Jobs and Policy",
+    emoji: "📉",
+    blurb: "How inflation and jobs shape fiscal and monetary choices",
+    parentNote:
+      "How price stability, full employment and economic growth push Congress and the president (taxes and spending) and the Federal Reserve (interest rates) toward different responses—raising rates when inflation runs hot, or easing credit and using fiscal support when unemployment is high. Practice is not a report-card mark.",
+    standards: ["E.33", "how price stability, full employment and economic growth influence fiscal and monetary policy making"],
+    items: INFLATION_JOBS,
   }),
 ];

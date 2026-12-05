@@ -330,7 +330,7 @@
       "super-sentences text=127a9846e3 std=fe14c02e83 q=cee1adb645",
       "word-builders text=31c0e4d41e std=334faca495 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=632092bccd q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=1c0b642f38 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=1c0b642f38 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=b5200da4b0 q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=fb4544837b q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=c03813a3a2 q=aa8d1f716c",
@@ -404,7 +404,7 @@
       "figurative-language text=dca8bec883 std=5b6f4dc818 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=61b5f50248 q=b07dca097e",
       "context-clues text=022a00b494 std=68b93ad6ef q=2eb1ac232b",
-      "word-roots text=2558284043 std=3e9e1c54a1 q=09a2072023",
+      "word-roots text=2558284043 std=3e9e1c54a1 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=dd4f785883 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=d1ebc6cf80 q=c61867de33",
       "media-smarts text=e34e2d845a std=58fff58492 q=943a38fda8",
@@ -450,7 +450,7 @@
     "overview": "69b6560292",
     "units": [
       "ca-g5-first-nations text=f796428324 std=e97ba5f3cd q=d0bc223517",
-      "ca-g5-explorers text=31163461fe std=618a423f0a q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=618a423f0a q=dcdb1614ab",
       "ny-g5-columbian-exchange text=18b9dc4878 std=2b8056b994 q=625d765c55",
       "ca-g5-thirteen-colonies text=b2ab7c1f74 std=5aed2c94a4 q=17e62378ec",
       "ca-g5-colonial-economy text=469755cd16 std=434d853ed9 q=78476c23e0",
@@ -612,7 +612,7 @@
     ]
   },
   "7/social": {
-    "overview": "d4d0525c48",
+    "overview": "d864231684",
     "units": [
       "wa-g6-mesopotamia-egypt text=61442a607b std=b2d2545b89 q=232c3963ae",
       "wa-g6-india-china text=a5c5b3db4e std=87b3aef22e q=13133eb41e",
@@ -625,7 +625,9 @@
       "ny-g6-eastern-hemisphere text=103aa7e4f7 std=fd003e6ca6 q=8c66a7f43a",
       "al-g9-imperialism text=1d173fb7ea std=02407d2b53 q=54d6b5411e",
       "al-g9-decolonization text=977d47cf58 std=ef224cdc7b q=b398b0a977",
-      "in-g7-japan text=7742caed64 std=48aaa390e2 q=b3ff2d05e0"
+      "in-g7-japan text=7742caed64 std=48aaa390e2 q=b3ff2d05e0",
+      "in-g7-maps-resources text=9f7614529e std=08bd1c22cd q=63487e559e",
+      "in-g7-trade-currency text=a347410df7 std=1e78c6a6fb q=699b49c6c3"
     ]
   },
   "7/spanish": {
@@ -642,12 +644,12 @@
     "overview": "e64c4ae05b",
     "units": [
       "close-reading text=b5e48e1704 std=4a9571f613 q=9a7ad6cfde",
-      "word-study text=e9a31820f1 std=4052dd835a q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=4052dd835a q=d5161b7efe",
       "strategies-8 text=14cb61c3b0 std=4111ecae12 q=e9e599784b",
       "digital-8 text=742bfe22d6 std=46ed7eb48c q=314d5c282f",
       "writing-8 text=d9bb3a4cad std=44bdaaaccb q=0d80919dc4",
       "mb-word-power-8 text=3f40ceb555 std=44ced7f1b7 q=37cdbb840c",
-      "wa-g8-media-influence text=17e98c9229 std=be70f80445 q=d957e11aea",
+      "wa-g8-media-influence text=17e98c9229 std=9cb479d998 q=d957e11aea",
       "or-g8-weigh-the-evidence text=d58b9eae3f std=f002f6f3e2 q=a6a4434e5b",
       "ca-g8-literary-connections text=b809fd29ef std=66b8974dfb q=cb28432094",
       "ca-g8-arguments-and-sources text=4f3991e0e7 std=8e9eb822d7 q=4674ede1f1",
@@ -695,7 +697,7 @@
     ]
   },
   "8/social": {
-    "overview": "ddacdd6cbf",
+    "overview": "3882f85827",
     "units": [
       "ca-g8-revolutionary-ideas text=543eb450c3 std=b69c724c13 q=1bdb99ec2b",
       "ca-g8-founding-ideals text=acee6a08c8 std=9e33ef2dc4 q=26fd931b32",
@@ -709,7 +711,8 @@
       "or-g8-reconstruction text=693a3316b8 std=633b9d2184 q=4c87f1ca5f",
       "maps-graphs-8 text=78520d151d std=c4f10e4232 q=db3f6f1744",
       "mb-evidence-8 text=29b0073788 std=a01799f5cf q=d69f09c163",
-      "az-g8-personal-finance text=901cb5bfef std=bedfbd16b4 q=2b320ea4ea"
+      "az-g8-personal-finance text=901cb5bfef std=bedfbd16b4 q=2b320ea4ea",
+      "in-g8-land-and-growth text=f5cfc621ed std=871d0745fe q=500dcfc02a"
     ]
   },
   "8/spanish": {
@@ -726,7 +729,7 @@
     "overview": "860323e17f",
     "units": [
       "close-reading text=1934195db9 std=31aca70520 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=c6cbc2087b q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=c6cbc2087b q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=5025d270d0 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=16fdbb75d5 q=12c40c9d05",
       "devices-9 text=320de0c79d std=ddff5f9f68 q=2531ff43de",
@@ -740,11 +743,11 @@
     ]
   },
   "9/math": {
-    "overview": "6994e47e95",
+    "overview": "8a9147aa6b",
     "units": [
       "polynomials text=608ddf33d1 std=f9162cf5a9 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=a5901a482a q=4823df05ba",
-      "linear-relations text=d5718915ca std=0a7f7e42e4 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=a5901a482a q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=0a7f7e42e4 q=c2016c0863",
       "lines-9 text=a0d34ff620 std=866ece55e1 q=952170d895",
       "data-9 text=d107431976 std=47fed3cef1 q=03d4d4469f",
       "wa-g9-functions text=9916295729 std=715f8a1169 q=690ab442e5",
@@ -756,7 +759,9 @@
       "wa-g9-two-way-tables text=08e8a9ad61 std=82e528f9aa q=1d2a6401be",
       "ca-g9-graphs-in-context text=e2d9e480a6 std=42d19d84ad q=6deb0ccb0c",
       "ca-g9-quadratic-models text=e2431655e9 std=0fab46ba25 q=e8e0fc2873",
-      "ca-g9-correlation text=ed2bf24b1a std=677e8648d5 q=540d564248"
+      "ca-g9-correlation text=ed2bf24b1a std=677e8648d5 q=540d564248",
+      "ca-g9-radicals text=cd838d74e4 std=1d2b66028b q=0f70fd4499",
+      "in-g9-quadratic-zeros text=4e7cc18b88 std=9235a98cf4 q=ae3000b869"
     ]
   },
   "9/science": {
@@ -787,7 +792,7 @@
     ]
   },
   "9/social": {
-    "overview": "b455b64562",
+    "overview": "2f79288013",
     "units": [
       "ca-g9-foundations text=7e73500361 std=e25ca06010 q=88c273c390",
       "ca-g9-forms-of-government text=47a5b003ba std=40c5f83c5b q=46e402dbc2",
@@ -798,7 +803,9 @@
       "ca-g9-media text=67bc186bc5 std=aadb4e4117 q=0fc3f3ad1e",
       "az-g8-supply-demand text=1c77997248 std=e849e6cb82 q=46468612cb",
       "in-g9-governing-indiana text=8af11332a8 std=071cd4b3eb q=9ca1a1781a",
-      "in-g9-economics text=a14a35fb20 std=ff7d1044a5 q=5fa055f5d2"
+      "in-g9-economics text=a14a35fb20 std=ff7d1044a5 q=5fa055f5d2",
+      "in-g9-elections text=5222e43b0a std=f4bdaadd30 q=e2140ad46b",
+      "in-g9-markets-indicators text=308a401ab8 std=7e871bb6ea q=7b048b1df9"
     ]
   },
   "9/spanish": {

@@ -1,4 +1,5 @@
-import { coreQuestions, frQuestions, type FrItem } from "../french";
+import { coreQuestions, frOrder, frQuestions, type FrItem } from "../french";
+import { sample } from "../random";
 import type { GenerateOptions, Question, Unit } from "../types";
 import { sk } from "./kit";
 
@@ -441,7 +442,7 @@ const CONTRIBUTIONS: FrItem[] = [
   ["What does “un écrivain” mean?", "a writer", ["a singer", "a farmer", "a leader"], CONTRIBUTION_HINT, "✍️"],
   ["What does “une chanteuse” mean?", "a singer (a woman)", ["a writer", "a farmer", "a leader"], CONTRIBUTION_HINT, "🎤"],
   ["What does “un artiste” mean?", "an artist", ["a leader", "a farmer", "a teacher"], CONTRIBUTION_HINT, "🎨"],
-  ["How do you say singer, for a woman? (Buffy Sainte-Marie is a Cree singer-songwriter born on a First Nation in Saskatchewan.)", "chanteuse", ["écrivaine", "cheffe", "exploratrice"], CONTRIBUTION_HINT, "🎤"],
+  ["How do you say singer, for a woman?", "chanteuse", ["écrivaine", "cheffe", "exploratrice"], "A woman who sings is une chanteuse. A man who sings is un chanteur.", "🎤"],
   ["How do you say writer, for a woman? (Gabrielle Roy was a French-language writer from Manitoba.)", "écrivaine", ["chanteuse", "exploratrice", "agricultrice"], CONTRIBUTION_HINT, "✍️"],
   ["Céline Dion is a singer from Québec. She sings in…", "French and English", ["only Latin", "only Cree", "only German"], "Many Francophone artists sing in both French and English.", "🎤"],
   ["Canada's two official languages are…", "English and French", ["English and Cree", "French and Spanish", "English and Latin"], "The Official Languages Act of 1969 made English and French official languages of the federal government.", "🍁"],
@@ -713,6 +714,198 @@ const CALENDAR: FrItem[] = [
   ["What does “Aujourd'hui, c'est lundi” mean?", "Today is Monday.", ["Tomorrow is Monday.", "Yesterday was Monday.", "Today is Sunday."], CAL_HINT, "📅"],
 ];
 
+// ---------- Grade 5 Immersion listening (5.CO.1, 5.CO.2) ----------
+// Passages are shown so read-aloud can speak French; parents may also use them as reading practice.
+
+const FR = { lang: "fr" as const };
+const LISTEN_HINT = "Écoute (ou lis) le texte. Cherche l'idée principale et les indices.";
+const PREDICT_CHECK = "Fais une prédiction, puis vérifie avec le texte.";
+
+const LISTEN_PASSAGES = {
+  parc: {
+    type: "passage" as const,
+    title: "Au parc",
+    paragraphs: ["Maya arrive au parc avec son ballon. Ses amis jouent déjà. Elle court vers eux et dit : « On joue ensemble? » Tout le monde sourit."],
+  },
+  pluie: {
+    type: "passage" as const,
+    title: "La pluie",
+    paragraphs: ["Il pleut depuis le matin. Léo ne peut pas jouer dehors. Il prend un livre et s'assoit près de la fenêtre. Bientôt, il rit : l'histoire est drôle!"],
+  },
+  chien: {
+    type: "passage" as const,
+    title: "Le chien perdu",
+    paragraphs: ["Priya cherche son chien partout. Elle regarde dans la cour, puis près de l'école. Enfin, elle trouve Max sous un arbre. Elle est très soulagée."],
+  },
+  gateau: {
+    type: "passage" as const,
+    title: "Le gâteau",
+    paragraphs: ["Ana et son père préparent un gâteau. Ils cassent des œufs et mélangent la farine. Une bonne odeur remplit la cuisine. À la fin, toute la famille goûte."],
+  },
+  neige: {
+    type: "passage" as const,
+    title: "La première neige",
+    paragraphs: ["Ce matin, tout est blanc dehors. Noé met sa tuque et ses mitaines. Il construit un petit bonhomme de neige avec sa sœur. Ils rient beaucoup."],
+  },
+  bibliotheque: {
+    type: "passage" as const,
+    title: "À la bibliothèque",
+    paragraphs: ["Sam choisit un livre sur les planètes. La bibliothécaire lui sourit. Il lit tranquillement à une table. Avant de partir, il range le livre."],
+  },
+  bus: {
+    type: "passage" as const,
+    title: "Le bus scolaire",
+    paragraphs: ["Le bus s'arrête devant l'école. Les enfants montent un par un. Kenji s'assoit près de la fenêtre. Il voit des arbres et des maisons jusqu'à chez lui."],
+  },
+  jardin: {
+    type: "passage" as const,
+    title: "Dans le jardin",
+    paragraphs: ["Zoé plante des graines avec sa grand-mère. Elles arrosent la terre. Chaque jour, Zoé regarde. Un jour, de petites pousses vertes apparaissent!"],
+  },
+};
+
+const LISTENING: FrItem[] = [
+  ["Quelle est l'idée principale?", "Maya veut jouer avec ses amis au parc.", ["Maya perd son ballon.", "Maya a froid au parc.", "Maya lit un livre."], LISTEN_HINT, LISTEN_PASSAGES.parc],
+  ["Que dit Maya à ses amis?", "On joue ensemble?", ["Au revoir!", "Où est mon ballon?", "J'ai faim."], LISTEN_HINT, LISTEN_PASSAGES.parc],
+  ["Comment se sentent les amis à la fin?", "Ils sont contents.", ["Ils sont fâchés.", "Ils sont tristes.", "Ils ont peur."], LISTEN_HINT, LISTEN_PASSAGES.parc],
+  ["Quelle est l'idée principale?", "Léo lit un livre parce qu'il pleut.", ["Léo joue dehors sous la pluie.", "Léo cuisine un gâteau.", "Léo perd son livre."], LISTEN_HINT, LISTEN_PASSAGES.pluie],
+  ["Pourquoi Léo ne joue-t-il pas dehors?", "Il pleut.", ["Il est malade.", "Il a peur.", "Il n'a pas d'amis."], LISTEN_HINT, LISTEN_PASSAGES.pluie],
+  ["Comment se sent Léo pendant la lecture?", "Il rit : l'histoire est drôle.", ["Il pleure.", "Il s'ennuie.", "Il a peur."], LISTEN_HINT, LISTEN_PASSAGES.pluie],
+  ["Quelle est l'idée principale?", "Priya retrouve son chien.", ["Priya achète un chien.", "Priya perd son livre.", "Priya va à l'école."], LISTEN_HINT, LISTEN_PASSAGES.chien],
+  ["Où trouve-t-elle Max?", "Sous un arbre", ["Dans le bus", "À la bibliothèque", "Dans la cuisine"], LISTEN_HINT, LISTEN_PASSAGES.chien],
+  ["Comment se sent Priya à la fin?", "Elle est soulagée.", ["Elle est fâchée.", "Elle a faim.", "Elle a sommeil."], LISTEN_HINT, LISTEN_PASSAGES.chien],
+  ["Quelle est l'idée principale?", "Ana et son père font un gâteau pour la famille.", ["Ana perd des œufs.", "Ana joue dehors.", "Ana lit une recette seule."], LISTEN_HINT, LISTEN_PASSAGES.gateau],
+  ["Que font-ils d'abord?", "Ils cassent des œufs et mélangent la farine.", ["Ils goûtent le gâteau.", "Ils vont au parc.", "Ils lavent la voiture."], LISTEN_HINT, LISTEN_PASSAGES.gateau],
+  ["Qui goûte à la fin?", "Toute la famille", ["Seulement Ana", "Seulement le père", "Les voisins"], LISTEN_HINT, LISTEN_PASSAGES.gateau],
+  ["Quelle est l'idée principale?", "Noé et sa sœur jouent dans la neige.", ["Noé va à l'école sous la pluie.", "Noé lit près de la fenêtre.", "Noé perd sa tuque."], LISTEN_HINT, LISTEN_PASSAGES.neige],
+  ["Que mettent-ils avant de sortir?", "Une tuque et des mitaines", ["Des sandales", "Un maillot de bain", "Rien"], LISTEN_HINT, LISTEN_PASSAGES.neige],
+  ["Que construisent-ils?", "Un bonhomme de neige", ["Un château de sable", "Un cerf-volant", "Un gâteau"], LISTEN_HINT, LISTEN_PASSAGES.neige],
+  ["Quelle est l'idée principale?", "Sam lit un livre à la bibliothèque.", ["Sam joue au soccer.", "Sam cuisine.", "Sam perd un livre."], LISTEN_HINT, LISTEN_PASSAGES.bibliotheque],
+  ["De quoi parle le livre de Sam?", "Des planètes", ["Des chiens", "Des gâteaux", "Des bus"], LISTEN_HINT, LISTEN_PASSAGES.bibliotheque],
+  ["Que fait Sam avant de partir?", "Il range le livre.", ["Il court dehors.", "Il mange un fruit.", "Il dort."], LISTEN_HINT, LISTEN_PASSAGES.bibliotheque],
+  ["Quelle est l'idée principale?", "Kenji rentre chez lui en bus scolaire.", ["Kenji marche jusqu'à l'école.", "Kenji perd son sac.", "Kenji lit dans le jardin."], LISTEN_HINT, LISTEN_PASSAGES.bus],
+  ["Où s'assoit Kenji?", "Près de la fenêtre", ["Devant le chauffeur", "Sur le toit", "Dans la cour"], LISTEN_HINT, LISTEN_PASSAGES.bus],
+  ["Que voit-il pendant le trajet?", "Des arbres et des maisons", ["Des poissons", "Des avions", "Des montagnes de sable"], LISTEN_HINT, LISTEN_PASSAGES.bus],
+  ["Quelle est l'idée principale?", "Zoé et sa grand-mère font pousser des plantes.", ["Zoé achète des fleurs.", "Zoé lit un livre de jardinage.", "Zoé joue dans la neige."], LISTEN_HINT, LISTEN_PASSAGES.jardin],
+  ["Que font-elles après avoir planté?", "Elles arrosent la terre.", ["Elles mangent les graines.", "Elles courent au parc.", "Elles ouvrent un livre."], LISTEN_HINT, LISTEN_PASSAGES.jardin],
+  ["Qu'est-ce qui apparaît un jour?", "De petites pousses vertes", ["De la neige", "Un ballon", "Un bus"], LISTEN_HINT, LISTEN_PASSAGES.jardin],
+  ["D'après le titre « Le chien perdu », de quoi peut parler le texte?", "D'un animal qu'on cherche", ["D'un gâteau", "D'une pluie", "D'un bus"], PREDICT_CHECK, LISTEN_PASSAGES.chien],
+  ["D'après le titre « La première neige », que peux-tu prédire?", "Il y a de la neige dehors.", ["Il fait très chaud.", "On nage à la plage.", "On plante des graines."], PREDICT_CHECK, LISTEN_PASSAGES.neige],
+  ["Le titre est « Le gâteau ». Quelle prédiction est la meilleure?", "Quelqu'un prépare un dessert.", ["Quelqu'un perd un chien.", "Quelqu'un prend le bus.", "Quelqu'un lit sur les planètes."], PREDICT_CHECK, LISTEN_PASSAGES.gateau],
+  ["Le titre est « À la bibliothèque ». Où se passe probablement l'histoire?", "Dans un endroit avec des livres", ["Dans une cuisine", "Dans un jardin", "Dans un bus"], PREDICT_CHECK, LISTEN_PASSAGES.bibliotheque],
+];
+
+const LISTEN_ORDERS: { prompt: string; hint: string; items: string[] }[] = [
+  {
+    prompt: "Remets les consignes dans l'ordre.",
+    hint: "D'abord ouvre ton cahier, ensuite écris la date, puis lis la consigne, enfin lève la main.",
+    items: ["Ouvre ton cahier.", "Écris la date.", "Lis la consigne.", "Lève la main."],
+  },
+  {
+    prompt: "Remets les étapes dans l'ordre.",
+    hint: "Pour faire un sandwich : pain, beurre, fromage, puis manger.",
+    items: ["Prends deux tranches de pain.", "Mets du beurre.", "Ajoute du fromage.", "Mange le sandwich."],
+  },
+  {
+    prompt: "Remets les directives dans l'ordre.",
+    hint: "Avant de sortir : tuque, mitaines, manteau, puis ouvre la porte.",
+    items: ["Mets ta tuque.", "Mets tes mitaines.", "Mets ton manteau.", "Ouvre la porte."],
+  },
+  {
+    prompt: "Remets les étapes du jardin dans l'ordre.",
+    hint: "Creuser, planter, arroser, puis attendre les pousses.",
+    items: ["Creuse un petit trou.", "Mets les graines.", "Arrose la terre.", "Attends les pousses."],
+  },
+  {
+    prompt: "Remets les étapes de la bibliothèque dans l'ordre.",
+    hint: "Entrer, choisir, lire, puis ranger.",
+    items: ["Entre dans la bibliothèque.", "Choisis un livre.", "Lis tranquillement.", "Range le livre."],
+  },
+];
+
+function listeningGenerate(opts?: GenerateOptions): Question[] {
+  const orders = sample(LISTEN_ORDERS, 2).map((o) => frOrder(o.prompt, o.hint, o.items, FR));
+  return [...frQuestions(LISTENING, opts, 6, FR), ...orders];
+}
+
+// ---------- Level 5 Core French reading strategies (5.GL.3) ----------
+
+const PREDICT_HINT = "Use the title and familiar French words to predict, then check the passage.";
+
+const PREDICT_PASSAGES = {
+  chat: {
+    type: "passage" as const,
+    title: "Le chat perdu",
+    paragraphs: ["Mia cherche son chat Minou. Elle regarde sous le lit et derrière le canapé. Enfin, Minou miaule dans une boîte. Mia rit et le prend dans ses bras."],
+  },
+  faim: {
+    type: "passage" as const,
+    title: "J'ai faim",
+    paragraphs: ["Amir a faim après l'école. Il ouvre le frigo et prend une pomme. Il mange aussi un morceau de fromage. Après, il fait ses devoirs."],
+  },
+  neige: {
+    type: "passage" as const,
+    title: "Il neige!",
+    paragraphs: ["Léa regarde par la fenêtre. Il neige beaucoup. Elle met sa tuque rouge et court dehors. Elle fait un ange dans la neige."],
+  },
+  ecole: {
+    type: "passage" as const,
+    title: "À l'école",
+    paragraphs: ["Sam arrive en classe. Il dit bonjour à son enseignante. Il ouvre son cahier et écrit la date. Ensuite, la classe lit une histoire."],
+  },
+  ami: {
+    type: "passage" as const,
+    title: "Mon ami",
+    paragraphs: ["Noé a un nouvel ami, Kenji. Ils jouent au soccer à la récréation. Kenji apprend des mots en français. Noé dit : « Tu es mon ami! »"],
+  },
+  pluie: {
+    type: "passage" as const,
+    title: "Il pleut",
+    paragraphs: ["Il pleut ce matin. Zoé ne peut pas aller au parc. Elle lit un livre sur le canapé. Quand la pluie s'arrête, elle sort."],
+  },
+  gouter: {
+    type: "passage" as const,
+    title: "Le goûter",
+    paragraphs: ["Après l'école, Ana prépare un goûter. Elle coupe des fraises et verse du jus. Ses amis mangent avec elle. Tout le monde dit merci."],
+  },
+  bus: {
+    type: "passage" as const,
+    title: "Le bus",
+    paragraphs: ["Le bus scolaire arrive. Priya monte et trouve une place. Elle regarde par la fenêtre. Bientôt, elle descend devant sa maison."],
+  },
+};
+
+const PREDICT_ITEMS: FrItem[] = [
+  ["The title is « Le chat perdu ». What do you predict the text is about?", "A lost cat", ["A rainy day", "A school bus", "A snack"], PREDICT_HINT, "🐱"],
+  ["After reading « Le chat perdu », was your prediction right? The text is about…", "Mia finding her cat Minou", ["Mia cooking dinner", "Mia riding a bus", "Mia playing soccer"], PREDICT_HINT, PREDICT_PASSAGES.chat],
+  ["Which familiar word in the title « Le chat perdu » helps you predict?", "chat (cat)", ["école (school)", "bus", "neige (snow)"], PREDICT_HINT, "🔎"],
+  ["Where does Mia find Minou?", "In a box", ["At school", "On the bus", "In the snow"], PREDICT_HINT, PREDICT_PASSAGES.chat],
+  ["The title is « J'ai faim ». What do you predict?", "Someone is hungry", ["Someone is cold", "Someone lost a pet", "Someone rides a bus"], PREDICT_HINT, "🍎"],
+  ["After reading « J'ai faim », what does Amir eat?", "An apple and some cheese", ["Soup and bread", "Only candy", "Nothing"], PREDICT_HINT, PREDICT_PASSAGES.faim],
+  ["Which word in « J'ai faim » means “I am hungry”?", "J'ai faim", ["Il neige", "Bonjour", "Merci"], PREDICT_HINT, "🗣️"],
+  ["What does Amir do after eating?", "His homework", ["He goes to sleep", "He rides the bus", "He plays soccer"], PREDICT_HINT, PREDICT_PASSAGES.faim],
+  ["The title is « Il neige! ». What do you predict?", "Snowy weather", ["A hot day at the beach", "A lost cat", "A snack at school"], PREDICT_HINT, "❄️"],
+  ["After reading « Il neige! », what does Léa make outside?", "A snow angel", ["A cake", "A sandwich", "A kite"], PREDICT_HINT, PREDICT_PASSAGES.neige],
+  ["Which familiar word helped you predict snow?", "neige", ["école", "bus", "fromage"], PREDICT_HINT, "❄️"],
+  ["What colour is Léa's tuque?", "Red", ["Blue", "Green", "Black"], PREDICT_HINT, PREDICT_PASSAGES.neige],
+  ["The title is « À l'école ». Where will the story likely take place?", "At school", ["At the beach", "In a forest", "On a farm"], PREDICT_HINT, "🏫"],
+  ["After reading « À l'école », what does Sam write first?", "The date", ["A letter home", "A shopping list", "A song"], PREDICT_HINT, PREDICT_PASSAGES.ecole],
+  ["What does the class do next?", "Reads a story", ["Goes swimming", "Cooks lunch", "Plays hockey"], PREDICT_HINT, PREDICT_PASSAGES.ecole],
+  ["The title is « Mon ami ». What do you predict?", "A friendship", ["A weather report", "A cooking lesson", "A bus schedule"], PREDICT_HINT, "🤝"],
+  ["After reading « Mon ami », what do Noé and Kenji play?", "Soccer", ["Hockey", "Chess", "Tennis"], PREDICT_HINT, PREDICT_PASSAGES.ami],
+  ["What is Kenji learning?", "French words", ["How to cook", "How to drive", "How to swim"], PREDICT_HINT, PREDICT_PASSAGES.ami],
+  ["The title is « Il pleut ». What do you predict?", "Rainy weather", ["Snow and ice", "A sunny picnic", "A lost cat"], PREDICT_HINT, "🌧️"],
+  ["After reading « Il pleut », what does Zoé do while it rains?", "She reads a book", ["She goes to the park", "She rides the bus", "She builds a snowman"], PREDICT_HINT, PREDICT_PASSAGES.pluie],
+  ["When does Zoé go outside?", "When the rain stops", ["In the middle of the storm", "Never", "Before breakfast only"], PREDICT_HINT, PREDICT_PASSAGES.pluie],
+  ["The title is « Le goûter ». What do you predict?", "A snack time", ["A snow day", "A bus ride", "A lost pet"], PREDICT_HINT, "🍓"],
+  ["After reading « Le goûter », what does Ana prepare?", "Strawberries and juice", ["Soup and bread", "Only water", "Pizza"], PREDICT_HINT, PREDICT_PASSAGES.gouter],
+  ["What do her friends say?", "Merci", ["Au revoir only", "Bonsoir", "Pardon"], PREDICT_HINT, PREDICT_PASSAGES.gouter],
+  ["The title is « Le bus ». What do you predict?", "A bus trip", ["A cooking class", "A snow angel", "A lost cat"], PREDICT_HINT, "🚌"],
+  ["After reading « Le bus », where does Priya get off?", "In front of her house", ["At the library", "At the park", "At a store"], PREDICT_HINT, PREDICT_PASSAGES.bus],
+  ["Which strategy helped before reading « Le bus »?", "Using the title and words you know", ["Skipping the title", "Covering the page", "Waiting for English"], PREDICT_HINT, "🧠"],
+  ["A good reading strategy for a French text is…", "Predict from the title, then check as you read", ["Guess without looking", "Ignore familiar words", "Read only the last line"], PREDICT_HINT, "📖"],
+];
+
 // ---------- The units ----------
 
 export const cf1: Unit[] = [
@@ -745,6 +938,18 @@ export const cf4: Unit[] = [
   core({ id: "sk-cf4-fransaskois", title: "Fransaskois, Métis and First Nations", emoji: "🌾", blurb: "French in Saskatchewan", parentNote: "Francophone, Métis and First Nations cultures in Saskatchewan: the Fransaskois, Michif, the sash, fiddle music and prairie words in French.", standards: ["4.C.1", "Francophone, First Nations and Métis cultures in Saskatchewan"], items: FRANSASKOIS }),
 ];
 
+export const cf5: Unit[] = [
+  core({
+    id: "sk-cf5-predire",
+    title: "Predict and check",
+    emoji: "🔎",
+    blurb: "Use the title, then check as you read",
+    parentNote: "Level 5 Core French reading strategies: predict from a French title and familiar words, then check the short passage (5.GL.3).",
+    standards: ["5.GL.3", "using reading strategies for familiar French texts in guided situations"],
+    items: PREDICT_ITEMS,
+  }),
+];
+
 export const cf6: Unit[] = [
   core({ id: "sk-cf6-noms-de-lieux", title: "Place names and ways of life", emoji: "🗺️", blurb: "French and First Nations names on the map", parentNote: "How French, First Nations and Métis languages and cultures shaped Saskatchewan place names and ways of life: the fur trade, voyageurs, carts, sashes and prairie words.", standards: ["6.C.1", "the influence of French, First Nations and Métis languages and cultures on place names and ways of life"], items: PLACE_NAMES }),
 ];
@@ -754,6 +959,15 @@ export const cf8: Unit[] = [
 ];
 
 export const imm5: Unit[] = [
+  unit({
+    id: "sk-imm5-ecoute",
+    title: "Écoute et comprends",
+    emoji: "👂",
+    blurb: "Idée principale, consignes et prédictions",
+    parentNote: "Read aloud for listening; on-screen text is reading practice for access. Grade 5 Immersion listening: main idea, multi-step directions, and predict-then-check (5.CO.1, 5.CO.2).",
+    standards: ["5.CO.1, 5.CO.2", "understanding spoken French: main ideas, multi-step directions, and listening strategies such as predicting and checking"],
+    generate: listeningGenerate,
+  }),
   immersion({ id: "sk-imm5-cultures", title: "Fransaskois, Métis et Premières Nations", emoji: "🌾", blurb: "Personnages, évènements et traditions", parentNote: "French Immersion culture unit: French Canadian, Métis and First Nations people, events and traditions, with a Saskatchewan focus. Questions and answers are in French; hints are in English.", standards: ["5.VC.3", "French Canadian, Métis and First Nations people, historical events and cultural traditions"], items: IMM5 }),
 ];
 

@@ -49,4 +49,10 @@ export const lessons: GradeLessons = {
     ["Michif mixes French and Cree.", "It is spoken by Métis people."],
     "une langue des Métis",
   ),
+  "immersion/sk-imm5-ecoute": lesson(
+    ["Listen for the main idea: what is the whole message about?", "Multi-step directions have an order: first, next, then, finally.", "Before you listen, predict from the title; while you listen, check if you were right."],
+    "Le titre est « Le chien perdu ». Quelle est la meilleure prédiction?",
+    ["« Chien » means dog and « perdu » means lost.", "So the text is likely about looking for a dog."],
+    "On cherche un animal",
+  ),
 };

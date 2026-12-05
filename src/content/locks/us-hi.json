@@ -338,7 +338,7 @@
       "super-sentences text=127a9846e3 std=f7a84ea734 q=cee1adb645",
       "word-builders text=31c0e4d41e std=5ca2552d6a q=ca7b8000df",
       "sound-alikes text=810d4b50da std=392fc042b1 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=f98bb6b989 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=f98bb6b989 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=532f10154e q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=452042ae06 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=476d70e377 q=aa8d1f716c",
@@ -416,7 +416,7 @@
       "figurative-language text=dca8bec883 std=de2e39053e q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=b5d80b000a q=b07dca097e",
       "context-clues text=022a00b494 std=eefd8ad69a q=2eb1ac232b",
-      "word-roots text=2558284043 std=70df6debfd q=09a2072023",
+      "word-roots text=2558284043 std=70df6debfd q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=0240a313bf q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=6811a9ce77 q=c61867de33",
       "media-smarts text=e34e2d845a std=ff0372c9d7 q=943a38fda8",
@@ -475,7 +475,7 @@
       "wa-g5-constitution text=4fce7c7602 std=0bb308a4ad q=2d1d2c254b",
       "or-g5-timeline text=d6feb485b6 std=b7128106b3 q=750a99801f",
       "hi-g5-native-nations text=e25c871ed7 std=093f7570fc q=1b9245a5b2",
-      "hi-g5-explorers text=a45cdeb87f std=4438faa0cb q=f808a2eb7e"
+      "hi-g5-explorers text=a45cdeb87f std=4438faa0cb q=d808f64385"
     ]
   },
   "5/spanish": {
@@ -587,7 +587,7 @@
       "wa-g7-research-skills text=a0906b3c59 std=3595aaf828 q=4901d7cfd4",
       "wa-g7-media-framing text=dfd5377178 std=c202945961 q=1f917ebc68",
       "wa-g7-spelling-rules text=2551a36a70 std=5b0a3e01ab q=a7dae53aa2",
-      "hi-g7-story-analysis text=95aaab6c6b std=5a02b19749 q=201e4b853b",
+      "hi-g7-story-analysis text=b1c0904afd std=5a02b19749 q=7d97c0e2df",
       "hi-g7-info-analysis text=b56dff11be std=244f10436b q=04373d3743"
     ]
   },
@@ -616,7 +616,7 @@
   "7/science": {
     "overview": "49d346e156",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=0e67da3a21 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=0e67da3a21 q=2dedc944bd",
       "ecosystems-7 text=7f94e0036b std=5b34a7034f q=041251a723",
       "food-chains-7 text=fef8ede051 std=29137fe6ea q=777910f336",
       "cycles-succession-7 text=966cbdbe7e std=ff6026d16b q=c45e49da11",
@@ -661,7 +661,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=431598ea81 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=622fcf5dd4 q=92bd771be1",
-      "word-study text=e9a31820f1 std=2208384762 q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=2208384762 q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=f27b17cdc2 q=291e5761a1",
       "narrator-8 text=b609477509 std=4989337f19 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=699c7d87a1 q=bb2163dc62",
@@ -696,7 +696,10 @@
       "wa-g8-slope text=5956a66b16 std=9d71605f7e q=2c900999a3",
       "wa-g8-two-way-tables text=cfbbd30e3f std=1378313df2 q=806c0ab1ec",
       "ca-g8-linear-models text=184aa29541 std=8668914dce q=75e8287d42",
-      "wa-g7-angles text=73a7a5215c std=d574bcb9c8 q=1c4acd8aaa"
+      "wa-g7-angles text=73a7a5215c std=d574bcb9c8 q=1c4acd8aaa",
+      "hi-g8-points-on-lines text=bf5bc958c5 std=7585a97190 q=2b12e75ea8",
+      "hi-g8-inequalities text=5470b39aeb std=c8f224b3b9 q=fd3bf63e12",
+      "hi-g8-sectors-and-arcs text=c0bec84d16 std=b3e9f252e6 q=5c8a13e484"
     ]
   },
   "8/science": {
@@ -744,7 +747,7 @@
     "overview": "11aa4334d3",
     "units": [
       "close-reading text=1934195db9 std=c4d98723ce q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=05ece86741 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=05ece86741 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=2851879711 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=ff961724d2 q=12c40c9d05",
       "devices-9 text=320de0c79d std=b33a822eae q=2531ff43de",
@@ -764,8 +767,8 @@
     "units": [
       "exponent-laws text=14558089af std=07728ce5b4 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=662d116cad q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=d7395d7e8d q=4823df05ba",
-      "linear-relations text=d5718915ca std=530008b1f9 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=d7395d7e8d q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=530008b1f9 q=c2016c0863",
       "expressions-9 text=c4cbafb40c std=83c2bdaf33 q=a48fbbb76c",
       "lines-9 text=a0d34ff620 std=0bbe2435e2 q=952170d895",
       "data-9 text=d107431976 std=75ad4a3810 q=03d4d4469f",

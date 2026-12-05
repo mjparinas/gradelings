@@ -231,19 +231,19 @@ export const NEVADA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on problem solving, supporting ideas with evidence and independent research. State test scores are separate from the report card.",
     },
     "6": {
-      overview: "6th grade is the start of middle school in many Nevada districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather, and social studies in Nevada's middle school standards includes Early World Civilizations: the first farmers, river valley civilizations, Greece, Rome, India and China, world beliefs and trade.",
+      overview: `6th grade is the start of middle school in many Nevada districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather. In ${APP_NAME}, 6th-grade social studies follows Early World Civilizations (the first farmers, river valley civilizations, Greece, Rome, India and China, world beliefs and trade), then World Geography and Global Studies in 7th grade and Early U.S. History in 8th grade; Nevada's 6–8 band allows those courses in any order, and districts may teach them differently.`,
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {
-      overview: "In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources, and social studies in Nevada's middle school standards includes World Geography and Global Studies: world regions, cultures, governments and economies, and Nevada's place in the world.",
+      overview: `In 7th grade, students work with proportional relationships, operations with negative numbers and equations. Science covers chemical reactions, ecosystems and Earth's resources. In ${APP_NAME}, 7th-grade social studies is World Geography and Global Studies (world regions, cultures, governments and economies, and Nevada's place in the world), with Early World Civilizations in 6th grade and Early U.S. History in 8th grade; Nevada's 6–8 band allows those courses in any order, and districts may teach them differently.`,
       lookFor: "Look for comments on independence, study habits and confidence with the harder math and reading ahead.",
     },
     "8": {
-      overview: "8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space, and social studies is Early U.S. History and Civic Ideals, from the Constitution to Reconstruction, including Nevada's part in it: the emigrant trails, the Comstock Lode and statehood during the Civil War. Students take Smarter Balanced and the Nevada Science Assessment.",
+      overview: `8th grade prepares students for high school. Math covers linear equations, functions and the Pythagorean theorem. Science covers forces, heredity and space. In ${APP_NAME}, 8th-grade social studies is Early U.S. History and Civic Ideals, from the Constitution to Reconstruction, including Nevada's part in it: the emigrant trails, the Comstock Lode and statehood during the Civil War, after Early World Civilizations in 6th grade and World Geography in 7th grade; Nevada's 6–8 band allows those courses in any order, and districts may teach them differently. Students take Smarter Balanced and the Nevada Science Assessment.`,
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} covers civics and economics, including how Nevada governs itself under its 1864 constitution, plus financial literacy, which Nevada's high school standards include.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English practice includes argument moves: choosing a precise claim, matching evidence and answering a counterclaim. Social studies in ${APP_NAME} covers civics and economics, including how Nevada governs itself under its 1864 constitution, plus financial literacy, which Nevada's high school standards include.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

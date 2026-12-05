@@ -2,7 +2,9 @@ import type { Unit } from "../../types";
 import { bankUnit } from "../own";
 
 // Indiana Grade 9 social studies: governing Indiana and Benjamin Harrison from the high school United States
-// Government course (USG.3.4, 3.6, 3.9, 3.12, 5.2), and the core ideas of Indiana's Economics course (E.1, E.4, E.6, E.7).
+// Government course (USG.3.4, 3.6, 3.9, 3.12, 5.2), elections and the Electoral College (USG.3.8, 3.11), the core ideas
+// of Indiana's Economics course (E.1, E.4, E.6, E.7), and shifts in supply and demand and measures of the economy (E.2.4,
+// E.5.1).
 
 export const SOCIAL_9: Unit[] = [
   bankUnit({
@@ -77,6 +79,81 @@ export const SOCIAL_9: Unit[] = [
       ["Why does the Federal Reserve act independently of elected officials?", "so short-term politics doesn't drive monetary policy", ["so it can make laws", "so it can collect taxes", "so it can run elections"], "Independence supports stable prices.", true],
       ["Clearly defined property rights help a market economy because people…", "invest knowing they will keep what they build", ["can take anything they want", "never trade", "stop working"], "Secure ownership encourages investment.", true],
       ["Investing in workers' education is investing in… capital.", "human", ["natural", "public", "foreign"], "Skills raise productivity.", true],
+    ],
+  }),
+  bankUnit({
+    id: "in-g9-elections",
+    title: "Elections and the Electoral College",
+    emoji: "🗳️",
+    blurb: "How Americans vote, from Indiana's polls to 270 electoral votes",
+    parentNote:
+      "Practices how elections work at the national, state and local levels (registering, Indiana's photo ID and primary, districts and redistricting, the Seventeenth Amendment), and the Electoral College: how electoral votes are counted, why the framers created it, and the arguments for and against it today.",
+    standards: ["USG.3.8; USG.3.11", "the electoral process and election systems at the national, state and local levels, and the original purpose of the Electoral College and its relevance today"],
+    items: [
+      ["A state's number of electoral votes equals…", "its number of US representatives plus its two senators", ["its population in millions", "its number of counties", "one vote per state"], "Every state gets at least three."],
+      ["Indiana has 9 members in the US House of Representatives, so it has… electoral votes.", "11", ["9", "2", "92"], "Add the two senators: 9 + 2."],
+      ["There are… electoral votes in all.", "538", ["270", "435", "100"], "435 representatives + 100 senators + 3 for Washington, D.C."],
+      ["To win the presidency, a candidate needs at least… electoral votes.", "270", ["538", "100", "435"], "That is a majority of 538."],
+      ["Washington, D.C. has 3 electoral votes because of the…", "Twenty-third Amendment", ["First Amendment", "Nineteenth Amendment", "Bill of Rights"], "It was ratified in 1961."],
+      ["In Indiana and most other states, the candidate who wins the state's popular vote gets…", "all of the state's electoral votes", ["half of them", "none of them", "one of them"], "This is called winner-take-all."],
+      ["The framers created the Electoral College partly as a compromise between choosing the President by…", "a vote of Congress and a direct popular vote", ["the governors and the Supreme Court", "the army and the navy", "a lottery and inheritance"], "They debated both ideas at the Constitutional Convention."],
+      ["If no candidate wins a majority of electoral votes, the President is chosen by the…", "House of Representatives", ["Senate", "Supreme Court", "governors"], "Each state's delegation casts one vote."],
+      ["A state's electoral votes can change after each census because…", "its number of House seats can change with its population", ["governors vote to change them", "the Supreme Court assigns them", "they rotate every year"], "Seats are divided among the states every ten years."],
+      ["In the elections of 2000 and 2016, the winner of the Electoral College…", "did not win the national popular vote", ["won every state", "was chosen by the Senate", "won all 538 electoral votes"], "It also happened in 1888, when Benjamin Harrison won."],
+      ["To vote in Indiana, a person must be a US citizen, at least 18 by Election Day, and…", "registered to vote", ["a homeowner", "a college graduate", "a member of a political party"], "Registration lists who may vote."],
+      ["At the polls in Indiana, voters must show…", "a photo ID issued by the state or the United States", ["a library card", "a report card", "a bank statement"], "Indiana passed its voter ID law in 2005."],
+      ["A primary election is held to…", "choose each party's candidates for the general election", ["choose the President directly", "pass a new law", "pick Supreme Court justices"], "The winners go on to the November ballot."],
+      ["Indiana holds its primary elections in…", "May", ["November", "January", "August"], "The general election follows in November."],
+      ["Federal general elections are held on the Tuesday after the first Monday in…", "November", ["January", "May", "July"], "Congress set the date in the 1800s."],
+      ["The Seventeenth Amendment let voters directly elect…", "US senators", ["the President", "Supreme Court justices", "cabinet members"], "Before 1913, state legislatures chose senators."],
+      ["Members of the US House are elected from…", "districts with about the same number of people", ["the whole nation at once", "each county", "each city"], "Each district has one representative."],
+      ["Redrawing district lines after each census is called…", "redistricting", ["impeachment", "a filibuster", "ratification"], "In Indiana, the General Assembly draws the lines."],
+      ["In Indiana, elections are run by…", "county election officials, with the secretary of state as chief election official", ["the President", "the Indiana Supreme Court", "private companies alone"], "Each of Indiana's 92 counties runs its own polling places."],
+      ["Drawing district lines to give one party an advantage is called…", "gerrymandering", ["filibustering", "lobbying", "impeaching"], "It is named after Governor Elbridge Gerry.", true],
+      ["The Twelfth Amendment changed the Electoral College so that electors…", "cast separate votes for President and Vice President", ["no longer vote", "are chosen by the Supreme Court", "vote only in Washington, D.C."], "It followed the tie in the election of 1800.", true],
+      ["One argument for keeping the Electoral College is that it…", "makes candidates win support across many states", ["lets the Supreme Court choose", "counts every vote twice", "ends campaigning"], "A candidate needs wins in many places.", true],
+      ["One argument against the Electoral College is that…", "a candidate can win without the most popular votes", ["it makes every vote count the same", "it was never in the Constitution", "it lets each state elect its own president"], "This has happened five times.", true],
+      ["A swing state is one where…", "either major party has a real chance of winning", ["one party always wins", "no one votes", "there are no electoral votes"], "Candidates spend much of their time there.", true],
+      ["A candidate wins a state's popular vote 51% to 49%. In a winner-take-all state, that candidate gets…", "all of the state's electoral votes", ["51% of them", "none of them", "half of them"], "Even a small lead takes every vote.", true],
+      ["Why do candidates often spend little time in states where one party almost always wins?", "those electoral votes are already likely decided", ["those states have no electoral votes", "campaigning there is against the law", "those states vote last"], "They focus where the result is in doubt.", true],
+      ["In local elections in Indiana, voters choose officials such as…", "mayors, county commissioners and school board members", ["the President's cabinet", "federal judges", "ambassadors"], "Local offices are on the ballot too.", true],
+    ],
+  }),
+  bankUnit({
+    id: "in-g9-markets-indicators",
+    title: "Market Shifts and Measuring the Economy",
+    emoji: "📊",
+    blurb: "What moves supply and demand, and how we measure the economy",
+    parentNote:
+      "Practices what shifts demand (tastes, income, substitutes and complements) and supply (costs, technology, weather, the number of sellers), how each shift changes price and quantity, and the main measures of how the economy is doing: GDP, the unemployment rate and inflation.",
+    standards: ["E.2.4; E.5.1", "factors that shift market supply and demand and how they change price and quantity, and measures of economic performance such as GDP, unemployment and inflation"],
+    items: [
+      ["A news report says blueberries are very healthy. What happens to the demand for blueberries?", "it increases", ["it decreases", "it stays the same", "it disappears"], "A change in tastes shifts demand."],
+      ["If demand for a good rises and supply stays the same, its price usually…", "rises", ["falls", "stays the same", "drops to zero"], "More buyers compete for the same goods."],
+      ["A drought cuts the corn harvest in Indiana. What happens to the supply of corn?", "it decreases", ["it increases", "it stays the same", "it doubles"], "Weather can shift supply."],
+      ["If supply falls and demand stays the same, the price usually…", "rises", ["falls", "stays the same", "drops to zero"], "Less is for sale to the same buyers."],
+      ["A new machine lets a factory make bikes more cheaply. The supply of bikes…", "increases", ["decreases", "stays the same", "ends"], "Better technology lowers costs."],
+      ["If supply rises and demand stays the same, the price usually…", "falls", ["rises", "stays the same", "doubles"], "Sellers lower prices to sell the extra goods."],
+      ["Hot dogs and hot dog buns are complements. If the price of hot dogs drops, demand for buns…", "increases", ["decreases", "stays the same", "disappears"], "People buy more hot dogs, so they need more buns."],
+      ["Coffee and tea are substitutes. If the price of coffee rises, demand for tea…", "increases", ["decreases", "stays the same", "disappears"], "Some coffee drinkers switch to tea."],
+      ["When people's incomes rise, demand for most goods…", "increases", ["decreases", "stays the same", "ends"], "People can afford to buy more."],
+      ["More companies start selling phone cases. The supply of phone cases…", "increases", ["decreases", "stays the same", "ends"], "More sellers mean more supply."],
+      ["A rise in the cost of steel makes the supply of cars…", "decrease", ["increase", "stay the same", "double"], "Higher costs mean producers make fewer cars at each price."],
+      ["Gross domestic product (GDP) measures…", "the market value of all final goods and services produced in a country in a year", ["the money the government spends", "the number of people with jobs", "how much a country imports"], "GDP is the most common measure of an economy's size."],
+      ["GDP per person is found by dividing GDP by…", "the population", ["the number of states", "the number of businesses", "the price level"], "It shows output per person."],
+      ["The unemployment rate is the percentage of…", "the labor force that is looking for work but has no job", ["all people who are not working", "students in school", "retired people"], "People not looking for work are not in the labor force."],
+      ["The government agency that reports the US unemployment rate each month is the…", "Bureau of Labor Statistics", ["Federal Reserve", "Supreme Court", "Department of State"], "It is part of the Department of Labor."],
+      ["The Consumer Price Index (CPI) is used to measure…", "inflation", ["unemployment", "population", "exports"], "It tracks the price of a typical basket of goods."],
+      ["A market basket of goods cost $100 last year and costs $103 this year. Prices rose by…", "3%", ["103%", "30%", "0.3%"], "(103 − 100) ÷ 100 = 3%."],
+      ["A recession is usually a time when…", "real GDP falls and unemployment rises", ["real GDP rises fast", "prices fall to zero", "everyone has a job"], "The economy shrinks for a while."],
+      ["Which change would shift the demand curve for a good, not just move along it?", "a change in consumers' tastes", ["a change in the good's own price", "a change in the quantity supplied", "a change in the label on the box"], "A change in a good's own price moves along the curve.", true],
+      ["Real GDP differs from nominal GDP because real GDP…", "is adjusted for inflation", ["counts only imports", "leaves out services", "is measured in gold"], "Real GDP shows whether output grew, not just prices.", true],
+      ["Which person is counted as unemployed?", "a worker who lost a job and is looking for a new one", ["a retired grandparent", "a full-time student who is not looking for work", "a person with a full-time job"], "Unemployed people are without work and looking for it.", true],
+      ["Which is counted in this year's US GDP?", "a new car built in Indiana this year", ["a used car sold again", "shares of stock bought from another person", "a gift of cash to a friend"], "GDP counts new final goods and services.", true],
+      ["Inflation hurts people most when their income…", "stays the same while prices rise", ["rises faster than prices", "is spent on nothing", "grows every month"], "Their money buys less.", true],
+      ["A new technology cuts the cost of making solar panels, while demand stays the same. What happens?", "the price falls and the quantity sold rises", ["the price rises and fewer are sold", "nothing changes", "the price rises and more are sold"], "Supply shifts right.", true],
+      ["Demand for new homes grows while the supply of builders shrinks. Home prices will most likely…", "rise", ["fall", "stay the same", "drop to zero"], "Both changes push prices up.", true],
+      ["When unemployment is high, the economy is producing…", "less than it could", ["more than it could", "exactly what it could", "nothing at all"], "Idle workers are unused resources.", true],
     ],
   }),
 ];

@@ -307,7 +307,7 @@
     ]
   },
   "3/social": {
-    "overview": "dac6d32332",
+    "overview": "68e1e9e4fc",
     "units": [
       "meeting-needs text=40a76a9522 std=3fbdffdb9d q=3ac35931e2",
       "az-g2-continents-oceans text=3c092e19d9 std=0a26f59788 q=73975f9cd7",
@@ -317,7 +317,8 @@
       "ny-g5-governments text=4b0cc1fe2e std=7c32354773 q=a7367abdf1",
       "ny-g5-cultures text=42261a8532 std=2d14bf3ef7 q=c16d8e5921",
       "or-g5-earn-and-save text=c264e57498 std=7565e4d795 q=9f54445f7e",
-      "ky-g3-kentucky-and-the-world text=6398063ce0 std=67e5e002e6 q=d68f0b53b2",
+      "ky-g3-kentucky-and-the-world text=2cb3e2f51c std=e6e1776de9 q=f77b417d57",
+      "ky-g3-world-regions-maps text=4e0debfb3c std=671d68649a q=1f23b2d90d",
       "ky-g3-world-inventors text=97a625fccd std=58ddf269b4 q=dec553c7da"
     ]
   },
@@ -342,7 +343,7 @@
       "super-sentences text=127a9846e3 std=99bab683a5 q=cee1adb645",
       "word-builders text=31c0e4d41e std=d2a7ff0500 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=61f2c63019 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=f0e16aa846 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=f0e16aa846 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=307503eca8 q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=a6868c28f9 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=15866e6f49 q=aa8d1f716c",
@@ -394,7 +395,7 @@
   "4/social": {
     "overview": "bc6aa8f482",
     "units": [
-      "ca-g5-explorers text=31163461fe std=bb746b2ffc q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=bb746b2ffc q=dcdb1614ab",
       "ny-g5-columbian-exchange text=d1e9c8a03f std=c05142e0ec q=625d765c55",
       "wa-g5-thirteen-colonies text=268bab3377 std=84832830f1 q=dd5f1aba73",
       "ca-g5-colonial-economy text=302c8d93ea std=2132d8f4b2 q=78476c23e0",
@@ -421,7 +422,7 @@
       "figurative-language text=dca8bec883 std=8c83e1a027 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=87e923c496 q=b07dca097e",
       "context-clues text=022a00b494 std=46dc0a122f q=2eb1ac232b",
-      "word-roots text=2558284043 std=9f3dd587d7 q=09a2072023",
+      "word-roots text=2558284043 std=9f3dd587d7 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=0c41a02509 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=ee326db520 q=c61867de33",
       "media-smarts text=e34e2d845a std=1a53409f5c q=943a38fda8",
@@ -644,7 +645,7 @@
     ]
   },
   "7/social": {
-    "overview": "2af714f871",
+    "overview": "31bdb6ddd6",
     "units": [
       "ca-g7-rome-byzantium text=c53fc6377b std=6a4295c35b q=6ce9a18bea",
       "islamic-world text=1f09d059f3 std=c87c8b10fb q=d3b20da097",
@@ -658,7 +659,9 @@
       "ca-g7-science-enlightenment text=21d3f8a8dc std=ad584a027f q=fad5c3978d",
       "ca-g7-aztec-inca text=d2c994043b std=e3e5021a56 q=b409112db4",
       "ca-g7-exploration-and-empire text=91fd18d7c8 std=9370ae7a37 q=2d3e0d7a38",
-      "ny-g5-economics text=c6e08cdf26 std=8d1569ae6e q=b1deb4ea50"
+      "ny-g5-economics text=c6e08cdf26 std=8d1569ae6e q=b1deb4ea50",
+      "ky-g7-maps-600-1600 text=749ec299f2 std=1794fc330c q=ea618837ad",
+      "ky-g7-inquiry-600-1600 text=c2aafac24c std=2df35dd890 q=d4c68772d1"
     ]
   },
   "7/spanish": {
@@ -676,7 +679,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=f55a6d10cd q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=7c92ae5f78 q=92bd771be1",
-      "word-study text=e9a31820f1 std=b5b09cc427 q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=b5b09cc427 q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=5fe73e3ec3 q=291e5761a1",
       "narrator-8 text=b609477509 std=3dadc64d5b q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=4f4d740b8a q=bb2163dc62",
@@ -762,7 +765,7 @@
     "overview": "365492e0b7",
     "units": [
       "close-reading text=1934195db9 std=b64b85f191 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=fa1a0bf498 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=fa1a0bf498 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=17c285d091 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=7968ae4010 q=12c40c9d05",
       "devices-9 text=320de0c79d std=6f82a63b35 q=2531ff43de",
@@ -782,8 +785,8 @@
     "units": [
       "exponent-laws text=14558089af std=d4cf2a162f q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=ab3a820362 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=160010021b q=4823df05ba",
-      "linear-relations text=d5718915ca std=1f79f1e3f9 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=160010021b q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=1f79f1e3f9 q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=6c788595a2 q=bae78cb576",
       "number-sets-9 text=2e841b16e4 std=8343d559be q=0bb5534a95",
       "expressions-9 text=c4cbafb40c std=daffe93059 q=a48fbbb76c",

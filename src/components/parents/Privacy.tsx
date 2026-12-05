@@ -43,7 +43,7 @@ export function PrivacyPanels() {
       <Panel title="🔐 What we store">
         <ul className="flex list-disc flex-col gap-2 pl-5 font-read text-ink-soft">
           <li>A first name (or nickname), grade, optional birth year and avatar for each child.</li>
-          <li>Practice results: which unit, right or wrong, and how long it took. No free text, photos or voice recordings.</li>
+          <li>Practice results: which unit, right or wrong, and how long it took. No photos or voice recordings. In Grades 5 to 9 a child may type a short answer on some questions; we only keep it when it is wrong, and only up to 30 characters.</li>
           <li>Your email and a securely hashed password if you create an account.</li>
           <li>No ads, and we never sell data.</li>
         </ul>

@@ -279,6 +279,16 @@ describe("QuestionVisual", () => {
     expect(Number(minuteHand.getAttribute("y2"))).toBeCloseTo(16);
   });
 
+  it("hides the minute hand when hourOnly is set", () => {
+    show({ type: "clock", hour: 9, minute: 0, hourOnly: true });
+    const clock = screen.getByRole("img", { name: "an analog clock with only the hour hand" });
+    const hands = [...clock.querySelectorAll("line[stroke-linecap]")];
+    expect(hands).toHaveLength(1);
+    // 9:00 with only the hour hand: points left.
+    expect(Number(hands[0].getAttribute("x2"))).toBeCloseTo(29);
+    expect(Number(hands[0].getAttribute("y2"))).toBeCloseTo(50);
+  });
+
   it("moves the hour hand along with the minutes", () => {
     show({ type: "clock", hour: 6, minute: 30 });
     const hourHand = screen.getByRole("img", { name: "an analog clock" }).querySelector("line[stroke-linecap]")!;

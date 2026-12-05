@@ -86,7 +86,7 @@ export const PLAN_LANGUAGE: Record<string, Entry[]> = {
     ["super-sentences", "share", "4.L.1; 4.L.2; 4.W.6", "compound sentences, fragments and run-ons"],
     ["word-builders", "share", "4.F.8; 4.F.10; 4.R.5", "prefixes, suffixes and roots"],
     ["sound-alikes", "share", "4.F.10; 4.R.5; 4.R.7", "homophones and homographs"],
-    ["paragraph-power", "share", "4.W.3; 4.W.1", "topic sentences, details and transitions"],
+    ["paragraph-power", "share", "4.W.3; 4.W.1; 4.W.6", "topic sentences, details and transitions, and strengthening writing by ordering, revising and editing"],
     ["grammar-4", "adopt", "4.L.1; 4.L.2; 4.W.6", "relative pronouns and verb forms"],
     ["wa-g4-media-and-sources", "adopt", "4.IR.3; 4.IR.5", "searching, judging sources and reading the purpose of media messages"],
     ["wa-g4-spelling-rules", "adopt", "4.F.9; 4.L.1; 4.L.2", "spelling words correctly using rules for endings, plurals and common words"],

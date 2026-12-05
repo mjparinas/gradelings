@@ -26,7 +26,7 @@ export const FOCUS: Record<string, string[]> = {
   "6/math": MATH("ratios and rates, negative numbers, and expressions"),
   "7/math": MATH("proportional relationships, integers, and equations"),
   "8/math": MATH("linear equations, functions, and the Pythagorean theorem"),
-  "9/math": MATH("Algebra I: linear and quadratic equations, functions, systems and data, with some geometry"),
+  "9/math": MATH("Algebra I: linear and quadratic equations, functions, systems, radicals and data"),
 
   "k/language": ELA("listening to stories and finding key details", "letters, sounds and first words"),
   "1/language": ELA("retelling stories and reading short information texts", "phonics, fluency and writing sentences"),
@@ -57,7 +57,7 @@ export const FOCUS: Record<string, string[]> = {
   "4/social": ["Indiana's land, glaciers and first peoples", "Indiana history, from statehood to today", "Indiana's government and economy"],
   "5/social": ["Early North America and European exploration", "The colonies and the American Revolution", "The Constitution, the Bill of Rights and the new nation"],
   "6/social": ["Europe and the Americas, from ancient times to the Industrial Revolution", "Forms of government, trade and economic systems", "Civics: the US and Indiana Constitutions and the three branches"],
-  "7/social": ["Early civilizations and religions of Africa and Asia", "Kingdoms, empires and trade routes", "Colonization, independence and the region today"],
-  "8/social": ["The Revolution, the Constitution and the new nation", "Growth, reform and westward expansion", "The Civil War and Reconstruction"],
-  "9/social": ["United States Government: the Constitution, the branches and rights", "Indiana's government and taking part as a citizen", "Economics: markets, money and economic policy"],
+  "7/social": ["Early civilizations and religions of Africa and Asia", "Kingdoms, empires and trade routes", "Maps over time, resources, trade, and independence from colonial rule"],
+  "8/social": ["The Revolution, the Constitution and the new nation", "Growth, reform and westward expansion, and the mountains, rivers and farmland that shaped it", "The Civil War and Reconstruction"],
+  "9/social": ["United States Government: the Constitution, the branches, elections and rights", "Indiana's government and taking part as a citizen", "Economics: markets, money, measuring the economy and economic policy"],
 };

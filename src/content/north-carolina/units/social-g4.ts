@@ -3,8 +3,9 @@ import { bankUnit } from "../own";
 
 // North Carolina's own Grade 4 social studies units: North Carolina studies (its regions, first peoples, history from
 // the colony to today, state government, symbols and economy). American Indian content is light and in the present
-// tense, about living communities and governments, with nothing sacred or ceremonial. Slavery, removal and the 1898
-// Wilmington coup are told plainly.
+// tense, about living communities and governments, with nothing sacred or ceremonial. The Eastern Band of Cherokee
+// Indians and the Lumbee Tribe are both federally recognized. Slavery, removal and the 1898 Wilmington coup are told
+// plainly.
 
 export const SOCIAL_4: Unit[] = [
   bankUnit({
@@ -49,11 +50,12 @@ export const SOCIAL_4: Unit[] = [
     emoji: "🪶",
     blurb: "North Carolina's first peoples, long ago and today.",
     parentNote:
-      "Practices the American Indian nations of North Carolina, long ago and today: the eight tribes the state recognizes (among them the Eastern Band of Cherokee Indians and the Lumbee Tribe), how they govern themselves, how they were forced from their land, and how they keep their communities strong.",
+      "Practices the American Indian nations of North Carolina, long ago and today: the eight tribes the state recognizes (among them the Eastern Band of Cherokee Indians and the Lumbee Tribe, both federally recognized), how they govern themselves, how they were forced from their land, and how they keep their communities strong.",
     standards: ["4.B.1.2; 4.H.1.2; 4.C&G.1.2", "North Carolina's American Indian nations, their history and their governments today"],
     items: [
       ["Who were the first people to live in what is now North Carolina?", "American Indians", ["English colonists", "Spanish soldiers"], "They lived here for thousands of years."],
       ["How many American Indian tribes does North Carolina recognize?", "eight", ["two", "fifty"], "Among them are the Lumbee and the Eastern Band of Cherokee."],
+      ["Which two North Carolina tribes are federally recognized?", "the Eastern Band of Cherokee Indians and the Lumbee Tribe", ["the Coharie and the Meherrin", "the Haliwa-Saponi and the Sappony"], "Both the Eastern Band and the Lumbee are federally recognized."],
       ["The largest American Indian tribe in North Carolina is the…", "Lumbee Tribe", ["Coharie Tribe", "Meherrin Nation"], "Many Lumbee live in Robeson County."],
       ["The Eastern Band of Cherokee Indians lives mostly in…", "the mountains of western North Carolina", ["the Outer Banks", "downtown Charlotte"], "Their land is called the Qualla Boundary."],
       ["The Eastern Band of Cherokee Indians' land in the mountains is called the…", "Qualla Boundary", ["Outer Banks", "Research Triangle"], "It is held for the tribe."],

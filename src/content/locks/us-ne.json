@@ -79,7 +79,8 @@
       "wa-k-count-to-100 text=b022222207 std=c6b11d959a q=1e585c0398",
       "wa-k-sort-and-count text=110fe72592 std=ee6c722c37 q=086bb1c433",
       "ca-gk-what-to-measure text=83f9a5e6f2 std=1ad913740a q=14baf722be",
-      "ca-gk-build-shapes text=a3f0498c0c std=a24e25724e q=76259b8a17"
+      "ca-gk-build-shapes text=a3f0498c0c std=a24e25724e q=76259b8a17",
+      "neb-k-coins-and-clocks text=42861e4dac std=deb3da4963 q=a22ec83ee4"
     ]
   },
   "k/science": {
@@ -337,7 +338,7 @@
       "super-sentences text=127a9846e3 std=e568bbcfa2 q=cee1adb645",
       "word-builders text=31c0e4d41e std=c0bfe63662 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=19ebc1e560 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=7b13b26778 q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=7b13b26778 q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=ac68c7f8d3 q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=0ed015b3df q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=d35f9c128b q=aa8d1f716c",
@@ -416,7 +417,7 @@
       "figurative-language text=dca8bec883 std=568d3b8cff q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=d38e93bb8e q=b07dca097e",
       "context-clues text=022a00b494 std=a33a54eef4 q=2eb1ac232b",
-      "word-roots text=2558284043 std=c79aafc33b q=09a2072023",
+      "word-roots text=2558284043 std=c79aafc33b q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=3769051be7 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=55e6054ee1 q=c61867de33",
       "media-smarts text=e34e2d845a std=3f91bb86fd q=943a38fda8",
@@ -616,7 +617,7 @@
   "7/science": {
     "overview": "49d346e156",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=ac50e51599 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=ac50e51599 q=2dedc944bd",
       "ecosystems-7 text=7f94e0036b std=1a75878d0d q=041251a723",
       "food-chains-7 text=fef8ede051 std=003524a4ea q=777910f336",
       "cycles-succession-7 text=966cbdbe7e std=d610513d91 q=c45e49da11",
@@ -665,7 +666,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=9876399b4f q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=22bc66e8df q=92bd771be1",
-      "word-study text=e9a31820f1 std=1fe46eea62 q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=1fe46eea62 q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=338cbe24f8 q=291e5761a1",
       "narrator-8 text=b609477509 std=d608b37cba q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=1f16c43b35 q=bb2163dc62",
@@ -742,7 +743,7 @@
     "overview": "6f4aff926d",
     "units": [
       "close-reading text=1934195db9 std=4fbcf353af q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=20ff3b7b85 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=20ff3b7b85 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=454d16c758 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=86b770e80a q=12c40c9d05",
       "devices-9 text=320de0c79d std=cf47144293 q=2531ff43de",
@@ -762,8 +763,8 @@
     "units": [
       "exponent-laws text=14558089af std=b00ae6c2e2 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=d2be8ce708 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=784d9f0be4 q=4823df05ba",
-      "linear-relations text=d5718915ca std=c8ba1a4532 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=784d9f0be4 q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=c8ba1a4532 q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=59263add1a q=bae78cb576",
       "expressions-9 text=c4cbafb40c std=b523b37748 q=a48fbbb76c",
       "lines-9 text=a0d34ff620 std=c6b390bfeb q=952170d895",
@@ -813,10 +814,10 @@
       "ca-g9-energy-systems text=fc350795a3 std=766d0b2bf3 q=89f3453fe5",
       "ca-g9-waves text=a90a3b2cdf std=e0b08c73f6 q=5707fc5952",
       "ca-g9-stars-universe text=752b7b69fd std=e231b89fdb q=7a758e364a",
-      "ca-g9-earth-interior text=5353771af0 std=abd93447a7 q=ce35f414aa",
-      "ca-g9-climate-feedbacks text=294b68d3fa std=330b5fba88 q=1c06419890",
       "ca-g9-resources text=8c64d966db std=ea292635ce q=4e2c013ca5",
-      "neb-g9-ecosystems text=f91e5128a5 std=d6b8240922 q=7c45bff058"
+      "neb-g9-ecosystems text=f91e5128a5 std=d6b8240922 q=7c45bff058",
+      "neb-g9-climate-feedbacks text=38170acb17 std=7db0b0b168 q=7c6959039a",
+      "neb-g9-earth-interior text=c4277fb8c6 std=f0e1b42f44 q=0de1ffe331"
     ]
   },
   "9/social": {

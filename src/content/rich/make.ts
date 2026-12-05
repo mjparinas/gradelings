@@ -1,5 +1,5 @@
 import { pick, randInt, sample, shuffle } from "../random";
-import type { Choice, FillQuestion, HighlightQuestion, MatchQuestion, MistakeQuestion, MultiQuestion, SayQuestion, TilesQuestion, Visual } from "../types";
+import type { Choice, FillQuestion, HighlightQuestion, MatchQuestion, MistakeQuestion, MultiQuestion, SayQuestion, TilesQuestion, Visual, WriteQuestion } from "../types";
 
 // Builders for the newer question kinds. Each takes plain data, so a unit's pool reads like a list.
 
@@ -54,6 +54,19 @@ export function fill(prompt: string, hint: string, text: string, answers: string
 
 export function tiles(prompt: string, hint: string, parts: string[], opts: Partial<Pick<TilesQuestion, "extra" | "join" | "accept" | "visual">> = {}): TilesQuestion {
   return { kind: "tiles", prompt, hint, tiles: parts, ...opts };
+}
+
+/** Short typed word or phrase (Grades 5–9). Prefer Canadian spelling in `answer`; US/UK variants still match. */
+export function write(prompt: string, hint: string, answer: string, opts: { accept?: string[]; visual?: Visual } = {}): WriteQuestion {
+  const accept = [...new Set(opts.accept ?? [])].filter((a) => a !== answer);
+  return {
+    kind: "write",
+    prompt,
+    hint,
+    answer,
+    ...(accept.length ? { accept } : {}),
+    ...(opts.visual ? { visual: opts.visual } : {}),
+  };
 }
 
 export const NAMES = ["Mia", "Ravi", "Zoe", "Kai", "Ana", "Omar", "Priya", "Leo"];
