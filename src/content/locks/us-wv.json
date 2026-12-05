@@ -715,9 +715,9 @@
   "8/science": {
     "overview": "f175b0ed92",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=c7786ed417 q=7e2eecbebf",
+      "atoms-and-elements text=7c83b3e634 std=c7786ed417 q=1442a05703",
       "particles-mixtures-7 text=03fc7e2a6b std=4420b81a9f q=f719092f87",
-      "wa-g7-reactions text=ab228d4e77 std=876c094343 q=cfd3d54d6f",
+      "wa-g7-reactions text=ab228d4e77 std=876c094343 q=487a148e3f",
       "mixtures text=a0c891d276 std=483fa641eb q=36dfdadbba",
       "particles-heat-ab text=6901bc2124 std=a51c3f9787 q=26cfcc3a0f",
       "ca-g7-materials text=c9c13e6fa2 std=9d6ce479ca q=0102add63d",
@@ -801,11 +801,11 @@
     "units": [
       "cells-from-cells text=bf9b3d6d2e std=37a8dfe69a q=17bf1b2a92",
       "reproduction text=d702789bd4 std=13fefba1ea q=c9637838d5",
-      "atoms-and-electrons text=5dc2e26422 std=9b14198632 q=77c28ee671",
+      "atoms-and-electrons text=5dc2e26422 std=9b14198632 q=8665bb8257",
       "bonding-and-reactions text=8a0ea04bc7 std=e67cdc5f1a q=05ec43f844",
       "photosynthesis-respiration-9 text=aa7d1dc3bb std=8e464a6732 q=a8703c2a22",
-      "periodic-table-9 text=d006b85cec std=26117640ed q=0f98494808",
-      "chemical-change-ab text=89d7e56152 std=9531e4050f q=16a95d55f4",
+      "periodic-table-9 text=d006b85cec std=26117640ed q=2a58b82808",
+      "chemical-change-ab text=89d7e56152 std=9531e4050f q=cdab95a40b",
       "mb-evolution-and-selection text=ad74bb913c std=c2568504cc q=2382318afc",
       "mb-energy-and-magnetism text=bf9645c400 std=1c09c5a76c q=bb013f51ee",
       "wa-g9-motion text=322c25c859 std=9688d0f9f9 q=47e7cd3e9b",

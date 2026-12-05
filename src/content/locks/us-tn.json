@@ -647,8 +647,8 @@
   "7/science": {
     "overview": "b3c5f34a91",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=048abe8cac q=2dedc944bd",
-      "wa-g7-reactions text=ab228d4e77 std=98cee243ae q=cfd3d54d6f",
+      "atoms-and-elements text=7c83b3e634 std=048abe8cac q=ff394a138c",
+      "wa-g7-reactions text=ab228d4e77 std=98cee243ae q=487a148e3f",
       "particles-heat-ab text=6901bc2124 std=19afe90026 q=26cfcc3a0f",
       "ca-g7-food-molecules text=e1df7f815c std=3cd6ada069 q=bcca467e71",
       "cells-and-life text=26001b2c5a std=d29f3cf234 q=a094ada7e9",
@@ -831,8 +831,8 @@
       "reproduction text=d702789bd4 std=4b9acedda2 q=c9637838d5",
       "ca-g9-populations text=e3ef475f95 std=12d9c0925b q=c047ae9c38",
       "ca-g9-evolution-evidence text=9228985495 std=85fb67b5e3 q=f70430bd71",
-      "periodic-table-9 text=d006b85cec std=90403a18d7 q=0f98494808",
-      "atoms-and-electrons text=5dc2e26422 std=b7c79cecf4 q=77c28ee671",
+      "periodic-table-9 text=d006b85cec std=90403a18d7 q=2a58b82808",
+      "atoms-and-electrons text=5dc2e26422 std=b7c79cecf4 q=8665bb8257",
       "bonding-and-reactions text=8a0ea04bc7 std=64d709cbc4 q=05ec43f844",
       "wa-g9-motion text=322c25c859 std=1757da12b0 q=47e7cd3e9b",
       "ca-g9-energy-systems text=fc350795a3 std=f9bce3840a q=89f3453fe5",

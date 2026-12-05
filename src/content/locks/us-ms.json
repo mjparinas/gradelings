@@ -649,14 +649,14 @@
   "7/science": {
     "overview": "04c8575f15",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=f4e5a0ec75 q=2dedc944bd",
+      "atoms-and-elements text=7c83b3e634 std=f4e5a0ec75 q=ff394a138c",
       "cycles-succession-7 text=966cbdbe7e std=b2b8e0fa31 q=c45e49da11",
       "food-chains-7 text=fef8ede051 std=790f5de0d8 q=777910f336",
       "particles-mixtures-7 text=03fc7e2a6b std=25e63e334b q=f719092f87",
       "particles-heat-ab text=6901bc2124 std=533ef13f84 q=26cfcc3a0f",
-      "periodic-table-9 text=2562499dad std=cb31284f81 q=0f98494808",
-      "wa-g7-reactions text=ab228d4e77 std=2433618274 q=cfd3d54d6f",
-      "chemical-change-ab text=89d7e56152 std=b591ced1e3 q=16a95d55f4",
+      "periodic-table-9 text=2562499dad std=cb31284f81 q=2a58b82808",
+      "wa-g7-reactions text=ab228d4e77 std=2433618274 q=487a148e3f",
+      "chemical-change-ab text=89d7e56152 std=b591ced1e3 q=cdab95a40b",
       "heat-transfer-7 text=ed13580dc2 std=c7ff89edeb q=0a19dcf82f",
       "ms-g7-climate text=530efde9bc std=a730d19609 q=3163c14dd0",
       "ms-g7-seasons-tides text=69acd403c5 std=37bbb0c9c4 q=975241c011"
@@ -827,7 +827,7 @@
     "units": [
       "cells-from-cells text=bf9b3d6d2e std=eaeb7c058b q=17bf1b2a92",
       "reproduction text=d702789bd4 std=f9cb224ed7 q=c9637838d5",
-      "atoms-and-electrons text=5dc2e26422 std=4e73767e62 q=77c28ee671",
+      "atoms-and-electrons text=5dc2e26422 std=4e73767e62 q=8665bb8257",
       "bonding-and-reactions text=8a0ea04bc7 std=61ba64dea9 q=05ec43f844",
       "cells-diffusion-ab text=caaea79aff std=d6fa4d5780 q=650ba01e94",
       "ca-g9-body-systems text=8ec013e18e std=1d07270cb3 q=380a6cd41f",
@@ -838,8 +838,8 @@
       "mb-evolution-and-selection text=ad74bb913c std=9a6d5e1efe q=2382318afc",
       "ca-g9-populations text=e3ef475f95 std=e675e3ce39 q=c047ae9c38",
       "ca-g9-structure-materials text=8bf27446b7 std=7930e5eae6 q=e5eeea39f0",
-      "periodic-table-9 text=d006b85cec std=633f1b5d81 q=0f98494808",
-      "chemical-change-ab text=89d7e56152 std=3753c1b831 q=16a95d55f4",
+      "periodic-table-9 text=d006b85cec std=633f1b5d81 q=2a58b82808",
+      "chemical-change-ab text=89d7e56152 std=3753c1b831 q=cdab95a40b",
       "wa-g9-motion text=322c25c859 std=763dffc301 q=47e7cd3e9b",
       "ca-g9-waves text=a90a3b2cdf std=16291cd49c q=5707fc5952",
       "ca-g9-energy-systems text=fc350795a3 std=d33b60662f q=89f3453fe5",

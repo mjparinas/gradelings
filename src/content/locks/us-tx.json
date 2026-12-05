@@ -585,9 +585,9 @@
     "overview": "dab2cf2fb5",
     "units": [
       "particles-mixtures-7 text=70c06c4567 std=8446f17e3e q=f719092f87",
-      "periodic-table-9 text=2562499dad std=e5dde257a3 q=0f98494808",
+      "periodic-table-9 text=2562499dad std=e5dde257a3 q=2a58b82808",
       "density-buoyancy-8 text=c2491145a6 std=298989ff1e q=f407b6c023",
-      "wa-g7-reactions text=786ae9bc11 std=879fc90cff q=cfd3d54d6f",
+      "wa-g7-reactions text=786ae9bc11 std=879fc90cff q=487a148e3f",
       "forces-at-work text=5f5393489c std=93364fee21 q=4430fad17e",
       "newtons-laws text=22bc06c840 std=4501bec7ae q=2ebfc6b71c",
       "wa-g8-energy text=655dfe6f3b std=b596787a10 q=cdf3dadeb8",
@@ -677,7 +677,7 @@
   "7/science": {
     "overview": "49067d036b",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=a7575a6d81 q=2dedc944bd",
+      "atoms-and-elements text=7c83b3e634 std=a7575a6d81 q=ff394a138c",
       "matter-changes-5 text=76ddfb727a std=49a22efb4a q=d36ded63b1",
       "solutions-separation-7 text=2f7dc8f574 std=70444cff8f q=65a2517d87",
       "nb-motion-forces-8 text=a3e4ee29f0 std=1b2aad70d1 q=4f1a481301",
@@ -768,7 +768,7 @@
     "overview": "3f28fc5aec",
     "units": [
       "compounds-9 text=e809c7578c std=d3b797b4ce q=425bfbcb8a",
-      "chemical-change-ab text=89d7e56152 std=6367bc1cc4 q=16a95d55f4",
+      "chemical-change-ab text=89d7e56152 std=6367bc1cc4 q=cdab95a40b",
       "wa-g9-motion text=322c25c859 std=da71de59e0 q=47e7cd3e9b",
       "light-and-radiation text=9e640798cf std=b8d4b068fb q=9cc1a70761",
       "cycles-succession-7 text=966cbdbe7e std=e31766b3c0 q=c45e49da11",
