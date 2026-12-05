@@ -72,4 +72,45 @@ export const LESSONS: GradeLessons = {
     ],
     "separating government into branches",
   ),
+  "social/sd-g6-africa": lesson(
+    [
+      "Key features include the Sahara, the Sahel, the Nile and the Congo River.",
+      "Desertification in the Sahel and unsafe water are big environmental issues.",
+      "Many African countries gained independence in the 1950s and 1960s.",
+    ],
+    "What is desertification?",
+    ["Desert means dry land.", "Land slowly becomes like a desert."],
+    "good land turning into desert",
+  ),
+  "social/sd-g6-latin-america": lesson(
+    [
+      "Key features: the Amazon Rainforest, the Andes Mountains and the Atacama Desert.",
+      "Most people speak Spanish, but Brazil speaks Portuguese.",
+      "Issues include rainforest loss in Brazil and air pollution in Mexico City.",
+    ],
+    "Why is the Amazon Rainforest shrinking?",
+    ["People clear land.", "Trees are cut for farms, ranches, logging and mining."],
+    "people cut and clear it for farms and logging",
+  ),
+  // Copied from the Grade 7 social lessons: South Dakota teaches these world-geography units in Grade 6.
+  "social/ga-g7-southwest-asia": lesson(
+    [
+      "Key features include the Tigris and Euphrates Rivers, the Persian Gulf and the Arabian Peninsula.",
+      "Oil is the region's most important export.",
+      "Water is scarce, so sharing rivers is an important issue.",
+    ],
+    "What is Southwest Asia's most important export?",
+    ["It is found under the desert and the Gulf.", "It is used for fuel."],
+    "oil",
+  ),
+  "social/ga-g7-southern-eastern-asia": lesson(
+    [
+      "Key features include the Himalayas, the Ganges and the Yangtze Rivers.",
+      "The Ganges is polluted and the Yangtze has huge dams.",
+      "China, India and Japan have large economies.",
+    ],
+    "Which mountains are the highest in the world?",
+    ["They are in southern Asia.", "Mount Everest is part of them."],
+    "the Himalayas",
+  ),
 };

@@ -80,7 +80,10 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ny-g8-city-immigrants", "adopt", "5.SS.9; 5.SS.10", "immigrants and growing cities around the beginning of the 20th century"],
   ],
   "6/social": [
-    ["ga-g7-southern-eastern-asia", "adopt", "6.SS.3", "the geography of southern and eastern Asia"],
+    ["ga-g7-southwest-asia", "adopt", "6.SS.3", "the geography of the Middle East: rivers, seas, countries and resources"],
+    ["ga-g7-southern-eastern-asia", "adopt", "6.SS.3", "the geography of southern, central and eastern Asia"],
+    ["ga-g6-australia", "adopt", "6.SS.3", "the geography of Australia, Antarctica and the Pacific"],
+    ["ga-g6-canada", "adopt", "6.SS.3", "the geography of Canada and northern North America"],
     ["wa-g6-mesopotamia-egypt", "adopt", "6.SS.4", "influential ideas from Mesopotamia and Egypt, such as written law"],
     ["ca-g6-hebrews-kush", "adopt", "6.SS.4", "influential ideas from the ancient Hebrews"],
     ["wa-g6-greece-rome", "adopt", "6.SS.4; 6.SS.5", "democracy in Athens, the Roman Republic and Roman law"],

@@ -556,7 +556,12 @@
   "6/social": {
     "overview": "d60b92aaf0",
     "units": [
-      "ga-g7-southern-eastern-asia text=ff3822bd69 std=a8350db0f9 q=8096a11c26",
+      "sd-g6-africa text=787066d64d std=5ca9689f32 q=148a62b99c",
+      "sd-g6-latin-america text=1a787e3ba2 std=90854781e0 q=270197d534",
+      "ga-g7-southwest-asia text=bd601a3ef6 std=d98f92ef1e q=115875c92c",
+      "ga-g7-southern-eastern-asia text=ff3822bd69 std=0b0bb81699 q=8096a11c26",
+      "ga-g6-australia text=720564c2a5 std=5e4a197c38 q=0eeb840bdc",
+      "ga-g6-canada text=6faa757c79 std=59411df772 q=4b333d3b09",
       "wa-g6-mesopotamia-egypt text=074c2d63a6 std=d80696a7e4 q=232c3963ae",
       "ca-g6-hebrews-kush text=6d86e5dd61 std=c9adb768ad q=f08540383b",
       "wa-g6-greece-rome text=07d03c3210 std=decac1ad6c q=c581214fd3",
