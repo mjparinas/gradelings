@@ -17,7 +17,21 @@ export const LESSONS: GradeLessons = {
     ],
     "x = −2 or x = 8",
   ),
+  "language/nv-g9-argument-moves": lesson(
+    [
+      "A precise claim states a clear position and a reason, not a vague opinion.",
+      "Match evidence that connects directly to the claim; cut details that do not help.",
+      "Answer a counterclaim fairly: name the other side, give its evidence, then explain its limits.",
+    ],
+    "Which detail best supports “later start times improve attendance”?",
+    [
+      "Look for a result that ties to attendance.",
+      "Absences falling after a later start is direct evidence.",
+    ],
+    "After one district moved its start time, absences fell by 14 percent.",
+  ),
   "science/nv-g9-ecosystems": lesson(
+
     [
       "A population levels off at carrying capacity on a logistic growth curve.",
       "About 10% of energy passes up each trophic level.",

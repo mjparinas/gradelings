@@ -6,16 +6,18 @@ import { courses as saskatchewan } from "../saskatchewan/g5";
 import { courses as novaScotia } from "../nova-scotia/g5";
 import { acadiaLoyalists, wabanakiConfederacy, worldviewEconomics } from "./units/g5-social";
 import { nervousSystem } from "./units/g5-science";
+import { planningInvestigations } from "./units/g5-investigations";
 import { atlanticMeetings } from "./units/g5-social-meetings";
 import { frenchCourses } from "./french";
+import { withLessons } from "../lessons";
+import { LESSONS } from "./lessons/g5";
 import { adopt, course, poolOf } from "./kit";
 
-// New Brunswick Grade 5. Math follows the Grade 5 mathematics outcomes (N, PR, M, G, SP), English language arts the Grade 5 ELA
-// strand outcomes (A1 to D1), science the five Grade 5 learning bundles and social studies the five Grade 5 outcomes. Units
-// BC, Ontario, Alberta, Saskatchewan or Manitoba already has are listed with the New Brunswick outcomes they practise.
+// New Brunswick Grade 5. Math citations provisionally use Grade 6 labels. Other subjects cite Grade 5 strands and big ideas.
+// LESSONS adds how-it-works steps for New Brunswick's own units.
 
 
-export const courses: Course[] = [
+export const courses: Course[] = withLessons([
   course("5", "math", {
     share: {
       "numbers-to-a-million": ["Number: Number Sense", "representing and partitioning whole numbers to 1 000 000"],
@@ -69,8 +71,8 @@ export const courses: Course[] = [
       "matter-changes-5": ["Scientific Literacy: Sensemaking", "physical and chemical changes"],
       "changes-of-state-5": ["Scientific Literacy: Sensemaking", "changes of state"],
     }),
-    own: [nervousSystem],
-    order: ["nb-nervous-system-5", "mb-weather-5", "mb-friction-5", "simple-machines", "digestion-and-breathing", "heart-bones-muscles", "changes-of-state-5", "matter-changes-5"],
+    own: [nervousSystem, planningInvestigations],
+    order: ["nb-nervous-system-5", "mb-weather-5", "mb-friction-5", "simple-machines", "digestion-and-breathing", "heart-bones-muscles", "nb-planning-investigations-5", "changes-of-state-5", "matter-changes-5"],
   }),
   course("5", "social", {
     share: {
@@ -83,4 +85,4 @@ export const courses: Course[] = [
     order: ["learning-from-the-past", "explorers-5", "nb-atlantic-meetings-5", "nb-acadia-loyalists-5", "nb-wabanaki-confederacy-5", "nb-worldview-economics-5"],
   }),
   ...frenchCourses("5"),
-];
+], LESSONS);

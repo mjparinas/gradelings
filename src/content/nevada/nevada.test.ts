@@ -32,4 +32,11 @@ describe("Nevada", () => {
     expect(social("8")).toContain("nv-g8-nevada-and-the-nation");
     expect(social("9")).toEqual(expect.arrayContaining(["nv-g9-governing-nevada", "nv-g9-us-government", "nv-g9-personal-finance"]));
   });
+
+  it("adds Grade 9 argument-moves practice citing W.9-10.1", () => {
+    const unit = nevada.find(({ c, u }) => c.grade === "9" && c.subject === "language" && u.id === "nv-g9-argument-moves");
+    expect(unit, "own Grade 9 language unit").toBeTruthy();
+    const head = (unit?.u.standards["us-nv"] ?? "").split(" · ")[0];
+    expect(head).toContain("W.9-10.1");
+  });
 });

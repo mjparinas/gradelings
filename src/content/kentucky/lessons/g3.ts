@@ -9,10 +9,16 @@ export const LESSONS: GradeLessons = {
     "winter",
   ),
   "social/ky-g3-kentucky-and-the-world": lesson(
-    ["Kentucky trades with the world: it exports cars, horses and farm goods.", "Imports are goods brought in from other countries. Exports are goods sent out.", "People from many places have made Kentucky their home and shared their cultures."],
+    ["Kentucky trades with the world: it exports cars, horses and farm goods.", "Imports are goods brought in from other countries. Exports are goods sent out.", "When people move and settle, communities grow and cultures blend."],
     "Cars built in Kentucky and sold in Japan are… imports or exports?",
     ["They leave Kentucky.", "Goods sent to another country are exports."],
     "exports",
+  ),
+  "social/ky-g3-world-regions-maps": lesson(
+    ["Maps use symbols, colours and a legend to show land, water and human features.", "Physical features like climate and landforms affect how people farm and build.", "Cultural features like language and markets show how people live together."],
+    "What does a map legend explain?",
+    ["It is the key to symbols.", "It tells what each symbol and colour means."],
+    "what the symbols mean",
   ),
   "social/ky-g3-world-inventors": lesson(
     ["Inventors in many places changed how people live.", "Paper and the compass came from China. Gutenberg built a printing press in Germany.", "An invention solves a problem. Ask: what problem did it solve?"],
