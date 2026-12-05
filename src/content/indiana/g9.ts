@@ -19,11 +19,14 @@ import { RML_9 as washingtonUnitsLanguageRmlUpperRML9 } from "../washington/unit
 import { SPELLING_9 as washingtonUnitsLanguageSpellingSPELLING9 } from "../washington/units/language-spelling";
 import { G9_UNITS as washingtonUnitsMathUpperG9UNITS } from "../washington/units/math-upper";
 import { SCIENCE_9 as washingtonUnitsScience9SCIENCE9 } from "../washington/units/science-9";
+import { withLessons } from "../lessons";
 import { indianaGrade } from "./kit";
+import { LESSONS } from "./lessons/g9";
 import { OWN } from "./units/own-g9";
 
 // Indiana Grade 9. POOL holds the files of the units this grade copies from other frameworks (see ./plan), so
-// the download carries those files and not the other frameworks' whole grades.
+// the download carries those files and not the other frameworks' whole grades. LESSONS adds the lessons for Indiana's
+// own units that the shared lesson files don't cover.
 const POOL: Pool = {
   math: [...ontarioG9MathUnits, ...washingtonUnitsMathUpperG9UNITS, ...californiaUnitsMathG9MATH9],
   language: [...ontarioG9LanguageUnits, ...manitobaUnitsG9MoreLanguageUnits, ...washingtonUnitsLanguageRmlUpperRML9, washingtonUnitsLanguageSpellingSPELLING9, oregonUnitsLanguageMEDIAANALYSIS, ...californiaUnitsLanguageG9LANGUAGE9],
@@ -31,4 +34,4 @@ const POOL: Pool = {
   social: [...californiaUnitsSocialG9SOCIAL9, ...maineUnitsSocialG9SOCIAL9, ...arizonaUnitsCopiesG8COPIES8],
 };
 
-export const courses: Course[] = indianaGrade("9", POOL, OWN);
+export const courses: Course[] = withLessons(indianaGrade("9", POOL, OWN), LESSONS);

@@ -135,7 +135,7 @@ export const PLAN_LANGUAGE: Record<string, Entry[]> = {
     ["digital-8", "adopt", "8.W.4; 8.W.5", "judging online information and staying safe online"],
     ["writing-8", "adopt", "8.W.4", "revising and proofreading"],
     ["mb-word-power-8", "adopt", "8.W.7; 8.CC.1", "precise vocabulary and spelling rules"],
-    ["wa-g8-media-influence", "adopt", "8.CC.4", "the motives behind media messages and the techniques they use"],
+    ["wa-g8-media-influence", "adopt", "8.CC.4; 8.CC.8", "the motives behind media messages, the persuasive and propaganda techniques they use, and false or misleading information"],
     ["or-g8-weigh-the-evidence", "adopt", "8.RC.6; 8.W.5", "judging sources and whether evidence is relevant, sufficient and logical"],
     ["ca-g8-literary-connections", "adopt", "8.RC.3", "comparing text structures, film and stage versions of a text, and modern stories that draw on myths and traditional tales"],
     ["ca-g8-arguments-and-sources", "adopt", "8.RC.5; 8.RC.7", "comparisons, analogies and categories, word meaning and allusions, an author's point of view and response to conflicting evidence, and texts that disagree"],
