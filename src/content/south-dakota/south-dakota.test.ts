@@ -37,6 +37,19 @@ describe("South Dakota", () => {
     expect(social("9")).toEqual(expect.arrayContaining(["sd-g9-governing-south-dakota", "ca-g9-three-branches"]));
   });
 
+  it("covers Grade 6 world geography (6.SS.3) across the major regions", () => {
+    expect(social("6")).toEqual(
+      expect.arrayContaining([
+        "sd-g6-africa",
+        "ga-g7-southwest-asia",
+        "ga-g7-southern-eastern-asia",
+        "ga-g6-australia",
+        "sd-g6-latin-america",
+        "ga-g6-canada",
+      ]),
+    );
+  });
+
   it("cites the South Dakota Social Studies Standards by grade, and high school civics as 9-12.C", () => {
     for (const { c, u, key } of southDakota.filter(({ c }) => c.subject === "social" && c.grade !== "pk")) {
       const code = c.grade === "9" ? /^9-12\.C\.\d/ : new RegExp(`^${c.grade === "k" ? "K" : c.grade}\\.SS\\.\\d`);

@@ -230,7 +230,7 @@ export const SOUTH_DAKOTA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on problem solving, supporting ideas with evidence and independent research. State test scores are separate from the report card.",
     },
     "6": {
-      overview: "6th grade is the start of middle school in many South Dakota districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather, and social studies follows influential ideas through world history, from the ancient Hebrews, Greece and Rome to the Middle Ages, the Reformation, the Enlightenment and the American and French Revolutions.",
+      overview: "6th grade is the start of middle school in many South Dakota districts. Math moves to ratios, rates, negative numbers and expressions. Science covers energy, cells and weather. Social studies opens with world geography across Africa, the Middle East, Asia, Oceania and the Americas, then follows influential ideas through world history, from the ancient Hebrews, Greece and Rome to the Middle Ages, the Reformation, the Enlightenment and the American and French Revolutions.",
       lookFor: "Look for comments about organization, explaining reasoning in math and writing with evidence.",
     },
     "7": {
