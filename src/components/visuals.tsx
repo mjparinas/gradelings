@@ -372,15 +372,15 @@ export function Ruler({ length, emoji }: { length: number; emoji: string }) {
   );
 }
 
-export function Clock({ hour, minute }: { hour: number; minute: number }) {
+export function Clock({ hour, minute, hourOnly = false }: { hour: number; minute: number; hourOnly?: boolean }) {
   const minAngle = (minute / 60) * 360;
-  const hourAngle = ((hour % 12) / 12) * 360 + (minute / 60) * 30;
+  const hourAngle = ((hour % 12) / 12) * 360 + (hourOnly ? 0 : (minute / 60) * 30);
   const hand = (angle: number, len: number) => {
     const a = ((angle - 90) * Math.PI) / 180;
     return { x2: 50 + len * Math.cos(a), y2: 50 + len * Math.sin(a) };
   };
   return (
-    <svg width="190" height="190" viewBox="0 0 100 100" role="img" aria-label="an analog clock">
+    <svg width="190" height="190" viewBox="0 0 100 100" role="img" aria-label={hourOnly ? "an analog clock with only the hour hand" : "an analog clock"}>
       <circle cx="50" cy="50" r="46" fill="#fff" stroke={INK} strokeWidth="3.5" />
       {Array.from({ length: 60 }, (_, i) => {
         const a = (i / 60) * Math.PI * 2;
@@ -397,7 +397,7 @@ export function Clock({ hour, minute }: { hour: number; minute: number }) {
         );
       })}
       <line x1="50" y1="50" {...hand(hourAngle, 21)} stroke="#ef4444" strokeWidth="4.5" strokeLinecap="round" />
-      <line x1="50" y1="50" {...hand(minAngle, 34)} stroke="#4f8ef7" strokeWidth="3" strokeLinecap="round" />
+      {!hourOnly && <line x1="50" y1="50" {...hand(minAngle, 34)} stroke="#4f8ef7" strokeWidth="3" strokeLinecap="round" />}
       <circle cx="50" cy="50" r="3.5" fill={INK} />
     </svg>
   );
@@ -932,7 +932,7 @@ export function QuestionVisual({ visual }: { visual: Visual }) {
     case "tenFrame":
       return <TenFrames filled={visual.filled} extra={visual.extra} />;
     case "clock":
-      return <Clock hour={visual.hour} minute={visual.minute} />;
+      return <Clock hour={visual.hour} minute={visual.minute} hourOnly={visual.hourOnly} />;
     case "numberLine":
       return <NumberLine {...visual} />;
     case "fraction":

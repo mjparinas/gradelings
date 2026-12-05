@@ -26,4 +26,26 @@ describe("Ohio", () => {
     expect(social("8")).toEqual(expect.arrayContaining(["oh-g8-westward", "oh-g8-rights-citizenship"]));
     expect(social("9")).toEqual(expect.arrayContaining(["oh-g9-governing-ohio", "oh-g9-us-government", "oh-g9-economics"]));
   });
+
+  it("asks Grade 4 Ohio at Work graph questions from bar and circle visuals", () => {
+    const unit = ohio.find(({ u }) => u.id === "oh-g4-ohio-economy")!.u;
+    const qs = ([1, 2, 3] as const).flatMap((d) => Array.from({ length: 24 }, () => unit.generate({ difficulty: d }))).flat();
+    expect(qs.some((q) => q.visual?.type === "bars")).toBe(true);
+    expect(qs.some((q) => q.visual?.type === "circleGraph")).toBe(true);
+  });
+
+  it("practises Source A / Source B perspectives on the Ohio Timeline", () => {
+    const unit = ohio.find(({ u }) => u.id === "oh-g4-ohio-timeline")!.u;
+    const qs = ([1, 2, 3] as const).flatMap((d) => Array.from({ length: 40 }, () => unit.generate({ difficulty: d }))).flat();
+    const stories = qs.filter((q) => q.visual?.type === "story");
+    expect(stories.length).toBeGreaterThan(0);
+    expect(stories.some((q) => q.visual?.type === "story" && q.visual.lines.some((line) => line.startsWith("Source A")))).toBe(true);
+    expect(stories.some((q) => q.visual?.type === "story" && q.visual.lines.some((line) => line.startsWith("Source B")))).toBe(true);
+  });
+
+  it("uses a map emoji for First Peoples of Ohio, not a feather", () => {
+    const unit = ohio.find(({ u }) => u.id === "oh-g4-first-peoples")!.u;
+    expect(unit.emoji).toBe("🗺️");
+    expect(unit.emoji).not.toBe("🪶");
+  });
 });

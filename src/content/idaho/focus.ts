@@ -62,5 +62,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["Early humans and the first civilizations", "Ancient Greece, Rome, China and the Americas", "Medieval times, the Renaissance and exploration"],
   "7/social": ["The regions of the world on the map", "Governments, religions and revolutions", "Idaho in the world: trade, treaties and globalization"],
   "8/social": ["The Revolution, the Constitution and the new nation", "Westward expansion and Idaho's road to statehood", "The Civil War and Reconstruction"],
-  "9/social": ["Government: how it works in Idaho and the United States", "Rights, elections and taking part", "Economics and personal finance"],
+  "9/social": ["Government: how it works in Idaho and the United States", "Progressive reforms, the Greek polis and federal Indian policy", "Economics and personal finance"],
 };

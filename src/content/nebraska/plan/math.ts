@@ -6,9 +6,9 @@ import type { Entry } from "../kit";
 // and 7 only), Algebra (A), Geometry (G, which holds measurement, time and money) and Data (D, which holds probability).
 // Grade 9 cites the high school standards ("MA.HS.A.2.e"). The placement follows the other states' (Michigan's, and so
 // California's) where Nebraska teaches the same skill in the same grade, moved to Nebraska's codes. Nebraska places some
-// skills in other grades: coins and time to the hour in Kindergarten, rounding only as estimating, simple probability
-// in Grade 6, angle relationships in Grade 7 and functions in high school, so units with no Nebraska indicator in their
-// grade are left out.
+// skills in other grades: coins and time to the hour in Kindergarten (Nebraska's own `neb-k-coins-and-clocks`), rounding
+// only as estimating, simple probability in Grade 6, angle relationships in Grade 7 and functions in high school, so
+// units with no Nebraska indicator in their grade are left out.
 export const PLAN_MATH: Record<string, Entry[]> = {
   "k/math": [
     ["count-to-10", "share", "MA.K.N.2.a; MA.K.N.2.b; MA.K.N.2.d", "counting objects one by one, knowing the last number counted tells how many, and counting groups in a line, an array or a circle"],
