@@ -35,8 +35,8 @@
     "4/science": "2026-10-13",
     "4/social": "2026-10-13",
     "4/spanish": "2026-10-31",
-    "5/core-french": "2026-11-07",
-    "5/immersion": "2026-11-06",
+    "5/core-french": "2026-12-04",
+    "5/immersion": "2026-12-04",
     "5/language": "2026-10-13",
     "5/math": "2026-11-05",
     "5/science": "2026-10-13",
@@ -56,7 +56,7 @@
     "7/science": "2026-11-08",
     "7/social": "2026-10-13",
     "7/spanish": "2026-10-31",
-    "8/core-french": "2026-11-06",
+    "8/core-french": "2026-12-04",
     "8/immersion": "2026-11-06",
     "8/language": "2026-11-07",
     "8/math": "2026-12-03",
@@ -315,6 +315,7 @@
     "5/core-french/descriptions": "2026-11-05",
     "5/core-french/communautes-francophones": "2026-10-13",
     "5/core-french/respect": "2026-10-13",
+    "5/core-french/sk-cf5-predire": "2026-12-04",
     "5/immersion/pronoms-relatifs": "2026-11-06",
     "5/immersion/negation": "2026-11-06",
     "5/immersion/adverbes": "2026-11-06",
@@ -322,6 +323,7 @@
     "5/immersion/bande-dessinee": "2026-11-06",
     "5/immersion/biographie": "2026-10-13",
     "5/immersion/fait-ou-opinion": "2026-10-13",
+    "5/immersion/sk-imm5-ecoute": "2026-12-04",
     "5/immersion/sk-imm5-cultures": "2026-10-13",
     "5/language/reading-detectives": "2026-10-13",
     "5/language/plot-and-conflict": "2026-10-13",
@@ -488,7 +490,7 @@
     "8/core-french/histoires": "2026-10-13",
     "8/core-french/monde-francophone": "2026-10-13",
     "8/core-french/culture-et-respect": "2026-10-13",
-    "8/core-french/sk-cf8-contributions": "2026-10-13",
+    "8/core-french/sk-cf8-contributions": "2026-12-04",
     "8/immersion/registres-de-langue": "2026-11-06",
     "8/immersion/communication-verbale": "2026-11-06",
     "8/immersion/legende": "2026-10-13",
@@ -603,5 +605,5 @@
     "9/spanish/profesiones": "2026-10-31",
     "9/spanish/cuentos": "2026-10-31"
   },
-  "guides": "2026-10-29 9a714bacbe"
+  "guides": "2026-12-04 d5df1d94b9"
 }

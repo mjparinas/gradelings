@@ -86,6 +86,36 @@ describe("Saskatchewan French", () => {
     }
   });
 
+  it("pilots Grade 5 Immersion listening with French passages", () => {
+    const unit = skUnits("5", "immersion").find((u) => u.id === "sk-imm5-ecoute");
+    expect(unit).toBeDefined();
+    expect(unit!.standards["ca-sk"]).toMatch(/5\.CO\.1/);
+    expect(unit!.standards["ca-sk"]).toMatch(/5\.CO\.2/);
+    let sawPassage = false;
+    for (const difficulty of [1, 2, 3] as const) {
+      for (const q of unit!.generate({ difficulty })) {
+        expect(q.lang, q.prompt).toBe("fr");
+        if (q.kind === "choice" && q.visual?.type === "passage") sawPassage = true;
+      }
+    }
+    expect(sawPassage, "listening bank should include passage visuals").toBe(true);
+  });
+
+  it("pilots Level 5 Core French reading strategies (5.GL.3)", () => {
+    const unit = skUnits("5", "core-french").find((u) => u.id === "sk-cf5-predire");
+    expect(unit).toBeDefined();
+    expect(unit!.standards["ca-sk"]).toMatch(/5\.GL\.3/);
+  });
+
+  it("does not claim Buffy Sainte-Marie's birthplace in the Level 8 contributions unit", () => {
+    const bank = readFileSync(join(__dirname, "french-units.ts"), "utf8");
+    expect(bank).not.toMatch(/Buffy Sainte-Marie/);
+    const unit = skUnits("8", "core-french").find((u) => u.id === "sk-cf8-contributions");
+    expect(unit).toBeDefined();
+    const prompts = [1, 2, 3].flatMap((d) => unit!.generate({ difficulty: d as 1 | 2 | 3 }).map((q) => q.prompt + (q.hint ?? "")));
+    expect(prompts.join("\n")).not.toMatch(/Buffy/);
+  });
+
   it("keeps Core French prompts in English for Level 1 to 3 children, short enough to read aloud", () => {
     for (const grade of ["1", "2", "3"] as const) {
       for (const unit of skUnits(grade, "core-french")) {
