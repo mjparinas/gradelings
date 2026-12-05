@@ -565,8 +565,8 @@
       "ny-g9-stars-universe text=080ebb0b79 std=99ef34a7a4 q=4056461a05",
       "mb-stored-energy text=d781d845f3 std=791efe6a0e q=c71f816ca3",
       "wa-g8-energy text=655dfe6f3b std=ded03ab546 q=cdf3dadeb8",
-      "atoms-and-elements text=e5e0d998b2 std=de5a036ad7 q=7e2eecbebf",
-      "periodic-table-9 text=2562499dad std=93f758e82e q=0f98494808",
+      "atoms-and-elements text=e5e0d998b2 std=de5a036ad7 q=1442a05703",
+      "periodic-table-9 text=2562499dad std=93f758e82e q=2a58b82808",
       "mixtures text=1f68b1ad4d std=103e218b09 q=36dfdadbba",
       "ny-g6-weather text=5d85d818f3 std=9b4795efa6 q=de1b8bf344",
       "tx-g6-resources text=7e5172964d std=059ac83492 q=7053aa8394",
@@ -728,10 +728,10 @@
   "8/science": {
     "overview": "efe6595143",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=2101f67ea0 q=7e2eecbebf",
+      "atoms-and-elements text=7c83b3e634 std=2101f67ea0 q=1442a05703",
       "particles-mixtures-7 text=03fc7e2a6b std=75a8eca3a0 q=f719092f87",
       "density-buoyancy-8 text=44abadf5f7 std=07c3ba62db q=f407b6c023",
-      "wa-g7-reactions text=ab228d4e77 std=63e514cc3a q=cfd3d54d6f",
+      "wa-g7-reactions text=ab228d4e77 std=63e514cc3a q=487a148e3f",
       "wa-g8-energy text=b848db1d45 std=10459b7390 q=cdf3dadeb8",
       "heat-transfer-7 text=ed13580dc2 std=31759c8bf5 q=0a19dcf82f",
       "tx-g6-energy-waves text=be0596c737 std=f5c105e6fd q=a05cbb60ba",

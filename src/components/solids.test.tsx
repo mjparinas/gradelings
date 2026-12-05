@@ -43,6 +43,19 @@ describe("solid and net pictures", () => {
     const front = container.querySelector("rect")!;
     expect(Number(front.getAttribute("width"))).toBeGreaterThan(Number(front.getAttribute("height")) * 1.5);
   });
+
+  it("marks the length, width and height on outer edges of a box net", () => {
+    const { container } = render(<QuestionVisual visual={{ type: "net", net: "box", labels: { length: "7 cm", width: "7 cm", height: "8 cm" } }} />);
+    const [back, left, , right] = container.querySelectorAll("rect");
+    const [length, width, height] = screen.getByRole("img").querySelectorAll("text");
+
+    expect(length.parentElement).toHaveAttribute("transform", `translate(${back.getAttribute("x")} 0)`);
+    expect(width.parentElement).toHaveAttribute("transform", `translate(0 ${Number(left.getAttribute("y")) + Number(left.getAttribute("height"))}) rotate(-90)`);
+    expect(height.parentElement).toHaveAttribute("transform", `translate(${right.getAttribute("x")} ${right.getAttribute("y")})`);
+    for (const [label, span] of [[length, back.getAttribute("width")], [width, left.getAttribute("height")], [height, right.getAttribute("width")]] as const) {
+      expect(label.previousElementSibling).toHaveAttribute("d", expect.stringContaining(`H ${span} M`));
+    }
+  });
 });
 
 describe("cutting planes", () => {

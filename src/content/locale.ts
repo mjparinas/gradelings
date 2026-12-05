@@ -73,6 +73,7 @@ const STEMS: [string, string][] = [
   ["jewellery", "jewelry"],
   ["catalogue", "catalog"],
   ["aluminium", "aluminum"],
+  ["sulphur", "sulfur"],
   ["plough", "plow"],
   ["mould", "mold"],
   ["moult", "molt"],
@@ -151,7 +152,8 @@ const US_PHRASES: [RegExp, string][] = [
 /** Changes Canadian spellings in a piece of text to US ones. Words the map doesn't know are kept as they are. */
 export function usSpelling(text: string): string {
   for (const [ca, us] of US_PHRASES) text = text.replace(ca, (m, ...rest) => matchCase(m, us.replace("$1", String(rest[0] ?? ""))));
-  return text.replace(/[A-Za-z]+/g, (word) => {
+  // Keep the spelling of place names such as White Sulphur Springs.
+  return text.replace(/\bSulphur Springs\b|[A-Za-z]+/gi, (word) => {
     const us = US_SPELLING.get(word.toLowerCase());
     return us && us !== word.toLowerCase() ? matchCase(word, us) : word;
   });
