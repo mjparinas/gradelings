@@ -24,6 +24,38 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-04",
+    headline: "More practice for many states, and clearer history questions",
+    items: [
+      {
+        kind: "new",
+        title: "More practice that follows your state's curriculum",
+        body: "We added new units and more questions for many US states, including Arkansas, Illinois, Maryland, Massachusetts, Missouri, Nebraska, New Hampshire, Pennsylvania, Tennessee and West Virginia, as well as New Brunswick. They cover topics such as government, geography, science, personal finance and Grade 9 geometry, so units stay fresh for longer.",
+      },
+      {
+        kind: "fixed",
+        title: "Two history year questions now ask for a year",
+        body: "Two California Grade 5 explorer questions, about Columbus and Champlain, didn't say they wanted a year. They now ask \"In what year\" and the hints help narrow down the era.",
+      },
+    ],
+  },
+  {
+    day: "2026-12-03",
+    headline: "A clearer box question, and more state practice",
+    items: [
+      {
+        kind: "fixed",
+        title: "The Grade 8 box surface-area question is easier to follow",
+        body: "A child told us this question was confusing. It now says to count all 6 faces of a closed box, the hint lists the faces, and the label on the box drawing sits right beside the edge it measures.",
+      },
+      {
+        kind: "new",
+        title: "More Arkansas and Michigan practice",
+        body: "Arkansas has new questions in math, English language arts, science and social studies, and Michigan has new Grade 3 and Grade 6 social studies units on public issues, population and climate.",
+      },
+    ],
+  },
+  {
     day: "2026-12-01",
     headline: "Games and other screens open more reliably",
     items: [
