@@ -2,14 +2,15 @@ import type { Unit } from "../../types";
 import { SOCIAL_9 as CALIFORNIA_SOCIAL_9 } from "../../california/units/social-g9";
 import { bankUnit, type Q } from "../own";
 import { copyOf, from, timelineUnit, type Dated } from "./kit";
+import { INFLUENCE, LAWMAKING } from "./lawmaking";
 
 // Oklahoma Grade 9 social studies, Oklahoma History and Government: the land and its first peoples (OKH.C.1), trade
 // centers and removal (OKH.C.2), the Civil War, Reconstruction Treaties and the opening of the land (OKH.C.3), the road to
 // statehood (OKH.C.4), the Oklahoma Constitution and government (OKH.C.5), the twentieth century from oil to the Dust
-// Bowl and World War II (OKH.C.6, OKH.C.7) and civil rights and modern Oklahoma (OKH.C.8); plus an Oklahoma copy of
-// California's elections unit for United States Government (USG.C.5). Tribal nations are living nations, written about
-// in the present tense with nothing sacred or ceremonial; removal, allotment, segregation and the Tulsa Race Massacre are
-// told plainly. Officials are taught by office, not by name.
+// Bowl and World War II (OKH.C.6, OKH.C.7) and civil rights and modern Oklahoma (OKH.C.8); plus, for United States
+// Government, how a federal bill becomes law (USG.C.4.3) and an Oklahoma copy of California's elections unit (USG.C.5).
+// Tribal nations are living nations, written about in the present tense with nothing sacred or ceremonial; removal,
+// allotment, segregation and the Tulsa Race Massacre are told plainly. Officials are taught by office, not by name.
 
 const EARLY: Q[] = [
   ["The Cooper Bison Kill Site in northwest Oklahoma is evidence that people lived in the region about…", "10,000 years ago", ["500 years ago", "200 years ago"], "Hunters there used Folsom spear points."],
@@ -240,6 +241,16 @@ export const SOCIAL_9: Unit[] = [
     parentNote: "Ordering events in Oklahoma history from the Indian Removal Act of 1830 to McGirt v. Oklahoma in 2020, reading years and working out which came first.",
     standards: ["OKH.C.3.1; OKH.C.4.5; OKH.C.8.1", "sequencing Oklahoma history from removal and the Civil War to statehood and civil rights"],
     events: EVENTS,
+  }),
+  bankUnit({
+    id: "ok-g9-lawmaking",
+    title: "Making Federal Laws",
+    emoji: "📜",
+    blurb: "Congress, the President and interest groups",
+    parentNote:
+      "The steps a federal bill takes, from committee hearings to floor votes, the conference committee, the veto and the override, and who shapes it along the way: congressional leaders and committee chairs, the President, constituents and special interest groups, and how the process reflects representative democracy.",
+    standards: ["USG.C.4.3", "the steps of the legislative process and the authority, responsibilities and influence of Congress, the President and special interest groups"],
+    items: [...LAWMAKING, ...INFLUENCE],
   }),
   copyOf(
     from(CALIFORNIA_SOCIAL_9, "ca-g9-elections"),

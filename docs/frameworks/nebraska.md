@@ -34,8 +34,8 @@
 
 ## Known gaps
 
-- English language arts standards that need writing, speaking or fluency have no unit.
-- Grade 9 science covers the high school life science, physical science and Earth science topics that other states' units teach; not every high school indicator is cited.
-- Native content is light and needs partner review before it grows.
-- High school U.S. history, world history and geography are not taught in Grade 9; Grade 9 social studies is civics and economics.
-- Math units for skills Nebraska teaches in a different grade were left out rather than moved.
+- English language arts standards that need independent composition, live discussion or presentation, or oral reading fluency have no scored unit. Nebraska already offers paragraph organization, proofreading, and selected listening and media skills (`paragraph-power`, `wa-g9-proofreading`, `or-g9-media-analysis` and related units); scoring extended writing or live speaking needs a product decision.
+- Grade 9 science cites the high school life, physical and Earth science topics other states' units teach, including solar energy transfer (`SC.HS.12.2.a`), climate-model checks (`SC.HS.12.2.d`) and multiple causes of plate motion (`SC.HS.13.3.c`) in Nebraska's climate and Earth's-interior copies. Independently constructing full explanations or arguments remains a separate assessment decision.
+- Native content is light and needs partner review before it grows (start with Grade 4 First Peoples).
+- High school U.S. history, world history and geography are not taught in Grade 9; Grade 9 social studies is civics and economics (an owner decision would be needed to add those courses).
+- Kindergarten coins and whole-hour clocks are covered by `neb-k-coins-and-clocks`. Grade 6 probability, Grade 7 angle relationships and Grade 9 functions already have units. Other skills Nebraska teaches in a different grade from the shared libraries stay left out rather than moved.

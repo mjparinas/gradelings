@@ -324,7 +324,7 @@
   "3/social": {
     "overview": "2d6f9cb6f2",
     "units": [
-      "ca-g5-explorers text=31163461fe std=a57af39fe4 q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=a57af39fe4 q=dcdb1614ab",
       "wa-g5-thirteen-colonies text=268bab3377 std=16726d2458 q=dd5f1aba73",
       "ca-g5-colonial-economy text=302c8d93ea std=407006a456 q=78476c23e0",
       "ca-g5-road-to-revolution text=f43acaa35e std=01ab96d872 q=547def255f",
@@ -856,7 +856,8 @@
       "or-g9-supply-demand text=7ec267d851 std=9008c3adf3 q=bc22a4bd51",
       "or-g9-economics text=009db6a5a1 std=495bfc1afb q=14485c1613",
       "wa-g9-government-economy text=ea6a81c599 std=c406370d29 q=477df425fe",
-      "tn-g9-governing-tennessee text=d23d8bbd6b std=118d33c549 q=5e58ef071d"
+      "tn-g9-governing-tennessee text=d23d8bbd6b std=118d33c549 q=5e58ef071d",
+      "tn-g9-inflation-jobs-policy text=8fa8df8ca8 std=133f9461c4 q=c4dc0b9051"
     ]
   },
   "9/spanish": {
