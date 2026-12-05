@@ -691,7 +691,7 @@ export const FEATURE_EMAILS: FeatureEmail[] = [
     subject: "What we keep about your child (very little)",
     preheader: "A first name, a grade and practice results. That's it.",
     title: "Private by design",
-    intro: "We store very little about each child: a first name or nickname, a grade, an optional birth year, an avatar and practice results. No photos, no voice recordings and no free text from children.",
+    intro: "We store very little about each child: a first name or nickname, a grade, an optional birth year, an avatar and practice results. No photos, no voice recordings, no chat and no free-form writing. In Grades 5 to 9 a short typed answer on a closed question may be kept when missed (up to 30 characters).",
     points: [
       "No ads, ever. We never sell data.",
       "You can export everything or delete everything, any time.",

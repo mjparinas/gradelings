@@ -459,7 +459,7 @@
       "figurative-language text=dca8bec883 std=febc2f8e6a q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=9b6f5c449d q=b07dca097e",
       "context-clues text=022a00b494 std=e16010b215 q=2eb1ac232b",
-      "word-roots text=2558284043 std=c40dcbc26f q=09a2072023",
+      "word-roots text=2558284043 std=c40dcbc26f q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=1dd19e7d38 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=f406f18665 q=c61867de33",
       "media-smarts text=e34e2d845a std=19b9781b39 q=943a38fda8",
@@ -677,7 +677,7 @@
   "7/science": {
     "overview": "49067d036b",
     "units": [
-      "atoms-and-elements text=7c83b3e634 std=a7575a6d81 q=278466d671",
+      "atoms-and-elements text=7c83b3e634 std=a7575a6d81 q=2dedc944bd",
       "matter-changes-5 text=76ddfb727a std=49a22efb4a q=d36ded63b1",
       "solutions-separation-7 text=2f7dc8f574 std=70444cff8f q=65a2517d87",
       "nb-motion-forces-8 text=a3e4ee29f0 std=1b2aad70d1 q=4f1a481301",
@@ -730,7 +730,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=67696f7db4 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=59aca7122f q=92bd771be1",
-      "word-study text=e9a31820f1 std=d6cad4a2bf q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=d6cad4a2bf q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=d81a070d85 q=291e5761a1",
       "narrator-8 text=b609477509 std=140110b689 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=8b307d1a8c q=bb2163dc62",
@@ -811,7 +811,7 @@
     "overview": "af5bda4cda",
     "units": [
       "close-reading text=1934195db9 std=5a04080a18 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=afd78def48 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=afd78def48 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=d08f112f08 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=99b14a9932 q=12c40c9d05",
       "devices-9 text=320de0c79d std=958814951b q=2531ff43de",

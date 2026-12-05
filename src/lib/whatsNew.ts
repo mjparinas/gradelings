@@ -24,6 +24,22 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-04",
+    headline: "More practice for many states, and clearer history questions",
+    items: [
+      {
+        kind: "new",
+        title: "More practice that follows your state's curriculum",
+        body: "We added new units and more questions for many US states, including Arkansas, Illinois, Maryland, Massachusetts, Missouri, Nebraska, New Hampshire, Pennsylvania, Tennessee and West Virginia, as well as New Brunswick. They cover topics such as government, geography, science, personal finance and Grade 9 geometry, so units stay fresh for longer.",
+      },
+      {
+        kind: "fixed",
+        title: "Two history year questions now ask for a year",
+        body: "Two California Grade 5 explorer questions, about Columbus and Champlain, didn't say they wanted a year. They now ask \"In what year\" and the hints help narrow down the era.",
+      },
+    ],
+  },
+  {
     day: "2026-12-03",
     headline: "Lots of new practice for Arkansas, Iowa, Florida and more, plus a clearer Grade 8 box question",
     items: [
