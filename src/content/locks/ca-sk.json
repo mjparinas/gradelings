@@ -359,7 +359,7 @@
       "super-sentences text=127a9846e3 std=dbc0ec6f91 q=cee1adb645",
       "punctuation-power text=4d8fc1b29b std=6f7aa96a0f q=becd5bff7e",
       "sound-alikes text=810d4b50da std=ff6a38231c q=8f260eb511",
-      "paragraph-power text=63c57da3d3 std=49b09f287c q=ef7adfdbc7"
+      "paragraph-power text=0b05312fed std=49b09f287c q=2a24acad34"
     ]
   },
   "4/math": {
@@ -833,8 +833,8 @@
     "units": [
       "exponent-laws text=14558089af std=b897559587 q=8fb7aa1d0b",
       "rational-numbers text=023c4c6316 std=51d5ada126 q=29cdd814c4",
-      "linear-relations text=d5718915ca std=f402f882f7 q=5737c7d8a8",
-      "multi-step-equations text=834b6c0c60 std=079e53ca74 q=4823df05ba",
+      "linear-relations text=d5718915ca std=f402f882f7 q=c2016c0863",
+      "multi-step-equations text=834b6c0c60 std=079e53ca74 q=b8b374bbc8",
       "polynomials text=608ddf33d1 std=47679e163f q=3a3e17fe5c",
       "similarity-and-scale text=541110d627 std=184b3ad3d8 q=85409fefdf",
       "statistics-in-society text=9e4081b498 std=9859400427 q=bae78cb576"
