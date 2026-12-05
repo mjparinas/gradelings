@@ -25,6 +25,8 @@ export function answerText(q: Question): string {
       return q.bins.map((b) => `${b.emoji} ${b.label}: ${q.items.filter((i) => i.bin === b.id).map((i) => i.label).join(", ")}`).join(" · ");
     case "input":
       return `${q.answer}${q.suffix ? ` ${q.suffix}` : ""}`;
+    case "write":
+      return q.answer;
     case "shade":
       return `${q.target} of ${q.parts} parts shaded`;
     case "place":
@@ -115,6 +117,14 @@ function Body({ q, seed }: { q: Question; seed: number }) {
             <span className="sr-only">answer box</span>
           </span>
           {q.suffix}
+        </p>
+      );
+    case "write":
+      return (
+        <p className="font-read text-lg text-ink-soft">
+          <span className="inline-block h-11 w-48 max-w-full print:h-8 rounded-xl border-2 border-dashed border-line bg-white align-middle">
+            <span className="sr-only">type your answer</span>
+          </span>
         </p>
       );
     case "shade":

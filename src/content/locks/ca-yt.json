@@ -408,8 +408,8 @@
       "figurative-language text=dca8bec883 std=42fcfbd948 q=b4536542fa",
       "purpose-and-structure text=d1e9ccc6e8 std=b0f3cc3f7e q=8fd8837f55",
       "context-clues text=022a00b494 std=9d6a01e044 q=1fa090fae4",
-      "word-roots text=2558284043 std=bc13dcda5c q=f41c90a8a3",
-      "verb-tenses text=584119bb1d std=f097e0f92f q=19a2201812",
+      "word-roots text=2558284043 std=bc13dcda5c q=55ec1b10b5",
+      "verb-tenses text=584119bb1d std=f097e0f92f q=d5368462c3",
       "complex-sentences text=ac4c5531ea std=72ce886f05 q=e9b1d0fa47",
       "punctuation-power text=fb7f3d7d02 std=382d3e7047 q=c61867de33",
       "media-smarts text=e34e2d845a std=55d551ff2f q=06204a9b34"
@@ -531,7 +531,7 @@
       "mixtures text=1f68b1ad4d std=f91167f88c q=8382e443e9",
       "newtons-laws text=22bc06c840 std=deba842bb6 q=f67bc963e4",
       "forces-at-work text=5f5393489c std=5959e916a0 q=4430fad17e",
-      "solar-system text=6be0e2dfe8 std=ad59da10d4 q=80b6cb3757",
+      "solar-system text=6be0e2dfe8 std=ad59da10d4 q=220545a1e2",
       "galaxies-and-space text=a968869b94 std=6eeeb9e7b7 q=c47b6e7282"
     ]
   },
@@ -617,7 +617,7 @@
     "overview": "74b0a1314e",
     "units": [
       "natural-selection text=516fbb1811 std=831c0f0785 q=beaf3b1417",
-      "atoms-and-elements text=7c83b3e634 std=217abb133b q=00783af555",
+      "atoms-and-elements text=7c83b3e634 std=217abb133b q=aa34dc0799",
       "circuits-and-static text=b28ece42b0 std=121d9ceb63 q=a01cfadf82",
       "magnets-and-motors text=3fa65cfc41 std=ea29bd5e07 q=d74ab5996f",
       "restless-earth text=eacf7084dc std=b2d2885d2a q=ce71954c06",
@@ -682,7 +682,7 @@
       "literary-devices text=807aa8d25d std=60b69c8acd q=92bd771be1",
       "argument-and-media text=38bdc7838c std=3b64c0d916 q=e3455a12dd",
       "grammar-and-style text=4cac16a8c8 std=7f858a31a7 q=19aa427fa0",
-      "word-study text=e9a31820f1 std=ea60c8ad95 q=15f2dda6fa"
+      "word-study text=e9a31820f1 std=ea60c8ad95 q=d5161b7efe"
     ]
   },
   "8/math": {
@@ -763,7 +763,7 @@
     "overview": "e76fc27703",
     "units": [
       "close-reading text=1934195db9 std=bff49aaa41 q=95e83bca39",
-      "literary-elements text=c987189fb1 std=de9a22ce0a q=3f207a363a",
+      "literary-elements text=c987189fb1 std=de9a22ce0a q=44fd38f912",
       "argument-and-rhetoric text=b5525b0494 std=2fa8289c26 q=ce069191ec",
       "grammar-and-style text=8039e9ed51 std=6a64fd2823 q=dba6ff55c7",
       "language-and-style text=f2649185d5 std=cea1c4f2b6 q=8a7146632d",

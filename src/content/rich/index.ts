@@ -1,7 +1,7 @@
 import type { Course, GenerateOptions, Question } from "../types";
 
-// A few units mix in questions of the newer kinds (match, select-all, highlight, find-the-mistake, fill, tiles) so
-// practice doesn't feel like the same tap over and over. A unit listed in a grade's `RICH` map keeps every question
+// A few units mix in questions of the newer kinds (match, select-all, highlight, find-the-mistake, fill, tiles, write)
+// so practice doesn't feel like the same tap over and over. A unit listed in a grade's `RICH` map keeps every question
 // it had and swaps in 1 or 2 of these at fixed spots. Keys are "subject/unit-id", like lessons.
 
 export type RichSource = (opts?: GenerateOptions) => Question[];

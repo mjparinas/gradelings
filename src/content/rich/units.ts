@@ -36,6 +36,7 @@ export const RICH: Record<string, GradeRich> = {
   },
   g5: {
     "language/verb-tenses": q.verbTenses,
+    "language/word-roots": q.wordRootWrite,
     "math/equivalent-fractions": q.equivalentFill,
     "math/decimals": q.biggerDecimals,
   },

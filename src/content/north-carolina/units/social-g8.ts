@@ -231,7 +231,7 @@ export const SOCIAL_8: Unit[] = [
       "Practices how North Carolina's many peoples (American Indian nations, English, Scots-Irish, German and Highland Scots settlers, Africans and African Americans, and recent immigrants from Latin America and Asia) have interacted and shaped the state, and how location helped or hindered the movement of people and ideas.",
     standards: ["8.B.1.1; 8.B.1.2; 8.G.1.3", "how North Carolina's peoples have shaped the state, and how geography affected the movement of people and ideas"],
     items: [
-      ["North Carolina recognizes how many American Indian tribes?", "eight", ["three", "twenty"], "The Eastern Band of Cherokee is also federally recognized."],
+      ["North Carolina recognizes how many American Indian tribes?", "eight", ["three", "twenty"], "Both the Eastern Band of Cherokee and the Lumbee are federally recognized."],
       ["The Great Wagon Road brought many Scots-Irish and German settlers to the…", "Piedmont", ["Outer Banks", "Great Plains"], "They came south from Pennsylvania."],
       ["Highland Scots settled mainly in the…", "Upper Cape Fear Valley", ["Blue Ridge only", "Outer Banks"], "Many spoke Gaelic."],
       ["The Moravians, a German-speaking Protestant group, founded…", "Salem in the Piedmont", ["Wilmington", "Edenton"], "Old Salem is now part of Winston-Salem."],
