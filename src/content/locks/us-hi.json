@@ -587,7 +587,7 @@
       "wa-g7-research-skills text=a0906b3c59 std=3595aaf828 q=4901d7cfd4",
       "wa-g7-media-framing text=dfd5377178 std=c202945961 q=1f917ebc68",
       "wa-g7-spelling-rules text=2551a36a70 std=5b0a3e01ab q=a7dae53aa2",
-      "hi-g7-story-analysis text=95aaab6c6b std=5a02b19749 q=201e4b853b",
+      "hi-g7-story-analysis text=b1c0904afd std=5a02b19749 q=7d97c0e2df",
       "hi-g7-info-analysis text=b56dff11be std=244f10436b q=04373d3743"
     ]
   },
@@ -696,7 +696,10 @@
       "wa-g8-slope text=5956a66b16 std=9d71605f7e q=2c900999a3",
       "wa-g8-two-way-tables text=cfbbd30e3f std=1378313df2 q=806c0ab1ec",
       "ca-g8-linear-models text=184aa29541 std=8668914dce q=75e8287d42",
-      "wa-g7-angles text=73a7a5215c std=d574bcb9c8 q=1c4acd8aaa"
+      "wa-g7-angles text=73a7a5215c std=d574bcb9c8 q=1c4acd8aaa",
+      "hi-g8-points-on-lines text=bf5bc958c5 std=7585a97190 q=2b12e75ea8",
+      "hi-g8-inequalities text=5470b39aeb std=c8f224b3b9 q=fd3bf63e12",
+      "hi-g8-sectors-and-arcs text=c0bec84d16 std=b3e9f252e6 q=5c8a13e484"
     ]
   },
   "8/science": {
