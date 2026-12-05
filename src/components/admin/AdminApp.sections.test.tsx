@@ -700,9 +700,13 @@ describe("AdminApp engagement", () => {
     render(<AdminApp />);
     expect(await screen.findByRole("button", { name: "Overview" })).toHaveAttribute("aria-current", "page");
     window.history.pushState(null, "", "/admin/?family=fam-1");
-    window.dispatchEvent(new PopStateEvent("popstate"));
+    // Retry the synthetic popstate until the panel's listener is attached (effects run after paint; under CI load
+    // a single dispatch can land before that).
+    await waitFor(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      expect(screen.getByRole("button", { name: "Users" })).toHaveAttribute("aria-current", "page");
+    });
     expect(await screen.findByRole("heading", { name: "Account Snapshot" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Users" })).toHaveAttribute("aria-current", "page");
   });
 
   it("opens a tab from a link written before the tab names were capitalized", async () => {

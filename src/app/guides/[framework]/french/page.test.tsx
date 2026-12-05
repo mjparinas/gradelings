@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { coursesFor, curriculumPath } from "@/components/site/curriculum";
+import { coursesFor, curriculumPath, gradeLabel, say } from "@/components/site/curriculum";
 import { getFramework } from "@/content/frameworks";
 import { GUIDE_FRAMEWORKS, guidesFor } from "@/content/guides";
-import { GRADE_LABEL } from "@/content/subjects";
 import FrenchGuidePage, { generateMetadata, generateStaticParams } from "./page";
 
 // next.config.ts sets trailingSlash, which next/link reads from this variable.
@@ -29,9 +28,9 @@ describe("French guide page", () => {
     expect(within(table).getAllByRole("columnheader").map((th) => th.textContent?.trim())).toEqual(["", "Core French", "French Immersion"]);
     expect(within(table).getAllByRole("rowheader").map((th) => th.textContent)).toEqual(g.compare.map((r) => r.title));
 
-    const home = screen.getByRole("region", { name: "Ways to practise French at home" });
+    const home = screen.getByRole("region", { name: say(f, "Ways to practise French at home") });
     for (const gr of g.browse) {
-      expect(within(home).getByRole("link", { name: GRADE_LABEL[gr] })).toHaveAttribute("href", curriculumPath.grade(f, gr));
+      expect(within(home).getByRole("link", { name: gradeLabel(f, gr) })).toHaveAttribute("href", curriculumPath.grade(f, gr));
     }
     expect(screen.getByRole("link", { name: `${f.shortName} report cards explained` })).toHaveAttribute("href", `/report-cards/${f.slug}/`);
     expect(within(screen.getByRole("region", { name: /Ready to try/ })).getByRole("link", { name: "Try it free" })).toHaveAttribute("href", expect.stringMatching(/^\/play\/#\/start\?framework=[a-z-]+/));

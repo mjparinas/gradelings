@@ -33,8 +33,8 @@
 
 ## Known gaps
 
-- Wyoming's 2023 math and science standards are priority sets: math units whose codes are not in the set are left out, and science expectations outside the set (for example K-ESS2-1 weather, 3-LS4-1 fossils, 4-ESS3-1 energy resources) have no unit, even where other states teach them in that grade.
-- English language arts standards that need writing, speaking or fluency have no unit. The new ELA standards (in progress since 2021) are not adopted yet; codes will change when they are.
-- The Math Practices (MP1 to MP8) aren't cited by units.
-- The social studies standards are due for review in 2026-27.
-- Tribal content needs review by the Eastern Shoshone and Northern Arapaho educators before it grows.
+- Wyoming's 2023 math and science standards are priority sets: codes outside the adopted set are left out on purpose. Examples such as K-ESS2-1 weather, 3-LS4-1 fossils and 4-ESS3-1 energy resources stay out of those grades; related practice already sits in Grade 3 weather hazards (`wy-g3-weather-hazards`), Grade 4 rock layers and fossils, and Grade 4 social studies on coal, parks and resources. Grade 9 now covers sample-space events (`S.CP.1`, `wy-g9-sample-spaces`) and evaluating science claims (`HS-ETS1-5`, `wy-g9-evaluating-claims`).
+- English language arts already practices paragraph structure, proofreading, research and listening comprehension. Full scored composition, live discussion and presentation, and oral reading fluency still need a product decision on response formats. Wyoming still lists the 2012 ELA standards beside a proposed revision; keep current codes until adoption and an implementation date are confirmed.
+- The eight Math Practices have a parent guide (`/guides/wyoming/math-practices/`) but units do not cite MP1 to MP8; the outcomes data has no MP codes. Surfacing that alignment in citations needs an owner decision.
+- Social studies standards review is underway (a 2026 draft went to public input); keep current citations until the state confirms adoption and the implementation date.
+- Tribal content needs review by Eastern Shoshone and Northern Arapaho educators before it grows (Grades 4, 8 and 9 units first).

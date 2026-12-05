@@ -1,5 +1,6 @@
 import type { Course } from "../types";
 import type { Pool } from "../placement";
+import { UNITS as alabamaSocialG9 } from "../alabama/units/social-g9";
 import { units as albertaG9Science } from "../alberta/g9-science";
 import { units as manitobaG9MoreLanguage } from "../manitoba/units/g9-more-language";
 import { units as manitobaG9MoreScience } from "../manitoba/units/g9-more-science";
@@ -26,7 +27,7 @@ const POOL: Pool = {
   math: [...ontarioG9Math, ...washingtonMathUpperG9_UNITS, ...californiaMath9],
   language: [...ontarioG9Language, ...manitobaG9MoreLanguage, ...washingtonLanguageRmlUpperRML_9, washingtonLanguageSpellingSPELLING_9, oregonLanguageMEDIA_ANALYSIS, ...californiaLanguage9],
   science: [...ontarioG9Science, ...albertaG9Science, ...manitobaG9Science, ...manitobaG9MoreScience, ...washingtonScience9SCIENCE_9, ...californiaOwnScience9, ...californiaScienceCopies9, ...californiaPhysicalScience9],
-  social: [...californiaSocial9],
+  social: [...californiaSocial9, ...alabamaSocialG9],
 };
 
 export const courses: Course[] = wisconsinGrade("9", POOL, OWN);
