@@ -5,6 +5,9 @@ import { FRAMEWORKS } from "@/content/frameworks";
 import { FREE_UNITS_PER_COURSE, PRICES_BY_CURRENCY, TRIAL_DAYS } from "@/lib/plan";
 import Home from "./page";
 
+// jsdom has no canvas for the confetti a right answer fires.
+vi.mock("@/lib/juice", () => ({ burstFrom: () => {}, floatText: () => {}, celebrate: () => {}, replay: () => {} }));
+
 describe("home page", () => {
   it("leads with the free trial, not Subscribe", () => {
     render(<Home />);
