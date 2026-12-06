@@ -364,4 +364,10 @@ export const lessons: GradeLessons = {
     ["Cause and effect shows a result.", "Consequently means as a result."],
     "consequently",
   ),
+  "language/fl-g7-writer-craft": lesson(
+    ["Narratives use point of view and precise language. Arguments support claims with reasoning and evidence.", "Expository writing analyzes sources with a clear structure.", "Plan, revise and edit using adult and peer feedback."],
+    "What should a strong argument include after the claim?",
+    ["Relevant evidence and logical reasoning."],
+    "relevant evidence and logical reasoning",
+  ),
 };

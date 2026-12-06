@@ -90,7 +90,45 @@ const ALLUSION: Q[] = [
   ["An allusion works best when readers…", "recognize what it refers to", ["have never heard of it", "are not paying attention", "read quickly"], "Shared knowledge matters."],
 ];
 
+const WRITER_CRAFT: Q[] = [
+  ["A recognizable point of view in a narrative means readers know…", "who is telling the story and what they notice", ["the printer's name", "the paper size", "the library code"], "Point of view shapes the tale."],
+  ["Which revision makes a narrative line more precise?", "Swap “nice day” for “humid, windless afternoon.”", ["Delete the setting", "Remove all verbs", "Replace nouns with “thing”"], "Specific words paint the scene."],
+  ["Which line uses figurative language for mood?", "Fear sat on my shoulders the whole walk home.", ["I walked home at 4:05.", "The street has four houses.", "School is one mile away."], "Fear as a weight is figurative."],
+  ["A strong argument claim is…", "clear and debatable", ["a hidden secret", "a list of page numbers", "a spelling rule"], "Readers can agree or disagree with support."],
+  ["Acknowledging a counterclaim means…", "naming an opposing view and responding to it", ["ignoring other views", "deleting your claim", "copying the opponent's essay"], "You answer the other side."],
+  ["Which sentence acknowledges a counterclaim?", "Some say homework is tiring, but practice builds skills.", ["Homework exists.", "Paper is white.", "Tuesday follows Monday."], "It names the other view."],
+  ["Logical reasoning connects…", "evidence to the claim", ["titles to covers", "rhymes to fonts", "page numbers to ink"], "Reasoning explains the link."],
+  ["An expository paragraph pattern might be…", "idea, supporting detail, explanation", ["random sentences", "only dialogue", "no topic"], "Patterns help readers follow."],
+  ["Which detail elaborates the idea that coral reefs are fragile?", "A small temperature rise can bleach coral.", ["Fish swim.", "Water is wet.", "Boats float."], "Bleaching explains fragility."],
+  ["Varied transitions help expository writing by…", "showing how ideas relate", ["hiding the topic", "removing structure", "replacing evidence"], "Transitions guide readers."],
+  ["“Furthermore” signals that the next sentence will…", "add another supporting point", ["contrast sharply", "tell a fictional story", "end the essay"], "Furthermore adds."],
+  ["“On the other hand” signals…", "contrast", ["addition", "chronological order", "a rhyme"], "It introduces another side."],
+  ["When revising after peer feedback, you should…", "decide which comments improve clarity and apply them", ["change nothing", "delete the draft", "avoid reading"], "Revision strengthens writing."],
+  ["Planning before drafting helps a writer…", "organize claims or events before sentences pile up", ["skip evidence", "avoid paragraphs", "ignore the audience"], "Plans set direction."],
+  ["Which narrative opening shows point of view clearly?", "I never trusted the old lighthouse until that storm night.", ["Storms have wind.", "Lighthouses are tall.", "The 1800s were long ago."], "First person “I” is clear."],
+  ["Which claim needs stronger evidence?", "Our town should add bike lanes.", ["Bikes have wheels.", "Roads are hard.", "My shoes are red."], "It is a claim awaiting support."],
+  ["Which evidence best supports adding bike lanes?", "A city report shows fewer crashes where lanes are marked.", ["I rode once.", "Bikes can be blue.", "Lanes are lines."], "Data from a report is strong.", true],
+  ["Which revision improves expository organization?", "Group all facts about water quality in one section.", ["Scatter water facts in every paragraph randomly", "Put the conclusion in the middle with no label", "Delete the topic sentence"], "Related ideas stay together.", true],
+  ["Which is a narrative technique?", "using a flashback to explain a character’s fear", ["listing the author's birth year", "counting pages", "choosing a font"], "Flashback shifts time.", true],
+  ["Which response to a counterclaim is strongest?", "Although screens entertain, limits protect sleep, according to sleep studies.", ["Screens are bad because I said so.", "Everyone agrees with me.", "Ignore other views."], "It answers with evidence.", true],
+  ["Cutting a redundant sentence during revision…", "makes writing clearer", ["always weakens the draft", "replaces planning", "removes all evidence"], "Less repetition helps.", true],
+  ["Which expository thesis is clearest?", "Wetlands filter pollutants and buffer floods.", ["Wetlands are interesting.", "I went outside.", "Water exists."], "It states a focus to explain.", true],
+  ["Which figurative phrase fits a tense narrative moment?", "The hallway stretched like a tunnel.", ["The hallway is 40 feet.", "Hallways have floors.", "School has halls."], "Simile adds mood.", true],
+  ["Editing for conventions after revising means…", "fixing grammar, spelling and punctuation", ["changing the claim every time", "deleting sources", "ignoring feedback"], "Proofreading polishes the draft.", true],
+  ["A writer improves a narrative ending by…", "showing what the narrator learned or how things changed", ["stopping mid-action with no sense of outcome", "introducing a brand-new character", "listing unrelated facts"], "Endings resolve or reflect.", true],
+];
+
 export const UNITS: Unit[] = [
+  bankUnit({
+    id: "fl-g7-writer-craft",
+    title: "Writer's Craft",
+    emoji: "✏️",
+    blurb: "Point of view, claims with counterclaims, exposition and revision.",
+    parentNote:
+      "Practices narrative techniques with recognizable point of view and figurative language, claims with logical evidence, counterclaims and transitions, expository patterns with elaboration, and improving drafts through planning, revision and editing—recognition and editing only (Florida benchmarks ELA.7.C.1.2, ELA.7.C.1.3, ELA.7.C.1.4 and ELA.7.C.1.5).",
+    standards: ["ELA.7.C.1.2; ELA.7.C.1.3; ELA.7.C.1.4; ELA.7.C.1.5", "narrative techniques, argument with counterclaims, expository organization and revising writing"],
+    items: WRITER_CRAFT,
+  }),
   bankUnit({
     id: "fl-g7-diction-and-syntax",
     title: "Diction & Syntax",

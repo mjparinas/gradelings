@@ -89,7 +89,45 @@ const TIMES: Q[] = [
   ["Which of these is the strongest reason to trust a source?", "it cites evidence and experts", ["it is popular", "it is long", "it is colorful"], "Reliable sources show their evidence.", true],
 ];
 
+const WRITER_CRAFT: Q[] = [
+  ["A narrative technique is…", "a choice that shapes how a story is told", ["a spelling rule", "a page margin", "a library label"], "Dialogue, pacing and description are techniques."],
+  ["Which sentence uses dialogue as a narrative technique?", "“Wait up!” Maya called.", ["Maya ran fast.", "It was Tuesday.", "School ended."], "Quotation marks show spoken words."],
+  ["Which revision adds more precise words?", "Change “walked” to “trudged through the mud.”", ["Change “walked” to “went”", "Delete every adjective", "Remove the setting"], "Trudged and mud are specific."],
+  ["Which line uses figurative language?", "The classroom was a zoo at dismissal.", ["The classroom had 30 desks.", "Dismissal is at 3:15.", "Students carry backpacks."], "A zoo compares the room to chaos."],
+  ["A claim in an argument essay is…", "the writer’s main position", ["the title page", "a random fact", "the bibliography"], "Everything supports the claim."],
+  ["Strong argument evidence is…", "relevant facts or examples from sources", ["only “because I said so”", "unrelated jokes", "the font size"], "Evidence should support the claim."],
+  ["Which transition best shows contrast between ideas?", "however", ["first", "finally", "because"], "However signals a turn."],
+  ["An expository essay explains or analyzes by…", "organizing information logically with details", ["only telling a fictional story", "only listing rhymes", "hiding the topic"], "Expository writing informs."],
+  ["Which topic sentence fits an expository paragraph about hurricanes?", "Hurricanes form over warm ocean water when conditions come together.", ["I love rainy days.", "My cat is fluffy.", "Once upon a time…"], "It states the paragraph focus."],
+  ["Elaboration in writing means…", "adding relevant details that develop the idea", ["making the font bigger", "removing all examples", "copying the title"], "Details explain and support."],
+  ["Which revision improves organization?", "Moving a detail that does not fit into a new paragraph where it belongs", ["Putting the conclusion first with no reason", "Deleting all transitions", "Mixing two unrelated topics in one sentence"], "Each part should match its job."],
+  ["Which is the best revision of a vague claim?", "School gardens help students learn science.", ["School gardens are nice.", "Gardens exist.", "Plants are green."], "Specific claims can be supported."],
+  ["Which evidence supports the claim that gardens help learning?", "Students who tended plants scored higher on a plant quiz.", ["Gardens need water.", "Soil is brown.", "I like tomatoes."], "It is a relevant result."],
+  ["Which transition fits between two supporting details?", "also", ["however", "although", "unless"], "Also adds a similar point."],
+  ["When revising, reading your draft aloud can help you…", "hear awkward or unclear spots", ["avoid all punctuation", "skip planning", "never edit"], "Your ear catches problems."],
+  ["Peer feedback is useful when the writer…", "considers comments and improves the draft", ["ignores every suggestion", "never revises", "deletes the assignment"], "Revision uses feedback."],
+  ["Which opening fits a personal narrative?", "The moment the roller coaster dropped, my stomach flipped.", ["In 1492 Columbus sailed.", "Photosynthesis uses sunlight.", "Definitions of energy."], "Narratives start with experience."],
+  ["Which closing fits a narrative?", "I stepped off the ride, shaky but proud.", ["Therefore, cities need buses.", "In conclusion, data show…", "Sources: encyclopedia."], "Narratives end the story arc."],
+  ["Which sentence should be cut from an expository draft about recycling?", "My cousin’s birthday was fun.", ["Aluminum can be melted and reused.", "Recycling saves landfill space.", "Many towns collect bins weekly."], "Birthday fun is off topic.", true],
+  ["Which revision fixes a run-on?", "Add a period or conjunction between two complete thoughts.", ["Remove all verbs", "Delete capitals", "Add random commas everywhere"], "Two sentences need separation.", true],
+  ["Which claim–evidence pair is strongest?", "Claim: Helmets reduce head injuries. Evidence: A hospital study linked helmet use to fewer serious injuries.", ["Claim: Helmets are cool. Evidence: I like blue.", "Claim: Bikes exist. Evidence: Wheels are round.", "Claim: Summer is hot. Evidence: Ice melts."], "Relevant data supports the claim.", true],
+  ["Which organizational pattern fits explaining steps to plant a seed?", "chronological order", ["random order", "only flashback", "alphabetical by author"], "Steps happen in time order.", true],
+  ["Which narrative technique is used in “Heart pounding, I opened the door”?", "showing feeling through action and body response", ["listing statistics", "writing a bibliography", "citing a law"], "It shows fear without saying “I was scared.”", true],
+  ["After peer feedback says “Your ending feels rushed,” a good revision is to…", "add a sentence that reflects on what changed", ["delete the ending", "change the topic entirely", "ignore the comment"], "Revision addresses the problem.", true],
+  ["Which pair is claim then relevant evidence?", "We should walk more; doctors recommend daily walking for heart health.", ["We should walk more; shoes come in sizes.", "Walking exists; sidewalks are gray.", "I like shoes; rain is wet."], "Health advice supports walking.", true],
+];
+
 export const UNITS: Unit[] = [
+  bankUnit({
+    id: "fl-g6-writer-craft",
+    title: "Writer's Craft",
+    emoji: "✏️",
+    blurb: "Narrative techniques, claims, expository structure and revision.",
+    parentNote:
+      "Practices recognizing narrative techniques, precise and figurative language, claims supported with logical evidence and transitions, expository organization with elaboration, and revision choices after planning and feedback—recognition and editing, not live speaking (Florida benchmarks ELA.6.C.1.2, ELA.6.C.1.3, ELA.6.C.1.4 and ELA.6.C.1.5).",
+    standards: ["ELA.6.C.1.2; ELA.6.C.1.3; ELA.6.C.1.4; ELA.6.C.1.5", "narrative techniques, claims with evidence, expository organization and revising writing"],
+    items: WRITER_CRAFT,
+  }),
   bankUnit({
     id: "fl-g6-appeals-and-reasoning",
     title: "Appeals & Reasoning",

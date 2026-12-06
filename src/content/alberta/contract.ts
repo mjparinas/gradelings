@@ -6,7 +6,7 @@ import type { GradeId } from "../types";
 //   math 7–9: strand and number, e.g. "N5, PR2"
 //   science 7–9: "Unit A: Interactions and Ecosystems"
 //   social 7–9: "7.1; 7.2"; language 7–9: "General Outcome 2"; core French: "Applications; Strategies"
-//   French immersion 7–9: general outcome codes of the immersion program, e.g. "CÉ2; PÉ3"
+//   French immersion 7–9: specific outcomes as "RAG: RAS lead", e.g. "PÉ3: vérifier l'accord des participes…"
 //   language, social studies and French immersion K–6: items from the official grade snapshot
 //   (ELA and immersion lines, social studies topic phrases), joined by "; "
 
@@ -18,6 +18,7 @@ interface Outcomes {
   "social-7-9": Record<string, string>;
   "core-french": string[];
   "immersion-7-9": Record<string, string>;
+  "immersion-ras": Record<string, string[]>;
 }
 
 const OUTCOMES = research<Outcomes>("alberta/outcomes.json");
@@ -73,7 +74,12 @@ export const contract: FrameworkContract = {
     } else if (subject === "core-french") {
       for (const p of first.split("; ")) check(OUTCOMES["core-french"].some((o) => o.endsWith(` ${p}`) || o === p), `${p} is not a Core French outcome`);
     } else if (subject === "immersion" && !early) {
-      for (const c of first.split("; ")) check(OUTCOMES["immersion-7-9"][c], `${c} is not an immersion general outcome`);
+      const allowed = OUTCOMES["immersion-ras"][g] ?? [];
+      for (const c of first.split("; ")) {
+        check(allowed.includes(c), `${c} is not a Grade ${g} immersion specific outcome`);
+        const rag = c.split(":")[0]?.trim();
+        check(!!rag && !!OUTCOMES["immersion-7-9"][rag], `${rag ?? c} is not an immersion general outcome`);
+      }
     } else {
       // Language, social studies and French immersion K–6 cite the official grade snapshot.
       const items = snapshotItems(subject, g).map(norm);

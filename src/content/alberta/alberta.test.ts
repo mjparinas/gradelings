@@ -28,11 +28,13 @@ describe("Alberta framework", () => {
 describe("Alberta content", () => {
   const mine = COURSES.flatMap((course) => course.units.filter((u) => u.standards["ca-ab"]).map((unit) => ({ course, unit, standard: unit.standards["ca-ab"]! })));
 
-  it("checks every Grade 7 to 9 immersion unit against the immersion program's general outcomes", () => {
+  it("checks every Grade 7 to 9 immersion unit against a specific outcome (RAS) from the immersion program", () => {
     for (const g of ["7", "8", "9"]) {
       const units = mine.filter((m) => m.course.grade === g && m.course.subject === "immersion");
       expect(units.length, `immersion ${g}`).toBeGreaterThanOrEqual(5);
-      for (const { unit, standard } of units) expect(head(standard), `${g}/${unit.id}`).toMatch(/^(?:(?:CO|CÉ|PO|PÉ)[1-5]|V1)(?:; (?:(?:CO|CÉ|PO|PÉ)[1-5]|V1))*$/);
+      for (const { unit, standard } of units) {
+        expect(head(standard), `${g}/${unit.id}`).toMatch(/^(?:(?:CO|CÉ|PO|PÉ)[1-5]|V1): .+(?:; (?:(?:CO|CÉ|PO|PÉ)[1-5]|V1): .+)*$/);
+      }
     }
   });
 

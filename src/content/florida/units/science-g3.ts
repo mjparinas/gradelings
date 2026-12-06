@@ -86,6 +86,33 @@ const SUN_HEAT_WATER: Q[] = [
   ["Which sequence shows water changing from liquid to gas?", "water, then water vapor", ["ice, then water", "water vapor, then ice", "ice, then steam, then rock"], "Evaporation or boiling.", true],
 ];
 
+const NATURE_OF_SCIENCE: Q[] = [
+  ["Two groups measure the same bean plant with identical rulers but get different heights. They should…", "seek reasons that explain the differences", ["ignore one group", "change the plant's genes", "stop measuring"], "Same tools can still give different results."],
+  ["Which records are appropriate for an investigation?", "pictures, notes or simple charts of what happened", ["only jokes", "only guesses with no data", "secrets"], "Records show what was done and seen."],
+  ["You see a wet trail on the sidewalk after a sunny morning. You say a sprinkler ran. That statement is…", "an inference based on observation", ["a direct smell", "a weight measurement", "a tool calibration"], "You explain what the wet trail means."],
+  ["Which is an inference?", "The lizard moved into the shade to cool down.", ["The lizard is 8 cm long.", "The rock feels rough.", "The thermometer reads 72°F."], "Cooling down is an explanation."],
+  ["Scientists question and check each other's…", "evidence and explanations", ["favorite colors", "lunch choices", "birthdays"], "Peer checking is part of science."],
+  ["Empirical evidence is…", "observations or measurements used to support explanations", ["a story with no data", "a vote", "a guess with no checking"], "Evidence comes from what was observed or measured."],
+  ["A diagram of the water cycle in your notebook is…", "a model", ["a living cloud", "a law of nature", "a microscope"], "Models stand for real things."],
+  ["A computer animation of planets orbiting the Sun is…", "a model", ["the real Solar System", "only art with no science", "a measurement"], "It helps explain motion."],
+  ["Scientists use models to…", "help understand and explain how things work", ["replace all evidence", "avoid thinking", "hide data"], "Models make hard ideas clearer."],
+  ["All scientific models…", "are approximations and do not match every detail", ["are perfect copies", "are always wrong", "cannot change"], "Models simplify reality."],
+  ["In science class, the word energy often means…", "the ability to cause change or do work", ["feeling energetic after lunch", "being loud", "running fast only"], "Science words can be more specific."],
+  ["In science, evidence might include…", "measurements and observations", ["only opinions", "only wishes", "only rhymes"], "Evidence is observable."],
+  ["After watching ice melt, saying the Sun's heat caused melting is…", "an inference supported by observation", ["unrelated to evidence", "not checkable", "only fiction"], "You connect cause and effect."],
+  ["Communication among scientists helps because…", "others can repeat work and build on it", ["secrets grow faster", "data should stay hidden", "questions should stop"], "Sharing lets science move forward."],
+  ["A fair comparison uses…", "the same tools and methods when possible", ["different rulers each time", "no records", "only one glance"], "Fair methods make results comparable."],
+  ["When groups disagree about data, they should…", "look at evidence and how it was collected", ["flip a coin", "ignore science", "change the question"], "Evidence settles disagreements."],
+  ["A three-dimensional globe of Earth is a model that shows…", "shape and continents in miniature", ["every storm on Earth", "every fish in the ocean", "tomorrow's weather exactly"], "Models show key parts, not everything.", true],
+  ["Why might two groups get different plant heights?", "they measured differently or at different times", ["plants never grow", "science forbids differences", "rulers cannot work"], "Methods matter.", true],
+  ["An explanation in your mind of how a heart pumps is…", "a kind of model", ["not part of science", "always false", "a measurement"], "Mental models count too.", true],
+  ["A picture chart of daily temperature is…", "a record and can support explanations", ["useless in science", "only decoration", "an opinion"], "Charts hold empirical evidence.", true],
+  ["If a model of the Moon's phases leaves out craters, the model…", "can still help even if it is incomplete", ["must be thrown away", "proves the Moon has no craters", "replaces telescopes"], "Models are approximations.", true],
+  ["Saying “I think” without sharing what you saw is…", "weaker than citing observations", ["better than data", "the same as evidence", "a law of nature"], "Back claims with evidence.", true],
+  ["Scientists infer when they…", "use observations to draw reasonable conclusions", ["guess with no data", "ignore measurements", "refuse to explain"], "Inference builds on evidence.", true],
+  ["Repeating an investigation carefully helps because…", "others can see if results are reliable", ["data should change randomly", "records should be destroyed", "questions should end"], "Replication checks reliability.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g3-florida-seasons",
@@ -116,6 +143,16 @@ export const UNITS: Unit[] = [
       "Practices radiant energy from the Sun heating objects (and heat being lost when the Sun is not present), and the changes water goes through when heated and cooled: melting, freezing, boiling, evaporation and condensation.",
     standards: ["SC.3.E.6.1; SC.3.P.9.1", "radiant energy from the Sun heating objects, and water changing state through heating and cooling"],
     items: SUN_HEAT_WATER,
+  }),
+  bankUnit({
+    id: "fl-g3-nature-of-science",
+    title: "Evidence, Models & Inferences",
+    emoji: "📊",
+    blurb: "Comparing group results, records, inferences and scientific models.",
+    parentNote:
+      "Practices comparing observations across groups using the same tools, keeping investigation records, inferring from observation, and recognizing that scientists use models—including mental and computer models—that are useful approximations (Florida benchmarks SC.3.N.1.2, SC.3.N.1.6, SC.3.N.3.2 and SC.3.N.3.3).",
+    standards: ["SC.3.N.1.2; SC.3.N.1.6; SC.3.N.3.2; SC.3.N.3.3", "comparing group observations, inferring from observation, and how scientists use models"],
+    items: NATURE_OF_SCIENCE,
   }),
 ];
 /** Put the own units before the planned ones. */

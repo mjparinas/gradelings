@@ -282,6 +282,12 @@ const math: GradeLessons = {
     ["20 − 4 = 16."],
     "16",
   ),
+  "math/fl-g6-rational-unknowns": lesson(
+    ["An equation can hide a decimal or a fraction. Use inverse operations to find □.", "The unknown can sit in any place: □ + 0.3 = 1.1 or 3/4 − □ = 1/4.", "Check by putting your answer back into the equation."],
+    "Find □: 0.5 + □ = 1.2",
+    ["Subtract 0.5 from both sides.", "1.2 − 0.5 = 0.7."],
+    "0.7",
+  ),
 };
 
 // Math lessons ship with the grade. The other subjects' lessons are a second download, fetched once the grade is in.

@@ -89,7 +89,45 @@ const ADAPT: Q[] = [
   ["A reader who knows the original myth understands an adaptation better because…", "they can see what the author kept and changed", ["adaptations are always shorter", "originals are boring", "adaptations have no plot"], "Background knowledge helps."],
 ];
 
+const WRITER_CRAFT: Q[] = [
+  ["Grade 9 narrative craft can include…", "precise diction, figurative language and controlling point of view", ["only font size", "only margins", "only the index"], "Craft shapes reader experience."],
+  ["Which line shows controlling point of view?", "I watched the verdict through my fingers.", ["Courts use juries.", "Law is a field.", "Trials have judges."], "First person controls what we see."],
+  ["An argumentative essay at Grade 9 should…", "support a claim with credible evidence and reasoning", ["list unrelated facts", "avoid transitions", "hide sources"], "Arguments need support."],
+  ["Which organizational move fits expository analysis?", "group paragraphs by theme or cause", ["shuffle ideas randomly", "use only dialogue", "drop the introduction"], "Patterns carry analysis."],
+  ["Which revision strengthens figurative language?", "Change “very sad” to “a weight pressed on my ribs.”", ["Remove all images", "Delete the scene", "Repeat “sad” five times"], "Image shows sadness."],
+  ["Elaboration with relevant supporting details means…", "each detail develops the central idea", ["any fact from anywhere", "only opinions", "only page numbers"], "Details must connect."],
+  ["Which transition signals cause and effect?", "consequently", ["meanwhile", "similarly", "first"], "Consequently shows a result."],
+  ["When choosing tone for an audience, a writer should…", "match word choice to purpose and readers", ["use slang in a formal report", "hide the purpose", "ignore who will read"], "Audience shapes tone."],
+  ["Revising after feedback includes…", "rethinking structure and clarity, not only spelling", ["never changing the draft", "deleting every quote", "ignoring peers"], "Revision is substantive."],
+  ["Which claim can drive a Grade 9 argument?", "Communities should invest in flood-resistant infrastructure.", ["Water is wet.", "Maps are useful.", "Rain falls."], "It is debatable and specific."],
+  ["Which evidence supports flood infrastructure investment?", "Engineering studies show raised roads cut flood closures.", ["I saw rain once.", "Boots exist.", "Clouds are white."], "Studies are credible evidence."],
+  ["Which sentence belongs in expository analysis of two sources?", "Both articles agree that data were limited, but they draw different conclusions.", ["I like reading.", "The library is quiet.", "Books have covers."], "It analyzes sources together."],
+  ["Which narrative technique is flash-forward?", "hinting at a future outcome before returning to the present", ["listing page numbers", "fixing a comma", "counting stanzas"], "Flash-forward jumps ahead."],
+  ["Editing for standard grammar after revising means…", "checking agreement, punctuation and sentence boundaries", ["changing the thesis daily", "removing evidence", "skipping the conclusion"], "Editing polishes form."],
+  ["Which opening is strongest for a personal narrative?", "The scholarship letter arrived on the day I almost quit team practice.", ["Team sports exist.", "Practice is after school.", "Gyms have floors."], "It sets conflict and voice."],
+  ["Which conclusion fits an expository piece?", "Taken together, the studies suggest early action costs less than repair.", ["And they all lived happily.", "I went home.", "Random joke."], "It synthesizes analysis."],
+  ["Which revision removes irrelevant elaboration?", "Delete the sentence about your vacation when writing about ocean currents.", ["Delete all science facts", "Remove the thesis", "Cut every transition"], "Stay on topic.", true],
+  ["Which pair shows claim and logical reasoning?", "Claim: Public transit reduces traffic. Reasoning: Fewer solo car trips mean fewer cars on the road.", ["Claim: Buses are big. Reasoning: Wheels are round.", "Claim: I like cars. Reasoning: Tuesday.", "Claim: Roads exist. Reasoning: Sky is blue."], "Reasoning links claim to idea.", true],
+  ["Which narrative revision improves pacing at a climax?", "Use shorter sentences as the character makes the final choice.", ["Add a page of backstory", "Insert a recipe", "List definitions"], "Short lines quicken pace.", true],
+  ["Which expository transition fits adding a contrasting source?", "however", ["first", "next", "finally"], "However signals contrast.", true],
+  ["Which figurative phrase fits analytical tone in a narrative reflection?", "The news landed like a door slamming shut.", ["The news was news.", "Paper is flat.", "Words are words."], "Simile conveys impact.", true],
+  ["After planning, a writer discovers evidence out of order. The best fix is to…", "reorder paragraphs to build the argument or explanation logically", ["delete all evidence", "change the topic", "ignore the plan"], "Order supports logic.", true],
+  ["Which revision addresses weak transitions?", "Add “As a result,” before a sentence that shows an outcome.", ["Remove every verb", "Add random rhymes", "Delete the introduction"], "Transitions show relationships.", true],
+  ["Choosing a formal tone for an essay to the school board means…", "avoiding slang and using precise, respectful language", ["using only jokes", "hiding evidence", "skipping a claim"], "Formality fits the audience.", true],
+  ["A writer strengthens an argumentative conclusion by…", "restating the claim and underscoring the strongest evidence", ["introducing a new unrelated topic", "dropping the claim", "removing all citations"], "Conclusions tie back to the argument.", true],
+];
+
 export const UNITS: Unit[] = [
+  bankUnit({
+    id: "fl-g9-writer-craft",
+    title: "Writer's Craft",
+    emoji: "✏️",
+    blurb: "Narrative voice, argument, expository analysis and revision.",
+    parentNote:
+      "Practices narrative techniques with precise and figurative language and point of view, claims with logical evidence and structure, expository writing that explains and analyzes multiple sources, and improving writing through planning, revision and editing—recognition and editing only (Florida benchmarks ELA.9.C.1.2, ELA.9.C.1.3, ELA.9.C.1.4 and ELA.9.C.1.5).",
+    standards: ["ELA.9.C.1.2; ELA.9.C.1.3; ELA.9.C.1.4; ELA.9.C.1.5", "narrative craft, argumentative writing, expository analysis and revising writing"],
+    items: WRITER_CRAFT,
+  }),
   bankUnit({
     id: "fl-g9-epic-poetry",
     title: "Epic Poetry",

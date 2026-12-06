@@ -89,7 +89,45 @@ const SOURCES: Q[] = [
   ["A reader compares a primary and a secondary source to…", "get a fuller picture of the topic", ["avoid facts", "shorten the text", "choose a title"], "Each adds something."],
 ];
 
+const WRITER_CRAFT: Q[] = [
+  ["A personal narrative should usually follow…", "a logical sequence of events", ["random facts only", "only definitions", "a grocery list"], "Events unfold in an order."],
+  ["Dialogue in a story is…", "characters speaking in quotation marks", ["the title page", "the index", "a bibliography"], "Dialogue shows speech."],
+  ["An opinion piece needs…", "reasons supported by details", ["only “because I said so”", "no conclusion", "unrelated jokes"], "Reasons support the opinion."],
+  ["An expository paragraph about frogs might use…", "facts grouped with a topic sentence and conclusion", ["only fictional dialogue", "only rhymes", "no main idea"], "Expository writing informs."],
+  ["“First,” “next,” and “finally” often signal…", "sequence in a narrative or process", ["a riddle", "only spelling", "page numbers"], "They show order."],
+  ["A revision that adds a stronger verb helps because…", "it shows action more clearly", ["it removes the topic", "it deletes evidence", "it hides the ending"], "Strong verbs are precise."],
+  ["When a peer says a paragraph is confusing, you should…", "reorder or clarify sentences", ["ignore the comment", "delete the whole essay", "change the assignment title"], "Revision fixes clarity."],
+  ["Which sentence fits an opinion conclusion?", "For these reasons, our school should start a garden club.", ["The garden has soil.", "Once there was a frog.", "2 + 2 = 4."], "It wraps up the opinion."],
+  ["Which detail supports the opinion that walking is healthy?", "Doctors recommend daily walking for heart health.", ["Shoes have laces.", "Sidewalks are gray.", "I like sunny days."], "Expert advice is a reason."],
+  ["Which line is narrative rather than expository?", "My hands shook as I stepped onto the stage.", ["Frogs live near water.", "Plants need sunlight.", "The capital is a city."], "It tells a personal moment."],
+  ["Which topic sentence fits expository writing about recycling?", "Recycling helps save resources and landfill space.", ["I love pizza.", "My dog barked.", "Yesterday was fun."], "It states the paragraph focus."],
+  ["Elaboration means…", "adding helpful details that explain the main idea", ["making font huge", "removing all facts", "copying the title"], "Details develop the idea."],
+  ["Which revision improves a narrative ending?", "Add how the narrator felt after the problem was solved.", ["Stop mid-sentence forever", "Introduce a new unrelated character", "Delete the problem"], "Endings resolve or reflect."],
+  ["Which transition helps compare two reasons?", "also", ["however", "suddenly", "goodbye"], "Also adds a similar reason."],
+  ["Planning before writing helps you…", "decide order before you draft", ["avoid a topic", "skip revision", "never edit"], "Plans guide drafts."],
+  ["Which opening fits a fictional narrative?", "The backpack strap broke on the way to the bus.", ["Define “bus.”", "A map of Florida.", "Multiplication facts."], "It starts a story moment."],
+  ["Cutting an off-topic sentence during revision…", "keeps the writing focused", ["removes all voice", "deletes required sources", "replaces planning"], "Stay on topic.", true],
+  ["Which pair is opinion and supporting reason?", "We need more recess; exercise helps students focus in class.", ["Recess exists; grass is green.", "School is big; pencils write.", "I like games; clouds move."], "The reason supports the opinion.", true],
+  ["Which sentence should move to a new paragraph?", "A fact about butterfly wings in a paragraph about bus safety.", ["The thesis about buses", "A detail about seat belts", "A conclusion about safety"], "Wings are off topic.", true],
+  ["Which narrative technique is used in “Crash! The tray hit the floor.”?", "sound detail to show action", ["a bibliography entry", "a table of contents", "a spelling rule"], "Sound pulls readers in.", true],
+  ["Which expository structure lists steps?", "chronological order", ["random order", "only rhyme", "alphabet by author"], "Steps follow time.", true],
+  ["After revising ideas, editing means…", "fixing capitalization, spelling and punctuation", ["throwing away the claim", "changing the topic", "skipping feedback"], "Editing polishes form.", true],
+  ["Which elaboration fits “Rainforests are biodiverse?”", "Thousands of species live in one acre of rainforest.", ["I ate lunch.", "Shoes come in sizes.", "Monday is a day."], "Species count elaborates.", true],
+  ["Which revision uses more precise words?", "Change “nice tree” to “moss-covered oak.”", ["Change “tree” to “thing”", "Delete the setting", "Remove all nouns"], "Oak and mossy are specific.", true],
+  ["Which closing fits an expository paragraph?", "In sum, wetlands protect towns from floods and filter water.", ["And they danced happily.", "I went home bored.", "The end of the book."], "It wraps up the explanation.", true],
+];
+
 export const UNITS: Unit[] = [
+  bankUnit({
+    id: "fl-g5-writer-craft",
+    title: "Writer's Craft",
+    emoji: "✏️",
+    blurb: "Narratives, opinions, expository pieces and revision choices.",
+    parentNote:
+      "Practices recognizing logical narrative sequences with description and dialogue, opinion writing with reasons and details, expository organization with elaboration and transitions, and revising with guidance—recognition and editing only (Florida benchmarks ELA.5.C.1.2, ELA.5.C.1.3, ELA.5.C.1.4 and ELA.5.C.1.5).",
+    standards: ["ELA.5.C.1.2; ELA.5.C.1.3; ELA.5.C.1.4; ELA.5.C.1.5", "narratives, opinions, expository writing and revising writing"],
+    items: WRITER_CRAFT,
+  }),
   bankUnit({
     id: "fl-g5-tracking-arguments",
     title: "Tracking an Argument",

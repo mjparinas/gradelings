@@ -656,4 +656,10 @@ export const lessons: GradeLessons = {
     ["The arrow points to the eater.", "A hawk eats rabbits."],
     "a hawk",
   ),
+  "science/fl-g2-nature-of-science": lesson(
+    ["An observation uses your senses. An inference is an idea you think based on what you observed.", "Scientists keep those apart so records stay clear.", "Repeating a test helps check whether a result was a fluke."],
+    "You see wet pavement and think it rained. Which part is the observation?",
+    ["Wet pavement is what you see.", "That it rained is an inference."],
+    "the wet pavement",
+  ),
 };

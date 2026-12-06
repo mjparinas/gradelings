@@ -683,4 +683,10 @@ export const lessons: GradeLessons = {
     ["Its effect grows with crowding.", "That makes it density-dependent."],
     "density-dependent",
   ),
+  "science/fl-g9-human-body": lesson(
+    ["Epithelial, connective, muscle and nervous tissue each have defining roles.", "The axial skeleton is the skull, spine and rib cage; appendicular bones are the limbs and girdles.", "The immune system has nonspecific barriers and specific responses, including vaccines."],
+    "Is the femur axial or appendicular?",
+    ["Limb bones are appendicular.", "The femur is a thigh bone."],
+    "appendicular",
+  ),
 };

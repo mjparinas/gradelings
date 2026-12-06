@@ -991,6 +991,24 @@ export const lessons: GradeLessons = {
     ["The amendments after the Civil War are 13, 14 and 15.", "The Thirteenth abolished slavery."],
     "the Thirteenth Amendment",
   ),
+  "social/fl-g8-careers-and-income": lesson(
+    ["A career is work in a field over many years. Education and training build human capital—the skills that raise productivity and pay.", "Interest, dividends and capital gains are income from financial investments.", "Some people receive government income support when they qualify. Choosing training has an opportunity cost in time and money."],
+    "What is human capital?",
+    ["It is not cash in a wallet.", "It is the skills and knowledge a person brings to work."],
+    "a person's skills, knowledge and experience",
+  ),
+  "social/fl-g8-buying-saving-credit": lesson(
+    ["Shoppers should check who wrote a review and what they gain from a sale. Debit pays from your account; credit is a loan.", "Banks lend depositors' money and pay savers interest. Compound interest grows when you earn interest on past interest.", "Paying a credit card balance in full avoids interest. Riskier borrowers are charged higher rates."],
+    "What is principal?",
+    ["Interest is calculated on a starting amount.", "That starting amount is the principal."],
+    "the starting amount of money on which interest is paid",
+  ),
+  "social/fl-g8-investing-and-risk": lesson(
+    ["Deposits, stocks, bonds and mutual funds are financial assets. Higher expected returns usually mean higher risk.", "Insurance transfers risk for a premium. Self-insuring means saving to cover losses yourself.", "Sharing personal information online can raise the risk of identity theft."],
+    "What does buying insurance do?",
+    ["You pay a premium now.", "The insurer takes on the cost of a covered loss."],
+    "transfer the cost of a possible loss to the insurer",
+  ),
   "social/ca-g5-explorers": lesson(
     ["Columbus sailed for Spain in 1492. Henry Hudson explored for the Dutch and the English.", "Lewis and Clark explored the Louisiana Purchase to the Pacific; Sacagawea, a Shoshone woman, was their interpreter and guide.", "Colonists and nations sometimes cooperated through trade and alliances."],
     "How did Sacagawea help Lewis and Clark?",
