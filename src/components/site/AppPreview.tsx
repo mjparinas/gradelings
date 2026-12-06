@@ -1,5 +1,6 @@
 import { FRAMEWORKS } from "@/content/frameworks";
 import { gradeLabel } from "./curriculum";
+import { GrowingLevel } from "./GrowingLevel";
 import { QuestionGallery } from "./QuestionGallery";
 
 /**
@@ -27,12 +28,10 @@ export function AppPreview({
         <p className="text-sm font-bold text-ink-soft">Parent report · Math · Example</p>
         <p className="mt-1 font-read text-sm text-ink-soft">{framework.region} · {gradeLabel(framework, "3")} · Illustrative progress</p>
         <ul className="mt-2 flex flex-col gap-2">
-          {rows.map((r) => (
+          {rows.map((r, i) => (
             <li key={r.unit} className="flex flex-wrap items-center justify-between gap-2 font-read">
               <span>{r.unit}</span>
-              <span className="rounded-full bg-paper px-3 py-0.5 text-sm font-semibold">
-                {r.level.icon} {r.level.label}
-              </span>
+              <GrowingLevel steps={levels.slice(0, levels.indexOf(r.level) + 1).map(({ icon, label }) => ({ icon, label }))} delay={i * 200} />
             </li>
           ))}
         </ul>

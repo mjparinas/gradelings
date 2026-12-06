@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { QuestionGallery, SLIDES } from "./QuestionGallery";
+import { doneLine, QuestionGallery, SLIDES, slideMood } from "./QuestionGallery";
 import { TURN_MS } from "./useCarousel";
 
 const correct = vi.fn();
 vi.mock("@/lib/sound", () => ({ sounds: { correct: (...args: unknown[]) => correct(...args) } }));
+const juice = vi.hoisted(() => ({ burstFrom: vi.fn(), floatText: vi.fn(), celebrate: vi.fn() }));
+vi.mock("@/lib/juice", () => juice);
 
 const current = () => document.querySelector("[data-current]")!;
 
@@ -121,14 +123,45 @@ describe("interactive question preview", () => {
     }
   });
 
+  it("has the character wave, look oops after a miss and cheer once solved", () => {
+    expect(slideMood([], "12", true)).toBe("wave");
+    expect(slideMood(["7"], "12", true)).toBe("oops");
+    expect(slideMood(["7", "12"], "12", true)).toBe("cheer");
+    expect(slideMood(["7"], "12", false)).toBe("think");
+  });
+
+  it("bursts and floats the XP a right answer earns in the app", () => {
+    juice.burstFrom.mockClear();
+    juice.floatText.mockClear();
+    render(<QuestionGallery interactive />);
+    fireEvent.click(screen.getByRole("button", { name: "12" }));
+    expect(juice.burstFrom).toHaveBeenCalledTimes(1);
+    expect(juice.floatText).toHaveBeenLastCalledWith(expect.anything(), "+10 XP", expect.any(String));
+    fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+    fireEvent.click(screen.getByRole("button", { name: SLIDES[1].wrong }));
+    fireEvent.click(screen.getByRole("button", { name: SLIDES[1].answer }));
+    expect(juice.floatText).toHaveBeenLastCalledWith(expect.anything(), "+4 XP", expect.any(String));
+  });
+
+  it("ends the set with a kind score and a way into the app", () => {
+    expect(doneLine(6, 6)).toBe("All 6 right on the first try!");
+    expect(doneLine(6, 4)).toContain("4 right on the first try, and a hint for the rest");
+    expect(doneLine(6, 0)).toContain("Every miss came with a hint");
+  });
+
   it("allows every example to be answered correctly", () => {
+    juice.celebrate.mockClear();
     render(<QuestionGallery interactive />);
     for (const slide of SLIDES) {
       expect(slide.choices).toContain(slide.answer);
       expect(slide.answer).not.toBe(slide.wrong);
       fireEvent.click(screen.getByRole("button", { name: slide.answer }));
       expect(screen.getByRole("status")).toHaveTextContent("You got it!");
+      expect(screen.queryByText(/Hoot is impressed/) !== null).toBe(slide === SLIDES.at(-1));
       fireEvent.click(screen.getByRole("button", { name: "Next question" }));
     }
+    expect(screen.getByText(/Hoot is impressed/)).toHaveTextContent(`All ${SLIDES.length} right on the first try!`);
+    expect(screen.getByRole("link", { name: /days free/ })).toHaveAttribute("href", expect.stringMatching(/^\/play\/?$/));
+    expect(juice.celebrate).toHaveBeenCalledTimes(1);
   });
 });
