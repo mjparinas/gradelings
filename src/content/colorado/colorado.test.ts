@@ -23,6 +23,13 @@ describe("Colorado", () => {
     expect(social("6")).toEqual(expect.arrayContaining(["co-g6-americas-geography", "ca-g7-aztec-inca"]));
     expect(social("7")).toEqual(expect.arrayContaining(["ny-g6-eastern-hemisphere", "world-beliefs", "co-g7-japan"]));
     expect(social("8")).toEqual(expect.arrayContaining(["co-g8-westward", "co-g8-rights-citizenship"]));
-    expect(social("9")).toEqual(expect.arrayContaining(["co-g9-governing-colorado", "co-g9-us-government"]));
+    expect(social("9")).toEqual(
+      expect.arrayContaining([
+        "co-g9-governing-colorado",
+        "co-g9-us-government",
+        "co-g9-us-since-reconstruction",
+        "co-g9-people-and-places",
+      ]),
+    );
   });
 });

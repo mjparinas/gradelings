@@ -806,4 +806,10 @@ export const lessons: GradeLessons = {
     ["Shadows point away from the sun.", "Away from west is east."],
     "east",
   ),
+  "science/fl-g5-nature-of-science": lesson(
+    ["An experiment tests one variable while keeping others the same. Other investigations may observe without that control.", "Scientific explanations must link to evidence you can test.", "Replication and careful measurement build trust in results."],
+    "Which is an experiment rather than only an observation?",
+    ["Changing one factor on purpose and comparing outcomes."],
+    "changing one variable on purpose and comparing results",
+  ),
 };

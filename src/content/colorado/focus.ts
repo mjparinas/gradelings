@@ -61,5 +61,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["The Western Hemisphere: its land, countries and peoples", "Early civilizations of the Americas and European exploration", "Governments and economies of the Americas"],
   "7/social": ["The Eastern Hemisphere: its land and regions", "Ancient and classical civilizations, beliefs and empires", "Trade, travel and the spread of ideas"],
   "8/social": ["United States history from the Revolution to Reconstruction", "The nation moves west, and what it meant for Colorado", "The Constitution, rights and citizenship"],
-  "9/social": ["Civics: how government works in Colorado and the United States", "Rights, voting and taking part", "Money smarts and how the economy works"],
+  "9/social": ["Civics: how government works in Colorado and the United States", "US history since Reconstruction, and people and places in geography", "Money smarts and how the economy works"],
 };

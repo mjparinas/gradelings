@@ -223,4 +223,10 @@ export const lessons: GradeLessons = {
     ["She has exaggerated his real position.", "Attacking a twisted version of a view is a straw man."],
     "a straw man",
   ),
+  "language/fl-g9-writer-craft": lesson(
+    ["Narratives need techniques, transitions and a clear point of view.", "Arguments support claims with logical reasoning and credible evidence from sources.", "Expository writing analyzes information; revise for coherence and style."],
+    "What makes evidence credible in an argument?",
+    ["It comes from trustworthy sources and supports the claim."],
+    "it is trustworthy and supports the claim",
+  ),
 };

@@ -223,4 +223,10 @@ export const lessons: GradeLessons = {
     ["Think about what she gave up.", "It shows generosity."],
     "she is generous",
   ),
+  "language/fl-g8-writer-craft": lesson(
+    ["Narratives use varied transitions and a clear point of view.", "Argument writing supports a claim and rebuts a counterclaim with evidence.", "Expository texts explain from multiple sources; revise for clarity and logic."],
+    "What does a rebuttal do in an argument?",
+    ["It answers an opposing claim with evidence."],
+    "answers a counterclaim with evidence",
+  ),
 };

@@ -7,9 +7,10 @@ import type { Entry } from "../kit";
 // region, Grade 4 is Colorado history and geography, Grade 5 is early North America to the founding of the United
 // States, Grade 6 is the Western Hemisphere, Grade 7 the Eastern Hemisphere and Grade 8 United States history from the
 // American Revolution through Reconstruction. Grade 9 is civics (the high school expectations), the government course
-// Colorado requires for graduation. Only general units free of Canadian content and of other states' places are
-// adopted, and never another state's units about its Tribes. Colorado's own units (its symbols, communities, land,
-// history and government) are in ../units.
+// Colorado requires for graduation, plus Colorado's own high-school history and geography pilots (US since
+// Reconstruction; People & Places) that stay in OWN rather than this plan. Only general units free of Canadian content
+// and of other states' places are adopted, and never another state's units about its Tribes. Colorado's own units (its
+// symbols, communities, land, history and government) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["all-about-me", "share", "K.H.2.a", "comparing the lives of children and families now and in the past, starting with each child"],

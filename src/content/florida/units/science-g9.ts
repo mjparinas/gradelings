@@ -230,6 +230,37 @@ const BIOLOGY_EXTRAS: Q[] = [
   ["Mosses are…", "bryophytes", ["ferns", "gymnosperms", "angiosperms"], "Small plants without true roots.", true],
 ];
 
+const HUMAN_BODY: Q[] = [
+  ["Epithelial tissue…", "covers surfaces and lines openings", ["contracts to move bones", "sends electrical signals", "stores fat only"], "Skin and lining cells are epithelial."],
+  ["Connective tissue…", "supports, connects or cushions body parts", ["only lines the lungs", "only carries nerve signals", "only covers the skin"], "Bone, blood and fat are connective."],
+  ["Muscle tissue…", "contracts to produce movement", ["insulates nerves", "produces hormones", "absorbs sunlight"], "Muscles pull on bones."],
+  ["Nervous tissue…", "detects stimuli and sends signals", ["stores energy as fat", "digests food", "filters blood"], "Brain, spinal cord and nerves use nervous tissue."],
+  ["The skull, spine and rib cage are part of the…", "axial skeleton", ["appendicular skeleton", "digestive system", "immune system only"], "Axial bones run the body's center line."],
+  ["Arm and leg bones are part of the…", "appendicular skeleton", ["axial skeleton", "respiratory system", "endocrine system only"], "Appendicular means limbs and attachments."],
+  ["The femur is in the…", "leg (appendicular skeleton)", ["skull only", "spine only", "ribs only"], "The femur is a thigh bone."],
+  ["The sternum (breastbone) is part of the…", "axial skeleton", ["appendicular skeleton", "peripheral nerves only", "lymph nodes only"], "It is in the chest's center."],
+  ["Which organ system brings oxygen into the blood and removes carbon dioxide?", "respiratory", ["skeletal", "integumentary", "reproductive"], "Lungs are key."],
+  ["Which system breaks down food and absorbs nutrients?", "digestive", ["nervous", "muscular", "skeletal"], "Stomach and intestines digest food."],
+  ["Which system pumps blood through the body?", "circulatory (cardiovascular)", ["respiratory", "digestive", "integumentary"], "The heart pumps blood."],
+  ["Which system protects against some infections and includes lymph?", "immune/lymphatic", ["skeletal only", "muscular only", "digestive only"], "Lymph and white blood cells help defense."],
+  ["The brain and spinal cord are the…", "central nervous system", ["peripheral nervous system only", "digestive tract", "respiratory tract"], "CNS is brain and spinal cord."],
+  ["Nerves outside the brain and spinal cord are part of the…", "peripheral nervous system", ["central nervous system", "circulatory system", "urinary system"], "Peripheral nerves reach the body."],
+  ["A reflex arc includes a sensory neuron, interneuron in the spinal cord and…", "a motor neuron to the muscle", ["the stomach", "the lung", "the liver"], "Reflexes bypass the brain for speed."],
+  ["Skeletal muscles are attached to…", "bones", ["hair", "teeth enamel only", "lung air sacs"], "Tendons connect muscle to bone."],
+  ["When a muscle contracts, it…", "shortens and pulls on a bone", ["always grows longer", "stops nerve signals", "makes new bone tissue"], "Contraction produces movement."],
+  ["The skin is part of the…", "integumentary system", ["nervous system only", "immune system only", "skeletal system"], "Skin is the body's outer covering."],
+  ["Vaccines help the immune system by…", "training it to recognize a pathogen", ["killing all bacteria in the body", "replacing white blood cells", "stopping digestion"], "Vaccines prepare specific defenses."],
+  ["Nonspecific immune defenses include…", "skin barriers and inflammation", ["only antibodies from one germ", "only vaccines", "only antibiotics"], "General defenses act first."],
+  ["Specific immune responses use…", "targeted defenses against a particular pathogen", ["only stomach acid", "only sweating", "only coughing"], "Specific immunity learns a germ."],
+  ["Antibiotics help fight…", "bacterial infections", ["all viruses", "broken bones", "sunburn only"], "Antibiotics work on bacteria."],
+  ["The diaphragm helps…", "move air in and out of the lungs", ["pump blood", "digest protein", "filter urine"], "Breathing uses the diaphragm.", true],
+  ["Which pair correctly matches tissue and job?", "nervous tissue — carry signals", ["muscle tissue — line the throat", "epithelial tissue — pump blood", "connective tissue — produce bile"], "Match structure to function.", true],
+  ["Which bones are axial?", "vertebrae of the spine", ["radius and ulna in the forearm", "femur and tibia in the leg", "finger bones only"], "The spine is axial.", true],
+  ["Which system works with the skeletal system to move the body?", "muscular", ["immune", "endocrine only", "urinary only"], "Muscles pull bones.", true],
+  ["A synapse is where…", "a nerve signal passes to the next cell", ["food enters the stomach", "air enters the lungs", "blood leaves the heart"], "Signals jump between nerve cells.", true],
+  ["White blood cells mainly help…", "fight infection", ["carry oxygen", "digest starch", "make bone"], "They are part of defense.", true],
+];
+
 const NATURE_OF_SCIENCE: Q[] = [
   ["Science is characterized by…", "testable explanations based on evidence", ["opinion only", "secret methods", "unchangeable ideas"], "Evidence and testing."],
   ["The strength of a scientific claim is judged by…", "logical argument and evidence", ["how many people believe it", "who says it loudest", "how old it is"], "Scientific argumentation."],
@@ -337,6 +368,16 @@ export const UNITS: Unit[] = [
       "Practices types of microscopes, health factors, mutations and cancer, binary fission and mitosis, ATP, the special properties of water and the main groups of plants (Florida benchmarks SC.912.L.14.4, 14.6, 14.53, 16.4, 16.8, 16.15, 18.10 and 18.12).",
     standards: ["SC.912.L.14.4; SC.912.L.14.6; SC.912.L.14.53; SC.912.L.16.4; SC.912.L.16.8; SC.912.L.16.15; SC.912.L.18.10; SC.912.L.18.12", "microscopes, health, plant classification, mutations and cancer, cell division, ATP and the properties of water"],
     items: BIOLOGY_EXTRAS,
+  }),
+  bankUnit({
+    id: "fl-g9-human-body",
+    title: "Human Body Systems",
+    emoji: "🫀",
+    blurb: "Tissues, bones, muscles, nerves and immune defenses.",
+    parentNote:
+      "Practices the four tissue types, axial versus appendicular skeleton and major bones, overview of major organ systems, basics of muscles and nerve signals including reflexes, and nonspecific and specific immune responses with vaccines and antibiotics—conceptual knowledge, not microscope technique (Florida benchmarks SC.912.L.14.11, SC.912.L.14.13, SC.912.L.14.14, SC.912.L.14.20, SC.912.L.14.21, SC.912.L.14.23, SC.912.L.14.26, SC.912.L.14.42 and SC.912.L.14.52).",
+    standards: ["SC.912.L.14.11; SC.912.L.14.13; SC.912.L.14.14; SC.912.L.14.20; SC.912.L.14.21; SC.912.L.14.23; SC.912.L.14.26; SC.912.L.14.42; SC.912.L.14.52", "tissue types, the skeleton, major systems, muscles and nerves, and immune responses"],
+    items: HUMAN_BODY,
   }),
   bankUnit({
     id: "fl-g9-nature-of-science",

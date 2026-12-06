@@ -118,6 +118,61 @@ const SPACE_COAST: Q[] = [
   ["Which tool could a scientist use to study a speck of pond water?", "a microscope", ["a telescope", "a thermometer", "a ruler"], "It makes tiny things larger.", true],
 ];
 
+
+const MATERIAL_CHANGES: Q[] = [
+  ["Burning wood leaves ash and smoke. This is a…", "change that makes new materials", ["change that only moves the wood", "change that freezes water", "change that sorts colors"], "Burning makes different substances."],
+  ["Rust forming on a bike is…", "a change that creates a new material", ["ice melting", "cutting paper", "folding cloth"], "Rust is a new substance."],
+  ["Cooking an egg changes it into…", "a material with different characteristics", ["the same raw egg", "only water", "only air"], "Heat changes the egg."],
+  ["Decaying leaves on the forest floor become…", "other materials as they break down", ["brand-new plastic", "pure metal", "unchanged forever"], "Rotting changes plant matter."],
+  ["Which is a familiar change that makes a new material?", "baking bread", ["tearing paper into bits", "melting ice then freezing it again", "pouring water into a cup"], "Baking changes the dough."],
+  ["When iron rusts, the rust…", "is not the same material as shiny iron", ["is exactly the same as iron", "is only water", "is only paint"], "Properties change."],
+  ["Cutting an apple into slices…", "changes size and shape but is still apple", ["makes a new metal", "makes rust", "makes glass"], "That is a physical change."],
+  ["Which change makes materials with different characteristics?", "burning paper", ["stacking books", "opening a door", "naming a color"], "Burning makes ash and gases."],
+  ["A banana turning brown and soft is…", "decaying plant matter changing", ["turning into iron", "freezing into ice", "becoming a rock"], "Food breaks down."],
+  ["Cooking pancake batter makes…", "a solid food with new properties", ["liquid metal", "only steam with no food", "raw batter forever"], "Heat changes the batter."],
+  ["Moving water can turn a waterwheel because…", "moving water carries energy", ["water has no energy", "wheels make water", "air cannot move"], "Energy can move things."],
+  ["Wind can push a sailboat because…", "moving air is a source of energy", ["air never moves", "boats make wind", "water is not needed"], "Wind energy moves objects."],
+  ["A pinwheel spins when…", "moving air pushes its blades", ["the ground pulls it only", "silence pushes it", "darkness spins it"], "Wind transfers energy."],
+  ["Hydroelectric dams use…", "moving water to make electricity", ["only quiet ponds", "still ice only", "desert sand only"], "Falling water turns turbines."],
+  ["A wind turbine uses…", "moving air to make electricity", ["only underground oil", "only silence", "only moonlight"], "Blades turn in the wind."],
+  ["Which is a source of energy that can move things?", "wind", ["a parked rock with no push", "a picture of wind", "a silent room with no air moving"], "Moving air pushes."],
+  ["Which uses moving water as energy?", "a waterwheel at a mill", ["a sealed jar of still water", "a dry sponge", "a closed book"], "Flowing water turns the wheel."],
+  ["Sailboats, windmills and wind turbines all need…", "moving air", ["no air ever", "only rocks", "only darkness"], "Wind is moving air.", true],
+  ["Why is rusting different from folding a napkin?", "rusting makes a new material; folding only changes shape", ["folding makes iron", "rusting only changes size", "both make plastic"], "Chemical-like changes alter the material.", true],
+  ["Smoke from a campfire is a clue that…", "burning is producing new materials", ["nothing is changing", "ice is forming", "only cutting happened"], "New gases and ash appear.", true],
+  ["A river turning a turbine shows that…", "moving water can transfer energy to machines", ["water has no uses", "turbines make rivers", "energy cannot move"], "Energy from motion.", true],
+  ["Leaves composting into soil mix show…", "decaying plant matter becoming other materials", ["plants turning into metal", "no change at all", "only melting"], "Decay changes materials.", true],
+  ["Drying wet clothes in a breeze uses…", "moving air to carry water away", ["rocks to heat the cloth", "silence to dry them", "still air only underground"], "Wind helps evaporation.", true],
+  ["Burning, rusting, cooking and decaying are alike because they…", "can leave materials with new characteristics", ["never change anything", "only change location", "only change names"], "New materials can form.", true],
+];
+
+const NATURE_OF_SCIENCE: Q[] = [
+  ["Science questions about the natural world should be answered with…", "evidence that can be checked", ["only guesses", "only votes", "secret opinions"], "Scientists cite evidence."],
+  ["Two groups time how fast a toy car rolls but get different times. A good step is to…", "compare tools and methods and seek reasons for the difference", ["hide one group's data", "stop timing forever", "change the car's color"], "Different results need explanations."],
+  ["Science does not always follow one rigid set of steps called “the scientific method,” but science does use…", "observations and empirical evidence", ["only stories", "only luck", "no records"], "Evidence from the natural world matters."],
+  ["Which is an experiment?", "testing which soil type helps bean plants grow tallest while keeping light and water the same", ["reading a book about plants", "drawing a pretty flower", "naming your favorite leaf"], "One variable is tested on purpose."],
+  ["Which is a scientific investigation that is not an experiment?", "counting birds at a feeder each morning and recording what they eat", ["testing three amounts of light on one plant type", "comparing how fast ice melts in sun and shade", "timing how fast different liquids evaporate"], "Observing without changing variables is not an experiment."],
+  ["Keeping a notebook that says “The leaf was 7 cm” instead of only “The leaf was huge” helps you…", "distinguish observations from ideas", ["avoid measuring", "skip evidence", "ignore data"], "Actual observations should be clear."],
+  ["Scientists base explanations on…", "evidence", ["popularity alone", "wishful thinking", "random choices"], "Explanations need support."],
+  ["Designing a fair plant test shows…", "creativity in planning investigations", ["that science never uses ideas", "that records do not matter", "that only adults can design tests"], "Planning takes creative thinking."],
+  ["A drawing of the Sun-Earth-Moon system is…", "a model", ["the real Moon", "a law", "only art with no science use"], "Models can be pictures."],
+  ["A simulation on a computer showing ocean currents is…", "a model", ["fake and useless", "the whole ocean", "not part of science"], "Computer models help explain patterns."],
+  ["Science focuses on…", "the natural world", ["only sports scores", "only fiction stories", "only fashion"], "Science studies nature."],
+  ["Comparing your classmate's investigation results to yours helps you…", "see whether methods and outcomes agree", ["copy homework", "avoid questions", "skip evidence"], "Comparison checks understanding."],
+  ["When you answer a science question, citing what you measured is…", "using evidence", ["avoiding science", "only guessing", "breaking rules"], "Evidence supports answers."],
+  ["Working in a team to investigate can…", "combine ideas and check records", ["stop all questions", "replace evidence", "hide data"], "Teams investigate together."],
+  ["A hypothesis is…", "a testable idea you can investigate", ["a proven law", "a final answer forever", "only a joke"], "You can gather evidence to test it."],
+  ["If your records mix “I saw rust” with “Iron is weak,” you should…", "separate the observation from the inference", ["throw both away", "never write again", "only draw cartoons"], "Keep observations clear."],
+  ["Repeating a classmate's measurement with the same tool should…", "give similar results if done the same way", ["always be impossible", "prove science is magic", "end the investigation"], "Replication checks reliability."],
+  ["An idea in your mind of how electricity flows in a circuit is…", "a kind of model", ["not useful", "the same as a vote", "never tested"], "Mental models are models too.", true],
+  ["Why is “The plant looks sad” weak as a science record?", "sad is a feeling, not a measured observation", ["plants never change", "science bans writing", "only experts may observe"], "Use observable descriptions.", true],
+  ["Which question is about the natural world?", "Why do hurricanes get stronger over warm ocean water?", ["Which song is catchiest?", "What is the best pizza topping?", "Who is the funniest actor?"], "Science studies nature.", true],
+  ["Evidence that two investigations match strengthens…", "confidence in the explanation", ["the need to hide data", "the idea that evidence does not matter", "only opinions"], "Matching results support ideas.", true],
+  ["Science is creative because scientists…", "design new ways to test questions", ["never plan", "avoid tools", "ignore nature"], "Investigations require imagination.", true],
+  ["A three-dimensional ball showing Earth's layers is a model because it…", "represents something hard to see directly", ["is exactly the same size as Earth", "replaces all drilling data", "is not based on evidence"], "Models stand for real things.", true],
+  ["Saying “It rained because the sky was angry” is…", "not a scientific explanation supported by evidence", ["strong evidence", "a law of nature", "a replicated trial"], "Science links evidence to explanations.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g4-plants-and-traits",
@@ -149,6 +204,17 @@ export const UNITS: Unit[] = [
     standards: ["SC.4.E.6.1; SC.4.E.6.3; SC.4.E.6.4; SC.4.E.6.6", "kinds of rock, renewable and nonrenewable resources, weathering and erosion, and Florida's resources"],
     items: FLORIDA_EARTH,
   }),
+
+  bankUnit({
+    id: "fl-g4-material-changes",
+    title: "Changing Materials & Moving Energy",
+    emoji: "🔥",
+    blurb: "Burning, rusting, cooking, and energy from wind and water",
+    parentNote:
+      "Familiar changes that make new materials (burning, rusting, cooking, decaying) and how moving water and air are sources of energy that can move things, from sailboats to turbines.",
+    standards: ["SC.4.P.9.1; SC.4.P.10.4", "changes in materials that produce different characteristics, and moving water and air as energy sources"],
+    items: MATERIAL_CHANGES,
+  }),
   bankUnit({
     id: "fl-g4-space-coast",
     title: "The Space Coast & the Sky",
@@ -158,6 +224,16 @@ export const UNITS: Unit[] = [
       "Practices the effects of space research and exploration on Florida's economy and culture, tools that extend what people can observe (microscopes and telescopes), and the patterns of the stars, the Moon and Earth's rotation and revolution.",
     standards: ["SC.4.E.5.5; SC.4.E.6.5; SC.4.E.5.1; SC.4.E.5.2; SC.4.E.5.3; SC.4.E.5.4", "space exploration and Florida, tools for observing, star and Moon patterns, and Earth's rotation and revolution"],
     items: SPACE_COAST,
+  }),
+  bankUnit({
+    id: "fl-g4-nature-of-science",
+    title: "How Scientists Investigate",
+    emoji: "🔬",
+    blurb: "Fair tests, evidence, models and what makes an answer scientific.",
+    parentNote:
+      "Practices raising questions about the natural world, comparing results across groups, that science uses observations and evidence rather than one rigid method, keeping records that separate observations from inferences, creativity in designing investigations, models in many forms, and that science focuses on the natural world (Florida benchmarks SC.4.N.1.1 through SC.4.N.1.8, SC.4.N.2.1 and SC.4.N.3.1).",
+    standards: ["SC.4.N.1.1; SC.4.N.1.2; SC.4.N.1.3; SC.4.N.1.4; SC.4.N.1.5; SC.4.N.1.6; SC.4.N.1.7; SC.4.N.1.8; SC.4.N.2.1; SC.4.N.3.1", "questions, investigations, evidence, records, creativity, models and the natural world in science"],
+    items: NATURE_OF_SCIENCE,
   }),
 ];
 /** Put the own units before the planned ones. */

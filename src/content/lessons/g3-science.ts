@@ -709,4 +709,10 @@ export const lessons: GradeLessons = {
     ["The storm pushes sea water up onto the land."],
     "a storm surge",
   ),
+  "science/fl-g3-nature-of-science": lesson(
+    ["Different groups can get different results with the same tools. Ask why.", "Empirical observations are what you sense; inferences are ideas about them.", "A model can be a drawing, a 3-D object or a computer simulation."],
+    "Two groups measure the same plant height differently. What should they do next?",
+    ["Compare methods and seek reasons for the difference."],
+    "compare how they measured and look for reasons",
+  ),
 };

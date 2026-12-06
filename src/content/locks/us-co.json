@@ -829,7 +829,7 @@
     ]
   },
   "9/social": {
-    "overview": "3a96beef4a",
+    "overview": "9ee0e512bf",
     "units": [
       "ca-g9-foundations text=7e73500361 std=1c5148d6bf q=88c273c390",
       "ca-g9-civic-action text=7ff067ec0c std=b6703dbaf7 q=c1c8ac6d15",
@@ -837,7 +837,9 @@
       "co-g9-governing-colorado text=1e953a3f4f std=7efd83178e q=0688e7c289",
       "co-g9-us-government text=82a80278e2 std=8d4dcc7067 q=556209179f",
       "co-g9-personal-finance text=3cd052be69 std=370a5a8439 q=5c4211009c",
-      "co-g9-economics text=e1bddea04d std=ad18436992 q=87fb697036"
+      "co-g9-economics text=e1bddea04d std=ad18436992 q=87fb697036",
+      "co-g9-us-since-reconstruction text=238657a285 std=b5ad82f46d q=05e4b1ef61",
+      "co-g9-people-and-places text=5e65208837 std=6c8ef74f01 q=b89de62061"
     ]
   },
   "9/spanish": {

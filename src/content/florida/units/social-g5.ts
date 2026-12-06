@@ -131,6 +131,34 @@ const FLORIDA_AND_NATION: Q[] = [
   ["How can a Florida citizen help change a law?", "contact lawmakers, vote, or join a peaceful group", ["ignore the law", "steal votes", "stop paying taxes"], "Participation, not breaking laws.", true],
 ];
 
+
+const HOLOCAUST_INTRO: Q[] = [
+  ["The Holocaust was the planned persecution and murder of…", "European Jews by Nazi Germany and its collaborators", ["only soldiers in one battle", "people who liked sports", "farmers in Florida"], "It happened between 1933 and 1945."],
+  ["Who led Nazi Germany during the Holocaust?", "Adolf Hitler", ["Abraham Lincoln", "Winston Churchill", "George Washington"], "He became chancellor in 1933."],
+  ["Antisemitism means…", "hatred of or prejudice against Jewish people", ["love of learning", "a kind of music", "a sports rule"], "It is a form of hate."],
+  ["About how many Jewish people were murdered in the Holocaust?", "six million", ["six hundred", "sixty", "six"], "Millions of others were also persecuted."],
+  ["The Nazis used propaganda to…", "spread hatred and lies about Jewish people", ["teach kindness only", "end all newspapers", "help refugees freely"], "Propaganda shaped what people believed."],
+  ["The Nuremberg Laws of 1935…", "took away rights from German Jews", ["gave Jews more rights", "ended the war", "built schools for all"], "Laws made unfair treatment legal."],
+  ["Kristallnacht was a night of…", "attacks on Jewish homes, shops and synagogues", ["a peaceful holiday", "an election", "a sports festival"], "It showed hatred turning into violence."],
+  ["A ghetto in this history was…", "a crowded area where Jews were forced to live", ["a park", "a school", "a beach"], "People were separated and controlled."],
+  ["Concentration camps were places where the Nazis…", "imprisoned and harmed many people", ["held free festivals", "taught reading only", "helped families move"], "They were sites of terrible cruelty."],
+  ["Besides Jewish people, the Nazis also persecuted…", "Roma people, people with disabilities and political opponents", ["only athletes", "only farmers in Florida", "only teachers of math"], "Many groups were targeted."],
+  ["Some people risked their lives to hide or help Jewish neighbors. They are remembered as…", "upstanders and rescuers", ["bystanders only", "people who did nothing", "only soldiers"], "Helping others took courage."],
+  ["A bystander is someone who…", "sees wrong and does nothing", ["stops the harm", "causes the harm alone", "writes fair laws"], "Choosing not to act still matters."],
+  ["Anne Frank is remembered for…", "writing a diary while hiding from the Nazis", ["leading an army", "building a museum in Florida only", "flying a plane"], "Her words help people understand."],
+  ["After the war, Allied soldiers…", "freed survivors from the camps", ["started the camps", "ignored what happened", "banned all history"], "Liberation came in 1945."],
+  ["Florida teaches about the Holocaust so students…", "learn the facts and how hatred can grow", ["forget history", "fear learning", "avoid kindness"], "Remembering matters."],
+  ["The Florida Holocaust Museum is in…", "St. Petersburg", ["Key West", "Pensacola", "Orlando"], "It teaches this history."],
+  ["Holocaust denial is…", "the false claim that the Holocaust did not happen or was exaggerated", ["a proven fact", "a science law", "a sports rule"], "Evidence of the Holocaust is overwhelming."],
+  ["Why do schools teach this history carefully?", "so young people learn truth without graphic detail they are not ready for", ["to scare children", "to hide the past", "to stop reading"], "Age-appropriate teaching."],
+  ["What can students do when they see hatred today?", "speak up kindly, learn facts and treat people with respect", ["spread rumors", "stay silent forever", "join in"], "Be an upstander.", true],
+  ["How did unfair laws help the Holocaust happen?", "they stripped rights and made persecution look legal", ["they protected everyone equally", "they stopped all hate", "they ended the war early"], "Laws can be used for harm.", true],
+  ["Why is it wrong to blame a whole group of people for problems?", "people are individuals, and group blame is a tool of hate", ["groups never include kind people", "blame always helps", "history has no lessons"], "Scapegoating fuels injustice.", true],
+  ["Learning about rescuers shows that…", "ordinary people can choose to help even when it is hard", ["no one ever helped", "only famous leaders matter", "help is impossible"], "Choices matter.", true],
+  ["The phrase planned and systematic means the Holocaust was…", "organized by the state, not a random accident", ["a sudden storm", "a sports season", "a short argument"], "It was carried out on purpose.", true],
+  ["Remembering the Holocaust helps people…", "spot hatred early and protect human dignity", ["forget victims", "repeat the same wrongs", "avoid all history"], "Memory is a warning.", true],
+];
+
 export const UNITS: Unit[] = [
   bankUnit({
     id: "fl-g5-map-the-nation",
@@ -161,6 +189,17 @@ export const UNITS: Unit[] = [
       "African Americans in early Florida: Fort Mose near St. Augustine (1738), Spain's offer of freedom to people who escaped slavery in the British colonies, Francisco Menéndez and the Black militia, the Black Seminoles, and how this connects to slavery, resistance and the Underground Railroad. Slavery is told plainly and respectfully.",
     standards: ["SS.5.AA.1.6; SS.5.AA.1.1; SS.5.AA.1.2; SS.5.A.4.6", "African Americans' experiences and contributions in early Florida, and slavery and resistance in the colonies"],
     items: FORT_MOSE,
+  }),
+
+  bankUnit({
+    id: "fl-g5-holocaust",
+    title: "Remembering the Holocaust",
+    emoji: "🕯️",
+    blurb: "What the Holocaust was, and why we remember",
+    parentNote:
+      "A careful Grade 5 introduction to the Holocaust: the definition Florida requires (the planned persecution and murder of European Jews by Nazi Germany and its collaborators, 1933 to 1945), how hate and unfair laws grew, rescuers and upstanders, and why Florida schools teach this history. Told without graphic detail.",
+    standards: ["SS.5.HE.1.1", "defining the Holocaust as the planned and systematic state-sponsored persecution and murder of European Jews by Nazi Germany and its collaborators between 1933 and 1945"],
+    items: HOLOCAUST_INTRO,
   }),
   bankUnit({
     id: "fl-g5-florida-and-nation",

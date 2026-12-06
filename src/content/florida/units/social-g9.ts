@@ -1,5 +1,6 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
+import { STRAND_UNITS } from "./social-g9-strands";
 
 // Florida's own Grade 9 social studies units (`fl-` ids). Grade 9 is World History, and Florida's 9 to 12 standards
 // add strands the shared world-history units don't cover: the history of communism (SS.912.HC), economics and
@@ -138,7 +139,119 @@ const AA_FLORIDA: Q[] = [
   ["Why is it important to study events such as Rosewood and Ocoee today?", "to understand the past honestly and learn how injustice happens", ["to avoid history", "to blame students", "to forget the events"], "Honest history.", true],
 ];
 
+
+const HISTORICAL_INQUIRY: Q[] = [
+  ["Historical inquiry means historians…", "ask questions and use evidence to understand the past", ["guess with no sources", "ignore all documents", "only memorize dates"], "Questions guide research."],
+  ["Historians may use archaeology, economics or science to…", "add evidence about how people lived", ["replace all written sources forever", "end history as a subject", "ban museums"], "Other fields help."],
+  ["A primary source is…", "evidence from the time being studied", ["a textbook written centuries later only", "a rumor with no author", "a made-up story"], "Letters, artifacts and records."],
+  ["Historiography is the study of…", "how historians have interpreted the past differently", ["only mapmaking", "only weather", "only sports scores"], "Schools of thought can disagree."],
+  ["Two historians may disagree about an event because…", "they emphasize different evidence or questions", ["history has no evidence", "dates never matter", "sources are illegal"], "Interpretation varies."],
+  ["Comparing conflicting interpretations helps students…", "see how arguments about the past are built", ["pick a side with no reading", "avoid all evidence", "memorize one slogan only"], "Weigh the claims."],
+  ["History shapes identity when people…", "use shared stories of the past to understand who they are", ["ignore every tradition", "ban all holidays", "never tell stories"], "Memory and belonging."],
+  ["National holidays and monuments show how…", "societies choose which past events to honor", ["history never matters publicly", "only weather is celebrated", "maps replace memory"], "Public memory."],
+  ["Learning about ancestors or community history can…", "shape a person's sense of character and belonging", ["erase all identity", "stop all learning", "ban families"], "The past informs the present."],
+  ["A careful historian checks…", "where a source came from and what it leaves out", ["only the title", "nothing at all", "only the pictures"], "Provenance and bias."],
+  ["Using carbon dating or DNA with historical records is an example of…", "combining science with historical inquiry", ["ignoring science", "banning labs", "replacing all archives"], "Cross-disciplinary work."],
+  ["Why might textbooks from different decades tell a story differently?", "new evidence and new questions change interpretations", ["history never changes in meaning", "printers make random edits only", "dates reverse themselves"], "Historiography in action."],
+  ["Character education that uses historical examples asks students to…", "reflect on courage, justice or responsibility in past choices", ["ignore ethics", "copy unfair acts", "avoid reflection"], "History as moral inquiry."],
+  ["Oral histories help historians…", "hear lived experience that written records may miss", ["replace all documents", "avoid interviewing", "ban archives"], "Voices matter."],
+  ["A secondary source…", "interprets primary evidence, often later", ["is always from the exact day of events", "has no author", "cannot be useful"], "Historians write them."],
+  ["When nations teach different versions of the same war, students should…", "compare evidence and ask whose story is centered", ["accept one version with no questions", "avoid the topic", "burn the books"], "Critical reading.", true],
+  ["Why do museums choose some objects for display and not others?", "choices about what to remember shape public identity", ["objects choose themselves", "space is infinite", "history has no selection"], "Curation is interpretation.", true],
+  ["A historian who only reads government reports may miss…", "everyday voices found in diaries, art or oral history", ["all dates", "all maps", "all names"], "Sources have limits.", true],
+  ["Linking climate data with crop records can help explain…", "famines or migrations in the past", ["only modern sports", "nothing about people", "only fashion"], "Science meets history.", true],
+  ["Studying how earlier generations faced injustice can…", "inform character and choices today", ["require repeating injustice", "ban empathy", "end citizenship"], "Past and identity.", true],
+  ["Conflicting textbooks about an empire often disagree about…", "whether to stress conquest, culture, resistance or economics", ["whether the empire existed at all always", "the alphabet", "the color of ink"], "Focus shapes the story.", true],
+  ["Historical character is shaped not only by victories but also by…", "how a society remembers failures and wrongs", ["forgetting everything hard", "banning museums", "ignoring evidence"], "Honest memory.", true],
+  ["Asking 'How do we know?' is central to…", "historical inquiry", ["avoiding sources", "random guessing", "erasing footnotes"], "Evidence first.", true],
+  ["A school of thought in history is…", "a shared approach to interpreting the past", ["a building only", "a sports team", "a weather pattern"], "Frameworks of interpretation.", true],
+];
+
+const BYZANTINE_OTTOMAN: Q[] = [
+  ["The Iconoclast controversy was a fight over…", "whether religious images should be used in worship", ["who owned all farmland", "ship designs", "alphabet letters"], "Icons were at the center."],
+  ["In the 8th and 9th centuries, some Byzantine rulers…", "banned or destroyed religious images", ["invented paper money", "moved to Florida", "ended all trade"], "Iconoclasm means image-breaking."],
+  ["The 1054 schism split…", "the churches of Constantinople and Rome", ["only two farm villages", "the Mongol army", "the Inca roads"], "East and West churches divided."],
+  ["After the schism, the eastern church is often called…", "Eastern Orthodox", ["only Protestant", "only Puritan", "only Quaker"], "Rome led the western church."],
+  ["Justinian's Plague weakened the Byzantine Empire by…", "killing huge numbers of people", ["building more walls only", "raising crop yields", "ending all trade forever"], "Disease hurt the state."],
+  ["Ongoing attacks and the Crusades…", "strained Byzantine power and resources", ["made the empire infinitely strong", "ended all cities", "banned Constantinople"], "Outside pressure mounted."],
+  ["Internal political turmoil in Byzantium…", "made the empire harder to defend", ["solved every problem", "ended all emperors instantly in year one", "created unlimited armies"], "Division at home hurt strength."],
+  ["The Ottoman Turks rose as…", "a Muslim power that expanded into Byzantine lands", ["a Viking farming club only", "a Chinese dynasty", "a Maya city"], "They pressed from Asia Minor."],
+  ["In 1453, Ottoman forces under Mehmet II…", "conquered Constantinople", ["founded Rome", "discovered America", "wrote Magna Carta"], "The Byzantine capital fell."],
+  ["After 1453, Constantinople became…", "the Ottoman capital, later called Istanbul", ["a deserted field forever", "the capital of France", "a Spanish colony only"], "A new imperial center."],
+  ["Suleyman the Magnificent is remembered for…", "expanding Ottoman power and reforming law", ["ending the Ottoman state", "discovering Australia", "writing the US Constitution"], "A famous sultan."],
+  ["Mehmet the Conqueror is the name given to…", "the sultan who took Constantinople in 1453", ["a Roman poet", "a Frankish king", "a Ming admiral"], "Conquest of the city."],
+  ["The Ottoman Empire under the sultanate…", "grew across Southeast Europe, the Middle East and North Africa", ["stayed only in one village", "ruled only Australia", "never used armies"], "A vast empire."],
+  ["Hagia Sophia, once a Byzantine church, later…", "became a mosque under Ottoman rule", ["was moved to England", "became a ship", "vanished without a trace"], "The building's use changed."],
+  ["One effect of the fall of Constantinople was…", "scholars and trade routes shifted, influencing Europe", ["history ended", "printing stopped forever", "no one noticed"], "Ripples across the Mediterranean."],
+  ["Why did iconoclasm matter politically as well as religiously?", "emperors used the dispute to assert control", ["icons controlled the weather", "it banned all emperors", "it ended farming"], "Faith and power mixed.", true],
+  ["The East–West schism mattered because…", "Christian Europe no longer shared one church leadership", ["all languages became identical", "trade ended worldwide", "maps were banned"], "A lasting division.", true],
+  ["Which combination helped Byzantium decline?", "plague, attacks, Crusades and internal conflict", ["unlimited peace and wealth only", "no neighbors", "instant modern medicine"], "Many pressures stacked.", true],
+  ["Ottoman growth after 1453 shows…", "a new empire replacing Byzantine rule in the region", ["Byzantium expanding again", "Rome returning as capital of China", "no change in power"], "Transfer of power.", true],
+  ["Sultans such as Mehmet and Suleyman…", "centralized authority while the empire expanded", ["abolished all government", "ruled only for one day each", "banned armies"], "Imperial leadership.", true],
+  ["The Crusades affected Byzantium partly because…", "western armies sometimes fought over Byzantine lands and politics", ["Crusaders never reached the region", "Byzantium hired no soldiers", "trade was irrelevant"], "Complicated alliances.", true],
+  ["Calling 1453 a turning point highlights…", "the end of Byzantine political power in the city", ["the start of the Roman Republic", "the invention of farming", "Florida statehood"], "A classic date in world history.", true],
+  ["Religious images in Byzantine churches were…", "central to devotion for many believers, which made iconoclasm explosive", ["never used at all", "only painted in secret caves worldwide", "banned by every emperor always"], "Beliefs about icons divided people.", true],
+  ["The Ottoman sultanate mixed…", "military conquest with administration of diverse peoples", ["only quiet farming with no state", "rule of a single street", "no taxes ever"], "Empire building.", true],
+];
+
+const SCIENCE_GLOBAL: Q[] = [
+  ["Theodor Herzl helped lead…", "the modern Zionist movement for a Jewish homeland", ["the Industrial Revolution in Britain only", "the French Revolution alone", "the Boxer Rebellion"], "Late nineteenth century Zionism."],
+  ["Religious fundamentalism in the late twentieth century often meant…", "strict movements claiming a pure form of faith in politics", ["the end of all religion", "only sports clubs", "a ban on all belief"], "Faith and politics mixed."],
+  ["Conflicts in the Middle East in recent decades have involved…", "competing national, religious and territorial claims", ["only weather disputes", "only sports scores", "no history at all"], "Many overlapping causes."],
+  ["Major twentieth-century scientific breakthroughs include…", "relativity, antibiotics, DNA structure and computing", ["only new shoe styles", "only board games", "only pottery"], "Science reshaped life."],
+  ["Albert Einstein's theories of relativity changed…", "ideas about space, time and energy", ["only farming tools", "only spelling rules", "only ship names"], "Modern physics."],
+  ["The discovery of penicillin by Alexander Fleming…", "opened the age of antibiotics that fight bacterial infection", ["ended all medicine", "created viruses", "banned hospitals"], "A medical revolution."],
+  ["Mapping DNA's structure helped scientists…", "understand heredity and develop new medical tools", ["end all biology", "stop farming", "ban schools"], "Watson, Crick and others."],
+  ["Vaccines against diseases such as polio…", "saved millions of lives worldwide", ["spread polio on purpose", "had no public effect", "only worked on plants"], "Public health wins."],
+  ["The 1918 influenza pandemic showed that…", "disease can spread globally and devastate societies", ["disease never crosses borders", "only one town can get sick", "pandemics are myths"], "A worldwide shock."],
+  ["HIV/AIDS became a global crisis that…", "strained health systems, especially where care was scarce", ["affected no one", "ended in a week", "only hit one street"], "Developing regions were hard hit."],
+  ["COVID-19 showed again that…", "pandemics disrupt work, school and trade worldwide", ["travel never spreads disease", "only one country can be affected", "science cannot study viruses"], "A twenty-first century pandemic."],
+  ["Pandemics often hit developing regions harder because…", "health care and resources may be limited", ["those regions ban all medicine", "viruses avoid wealthy countries only by magic", "no one lives there"], "Inequality shapes outcomes."],
+  ["International health cooperation matters in pandemics because…", "germs cross borders and shared knowledge saves lives", ["borders stop all microbes automatically", "nations never trade ideas", "science is local only"], "WHO and research networks."],
+  ["Nuclear weapons and space science show that…", "twentieth-century discoveries can reshape power and daily life", ["science never affects politics", "only art matters", "discovery stopped in 1900"], "Double-edged progress."],
+  ["The internet and microchips grew from…", "twentieth-century advances in electronics and computing", ["ancient stone tools only", "only poetry", "only sailing"], "Digital life."],
+  ["Why can religious politics intensify conflict?", "absolute claims about faith can harden groups against compromise", ["religion always ends war instantly", "politics never involves belief", "maps ban faith"], "Identity and power.", true],
+  ["Herzl's writing mattered because it…", "organized political Zionism toward a Jewish state", ["ended all migration", "banned Hebrew", "created the Ottoman Empire"], "Ideas mobilize movements.", true],
+  ["Assessing a scientific breakthrough means asking…", "how it changed health, work, war or daily life", ["only who patented the logo", "whether it had a nickname", "if it was colorful"], "Impact over novelty.", true],
+  ["A pandemic's social impact includes…", "lost work, closed schools and strained families", ["only a change in font size", "guaranteed wealth for all", "no disruption"], "Whole societies shake.", true],
+  ["Why do historians study both vaccines and pandemics together?", "they show how science and inequality shape global health", ["they are unrelated topics", "vaccines never matter", "pandemics are only local myths"], "Connected stories.", true],
+  ["Middle East conflicts after 1948 often link to…", "borders, refugees, resources and religious identity", ["only fashion trends", "only baseball", "only one quiet year"], "Many factors.", true],
+  ["The Green Revolution in agriculture used science to…", "raise food production with new crops and methods", ["end all farming", "ban fertilizer worldwide", "stop trade"], "Science and hunger.", true],
+  ["Spaceflight and satellites changed life by…", "improving communication, navigation and Earth observation", ["ending all maps", "stopping weather", "banning radios"], "Orbiting tools.", true],
+  ["When a new technology spreads unevenly, a global effect can be…", "wider gaps between regions that can afford it and those that cannot", ["perfect equality overnight", "no change in daily life", "the end of trade"], "Access shapes impact.", true],
+];
 export const UNITS: Unit[] = [
+  ...STRAND_UNITS,
+  bankUnit({
+    id: "fl-g9-historical-inquiry",
+    title: "How Historians Know",
+    emoji: "🔎",
+    blurb: "Inquiry, interpretation and identity",
+    parentNote:
+      "How historians use inquiry and other sciences, how conflicting interpretations (historiography) arise, and how history shapes identity and character. Reading and evidence skills for World History.",
+    standards: ["SS.912.W.1.4; SS.912.W.1.5; SS.912.W.1.6", "historical inquiry, historiography and history's role in identity and character"],
+    items: HISTORICAL_INQUIRY,
+  }),
+  bankUnit({
+    id: "fl-g9-byzantine-ottoman",
+    title: "Byzantium to the Ottomans",
+    emoji: "🕌",
+    blurb: "Icons, schism, decline and a new empire",
+    parentNote:
+      "The Iconoclast controversy and the East–West schism, causes of Byzantine decline, and the rise of the Ottoman Turks through the 1453 conquest of Constantinople and later sultans such as Mehmet II and Suleyman.",
+    standards: ["SS.912.W.2.6; SS.912.W.2.7; SS.912.W.2.8", "iconoclasm and schism, Byzantine decline, and the rise of the Ottoman Empire"],
+    items: BYZANTINE_OTTOMAN,
+  }),
+  bankUnit({
+    id: "fl-g9-science-and-global-challenges",
+    title: "Science, Faith & Global Challenges",
+    emoji: "🌍",
+    blurb: "Discovery, conflict and pandemics",
+    parentNote:
+      "Zionism and Theodor Herzl, religious fundamentalism and Middle East conflict in the late twentieth century, major scientific breakthroughs and their impact, and the social and economic effects of pandemics worldwide. Sensitive topics are taught factually.",
+    standards: ["SS.912.W.8.10; SS.912.W.9.1; SS.912.W.9.5", "religious fundamentalism and Middle East conflict, twentieth-century science, and pandemics"],
+    items: SCIENCE_GLOBAL,
+  }),
   bankUnit({
     id: "fl-g9-history-of-communism",
     title: "The History of Communism",
@@ -146,7 +259,10 @@ export const UNITS: Unit[] = [
     blurb: "From Marx to the fall of the Soviet Union",
     parentNote:
       "The history of communism: Marx and Engels, the Russian Revolution, the Soviet Union under Lenin and Stalin, communist China, the Korean War, Cuba and the Cuban Missile Crisis, the Cold War, the Berlin Wall, and the movements and events that ended communist rule in Europe. It is told factually, with attention to what command economies and one-party rule meant for ordinary people.",
-    standards: ["SS.912.HC.1.1; SS.912.W.8.1; SS.912.W.8.2; SS.912.W.8.5", "the rise, rule and decline of communist governments and their effects on people and the world"],
+    standards: [
+      "SS.912.HC.1.1; SS.912.HC.2.1; SS.912.HC.2.4; SS.912.HC.3.4; SS.912.HC.4.3; SS.912.HC.5.5; SS.912.HC.6.5; SS.912.W.8.1; SS.912.W.8.2; SS.912.W.8.5",
+      "the rise, rule and decline of communist governments and their effects on people and the world",
+    ],
     items: COMMUNISM_HISTORY,
   }),
   bankUnit({
@@ -156,7 +272,10 @@ export const UNITS: Unit[] = [
     blurb: "Markets, money, the Fed and your own budget",
     parentNote:
       "Economics and financial literacy: scarcity and opportunity cost, supply and demand, market structures, GDP, inflation, the business cycle, fiscal and monetary policy and the Federal Reserve, the functions of money, credit, interest, saving and investing, risk and return, and trade.",
-    standards: ["SS.912.E.1.1; SS.912.E.1.3; SS.912.E.1.4; SS.912.E.1.6; SS.912.E.1.11; SS.912.E.1.13; SS.912.E.1.14; SS.912.E.1.15; SS.912.E.2.10; SS.912.E.3.2", "scarcity, markets, money, the Federal Reserve, credit, saving and investing, and trade"],
+    standards: [
+      "SS.912.E.1.1; SS.912.E.1.3; SS.912.E.1.4; SS.912.E.1.6; SS.912.E.1.11; SS.912.E.1.13; SS.912.E.1.14; SS.912.E.1.15; SS.912.E.2.10; SS.912.E.3.2; SS.912.FL.3.1; SS.912.FL.3.4; SS.912.FL.3.8; SS.912.FL.4.1; SS.912.FL.4.3; SS.912.FL.4.7; SS.912.FL.5.1; SS.912.FL.5.5; SS.912.FL.6.1",
+      "scarcity, markets, money, the Federal Reserve, credit, saving and investing, and trade",
+    ],
     items: ECON,
   }),
   bankUnit({
