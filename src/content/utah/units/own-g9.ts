@@ -1,8 +1,11 @@
 import type { OwnUnits } from "../../placement";
 import type { SubjectId } from "../../types";
 import { SCIENCE_COPIES } from "./copies-g9";
+import { SCIENCE_9 } from "./science-g9";
+import { SOCIAL_9 } from "./social-g9";
 
 /** Utah's own Grade 9 units. */
 export const OWN: Partial<Record<SubjectId, OwnUnits>> = {
-  science: { units: SCIENCE_COPIES },
+  science: { units: [...SCIENCE_COPIES, ...SCIENCE_9] },
+  social: { units: SOCIAL_9 },
 };

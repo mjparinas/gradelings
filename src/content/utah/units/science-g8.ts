@@ -1,8 +1,8 @@
 import type { Unit, Visual } from "../../types";
 import { bankUnit, type Q } from "../own";
 
-// Utah Grade 8 science: ecosystem changes, carbon cycling and energy flow (8.3.3), and global temperature factors
-// with regional climate effects (8.4.4).
+// Utah Grade 8 science: devices that change the rate of a phase change (8.1.7), ecosystem changes, carbon cycling and
+// energy flow (8.3.3), and global temperature factors with regional climate effects (8.4.4).
 
 const CO2_RISE: Visual = {
   type: "bars",
@@ -107,7 +107,57 @@ const CLIMATE: Q[] = [
   ["Scientists communicate climate findings by…", "sharing graphs, methods and peer-reviewed studies", ["hiding all data", "using only rumors"], "Others must check the work.", true],
 ];
 
+const MELT_TIMES: Visual = {
+  type: "bars",
+  title: "Minutes until the ice melted, by cooler design",
+  bars: [
+    { label: "A: foam", value: 180 },
+    { label: "B: cardboard", value: 95 },
+    { label: "C: plastic", value: 120 },
+    { label: "D: foam and foil", value: 240 },
+  ],
+};
+
+const PHASE_CHANGE: Q[] = [
+  ["Adding thermal energy to ice makes it…", "melt faster", ["freeze", "stay frozen longer"], "Melting needs energy flowing into the ice."],
+  ["To keep ice from melting, a cooler should…", "slow the flow of heat from the warm air into the ice", ["let in as much sunlight as possible", "have thin metal walls"], "Heat flows from warmer to cooler; a good cooler slows that flow."],
+  ["Which material is the best insulator for the walls of a cooler?", "foam", ["aluminum", "copper"], "Foam is full of trapped air, which slows heat flow. Metals conduct heat quickly."],
+  ["Crushed ice melts faster than a single block of the same mass because…", "more of its surface touches the warm air", ["it is colder", "it is heavier"], "More surface area means more places for heat to flow in."],
+  ["A puddle evaporates fastest when the day is…", "warm and windy, with the water spread out", ["cold and still, with the water deep", "cloudy and calm"], "Heat, moving air and surface area all speed evaporation."],
+  ["Spreading salt on an icy sidewalk in a Utah winter helps because salt…", "lowers the temperature at which water freezes", ["raises the temperature at which water freezes", "makes the ice thicker"], "Salty water stays liquid below 0 °C."],
+  ["Ice in a black cup in the sun melts faster than ice in a white cup because…", "dark colors absorb more light energy", ["white colors absorb more light energy", "color makes no difference"], "Dark surfaces turn more sunlight into thermal energy."],
+  ["When you test two cooler designs, you should keep which things the same?", "the amount of ice, the starting temperature and the test time", ["nothing; change everything at once", "only the color of the coolers"], "Change only the design so the test is fair."],
+  ["The criteria for a cooler design are…", "the goals it must meet, such as keeping ice frozen for 4 hours", ["the limits on materials and cost", "the colors you like best"], "Criteria are what success looks like."],
+  ["Which is a constraint for a classroom cooler challenge?", "you may use only cardboard, foam and tape", ["the ice must stay frozen for 4 hours", "the cooler should work well"], "A constraint is a limit you have to work within."],
+  ["Why should each design be tested more than once?", "to make sure the results are reliable and not luck", ["to use up the ice", "to make the cooler colder"], "Repeated trials show whether a result holds."],
+  ["Which cooler design in the chart slowed melting the most?", "D: foam and foil", ["A: foam", "B: cardboard", "C: plastic"], "The design whose ice took the most minutes to melt worked best.", undefined, MELT_TIMES],
+  ["Your cooler kept ice frozen for 3 hours. A classmate's, with a shiny foil lining, kept it for 5 hours. How could you improve yours?", "add a reflective lining like theirs and test again", ["make the walls thinner", "stop testing"], "Borrow the best feature of a competing design, then retest."],
+  ["When a liquid freezes, its particles…", "slow down and lock into place", ["speed up and spread out", "disappear"], "Removing energy slows particles until they hold together."],
+  ["A fan helps wet clothes dry faster because…", "moving air carries water vapor away so more water can evaporate", ["it freezes the water", "it adds water to the clothes"], "Fresh, drier air lets evaporation keep going."],
+  ["Which change makes a homemade ice cream bag freeze faster?", "adding salt to the ice around it", ["using warm water instead of ice", "taking some ice out"], "Salty ice water gets colder than 0 °C and pulls heat out faster."],
+  ["A lid on a pot of water helps it boil sooner because…", "less heat escapes from the water", ["the lid cools the water", "the lid adds water"], "The lid traps hot vapor and keeps energy in."],
+  ["A vacuum bottle keeps soup hot because the empty space between its walls…", "blocks heat from moving by conduction and convection", ["adds heat to the soup", "makes the soup heavier"], "Without particles to carry it, little heat can cross."],
+  ["After testing, engineers improve a design best by…", "changing one feature at a time and testing again", ["changing everything at once", "stopping after the first test"], "Changing one thing shows which change helped."],
+  ["To make a solar still collect drinking water faster, you could…", "put it in full sun and give it a dark bottom", ["put it in the shade", "cover it with a white cloth"], "More absorbed energy means faster evaporation."],
+  ["Water droplets form quickly on a cold glass because…", "water vapor in the air loses energy to the cold glass and condenses", ["the glass leaks", "cold surfaces make water from nothing"], "Cooling vapor turns it back into liquid."],
+  ["Based on the chart, which two designs show that adding foil to foam slows melting?", "A and D", ["B and C", "A and B"], "Compare foam alone with foam plus foil.", true, MELT_TIMES],
+  ["While ice is melting in a glass of water, the water stays near 0 °C. Why?", "the energy added goes into breaking the ice apart, not raising the temperature", ["energy stops flowing into the glass", "the thermometer stops working"], "During a phase change, added energy changes the state first.", true],
+  ["Water boils at a lower temperature high in the Wasatch Mountains than at sea level because…", "the air pressure is lower", ["the air is colder", "the water is cleaner"], "Less air pushing down lets water turn to vapor more easily.", true],
+  ["A thicker foam wall keeps ice longer but makes the cooler too heavy to carry. This is an example of…", "a trade-off between criteria", ["a test with no results", "a constraint being removed"], "Improving one goal can make another worse.", true],
+  ["Evaporating sweat cools your skin because…", "the fastest-moving water particles leave, carrying energy away", ["sweat is colder than ice", "sweat blocks sunlight"], "When the most energetic particles escape, the rest are cooler.", true],
+];
+
 export const SCIENCE_8: Unit[] = [
+  bankUnit({
+    id: "ut-g8-phase-change-design",
+    title: "Designing for Phase Changes",
+    emoji: "🧊",
+    blurb: "Speed up or slow down melting, freezing and evaporating",
+    parentNote:
+      "What speeds up or slows down melting, freezing, evaporating and condensing (heat flow, insulation, surface area, color and salt), and how engineers test competing designs fairly and improve them from data, with Utah examples such as salted winter sidewalks. Building and testing a real device belongs in class.",
+    standards: ["8.1.7", "designing and testing devices that change the rate of a phase change, and improving them from data"],
+    items: PHASE_CHANGE,
+  }),
   bankUnit({
     id: "ut-g8-carbon-energy-flow",
     title: "Carbon and Energy in Changing Ecosystems",
