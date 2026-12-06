@@ -24,6 +24,37 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-05",
+    headline: "Typed short answers for Grades 5 to 9, and more state and province practice",
+    items: [
+      {
+        kind: "new",
+        title: "Type a short answer in Grades 5 to 9",
+        body: "Some Grade 5 to 9 language and science questions now ask your child to type a word or phrase on the keyboard. Capital letters, extra spaces and Canadian, US or British spelling all count as the same answer, and the typed text stays put after a miss so your child can fix it and try again.",
+      },
+      {
+        kind: "new",
+        title: "More practice for Utah, South Dakota, North Dakota and South Carolina",
+        body: "Utah Grade 8 gets new climate and carbon cycle units and Grade 3 gets First Amendment and taxes units. South Dakota Grade 6 geography now covers Africa, the Middle East, Asia, Oceania, Latin America and Canada. North Dakota Grade 9 math and Grade 4 writing have new practice, and South Carolina Grade 9 adds evidence, economics and ecosystems questions.",
+      },
+      {
+        kind: "new",
+        title: "New units for Virginia, Indiana, Vermont, Hawaiʻi and North Carolina",
+        body: "Virginia families get more US history, world geography, earth science and math. Indiana gets Algebra I and Grades 7 to 9 social studies practice. Vermont Grade 6 adds a trade sources unit, Hawaiʻi Grade 8 adds math on lines, inequalities and circles, and North Carolina adds coordinate geometry and a Kindergarten position words unit.",
+      },
+      {
+        kind: "new",
+        title: "Saskatchewan French listening and reading strategies",
+        body: "Grade 5 French Immersion has a new listening practice unit, and Core French Level 5 has a new reading strategies unit.",
+      },
+      {
+        kind: "fixed",
+        title: "Clearer box drawings and a spelling fix",
+        body: "On box net questions, the measurements now sit beside the edges they describe. US children now see \"sulfur\" instead of \"sulphur\".",
+      },
+    ],
+  },
+  {
     day: "2026-12-04",
     headline: "More practice for many states, and clearer history questions",
     items: [

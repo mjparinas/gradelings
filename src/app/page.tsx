@@ -1,4 +1,3 @@
-import { onColour } from "@/lib/contrast";
 import { PricingCards } from "@/components/site/Pricing";
 import { ParentQuotes } from "@/components/site/ParentQuotes";
 import type { Metadata } from "next";
@@ -20,6 +19,10 @@ import { JsonLd, ORG_JSON_LD, SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/pageMeta";
 import { buildLabel } from "@/lib/build";
 import { AppLink } from "@/components/site/AppLink";
+import { BuddyStrip } from "@/components/site/BuddyStrip";
+import { GamePeek } from "@/components/site/GamePeek";
+import { HomeHoliday } from "@/components/site/HomeHoliday";
+import { HomeMoose } from "@/components/site/HomeMoose";
 
 export const metadata: Metadata = pageMeta({
   title: { absolute: `${APP_NAME} · Curriculum practice and games for Pre-K to Grade 9` },
@@ -92,6 +95,8 @@ export default function Home() {
 
   return (
     <SitePage build={buildLabel()}>
+      <HomeHoliday usFrameworks={FRAMEWORKS.filter((f) => f.country === "US").map((f) => f.id)} />
+      <HomeMoose />
       <JsonLd
         data={[
           ORG_JSON_LD,
@@ -205,15 +210,8 @@ export default function Home() {
           Learning games, earned with practice
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {GAMES.slice(0, 4).map((g) => (
-            <div key={g.id} className="rounded-3xl p-5" style={{ background: g.colour, color: onColour(g.colour) }}>
-              <p className="text-4xl" aria-hidden="true">
-                {g.icon}
-              </p>
-              <h3 className="mt-2 text-xl font-bold">{g.title}</h3>
-              <p className="text-sm font-semibold opacity-90">{g.subject}</p>
-              <p className="mt-1 font-read text-sm">{g.desc}</p>
-            </div>
+          {GAMES.slice(0, 4).map(({ id, title, icon, subject, desc, colour }) => (
+            <GamePeek key={id} game={{ id, title, icon, subject, desc, colour }} />
           ))}
         </div>
         {GAMES.length > 4 && (
@@ -228,6 +226,15 @@ export default function Home() {
             </ul>
           </Disclosure>
         )}
+      </section>
+
+      {/* Buddies */}
+      <section aria-labelledby="buddies" className="py-8">
+        <h2 id="buddies" className="mb-2 text-3xl font-bold sm:text-4xl">
+          Meet the buddies
+        </h2>
+        <p className="mb-6 max-w-2xl font-read text-lg text-ink-soft">Friendly guides cheer kids on, and never make fun of a wrong answer.</p>
+        <BuddyStrip />
       </section>
 
       {/* Coverage */}

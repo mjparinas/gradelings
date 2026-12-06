@@ -272,7 +272,7 @@ export const equalFractions = (): Question[] => {
   });
   return [
     multi(
-      `Tap every fraction equal to ${a}/${b}.`,
+      `Tap every fraction that is the same amount as ${a}/${b}.`,
       `Equal fractions have the same value. Multiply the top and the bottom of ${a}/${b} by the same number to make one.`,
       right.map((f) => [f] as [string]),
       sample(wrong, Math.min(2, wrong.length)).map((f) => [f] as [string]),

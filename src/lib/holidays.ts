@@ -116,7 +116,15 @@ export function holidayOn(day: string, country: CountryCode = "CA", holidays: Ho
 // The holiday the app is wearing right now. Set by the store (a client-only module), so server-drawn
 // pictures such as share cards never wear one.
 let current: HolidayId | null = null;
+const listeners = new Set<() => void>();
 export const currentHoliday = (): HolidayId | null => current;
 export function setCurrentHoliday(id: HolidayId | null): void {
+  if (id === current) return;
   current = id;
+  for (const listener of listeners) listener();
+}
+/** For `useSyncExternalStore`: characters drawn before the theme is set put their hat on when it is. */
+export function subscribeHoliday(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }

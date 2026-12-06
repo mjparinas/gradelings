@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { burstFrom, celebrate, floatText } from "@/lib/juice";
+import { TRIAL_DAYS } from "@/lib/plan";
 import { sounds } from "@/lib/sound";
-import { Critter } from "../Critter";
+import { Critter, type Mood } from "../Critter";
+import { AppLink } from "./AppLink";
 import { useCarousel } from "./useCarousel";
 
 // The home page's hero preview: a few drawn questions, one per subject, each caught mid-hint.
@@ -31,9 +34,26 @@ export const SLIDES: GallerySlide[] = [
   { subject: "French", colour: "#7c4fe0", critter: "ollie", prompt: "How do you say “red” in French?", choices: ["bleu", "rouge", "vert", "jaune"], wrong: "vert", answer: "rouge", hint: "Think of a strawberry. What colour is it?" },
 ];
 
+/** How a slide's character looks: waving hello, a gentle "oops" after a miss, cheering once it's solved. */
+export function slideMood(tried: string[], answer: string, interactive: boolean): Mood {
+  if (!interactive) return "think";
+  if (tried.includes(answer)) return "cheer";
+  return tried.length > 0 ? "oops" : "wave";
+}
+
+/** The end card's line, kind whatever the score: misses got a hint, as they do in the app. */
+export function doneLine(total: number, firstTry: number): string {
+  if (firstTry === total) return `All ${total} right on the first try!`;
+  if (firstTry === 0) return `All ${total} done! Every miss came with a hint, just like in the app.`;
+  return `All ${total} done! ${firstTry} right on the first try, and a hint for the rest.`;
+}
+
 export function QuestionGallery({ slides = SLIDES, interactive = false }: { slides?: GallerySlide[]; interactive?: boolean }) {
   const [attempts, setAttempts] = useState<Record<number, string[]>>({});
   const { current, playing, go, regionProps } = useCarousel(slides.length, !interactive);
+  const solvedCount = slides.filter((s, i) => attempts[i]?.includes(s.answer)).length;
+  const firstTry = slides.filter((s, i) => attempts[i]?.[0] === s.answer).length;
+  const allDone = interactive && solvedCount === slides.length;
 
   const arrow = "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft hover:text-ink";
   const chevron = "flex size-8 items-center justify-center rounded-full border-2 border-line bg-white text-lg leading-none font-bold";
@@ -67,7 +87,7 @@ export function QuestionGallery({ slides = SLIDES, interactive = false }: { slid
               className={`col-start-1 row-start-1 flex flex-col motion-safe:transition-opacity motion-safe:duration-500 ${on ? "opacity-100" : "invisible opacity-0"}`}
             >
               <div className="flex items-center gap-3">
-                <Critter id={s.critter} mood="think" size={56} />
+                <Critter id={s.critter} mood={slideMood(tried, s.answer, interactive)} size={56} />
                 <div className="min-w-0">
                   <span className="inline-block rounded-full px-2 py-0.5 text-xs font-bold text-[#0f172a]" style={{ background: s.colour }}>
                     {s.subject}
@@ -83,9 +103,14 @@ export function QuestionGallery({ slides = SLIDES, interactive = false }: { slid
                         type="button"
                         aria-disabled={solved || tried.includes(c)}
                         className={`min-h-12 w-full rounded-xl border-2 border-line px-1 py-2 text-center ${solved && c === s.answer ? "bg-[#d8f3e4] font-bold" : tried.includes(c) ? "bg-paper text-ink-soft line-through" : "bg-white hover:border-ink"}`}
-                        onClick={() => {
+                        onClick={(e) => {
                           if (solved || tried.includes(c)) return;
-                          if (c === s.answer) sounds.correct();
+                          if (c === s.answer) {
+                            sounds.correct();
+                            burstFrom(e.currentTarget, 18);
+                            floatText(e.currentTarget, tried.length === 0 ? "+10 XP" : "+4 XP", "#16925f");
+                            if (solvedCount + 1 === slides.length) celebrate([], "fireworks");
+                          }
                           setAttempts((previous) => ({ ...previous, [i]: [...(previous[i] ?? []), c] }));
                         }}
                       >
@@ -110,6 +135,22 @@ export function QuestionGallery({ slides = SLIDES, interactive = false }: { slid
           <li key={i} className={`size-2 rounded-full ${i === current ? "bg-ink-soft" : "bg-line"}`} />
         ))}
       </ol>
+      {interactive && (
+        <div aria-live="polite">
+          {allDone && (
+            <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#d8f3e4] p-3 motion-safe:animate-pop-in">
+              <Critter id="hoot" mood="cheer" size={56} />
+              <div className="min-w-0 font-read">
+                <p className="font-bold">{doneLine(slides.length, firstTry)} Hoot is impressed 🌟</p>
+                <p className="text-sm">Every unit in the app has plenty more, matched to your child&apos;s grade.</p>
+                <AppLink href="/play/" className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                  Try {TRIAL_DAYS} days free
+                </AppLink>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

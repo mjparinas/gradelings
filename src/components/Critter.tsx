@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { currentHoliday, type HolidayId } from "@/lib/holidays";
+import { currentHoliday, subscribeHoliday, type HolidayId } from "@/lib/holidays";
 import { CritterDrawing, type Mood } from "./CritterArt";
 
 export * from "./CritterArt";
-
-const noSubscribe = () => () => {};
 
 /**
  * A character wearing the current holiday's hat. The theme is set from the device's date in the browser, so the hat
@@ -14,7 +12,7 @@ const noSubscribe = () => () => {};
  * (or null) to choose one outright.
  */
 export function CritterSvg({ holiday, ...rest }: { id: string; mood?: Mood; stage?: number; holiday?: HolidayId | null }) {
-  const live = useSyncExternalStore(noSubscribe, currentHoliday, () => null);
+  const live = useSyncExternalStore(subscribeHoliday, currentHoliday, () => null);
   return <CritterDrawing {...rest} holiday={holiday === undefined ? live : holiday} />;
 }
 
