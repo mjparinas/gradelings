@@ -46,6 +46,15 @@ describe("home page", () => {
     expect(within(games).getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(4);
   });
 
+  it("lets visitors try each game tile and meet the buddies", () => {
+    render(<Home />);
+    const games = screen.getByRole("heading", { name: "Learning games, earned with practice" }).closest("section")!;
+    expect(within(games).getAllByRole("group", { name: /^Try / })).toHaveLength(4);
+    const buddies = screen.getByRole("heading", { name: "Meet the buddies" }).closest("section")!;
+    fireEvent.click(within(buddies).getByRole("button", { name: "Ruby" }));
+    expect(buddies).toHaveTextContent("I'm Ruby");
+  });
+
   it("explains how it works in three steps", () => {
     render(<Home />);
     const how = screen.getByRole("heading", { name: "How it works" }).closest("section")!;
