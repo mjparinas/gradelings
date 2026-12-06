@@ -4,6 +4,12 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "social/ut-g2-resource-stewardship": lesson(
+    ["Natural resources come from nature: water, soil, trees, air and minerals like copper.", "Stewardship means caring for resources so they last: use only what you need, conserve, protect and replenish.", "Small choices add up: turning off taps and lights, recycling and planting trees."],
+    "Planting a new tree after one is cut down. Which kind of stewardship is it?",
+    ["It puts back what was used.", "Putting back is called replenishing."],
+    "replenishment",
+  ),
   "science/ut-g2-habitats": lesson(
     ["A habitat is a place where a living thing finds food, water and shelter.", "Each habitat has its own plants and animals: lizards in Utah's deserts, elk in its mountain forests.", "Brine shrimp live in the very salty Great Salt Lake, where most animals can't."],
     "Where would a desert tortoise live?",

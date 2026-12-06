@@ -4,6 +4,18 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "science/ut-g7-earth-interior-hazards": lesson(
+    ["Earth has layers: a thin rocky crust, a thick mantle, a liquid outer core and a solid inner core.", "Denser materials sank toward the middle: the crust is rich in silicon and oxygen, the core is mostly iron and nickel.", "We can't stop earthquakes or landslides, so we study where they happen and build to stay standing."],
+    "Why is Earth's core so much denser than its crust?",
+    ["Heavy iron sank toward the middle as Earth formed.", "Lighter rock rich in silicon and oxygen stayed on top."],
+    "it is mostly iron and nickel, which sank as Earth formed",
+  ),
+  "science/ut-g7-reproduction-adaptations": lesson(
+    ["Some adaptations help living things reproduce: bright flowers and nectar draw pollinators, and courtship displays attract mates.", "Seeds spread by wind, water or animals, so young plants don't crowd their parents.", "Animal parents may guard nests or young, so more offspring survive to grow up."],
+    "How does a flower's sweet nectar help the plant reproduce?",
+    ["Nectar draws bees and other pollinators.", "As they feed, they carry pollen from flower to flower."],
+    "it attracts pollinators that carry pollen between flowers",
+  ),
   "science/ut-g7-earth-surface": lesson(
     ["Matching coastlines, fossils and rocks on far-apart continents show they were once joined.", "Plates pull apart, collide and stretch. Stretching crust made Utah's Basin and Range.", "Some changes are sudden (earthquakes); others take millions of years (mountain building)."],
     "Is a landslide a fast or a very slow change to Earth's surface?",

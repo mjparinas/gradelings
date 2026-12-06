@@ -4,6 +4,12 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "science/ut-g8-phase-change-design": lesson(
+    ["Melting and evaporating need thermal energy flowing in; freezing and condensing need it flowing out.", "Insulation slows heat flow; more surface area, wind, sunlight on dark surfaces and salt can speed changes up.", "Test designs fairly: change one thing, keep the rest the same, repeat the trials, then improve the best design."],
+    "Which cooler wall keeps ice frozen longer: thin metal or thick foam?",
+    ["Metal carries heat in quickly.", "Foam traps air, which slows the flow of heat."],
+    "thick foam",
+  ),
   "science/ut-g8-carbon-energy-flow": lesson(
     ["Carbon moves from air to plants, through food webs, and back via respiration and decay.", "Fire, drought and land use can speed up or slow down parts of the cycle.", "Energy from the sun enters ecosystems when producers photosynthesize; only some energy passes to each next level."],
     "A wildfire burns pine trees in a Utah canyon. What happens to carbon that was in those trees?",

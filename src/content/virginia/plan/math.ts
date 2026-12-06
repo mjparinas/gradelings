@@ -126,6 +126,8 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g6-statistics", "adopt", "6.PS.2", "the mean as a balance point, and how measures of center change when data changes"],
     ["wa-g6-coordinate-plane", "adopt", "6.MG.3", "graphing ordered pairs in all four quadrants of the coordinate plane"],
     ["wa-g6-unit-rates", "adopt", "6.PFA.2", "unit rates, unit prices and proportional relationships"],
+    ["tx-g6-integer-moves", "adopt", "6.CE.2", "adding and subtracting integers, including in context"],
+    ["congruence-ab", "adopt", "6.MG.4", "telling whether segments, angles and polygons are congruent"],
   ],
   "7/math": [
     ["integer-add-subtract", "share", "7.CE.1", "adding and subtracting rational numbers, including negative numbers, in problems"],
@@ -157,6 +159,9 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["wa-g8-slope", "adopt", "8.PFA.3", "slope as a rate of change and writing lines as y = mx + b"],
     ["ca-g8-linear-models", "adopt", "8.PFA.3", "using a linear function to solve problems and interpreting its slope and y-intercept"],
     ["dependent-events", "adopt", "8.PS.1", "probability of independent and dependent events"],
+    ["tx-g7-tips-and-discounts", "adopt", "8.CE.1", "solving percent problems with tips, discounts, sales prices and simple interest"],
+    ["wa-g7-angles", "adopt", "8.MG.1", "finding unknown angles with vertical, adjacent, supplementary and complementary angles"],
+    ["ny-g7-composite-area", "adopt", "8.MG.5", "area of composite figures made of rectangles, triangles and other shapes, including in context"],
   ],
   "9/math": [
     ["polynomials", "share", "A.EO.2", "adding, subtracting, multiplying and factoring polynomials"],
