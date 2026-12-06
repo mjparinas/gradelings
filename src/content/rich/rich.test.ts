@@ -139,7 +139,7 @@ describe("fraction, decimal and number-line questions", () => {
       withSeed(s, () => {
         const q = equalFractions()[0];
         if (q.kind !== "multi") throw new Error("kind");
-        const target = value(/equal to (\d+\/\d+)/.exec(q.prompt)![1]);
+        const target = value(/same amount as (\d+\/\d+)/.exec(q.prompt)![1]);
         for (const c of q.choices) expect(q.answers.includes(c.id), `${q.prompt} ${c.label}`).toBe(Math.abs(value(c.label) - target) < 1e-9);
       });
   });
