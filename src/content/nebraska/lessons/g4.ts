@@ -149,4 +149,17 @@ export const LESSONS: GradeLessons = {
     ],
     "the Midwest",
   ),
+  "social/neb-g4-tribal-nations-today": lesson(
+    [
+      "Four Tribes have their headquarters in Nebraska: the Omaha, Ponca, Santee Sioux and Winnebago. Each is its own nation.",
+      "Each Tribe has an elected council and leaders who make laws and run services like clinics and schools.",
+      "The Nebraska Commission on Indian Affairs helps the state and the Tribes work together, government to government.",
+    ],
+    "Who chooses the leaders of the Winnebago Tribe of Nebraska?",
+    [
+      "The Winnebago Tribe governs itself.",
+      "Its members vote in tribal elections.",
+    ],
+    "the Tribe's members",
+  ),
 };

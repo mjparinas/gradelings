@@ -12,7 +12,7 @@
 
 ## Known gaps
 
-- Anishinaabe content stays light (Grade 3 *Michigan's First Peoples*, Grade 5 Eastern Woodland peoples): present tense, living nations, nothing sacred or ceremonial. It needs partner review before it grows; do not expand those units without that review.
+- Anishinaabe content stays light (Grade 3 *Michigan's First Peoples*, Grade 5 Eastern Woodland peoples): present tense, living nations, nothing sacred or ceremonial. It may grow under the Indigenous content rules, without waiting for partner review (`docs/decisions/2026-12-03-no-partner-review-gate.md`).
 - English language arts standards that need scored original writing, live discussion or oral fluency still have no unit. Partial practice exists in *Paragraph Power* (paragraph structure) and *Talk & Listen* (conversation turns); neither scores a child's own writing, a live discussion or oral fluency.
 - Social studies public discourse and civic action (`P3`, `P4`): Grade 3 *Michigan Public Issues* covers `3-P3.1.1` to `3-P3.1.3`; Grade 8 *Sources & Evidence* (`mb-evidence-8`) already cites part of `8-P3.1.1`. There is still no scored unit for `3-P3.3.1` position paragraphs or for real `P4` civic-action projects.
 - Grade 6 *People, Pyramids & Climographs* covers `6-G2.2.4` and `6-G3.1.1` with made-up charts. Live GIS and satellite remote sensing (`6-G1.2.5`) still need interactive tool access; conceptual GIS practice already exists via the adopted *Maps & Graphs* unit (`maps-graphs-8`). See `gradelings-research/michigan/README.md`.

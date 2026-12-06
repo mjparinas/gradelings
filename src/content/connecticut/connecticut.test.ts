@@ -21,8 +21,17 @@ describe("Connecticut", () => {
         "ct-g5-colonial-connecticut",
         "ct-g8-connecticut-and-nation",
         "ct-g9-governing-connecticut",
+        "ct-g9-tribal-nations",
       ]),
     );
+  });
+
+  it("teaches Grade 9 civics with each of the five self-governing tribes named, with a lesson", () => {
+    const unit = connecticut.find(({ u }) => u.id === "ct-g9-tribal-nations");
+    expect(unit?.key).toBe("9/social/ct-g9-tribal-nations");
+    expect(unit!.u.standards["us-ct"]!.split(" · ")[0].split("; ")).toEqual(["CG.Civ.1.a", "CG.Civ.5.b"]);
+    expect(unit!.u.lesson).toBeTruthy();
+    for (const name of ["Mashantucket Pequot", "Mohegan", "Eastern Pequot", "Schaghticoke", "Golden Hill Paugussett"]) expect(unit!.u.parentNote).toContain(name);
   });
 
   it("follows the grade themes of Connecticut's 2023 social studies standards", () => {

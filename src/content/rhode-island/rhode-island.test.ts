@@ -61,6 +61,14 @@ describe("Rhode Island", () => {
     }
   });
 
+  it("teaches the Narragansett Indian Tribe's government and jurisdiction in Grade 8, with a lesson", () => {
+    const unit = rhodeIsland.find(({ u }) => u.id === "ri-g8-narragansett-nation");
+    expect(unit?.key).toBe("8/social/ri-g8-narragansett-nation");
+    expect(unit!.u.standards["us-ri"]!.split(" · ")[0].split("; ")).toEqual(["SS8.4.3", "SS8.4.4"]);
+    expect(unit!.u.lesson).toBeTruthy();
+    expect(linesOf(unit!.u).join("\n")).toMatch(/Charlestown/);
+  });
+
   it("teaches Rhode Island studies in its own units, which carry only Rhode Island standards", () => {
     const own = rhodeIsland.filter(({ u }) => u.id.startsWith("ri-"));
     expect(own.map(({ u }) => u.id)).toEqual(
@@ -72,6 +80,7 @@ describe("Rhode Island", () => {
         "ri-g4-founding",
         "ri-g4-first-peoples",
         "ri-g8-governing-rhode-island",
+        "ri-g8-narragansett-nation",
         "ri-g9-voting-rights",
       ]),
     );

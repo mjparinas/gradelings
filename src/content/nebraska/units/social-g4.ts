@@ -66,6 +66,39 @@ const PEOPLES: Q[] = [
   ["Today, the Omaha and other Tribes in Nebraska keep their cultures strong by…", "teaching their languages and history to young people", ["forgetting the past", "closing their schools", "giving up their governments"], "Cultures are living and changing.", true],
 ];
 
+// The Tribes of Nebraska today as governments, with tribal leaders beside the governor and state senators
+// (SS 4.1.1.e), reservations and tribal lands on the map (SS 4.3.1.a), the Santee exile and Winnebago removal
+// (SS 4.4.3.b) and Native American Heritage Day (SS 4.1.2.c). Facts follow the Ponca Tribe of Nebraska's history pages,
+// Neb. Rev. Stat. § 81-2501 and the Nebraska Department of Education's tribal resources. Each Tribe is named as its own
+// nation, in the present tense; nothing sacred or ceremonial is asked.
+const TRIBES_TODAY: Q[] = [
+  ["Each of the four Tribes with headquarters in Nebraska is led by an elected…", "tribal council", ["county sheriff", "school bus driver", "U.S. senator"], "Tribal members vote for their council."],
+  ["Like the governor of Nebraska, a tribal chairman or chairwoman leads…", "a government", ["a sports team", "a county fair", "a railroad"], "Tribal governments make laws and run services for their nations."],
+  ["The state agency that works between Nebraska's government and the Tribes is the…", "Nebraska Commission on Indian Affairs", ["Department of Roads", "Nebraska Game and Parks", "State Fair Board"], "It was created in 1971."],
+  ["Members of the Nebraska Commission on Indian Affairs are…", "Native people from the Tribes and Native communities across Nebraska", ["only the governor's family", "people from other countries", "only state senators"], "The governor appoints them from names the Tribes and communities send."],
+  ["The Nebraska Commission on Indian Affairs works to…", "protect Indian rights and solve problems Native people in Nebraska share", ["build highways", "run state parks", "collect tolls"], "State law sets its mission."],
+  ["When the State of Nebraska and a Tribe work together as equals, it is called a…", "government-to-government relationship", ["field trip", "school election", "county fair"], "Both are governments."],
+  ["On a map of Nebraska, the Omaha, Winnebago and Santee Sioux reservations are all near the…", "Missouri River", ["Wyoming border", "Kansas border", "Platte River in the Panhandle"], "The river forms Nebraska's northeastern border."],
+  ["In 1863, after a war in Minnesota the year before, the U.S. government forced the Santee Dakota to move to…", "Crow Creek in Dakota Territory", ["the Pacific coast", "New York City", "Florida"], "Life at Crow Creek was very hard, and many people died."],
+  ["In 1866, the Santee Dakota were moved again, to a new reservation in…", "northeastern Nebraska", ["western Nebraska", "the Sandhills", "southeastern Nebraska"], "The Santee Sioux Nation lives there today."],
+  ["Native American Heritage Day is observed every year on…", "the Friday after Thanksgiving", ["the Fourth of July", "New Year's Day", "Arbor Day"], "Congress set the day in 2008."],
+  ["A Tribe's own court decides many cases that happen…", "on the Tribe's lands", ["in other countries", "only in Lincoln", "at the U.S. Supreme Court"], "Tribal courts are part of tribal government."],
+  ["Tribal governments in Nebraska run services such as…", "health clinics, schools and fire departments", ["the U.S. Army", "the Nebraska State Patrol", "the post office"], "The Santee Sioux Nation has a health clinic and a fire hall."],
+  ["Which is a way Tribes in Nebraska keep their languages strong?", "teaching them in tribal schools and colleges", ["banning them", "forgetting them", "writing them only on money"], "Young people learn languages such as Omaha and Dakota."],
+  ["The Omaha, Ponca, Santee Sioux and Winnebago are four different nations. That means each has…", "its own government and history", ["the same leader", "one shared government", "no laws of its own"], "Each Native nation is distinct."],
+  ["Who chooses the members of the Omaha Tribal Council?", "members of the Omaha Tribe", ["the governor of Nebraska", "the President", "the Unicameral"], "Tribes hold their own elections."],
+  ["Tribal reservations on a map of Nebraska show places where…", "Tribes govern their own lands", ["no people live", "only farms are allowed", "nobody may visit"], "A map key shows what the reservation boundaries mean."],
+  ["Nebraska and the Tribes inside it work together on things like…", "roads, schools, health and safety", ["choosing the President", "printing money", "making treaties with other countries"], "Tribes and the state share neighbors and roads."],
+  ["Many Winnebago people sent to Crow Creek in 1863 traveled down the Missouri River to the land of the…", "Omaha Tribe", ["Pawnee Nation", "city of Lincoln", "Lakota in the Sandhills"], "In 1865, part of the Omaha reservation became the Winnebago reservation.", true],
+  ["The Pawnee Nation was moved from Nebraska in the 1870s. Its headquarters today is in…", "Oklahoma", ["Nebraska", "Hawaii", "Maine"], "The Pawnee Nation has a seat, without a vote, on the Nebraska Commission on Indian Affairs.", true],
+  ["The Iowa Tribe of Kansas and Nebraska and the Sac and Fox Nation of Missouri in Kansas and Nebraska have lands in…", "southeastern Nebraska", ["the Panhandle", "the Sandhills", "central Nebraska"], "Their lands cross the Kansas border.", true],
+  ["Why does the Ponca Tribe of Nebraska serve its members in many counties instead of on one reservation?", "the 1990 law that restored the Tribe did not allow a reservation", ["the Ponca asked to have no land", "Nebraska has no land left", "the Ponca live only in cities"], "The Tribe has offices in several Nebraska cities.", true],
+  ["Nebraska Indian Community College has campuses in Macy and Santee. It was started in 1979 by the…", "Omaha, Santee Sioux and Winnebago Tribes", ["U.S. Navy", "city of Lincoln", "railroad companies"], "The Winnebago Tribe later started Little Priest Tribal College.", true],
+  ["Ho-Chunk, Inc., a company owned by the Winnebago Tribe, helps the Tribe by…", "creating jobs and earning money for the Tribe", ["collecting state taxes", "running the Unicameral", "printing U.S. money"], "Businesses help pay for tribal services.", true],
+  ["Which source would best show how the Santee Dakota felt about being moved to Crow Creek?", "letters and memories of Dakota people who lived it", ["a modern road map", "a seed catalog", "a train schedule"], "First-hand accounts show a point of view.", true],
+  ["A member of the Winnebago Tribe who lives in Nebraska is a citizen of…", "the Tribe, Nebraska and the United States", ["only the Tribe", "only Nebraska", "no government"], "A person can be a citizen of more than one government.", true],
+];
+
 const STATEHOOD: Q[] = [
   ["The United States bought the land that is now Nebraska from France in the…", "Louisiana Purchase", ["Gadsden Purchase", "Alaska Purchase", "Homestead Act"], "It happened in 1803."],
   ["In 1804, Lewis and Clark traveled up the… along Nebraska's eastern edge.", "Missouri River", ["Platte River", "Niobrara River", "Loup River"], "They met with Otoe and Missouria leaders on the way."],
@@ -252,6 +285,15 @@ export const SOCIAL_4: Unit[] = [
     parentNote: "The Native nations of Nebraska: the Otoe word that gave the state its name, the Pawnee and their earth lodge villages, the Lakota, Cheyenne and Arapaho in the west, life with the bison, treaties and broken promises, the Ponca removal of 1877 and Standing Bear's case, Susette La Flesche and Susan La Flesche Picotte, and the four Tribes with headquarters in Nebraska today (the Omaha, Ponca, Santee Sioux and Winnebago), with their own governments and colleges.",
     standards: ["SS 4.3.4.a; SS 4.4.2.b; SS 4.4.3.a; SS 4.4.3.b", "patterns of culture in Nebraska, how sources from settlers and Nebraska Tribes show their perspectives, and events such as the Ponca removal that shaped and were shaped by Nebraskans"],
     items: PEOPLES,
+  }),
+  bankUnit({
+    id: "neb-g4-tribal-nations-today",
+    title: "Tribal Governments Today",
+    emoji: "🤝",
+    blurb: "Tribal councils, the Commission on Indian Affairs and tribal lands",
+    parentNote: "The Omaha Tribe, the Ponca Tribe of Nebraska, the Santee Sioux Nation and the Winnebago Tribe today as four distinct nations with elected councils and leaders, tribal courts and services, the Nebraska Commission on Indian Affairs and government-to-government work with the state, reservations and tribal lands on the map, the Santee exile to Crow Creek and the Winnebago removal, why the Ponca have no reservation, tribal colleges and languages, and Native American Heritage Day.",
+    standards: ["SS 4.1.1.e; SS 4.3.1.a; SS 4.4.3.b; SS 4.1.2.c", "the roles of tribal leaders beside state leaders, tribal reservations on Nebraska maps, the Santee exile and Winnebago removal, and Native American Heritage Day"],
+    items: TRIBES_TODAY,
   }),
   bankUnit({
     id: "neb-g4-trails-statehood",

@@ -14,11 +14,11 @@
 
 - English language arts includes paragraph structure, revision and editing, and selected listening and discussion skills. The Grade 5 *Revise a Draft* unit covers parts of `W.5.5`. Original composition, live discussion and presentations, and oral reading fluency still need a way to practice and assess the student's own response.
 - Grade 8 civics questions and the parent guide help students prepare for the school-led civic project. The project itself takes place through school.
-- Wampanoag, Nipmuc and other Native content is limited. See the review draft below and the [research notes](https://github.com/mjparinas/gradelings-research/blob/main/massachusetts/README.md#known-gaps).
+- Wampanoag, Nipmuc and other Native content is limited. See the draft below and the [research notes](https://github.com/mjparinas/gradelings-research/blob/main/massachusetts/README.md#known-gaps).
 
-### Grade 3 Native content draft for partner review
+### Grade 3 Native content draft
 
-Expand *New England & Its Native Peoples* (`3.T2.3`) with a short lesson on how distinct Native Nations care for their homelands, teach young people and govern today. The sample questions below are draft material for reviewers from the communities represented.
+Expand *New England & Its Native Peoples* (`3.T2.3`) with a short lesson on how distinct Native Nations care for their homelands, teach young people and govern today. The sample questions below are draft material; check each against the linked source when writing it into the unit.
 
 | Sample prompt | Intended answer and source |
 | --- | --- |
@@ -28,6 +28,6 @@ Expand *New England & Its Native Peoples* (`3.T2.3`) with a short lesson on how 
 | Whose account could help you learn about Nipmuc homelands around Grafton? | An account from the Hassanamisco Nipmuc Band. [Community-produced video](https://www.youtube.com/watch?v=H-9p--NUxco) · [Framingham History Center](https://exhibitions.framinghamhistory.org/home/watched-and-worried/reverberations/today/) |
 | Where can you read how the Massachusett Tribe at Ponkapoag governs today? | On the Tribe's own website, in the section about its government. [Tribal website](https://massachusetttribe.org/the-tribe) |
 
-For *The Pilgrims & Plymouth* (`3.T4.1`), ask Wampanoag reviewers to check how the unit names Ousamequin (Massasoit), Tisquantum and Patuxet, how it explains the 1621 alliance, and how it presents the harvest gathering and National Day of Mourning. A draft question asks students which source would help them learn a Wampanoag perspective on Plymouth. The intended answer is an account presented by Wampanoag people, such as the Mashpee Wampanoag Tribe's exhibit *400 Years Ago*. [Mashpee Wampanoag Museum](https://mashpeewampanoagtribe-nsn.gov/museum)
+For *The Pilgrims & Plymouth* (`3.T4.1`), check against the Wampanoag Nations' own published sources how the unit names Ousamequin (Massasoit), Tisquantum and Patuxet, how it explains the 1621 alliance, and how it presents the harvest gathering and National Day of Mourning. A draft question asks students which source would help them learn a Wampanoag perspective on Plymouth. The intended answer is an account presented by Wampanoag people, such as the Mashpee Wampanoag Tribe's exhibit *400 Years Ago*. [Mashpee Wampanoag Museum](https://mashpeewampanoagtribe-nsn.gov/museum)
 
-Ask each partner to check the names and facts that concern their own community, suggest omissions, and identify which material is appropriate for Grade 3 practice. Use present tense for living communities, distinguish the Nations and omit sacred and ceremonial details. Keep this draft outside the student question banks while review is pending.
+Use present tense for living communities, distinguish the Nations and omit sacred and ceremonial details. The draft can move into the question banks whenever it is written up under those rules, without waiting for partner review (`docs/decisions/2026-12-03-no-partner-review-gate.md`).

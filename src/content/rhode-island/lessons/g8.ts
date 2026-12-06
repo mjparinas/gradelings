@@ -43,4 +43,17 @@ export const LESSONS: GradeLessons = {
     ],
     "the state government",
   ),
+  "social/ri-g8-narragansett-nation": lesson(
+    [
+      "The Narragansett Indian Tribe is a sovereign nation with its own elected government. It is the only federally recognized tribe in Rhode Island.",
+      "In 1880 the state claimed to end the tribe's government and bought nearly all its land. The tribe worked for about a century to win both back.",
+      "A 1978 settlement returned 1,800 acres in Charlestown, and the United States recognized the tribe in 1983.",
+    ],
+    "Under the 1978 settlement, whose laws apply on the tribe's settlement lands besides the tribe's own?",
+    [
+      "Federal law applies, as it does everywhere in the country.",
+      "The settlement also made those lands subject to the state's civil and criminal laws.",
+    ],
+    "Rhode Island's and the federal government's",
+  ),
 };

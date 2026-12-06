@@ -15,6 +15,14 @@ const idsIn = (grade: string, subject: string) =>
 const codesOf = (u: (typeof nebraska)[number]["u"]) => u.standards["us-ne"]!.split(" · ")[0].split("; ");
 
 describe("Nebraska", () => {
+  it("teaches the four headquarter Tribes as governments today, with a lesson", () => {
+    const unit = nebraska.find(({ u }) => u.id === "neb-g4-tribal-nations-today");
+    expect(unit?.key).toBe("4/social/neb-g4-tribal-nations-today");
+    expect(codesOf(unit!.u)).toEqual(expect.arrayContaining(["SS 4.1.1.e", "SS 4.3.1.a", "SS 4.4.3.b"]));
+    expect(unit!.u.lesson).toBeTruthy();
+    for (const name of ["Omaha Tribe", "Ponca Tribe of Nebraska", "Santee Sioux Nation", "Winnebago Tribe"]) expect(unit!.u.parentNote).toContain(name);
+  });
+
   it("teaches Nebraska studies in its own units", () => {
     const own = nebraska.filter(({ u }) => u.id.startsWith("neb-"));
     expect(own.map(({ u }) => u.id)).toEqual(
@@ -23,6 +31,7 @@ describe("Nebraska", () => {
         "neb-k-flag-and-state",
         "neb-g3-people-on-the-move",
         "neb-g4-first-peoples",
+        "neb-g4-tribal-nations-today",
         "neb-g4-trails-statehood",
         "neb-g4-unicameral",
         "neb-g4-us-regions",

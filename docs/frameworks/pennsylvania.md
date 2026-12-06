@@ -13,7 +13,7 @@
 ## Pennsylvania sources for expanded practice
 
 - The Grade 4 timeline includes the [Three Mile Island accident and safety changes](https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-the-three-mile-island-accident), [steel mill closures and the 1996 heritage area designation](https://www.nps.gov/subjects/heritageareas/upload/rivers-of-steel_final-findings-report-final.pdf), and [Flight 93 and its memorial near Shanksville](https://www.nps.gov/flni/learn/flight93nps.htm).
-- *Pennsylvania's First Peoples* draws on [Delaware Nation history](https://www.delawarenation-nsn.gov/history/), [Pennsylvania's Susquehannock State Park history](https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/susquehannock-state-park/history), the [Shawnee Tribe's language immersion program](https://shawnee-nsn.gov/slip/), and the [Seneca Nation's language departments](https://sni.org/education/seneca-language-departments/). These are published sources. This expansion has no partner review.
+- *Pennsylvania's First Peoples* draws on [Delaware Nation history](https://www.delawarenation-nsn.gov/history/), [Pennsylvania's Susquehannock State Park history](https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/susquehannock-state-park/history), the [Shawnee Tribe's language immersion program](https://shawnee-nsn.gov/slip/), and the [Seneca Nation's language departments](https://sni.org/education/seneca-language-departments/). These are published sources.
 
 ## Known gaps
 

@@ -14,4 +14,4 @@
 
 - ELA: reading, vocabulary and conventions are practiced; independent composition, live discussion, speaking and oral-reading fluency remain outside scored practice.
 - Grade 9 covers Algebra I, Biology I, Physical Science, plus Government/Civics and Economics (including fiscal and monetary responses to inflation and unemployment). Separate high-school courses beyond that Grade 9 set wait on an owner decision.
-- Selecting evidence from Grade 9 ELA passages can still be deepened; Cherokee, Chickasaw, Shawnee and Creek content is light and needs partner review; the 2024 social studies standards reach classrooms in 2027-28 (see `gradelings-research/tennessee/README.md` and `gaps.txt`).
+- Selecting evidence from Grade 9 ELA passages can still be deepened; Cherokee, Chickasaw, Shawnee and Creek content is light; the 2024 social studies standards reach classrooms in 2027-28 (see `gradelings-research/tennessee/README.md` and `gaps.txt`).
