@@ -55,6 +55,7 @@ jobs:
           fetch-depth: 1
       - id: reuse
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           PR_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
         run: node scripts/ci-reuse.mjs decide
       - id: files
@@ -65,7 +66,7 @@ jobs:
             if (context.eventName !== 'pull_request') {
               core.setOutput('code', 'true');
               // Browsers run on pull requests only. A staging push that still needs the suite
-              # (its tree changed in the merge) does not start them again.
+              // (its tree changed in the merge) does not start them again.
               core.setOutput('ui', 'false');
               return;
             }
@@ -407,6 +408,7 @@ jobs:
         if: success() && (needs.changes.outputs.code == 'true' || needs.changes.outputs.reuse == 'true')
         continue-on-error: true
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
