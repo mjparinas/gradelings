@@ -31,7 +31,7 @@ export function setCalmCheck(check: () => boolean) {
 }
 
 export function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && (calmOn() || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return typeof window !== "undefined" && (calmOn() || Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
 }
 
 function centreOf(el: Element): { x: number; y: number } {

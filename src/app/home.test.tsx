@@ -5,6 +5,9 @@ import { FRAMEWORKS } from "@/content/frameworks";
 import { FREE_UNITS_PER_COURSE, PRICES_BY_CURRENCY, TRIAL_DAYS } from "@/lib/plan";
 import Home from "./page";
 
+// jsdom has no canvas for the confetti a right answer fires.
+vi.mock("@/lib/juice", () => ({ burstFrom: () => {}, floatText: () => {}, celebrate: () => {}, replay: () => {} }));
+
 describe("home page", () => {
   it("leads with the free trial, not Subscribe", () => {
     render(<Home />);
@@ -44,6 +47,15 @@ describe("home page", () => {
     expect(within(games).getAllByRole("heading", { level: 3 })).toHaveLength(4);
     fireEvent.click(within(games).getByRole("button", { name: "See more learning games" }));
     expect(within(games).getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(4);
+  });
+
+  it("lets visitors try each game tile and meet the buddies", () => {
+    render(<Home />);
+    const games = screen.getByRole("heading", { name: "Learning games, earned with practice" }).closest("section")!;
+    expect(within(games).getAllByRole("group", { name: /^Try / })).toHaveLength(4);
+    const buddies = screen.getByRole("heading", { name: "Meet the buddies" }).closest("section")!;
+    fireEvent.click(within(buddies).getByRole("button", { name: "Ruby" }));
+    expect(buddies).toHaveTextContent("I'm Ruby");
   });
 
   it("explains how it works in three steps", () => {
