@@ -1,9 +1,10 @@
 import { pick, randInt, shuffle } from "../../random";
 import type { Unit } from "../../types";
+import { bankUnit } from "../own";
 import { frac, fracChoice, mathUnit, num, pickOne, type Maker } from "./math-kit";
 
 // Pennsylvania's own Algebra I units (`pa-` ids): polynomial identities (CC.2.2.HS.D.5) and the rules of probability
-// for random processes and compound events (CC.2.4.HS.B.4, B.6, B.7), which no unit from another framework practises.
+// for random processes and compound events (CC.2.4.HS.B.4, B.6, B.7), plus study design (CC.2.4.HS.B.5).
 
 // ---------- Polynomial identities ----------
 
@@ -196,6 +197,41 @@ const PROBABILITY = mathUnit({
 });
 
 
-export const UNITS: Unit[] = [POLY_IDENTITIES, PROBABILITY];
+const STUDY_DESIGN = bankUnit({
+  id: "pa-g9-study-design",
+  title: "What Can a Study Tell Us?",
+  emoji: "📊",
+  blurb: "Surveys, experiments and observational studies",
+  parentNote: "Compare study designs and choose conclusions that the sampling, measurements and results support.",
+  standards: ["CC.2.4.HS.B.5", "making inferences and justifying conclusions from surveys, experiments and observational studies"],
+  items: [
+    ["Students poll only the chess club about school clubs. Who did the survey represent?", "the chess club members who replied", ["all students at the school", "all students who join any club", "all students who play sports"], "The survey leaves out other groups."],
+    ["Which sample best estimates how the whole school travels there?", "a random sample from the school roster", ["the first ten students to get off a bus", "students at the bike rack", "students waiting at one bus stop"], "The roster gives students with different travel habits a chance to be picked."],
+    ["Most replies to an optional lunch poll come from one grade. What should you check?", "whether other grades would answer differently", ["whether the replies were typed in black", "whether the lunch room has windows", "whether the poll has a title"], "A group with few replies might have different preferences."],
+    ["Which survey question avoids pushing people toward one answer?", "How often do you use the park?", ["Why do you love our park?", "Don't you think we need a nicer park?", "Why is our park such a waste?"], "The first question does not assume an opinion."],
+    ["A survey finds that 60 of 100 randomly selected students bring lunch. What can you estimate?", "about 60% of the school brings lunch", ["exactly 60 students in the whole school bring lunch", "bringing lunch causes good grades", "no other student brings lunch"], "The sample proportion estimates the school proportion."],
+    ["Two random samples favor a club by 51% and 54%. Why might the results differ?", "the samples contain different students", ["one result must be made up", "a random survey gives the same result every time", "the percentages cannot both exceed 50%"], "Random samples can vary."],
+    ["Researchers record the trees and summer temperatures on city streets. What kind of study is this?", "observational study", ["randomized experiment", "simulation with dice", "census of residents"], "They record existing conditions without assigning any change."],
+    ["Researchers randomly give some plants fertilizer and others none. What kind of study is this?", "randomized experiment", ["voluntary survey", "observational study", "historical record"], "The researchers assign the treatment."],
+    ["What should stay the same in a test of two plant lights?", "the amount of water each plant gets", ["the type of light assigned", "the height measured after the test", "the final amount of growth"], "Changing only the light helps isolate its effect."],
+    ["Plants with a new soil get more water and grow more. Why is the result unclear?", "water and soil changed together", ["plants cannot be measured", "soil cannot affect growth", "plants always grow by the same amount"], "Either change might explain the growth."],
+    ["Why randomly assign plants to watering schedules?", "to reduce systematic differences between the groups", ["to guarantee the same height at the end", "to make every plant get both schedules", "to ensure the taller plants get more water"], "Random assignment helps make the groups comparable.", true],
+    ["A seed test uses one treated seed and one untreated seed. What would make its result more reliable?", "repeat it with more seeds in both groups", ["measure each seed twice at the start only", "remove the untreated group", "use a different ruler for each seed"], "One seed in each group might be unusual."],
+    ["Students who study more tend to earn higher scores. What does this observation support?", "study time and scores are associated", ["study time is the only cause of high scores", "every extra minute adds one point", "studying guarantees a top score"], "Observing a pattern leaves other explanations possible."],
+    ["People with garden plots walk more in a survey. What else might explain the difference?", "people who already walk more may choose to garden", ["the garden made all residents stop driving", "a survey measures only temperature", "walking is identical for both groups"], "People can choose groups based on behaviors they already have.", true],
+    ["How could researchers test if a reminder raises return rates for library books?", "randomly send reminders to some borrowers and compare return rates", ["ask the librarian to guess which books will return", "send reminders only to borrowers who always return books", "count books on shelves without tracking due dates"], "Random assignment makes a fairer comparison."],
+    ["A survey emails a random sample, but few selected students respond. What is the main concern?", "responders may differ from students who did not respond", ["the email makes every answer false", "a sample must always include everyone", "random selection prevents missing replies"], "A random invitation does not guarantee representative replies.", true],
+    ["Which result supports a claim that a new study method helps under these test conditions?", "randomly assigned users scored higher than the comparison group", ["the highest scorer picked the method", "most students liked the name of the method", "the instructor preferred the new worksheet"], "Compare results from groups formed by random assignment.", true],
+    ["One town tests a new bus route. Which conclusion goes furthest beyond the evidence?", "the route will work equally well in every town", ["ridership rose in the town during the test", "more towns could be studied", "the test concerned one town"], "Cities can differ in ways that change the result."],
+    ["To study how often houses recycle, researchers check the same five houses every week. What limits the conclusion?", "five houses may not represent the whole town", ["multiple weeks always ruin a study", "the homes are observed more than once", "recycling cannot be observed"], "Repeated observations do not make the sample more representative.", true],
+    ["One team measures melting ice in grams and another uses 'small' or 'large.' Which makes numerical comparisons easier?", "measuring the mass in grams", ["using different labels for each trial", "using only 'large' or 'small'", "recording no measurement until the end"], "A common unit lets you compare amounts."],
+    ["Students want to know whether a game improves recall. What should both groups do afterward?", "take the same memory test", ["take tests at different levels", "choose their favorite questions", "compare how fun the room looks"], "Use the same measure for both groups."],
+    ["An ad says most residents agree, based on a poll of its own customers. What is missing?", "a sample that represents residents beyond its customers", ["the logo on the poll", "the color of the poll form", "a longer name for the company"], "Its customers might not share the views of other residents."],
+    ["Two randomly assigned groups score almost the same in a small test. Which conclusion is justified?", "this test found little difference", ["the methods always perform identically", "the newer method must be better", "nobody should run another test"], "A small study might miss a real difference.", true],
+    ["Half the students leave an experiment halfway through. What should researchers ask?", "whether those who left differ from those who stayed", ["whether the room had a clock", "whether every student used the same pencil color", "whether the charts have a title"], "Leaving the study can affect which results are recorded.", true],
+  ],
+});
+
+export const UNITS: Unit[] = [POLY_IDENTITIES, PROBABILITY, STUDY_DESIGN];
 /** Put the own units before the planned ones. */
 export const FIRST = false;

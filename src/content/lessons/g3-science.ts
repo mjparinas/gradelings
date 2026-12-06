@@ -697,6 +697,12 @@ export const lessons: GradeLessons = {
     ["It describes a pattern year after year."],
     "climate",
   ),
+  "science/ar-g3-weather-climate": lesson(
+    ["Weather is what the air is like today. Climate is the usual weather over many years.", "Tables and graphs show seasonal patterns, like hot Arkansas summers.", "Climates around the world differ: desert, polar, tropical rainforest."],
+    "“Tornadoes are most common in Arkansas in spring.” Weather or climate idea?",
+    ["It describes a pattern over many seasons.", "That is about climate and seasonal weather patterns."],
+    "a climate/season pattern",
+  ),
   "science/tn-g3-earth-hazards": lesson(
     ["Maps show where hazards happen, like volcanoes and earthquakes along plate edges.", "A storm surge is ocean water pushed onto land by a big storm.", "Signs show tsunami routes to higher ground. Sensors on volcanoes warn people early.", "Sand dunes and sea walls help protect coasts."],
     "Hurricane winds push ocean water onto a city's streets. What is this called?",

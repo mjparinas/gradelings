@@ -2,8 +2,9 @@ import type { Entry } from "../kit";
 
 // Indiana math: the units Indiana uses from other frameworks, per grade ("<grade>/math"). Indiana teaches the 2023
 // Indiana Academic Standards for Mathematics, cited by grade, domain and number ("4.NS.3", "6.RP.2"); Grade 9 cites
-// Algebra I ("AI.L.1") and Geometry ("G.T.1"). Each unit is the one Illinois places with a Common Core standard, cited
-// with the Indiana standards IDOE's correlation guide pairs with that standard in the same grade.
+// Algebra I ("AI.L.1"), and its unit on quadratic zeros (AI.QE.6) is Indiana's own, in ../units/math-g9.ts. Each unit
+// is the one Illinois places with a Common Core standard, cited with the Indiana standards IDOE's correlation guide
+// pairs with that standard in the same grade.
 export const PLAN_MATH: Record<string, Entry[]> = {
   "k/math": [
     ["count-to-10", "share", "K.NS.1; K.NS.3", "connecting counting to how many, and counting to answer how-many questions"],
@@ -156,5 +157,6 @@ export const PLAN_MATH: Record<string, Entry[]> = {
     ["ca-g9-graphs-in-context", "adopt", "AI.NF.5; AI.SEI.2; AI.QE.1", "interpreting key features of functions in context, comparing functions represented in different ways, and creating equations in two variables"],
     ["ca-g9-quadratic-models", "adopt", "AI.QE.5", "writing quadratic functions in equivalent forms to reveal their properties, applying quadratics to the motion of objects, and solving a system of a linear and a quadratic equation"],
     ["ca-g9-correlation", "adopt", "AI.DS.3", "interpreting the correlation coefficient of a linear fit computed with technology"],
+    ["ca-g9-radicals", "adopt", "AI.NF.1", "simplifying square roots, including square roots of numbers that are not perfect squares"],
   ],
 };

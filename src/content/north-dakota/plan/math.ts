@@ -177,8 +177,8 @@ export const PLAN_MATH: Record<string, Entry[]> = {
   "9/math": [
     ["exponent-laws", "share", "9-10.AR.1", "properties of exponents"],
     ["polynomials", "share", "9-10.AR.11", "adding, subtracting and multiplying polynomials"],
-    ["multi-step-equations", "share", "9-10.AR.5; 9-10.AR.6", "solving multi-step linear equations and justifying each step"],
-    ["linear-relations", "share", "9-10.AR.F.5; 9-10.AR.F.3; 9-10.AR.3; 9-10.AR.F.12", "rate of change and key features of linear functions, and whether a point is on a line"],
+    ["multi-step-equations", "share", "9-10.AR.5; 9-10.AR.6; 9-12.MA.P; 9-12.MA.R", "solving multi-step linear equations, choosing a useful strategy, and justifying each step"],
+    ["linear-relations", "share", "9-10.AR.F.5; 9-10.AR.F.3; 9-10.AR.3; 9-10.AR.F.12; 9-12.MA.C; 9-12.MA.P", "rate of change and key features of linear functions, matching representations, and whether a point is on a line"],
     ["statistics-in-society", "share", "9-10.DPS.2", "comparing the center and spread of data sets and the effect of outliers"],
     ["number-sets-9", "adopt", "9-10.NO.5", "comparing rational and irrational numbers"],
     ["expressions-9", "adopt", "9-10.AR.11", "building and interpreting expressions in context"],

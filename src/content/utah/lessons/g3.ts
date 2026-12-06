@@ -4,6 +4,18 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "social/ut-g3-first-amendment": lesson(
+    ["The First Amendment protects speech, religion, press, assembly and petition.", "These rights let citizens share ideas, worship freely, report news and ask government for change.", "Rights come with responsibility: speech must follow laws about safety and respect."],
+    "A family attends a worship service in Utah. Which First Amendment freedom does this show?",
+    ["Religion is one of the five freedoms.", "Press is about news, not worship."],
+    "freedom of religion",
+  ),
+  "social/ut-g3-taxes-and-budgets": lesson(
+    ["Governments collect taxes to pay for shared services like schools, roads and firefighters.", "A budget is a plan for spending limited money.", "Leaders and citizens make trade-offs when everything cannot be funded at once."],
+    "Why does a city use tax money to plow snowy streets?",
+    ["Streets are a public service everyone shares.", "Only one person drives on them."],
+    "taxes fund services that help the whole community",
+  ),
   "science/ut-g3-weather-climate": lesson(
     ["Weather is what the air is like today. Climate is the usual weather over many years.", "Read weather data for patterns, like warm highs in summer.", "Climates differ: much of Utah is dry, while rainforests are wet all year."],
     "“Utah's mountains get lots of snow every winter.” Weather or climate?",

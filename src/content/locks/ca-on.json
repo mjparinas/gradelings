@@ -473,7 +473,7 @@
   "5/language": {
     "overview": "a5ab863f9d",
     "units": [
-      "word-roots text=2558284043 std=d1d1109515 q=f41c90a8a3",
+      "word-roots text=2558284043 std=d1d1109515 q=55ec1b10b5",
       "context-clues text=022a00b494 std=6730e5740f q=1fa090fae4",
       "grammar-5 text=9f838c0f48 std=2630e9fc3d q=fabcaf8d99",
       "sentences-5 text=f179a1d046 std=8ea7b1caf3 q=7a47432430",
@@ -616,7 +616,7 @@
       "electrical-energy-6 text=e2a59e9295 std=70280c5fad q=6d804aacd9",
       "flight-6 text=11653360ba std=89b1b97aac q=6c940cc325",
       "earth-moon-sun-6 text=c2c46cb4eb std=485f12e999 q=e8ec6a4bf9",
-      "solar-system text=6be0e2dfe8 std=46911887cb q=80b6cb3757",
+      "solar-system text=6be0e2dfe8 std=46911887cb q=220545a1e2",
       "weight-and-space-tech-6 text=b331f772e6 std=8acfb4fb6e q=8a90828d65",
       "science-skills-6 text=794b9d1b09 std=5574658ab3 q=ae0ec36880"
     ]
@@ -725,7 +725,7 @@
       "human-impact-7 text=f6bc8439e8 std=ba0edde4d4 q=79b173657f",
       "particles-mixtures-7 text=03fc7e2a6b std=0c43c062cd q=c8c3cfefc6",
       "solutions-separation-7 text=2f7dc8f574 std=51dd84ec65 q=00f34299b3",
-      "atoms-and-elements text=7c83b3e634 std=f6e8d7b1ac q=00783af555",
+      "atoms-and-elements text=7c83b3e634 std=f6e8d7b1ac q=d6172f20d5",
       "structures-forces-7 text=9f0c621a9c std=e04afb532a q=eef17aedf3",
       "safe-structures-7 text=1a9ceadc58 std=1ba5edd905 q=6538533612",
       "heat-particles-7 text=0b575e82c8 std=9972d363db q=ec2f2fb08f",
@@ -800,7 +800,7 @@
       "argument-and-media text=38bdc7838c std=22f2c61fde q=e3455a12dd",
       "digital-8 text=742bfe22d6 std=185dce5635 q=a25584c75b",
       "grammar-and-style text=4cac16a8c8 std=68e528c583 q=19aa427fa0",
-      "word-study text=e9a31820f1 std=802371f642 q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=802371f642 q=d5161b7efe",
       "writing-8 text=d9bb3a4cad std=e6d5c78928 q=1d05d6ba80"
     ]
   },
@@ -823,7 +823,7 @@
       "angles-8 text=899ecf6fe2 std=535a930a49 q=f4e15bb736",
       "pythagorean-theorem text=014e1086f2 std=c99ed9e47f q=bcc8d87763",
       "measure-8 text=06fddecfd2 std=a0617902c6 q=24120b6a9a",
-      "surface-area-volume text=a5298071b5 std=b65dc334dd q=605671cace",
+      "surface-area-volume text=a5298071b5 std=b65dc334dd q=56eeacd2e4",
       "money-8 text=2173e29066 std=84e85d108d q=ceff3908c3"
     ]
   },
@@ -930,9 +930,9 @@
       "rates-percents-9 text=c142869bb8 std=114b7ba247 q=f4bb198ede",
       "expressions-9 text=c4cbafb40c std=a79253561a q=a48fbbb76c",
       "polynomials text=608ddf33d1 std=99417a2240 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=31900fbd6a q=4823df05ba",
+      "multi-step-equations text=834b6c0c60 std=31900fbd6a q=b8b374bbc8",
       "coding-9 text=d2b06c6c90 std=0636b8871e q=abc3756092",
-      "linear-relations text=d5718915ca std=34c01dc78c q=5737c7d8a8",
+      "linear-relations text=d5718915ca std=34c01dc78c q=c2016c0863",
       "lines-9 text=a0d34ff620 std=a4f3e7e922 q=952170d895",
       "data-9 text=d107431976 std=427f9aa5d8 q=03d4d4469f",
       "geometry-9 text=d3083b3128 std=4ca190b7aa q=ae0684cada",

@@ -1,11 +1,13 @@
 import type { Unit } from "../../types";
 import { SOCIAL_5 as CALIFORNIA_5 } from "../../california/units/social-g5";
 import { from, localCopy } from "./kit";
+import { SOCIAL_3_EXTRA } from "./social-g3-extra";
 
 // Iowa Grade 3 social studies, America's Early Story: copies of California's units on the nations before 1500 (SS.3.6,
 // SS.3.7) and on explorers, without their California items, with Iowa items added: the cultures of Native Americans
 // and how places shaped them, the routes of early explorations of the Americas (SS.3.13) and how Native Americans and
-// Europeans met (SS.3.11). The rest of the grade is practised with adopted units (see ../plan/social.ts).
+// Europeans met (SS.3.11); plus own units on Native American government (SS.3.8) and credit (SS.3.20). The rest of the
+// grade is practised with adopted units (see ../plan/social.ts).
 
 export const SOCIAL_3: Unit[] = [
   localCopy(
@@ -37,4 +39,5 @@ export const SOCIAL_3: Unit[] = [
       parentNote: "The aims, sponsors, routes and obstacles of European explorers, new ships and navigation tools, the land claims of Spain, France, England and the Dutch, and the explorers and traders who reached the land that is now Iowa: Marquette and Jolliet in 1673, Julien Dubuque, and Lewis and Clark in 1804.",
     },
   ),
+  ...SOCIAL_3_EXTRA,
 ];

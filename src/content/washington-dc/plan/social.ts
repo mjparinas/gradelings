@@ -7,7 +7,10 @@ import type { Entry } from "../kit";
 // in Kindergarten, our community and city in Grade 1, people and places around the world in Grade 2, Washington, DC
 // past and present in Grade 3, North America's first peoples and a new nation in Grade 4, the United States from
 // expansion to the civil rights movement in Grade 5, world geography in Grade 6, United States history to 1877 in Grade
-// 7, civics in action in Grade 8, and World History and Geography I (early humans to about 1600) in Grade 9.
+// 7, civics in action in Grade 8, and in Grade 9 the high school courses: World History and Geography I (early humans to
+// about 1600) and II (1400 to the present), United States History II (Reconstruction to the present), Government and
+// Civics (GC) and DC History and Government (DC). A student takes some of these in Grade 9 and the rest later in high
+// school; the app offers them all in Grade 9.
 //
 // Only general units free of Canadian content and of other states' places are adopted (the US history and civics grades
 // may name the states the history does), and never another state's units about its Tribes. The District's own units
@@ -107,5 +110,31 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["medieval-europe", "adopt", "WH1.35; WH1.36", "changes after Rome's fall in Europe, and the role of religion in society"],
     ["ca-g7-imperial-china", "adopt", "WH1.41; WH1.34", "innovations from Asia, and the dynasties of imperial China"],
     ["ny-g9-ottoman-ming", "adopt", "WH1.43; WH1.44", "the rise of powerful early modern empires, and how rulers consolidated power"],
+    // World History and Geography II (WH2): the Atlantic world to the world since 1945.
+    ["ny-g9-atlantic-world", "adopt", "WH2.12; WH2.15; WH2.18", "European expeditions across the Atlantic, colonization and enslavement in the Americas, and the Middle Passage"],
+    ["ca-g7-renaissance-cities", "adopt", "WH2.1; WH2.22", "what travelers such as Marco Polo tell us about Afro-Eurasia, and the Renaissance"],
+    ["ca-g7-science-enlightenment", "adopt", "WH2.22; WH2.26", "the Scientific Revolution, and the Enlightenment and new political philosophy"],
+    ["ny-g9-absolutism-enlightenment", "adopt", "WH2.26; WH2.32; WH2.33", "Enlightenment political ideas, and how absolute rulers expanded and kept power"],
+    ["or-g7-age-of-revolutions", "adopt", "WH2.39; WH2.40; WH2.41", "the French and Haitian Revolutions, and revolutions in Latin America"],
+    ["al-g9-industrial-revolution", "adopt", "WH2.42; WH2.45", "why industrialization began in Britain, how factories changed work and cities, and workers' efforts to improve conditions"],
+    ["al-g9-imperialism", "adopt", "WH2.48; WH2.49; WH2.53; WH2.54", "European imperialism in Africa, resistance at Adwa, and the Opium Wars and Boxer Uprising in China"],
+    ["ny-g8-world-war-i", "adopt", "WH2.59; WH2.62; US2.35", "the causes of World War I, soldiers' experiences, and the United States in the war"],
+    ["az-g7-world-war-ii", "adopt", "WH2.66; WH2.68; WH2.70; US2.43; US2.45", "the causes and events of World War II, the Holocaust, the US entry after Pearl Harbor, and the war on the US home front"],
+    ["az-g7-world-since-1945", "adopt", "WH2.76; WH2.77; WH2.97", "independence movements after 1945, and global migration and shared challenges"],
+    // United States History II (US2): Reconstruction to the civil rights movement.
+    ["or-g8-reconstruction", "adopt", "US2.5; US2.8", "competing plans for Reconstruction and how the 13th, 14th and 15th Amendments changed rights and citizenship"],
+    ["ca-g8-industrial-america", "adopt", "US2.14; US2.16; US2.20", "the transformation of the economy in the Industrial Revolution, immigration, and the rise of organized labor"],
+    ["ny-g8-workers-progressives", "adopt", "US2.20; US2.24; US2.26", "labor movements, the Progressive response to industrialization, and reform movements and inequality"],
+    ["ny-g8-great-depression", "adopt", "US2.39; US2.42", "the causes of the Great Depression, and the New Deal"],
+    ["ny-g8-cold-war", "adopt", "US2.52; US2.55; WH2.72", "the origins of the Cold War and containment, and the shift in global power after World War II"],
+    ["ny-g8-postwar-america", "adopt", "US2.50; US2.60", "returning servicemen and the GI Bill, and housing and economic policies after the war"],
+    ["ny-g8-civil-rights", "adopt", "US2.66; US2.67", "the tactics of civil rights organizations and leaders, and the movement's successes and unfinished work"],
+    ["az-g7-civil-rights", "adopt", "US2.63; US2.69", "the goals and tactics of movements for equality, and the civil rights movements the struggle inspired"],
+    // Government and Civics (GC).
+    ["ca-g9-foundations", "adopt", "GC.2; GC.3; GC.5", "the foundational principles of democracy, the ideas that shaped the Constitution's authors, and its principles"],
+    ["ca-g9-three-branches", "adopt", "GC.6; GC.7", "the structures and functions of the three branches, and how a bill becomes a law"],
+    ["ca-g9-rights", "adopt", "GC.14; GC.15", "how the Constitution and Bill of Rights protect individual rights, and the amendments that expanded them"],
+    ["ca-g9-media", "adopt", "GC.23; GC.24; GC.26", "checking digital claims through lateral reading, comparing sources, and evaluating how news outlets inform the public"],
+    ["ca-g9-civic-action", "adopt", "GC.30; GC.37", "how people take part in civic life and when to use petitions, public hearings or other forms of action"],
   ],
 };

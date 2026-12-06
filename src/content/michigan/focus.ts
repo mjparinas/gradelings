@@ -56,10 +56,11 @@ export const FOCUS: Record<string, string[]> = {
   "k/social": ["Myself and others: me, my family and my school", "Rules, fair choices and the American flag", "Maps, wants, and goods and services"],
   "1/social": ["Families and schools, now and long ago", "Maps of the classroom and the world", "Producers, consumers, earning and trading"],
   "2/social": ["The local community and how it changed", "Maps, land use and moving goods", "Local government, services and choices"],
-  "3/social": ["Michigan studies: land, lakes and regions", "Michigan's first peoples and early history to statehood", "Working in Michigan, and governing the state"],
+  "3/social": ["Michigan studies: land, lakes and regions", "Michigan's first peoples and early history to statehood", "Working in Michigan, governing the state, and public issues"],
   "4/social": ["Regions of the United States and the Great Lakes", "Michigan from statehood: industry, cars and newcomers", "The federal government and the market economy"],
   "5/social": ["Peoples of the Eastern Woodland, and explorers", "The thirteen colonies and the Revolution", "The Constitution and the Bill of Rights"],
-  "6/social": ["World regions, landforms and climates", "Cultures, governments and economies around the world", "Maps, graphs and geographic tools"],
+  "6/social": ["World regions, landforms and climates", "Population pyramids and climographs", "Cultures, governments, economies, maps and geographic tools"],
+
   "7/social": ["Early humans and the first farmers", "River valley and classical civilizations", "World religions, trade networks and Africa to 1500"],
   "8/social": ["The Constitution and the new nation", "Expansion, reform and the fight over slavery", "The Civil War, Reconstruction, and Michigan's part in them"],
   "9/social": ["Civics: how government works in Michigan and the United States", "Rights, citizenship and taking part", "Economics and personal finance"],

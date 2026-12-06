@@ -314,7 +314,9 @@
       "mb-working-together text=37a3eb9cfb std=dcb89d8c6e q=c53402c2aa",
       "ny-g3-world-communities text=324e7d4970 std=684c31729d q=8268800b99",
       "communities-compared text=38aa387c10 std=5f7030f010 q=20e81812b4",
-      "ut-g3-money-and-voting text=f39c3ddac4 std=97c00f6465 q=1f5091fd5a"
+      "ut-g3-money-and-voting text=f39c3ddac4 std=97c00f6465 q=1f5091fd5a",
+      "ut-g3-first-amendment text=c7a30208ad std=e960e69fd5 q=c4531bd286",
+      "ut-g3-taxes-and-budgets text=7d63c76a78 std=8f3cdbf4f5 q=6771fa9dbe"
     ]
   },
   "3/spanish": {
@@ -338,7 +340,7 @@
       "super-sentences text=127a9846e3 std=6caeb8b2c5 q=cee1adb645",
       "word-builders text=31c0e4d41e std=ad64fda418 q=ca7b8000df",
       "sound-alikes text=810d4b50da std=0770071080 q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=ae271f522c q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=ae271f522c q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=966e9b21ac q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=de901c87b8 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=b59e5132f4 q=aa8d1f716c",
@@ -417,7 +419,7 @@
       "figurative-language text=dca8bec883 std=df79364ad1 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=c4ccd4768b q=b07dca097e",
       "context-clues text=022a00b494 std=a7288c10f5 q=2eb1ac232b",
-      "word-roots text=2558284043 std=c753787543 q=09a2072023",
+      "word-roots text=2558284043 std=c753787543 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=3a2666e6c9 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=d26d8c40dc q=c61867de33",
       "media-smarts text=e34e2d845a std=21e7dbd297 q=943a38fda8",
@@ -470,7 +472,7 @@
     "units": [
       "wa-g5-us-geography text=753ee44cf5 std=72cbbd68c7 q=0d34129e50",
       "ca-g5-first-nations text=f796428324 std=5bcf583eed q=d0bc223517",
-      "ca-g5-explorers text=31163461fe std=eb5f7ff990 q=cb62d83b04",
+      "ca-g5-explorers text=31163461fe std=eb5f7ff990 q=dcdb1614ab",
       "ny-g5-columbian-exchange text=18b9dc4878 std=e47c1bf1bf q=625d765c55",
       "ca-g5-road-to-revolution text=f43acaa35e std=628ae7e4c0 q=547def255f",
       "wa-g5-revolution text=61cc174b3f std=d4312d0f2f q=183c2fe968",
@@ -545,7 +547,7 @@
   "6/science": {
     "overview": "5d41f2defc",
     "units": [
-      "atoms-and-elements text=e5e0d998b2 std=59a450f2de q=7e2eecbebf",
+      "atoms-and-elements text=e5e0d998b2 std=59a450f2de q=1442a05703",
       "particles-heat-ab text=75de918104 std=ccb36cc17b q=26cfcc3a0f",
       "wa-g6-thermal text=fa4c935e2b std=263216e9ac q=369cdfaaee",
       "ecosystems-7 text=da82b56903 std=2de276dc9c q=041251a723",
@@ -674,7 +676,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=5df85b2f90 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=6604577a92 q=92bd771be1",
-      "word-study text=e9a31820f1 std=a38fc5750b q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=a38fc5750b q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=6660727b7d q=291e5761a1",
       "narrator-8 text=b609477509 std=5582e70396 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=52dff72eb6 q=bb2163dc62",
@@ -695,7 +697,7 @@
       "squares-and-roots text=0c3411fb05 std=115cfdf852 q=44906b78d6",
       "linear-equations text=1e22122340 std=c2d8403fd9 q=4ba669b446",
       "pythagorean-theorem text=014e1086f2 std=bb965960aa q=bcc8d87763",
-      "surface-area-volume text=96a6eb6597 std=7eb0314c69 q=4814ba7613",
+      "surface-area-volume text=96a6eb6597 std=7eb0314c69 q=5b9a30c2b6",
       "numbers-8 text=8bc8425026 std=674b74a729 q=9e9e88cf93",
       "data-8 text=f67cb7cc17 std=946eabec5e q=61afebfaea",
       "transformations-8 text=872e7f5b99 std=e699761868 q=861609ebde",
@@ -714,11 +716,11 @@
     ]
   },
   "8/science": {
-    "overview": "38155a4643",
+    "overview": "daae5f91a2",
     "units": [
       "particles-and-matter text=5f907e8fe3 std=e244b8a16c q=0be7609581",
       "mixtures text=a0c891d276 std=8c4eecec8f q=36dfdadbba",
-      "wa-g7-reactions text=ab228d4e77 std=e6b236c882 q=cfd3d54d6f",
+      "wa-g7-reactions text=ab228d4e77 std=e6b236c882 q=487a148e3f",
       "ca-g7-materials text=c9c13e6fa2 std=36b896857f q=0102add63d",
       "particles-mixtures-7 text=03fc7e2a6b std=37bbd6ee44 q=f719092f87",
       "wa-g8-energy text=b848db1d45 std=ac2016b57c q=cdf3dadeb8",
@@ -729,7 +731,9 @@
       "ca-g7-food-molecules text=e1df7f815c std=d93c6d692b q=bcca467e71",
       "ca-g8-population-resources text=ad02402e3c std=5464953448 q=7d3a017855",
       "ca-g6-human-impact text=8d04fb23b9 std=1bfe404132 q=e8e81a8802",
-      "ut-g8-resources text=59596366b4 std=0e8f77348c q=7115e76a9f"
+      "ut-g8-resources text=59596366b4 std=0e8f77348c q=7115e76a9f",
+      "ut-g8-carbon-energy-flow text=6b58a8bd3d std=1ab41ac956 q=fd2086d205",
+      "ut-g8-global-temperatures text=d410c8108d std=14c477ac40 q=35b538e469"
     ]
   },
   "8/social": {
@@ -768,7 +772,7 @@
     "overview": "27bd448f29",
     "units": [
       "close-reading text=1934195db9 std=8181cfa134 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=cb4298ea66 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=cb4298ea66 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=70ac10e5e1 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=0d019393eb q=12c40c9d05",
       "devices-9 text=320de0c79d std=d25cc1e351 q=2531ff43de",
@@ -786,8 +790,8 @@
   "9/math": {
     "overview": "a8c8ee7132",
     "units": [
-      "multi-step-equations text=834b6c0c60 std=ce7b5f5d97 q=4823df05ba",
-      "linear-relations text=d5718915ca std=f16172c43a q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=ce7b5f5d97 q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=f16172c43a q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=6779b21a75 q=bae78cb576",
       "expressions-9 text=c4cbafb40c std=8d9fdcd12a q=a48fbbb76c",
       "lines-9 text=a0d34ff620 std=961cd79431 q=952170d895",

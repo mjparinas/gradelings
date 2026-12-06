@@ -895,6 +895,30 @@ export const lessons: GradeLessons = {
     ["The middle is hot and dry.", "The coast has more rain and milder weather."],
     "the coast has a milder climate and more water",
   ),
+  "social/ga-g6-canada": lesson(
+    ["Canada's key features include Hudson Bay, the Great Lakes, the St. Lawrence River, the Canadian Shield and the Rockies.", "Quebec is a mostly French-speaking province with an independence movement.", "Canada is a parliamentary democracy with a mixed economy; USMCA links its trade with the United States and Mexico."],
+    "In Canada's parliamentary democracy, whom do citizens elect?",
+    ["They do not elect a US-style president in the same way.", "They elect members of Parliament.", "The winning party's leader becomes prime minister."],
+    "members of Parliament (whose leader becomes prime minister)",
+  ),
+  "social/ga-g6-europe-australia-government": lesson(
+    ["The United Kingdom and Germany are parliamentary democracies; Russia is taught as a presidential democracy.", "Australia is also a parliamentary democracy with a prime minister.", "Democracies give citizens more real power to choose leaders than autocracies."],
+    "How do Australians mainly choose their head of government?",
+    ["Australia uses a parliamentary system.", "Voters elect Parliament.", "The majority party's leader becomes prime minister."],
+    "by electing Parliament, whose majority leader becomes prime minister",
+  ),
+  "social/ga-g6-latin-america-economies": lesson(
+    ["Specialization and voluntary trade help countries exchange what they make best.", "Tariffs, quotas and embargos are trade barriers; currencies must be exchanged across borders.", "USMCA links the United States, Mexico and Canada; literacy, capital and resources shape growth in Brazil, Cuba and Mexico."],
+    "What does USMCA stand for?",
+    ["It replaced NAFTA.", "Three North American countries are in it."],
+    "United States-Mexico-Canada Agreement",
+  ),
+  "social/ga-g6-europe-economies": lesson(
+    ["The UK and Germany lean mixed market; Russia's mix has a larger command history.", "The European Union lowers trade barriers among many members.", "Human capital, capital goods, resources and entrepreneurship influence growth."],
+    "How does the European Union help trade?",
+    ["Members agree on shared rules.", "Many barriers among members are reduced."],
+    "it reduces trade barriers among member nations",
+  ),
   "social/maps-graphs-8": lesson(
     ["Use the map scale: multiply the map distance by what 1 cm stands for.", "A choropleth map shades areas to show a rate or density, such as people per square kilometre.", "On a scatter graph, look for a trend: as one value rises, does the other rise or fall?"],
     "On a map, 1 cm represents 25 km. Two cities are 3 cm apart. How far apart are they?",
@@ -912,6 +936,12 @@ export const lessons: GradeLessons = {
     "The Amazon rainforest is mostly in which country?",
     ["The Amazon is in South America.", "Most of it lies in the largest South American country."],
     "Brazil",
+  ),
+  "social/mi-g6-people-climate": lesson(
+    ["A population pyramid shows how many people are in each age group. A wide base means many young people; a larger top means an older population.", "Birth rate, death rate and migration shape that age structure.", "A climograph shows monthly temperature and precipitation so you can compare places at different latitudes."],
+    "What does a wide base on a population pyramid usually mean?",
+    ["Look at the youngest age bars at the bottom.", "Many children mean a high birth rate."],
+    "a high birth rate and many young people",
   ),
   // Indiana (us-in)
   "social/in-g6-indiana-constitution": lesson(
@@ -1159,5 +1189,17 @@ export const lessons: GradeLessons = {
     "The Amazon rainforest is mostly in which country?",
     ["The Amazon is in South America.", "Most of it lies in the largest South American country."],
     "Brazil",
+  ),
+  "social/ar-g6-currency": lesson(
+    ["Barter is trading goods for goods. It needs each person to want what the other has.", "Commodity money, then metal coins, then paper notes made exchange easier.", "Currency works as a medium of exchange when people trust and accept it."],
+    "Barter → commodity money → coins → paper money shows the rise of what?",
+    ["Each step made exchange easier.", "That sequence is the development of currency."],
+    "currency",
+  ),
+  "social/ar-g6-flag-etiquette": lesson(
+    ["Treat the American and Arkansas flags with respect; do not let them touch the ground.", "Half-staff shows mourning. Flags identify nations and groups in world history.", "Practice folding and raising a real flag offline with a grown-up."],
+    "On one pole with two flags, which flag flies at the top under US etiquette?",
+    ["The place of honor is at the top.", "The American flag flies above another flag on the same pole."],
+    "the American flag",
   ),
 };

@@ -1,11 +1,13 @@
 import type { Course } from "../types";
+import { withLessons } from "../lessons";
 import { POOL as math } from "./pools/math-g6";
 import { POOL as language } from "./pools/language-g6";
 import { POOL as science } from "./pools/science-g6";
 import { POOL as social } from "./pools/social-g6";
 import { arkansasGrade } from "./kit";
+import { LESSONS } from "./lessons/g6";
 import { OWN } from "./units/own-g6";
 
 // Arkansas Grade 6. Each subject's pool (./pools) holds the files of the units it copies from other frameworks (see ./plan),
-// so the download carries those files and not the other frameworks' whole grades.
-export const courses: Course[] = arkansasGrade("6", { math, language, science, social }, OWN);
+// so the download carries those files and not the other frameworks' whole grades. LESSONS are for Arkansas's own units.
+export const courses: Course[] = withLessons(arkansasGrade("6", { math, language, science, social }, OWN), LESSONS);

@@ -72,4 +72,18 @@ export const LESSONS: GradeLessons = {
     ],
     "every person",
   ),
+  "social/dc-g8-news-and-action": lesson(
+    [
+      "Different outlets can cover the same issue by centering different people, words and photos.",
+      "Compare what each source includes and leaves out, and who wrote or owns it.",
+      "To act on an issue, research it, find who can fix it, and weigh your options.",
+      "Back your plan with evidence people can check, set a measurable goal, and follow up.",
+    ],
+    "One headline says a council \"slashes\" library hours; another says it \"trims\" them. What differs?",
+    [
+      "Both describe the same vote.",
+      "The verbs make the cut sound bigger or smaller.",
+    ],
+    "the word choice that frames the story",
+  ),
 };

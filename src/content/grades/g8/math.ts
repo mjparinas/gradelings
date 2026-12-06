@@ -943,9 +943,9 @@ function surfaceAreaVolume(opts?: GenerateOptions): Question[] {
     const sa = 2 * (l * w + l * h + w * h);
     qs.push(
       typed(
-        `A box is ${l} cm long, ${w} cm wide and ${h} cm tall. What is its surface area?`,
+        `A closed box is ${l} cm long, ${w} cm wide and ${h} cm tall. What is its surface area? Count all 6 faces.`,
         String(sa),
-        `Add the areas of the 3 pairs of faces: 2 × (${l}×${w} + ${l}×${h} + ${w}×${h}) = 2 × ${l * w + l * h + w * h} = ${sa} cm².`,
+        `A box has 6 faces: top and bottom (${l}×${w}), front and back (${l}×${h}), and two sides (${w}×${h}). Add the areas of the 3 pairs: 2 × (${l}×${w} + ${l}×${h} + ${w}×${h}) = 2 × ${l * w + l * h + w * h} = ${sa} cm².`,
         "number",
         { suffix: "cm²", visual: solid("box", { length: l, width: w, height: h }) },
       ),

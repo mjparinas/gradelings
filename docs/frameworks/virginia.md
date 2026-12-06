@@ -13,4 +13,7 @@
 
 ## Known gaps
 
-- Virginia: English standards that need writing, speaking, research or fluency have no unit; a few math standards, `USII.9`, `WG.2` and most Grade 9 Earth Science standards are not practised yet; content about Virginia's tribes is light and needs partner review (see `gradelings-research/virginia/README.md` and `gaps.txt`).
+- **English.** Selected-response practice covers paragraph organization, proofreading, spelling, media analysis and source evaluation. Extended composition, live discussion and presentations, independent research and oral fluency still need product decisions about how students practice and receive feedback.
+- **Math.** Remaining standards include Grade 4 decimal operations (`4.CE.4`), attributes of plane and solid figures (`4.MG.6`) and probability (`4.PS.2`); Grade 5 probability (`5.PS.3`) and variables in context (`5.PFA.2`); Grade 6 `6.CE.2`, `6.MG.1` and `6.MG.4`; Grade 7 `7.NS.1`, `7.NS.3`, `7.MG.3` and `7.MG.4`; and Grade 8 `8.CE.1`, `8.MG.1`, `8.MG.3`, `8.MG.5` and `8.PFA.5`.
+- **Science.** Kindergarten change over time (`K.10`) and Grade 9 biology classification (`BIO.6`) still need dedicated practice. Scientific investigation runs across units and has no separate unit for `4.1`, `5.1`, `6.1`, `LS.1`, `PS.1`, `BIO.1` or `ES.1`.
+- **Social studies.** Coverage of Virginia's tribes remains brief in Grades 2 and 4.

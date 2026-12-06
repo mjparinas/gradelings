@@ -955,6 +955,18 @@ export const lessons: GradeLessons = {
     ["Small groups of lawmakers study bills before the full vote.", "These groups are called committees."],
     "a committee",
   ),
+  "social/ar-g9-citizenship": lesson(
+    ["The 14th Amendment makes people born in the United States and subject to its jurisdiction citizens.", "Naturalization is how a non-citizen becomes a citizen: residence, an application, a civics and English test, and an oath.", "Citizens have political rights such as voting in federal elections; non-citizen residents must obey the law and have more limited political rights."],
+    "What is naturalization?",
+    ["It is not the same as buying a house or voting once.", "It is the process by which a non-citizen becomes a US citizen."],
+    "becoming a US citizen",
+  ),
+  "social/ar-g9-amend-and-law": lesson(
+    ["Article V says amendments are proposed by two-thirds of Congress or by a convention of the states, then ratified by three-fourths of the states.", "Criminal law is the government prosecuting crimes; civil law is private disputes such as contracts or injuries.", "Criminal guilt usually needs proof beyond a reasonable doubt; civil cases usually use a preponderance of the evidence."],
+    "Which article explains how to amend the Constitution?",
+    ["It is the amendment article.", "Article V sets proposal and ratification rules."],
+    "Article V",
+  ),
   "social/ar-g9-supreme-court": lesson(
     ["Judicial review, from Marbury v. Madison (1803), lets courts strike down laws that break the Constitution.", "Brown v. Board of Education (1954) ended legal school segregation; Cooper v. Aaron (1958) said states must obey it.", "Epperson v. Arkansas (1968) struck down a state ban on teaching evolution under the First Amendment."],
     "Which case gave the Supreme Court the power of judicial review?",
@@ -1104,6 +1116,34 @@ export const lessons: GradeLessons = {
     "How large a vote does the General Assembly need to override the governor's veto?",
     ["Congress needs two-thirds.", "Illinois's constitution sets three-fifths."],
     "three-fifths of each house",
+  ),
+  "social/il-g9-asian-american-history": lesson(
+    [
+      "Asian American history includes many communities with different languages and paths to Illinois.",
+      "Exclusion laws, Angel Island, wartime incarceration and later immigration rules shaped who could arrive and stay.",
+      "After World War II, many Japanese Americans rebuilt lives in Chicago. Organizers later fought discrimination.",
+      "Illinois's TEAACH Act requires this history, including Midwest stories and civil rights. Practice, not a mark.",
+    ],
+    "What does Illinois's TEAACH Act require high schools to teach?",
+    [
+      "It is a School Code mandate.",
+      "It includes Illinois, the Midwest and civil rights contributions.",
+    ],
+    "Asian American history, including Illinois and the Midwest",
+  ),
+  "social/il-g9-holocaust": lesson(
+    [
+      "The Holocaust was the Nazi German government's planned persecution and murder of about six million Jews.",
+      "Laws, propaganda and violence stripped rights step by step, from boycotts and the Nuremberg Laws to Kristallnacht.",
+      "Ghettos, killing squads and camps carried out the Final Solution. Roma, disabled people and others were also murdered.",
+      "Study it to remember the victims and see where hatred can lead. This unit is practice, not a report-card mark.",
+    ],
+    "What does it mean that the Holocaust was state-sponsored?",
+    [
+      "Think about who planned and carried it out.",
+      "The German government used laws, police and camps.",
+    ],
+    "the German government planned and carried it out",
   ),
   "social/wi-g9-governing-wisconsin": lesson(
     ["Wisconsin's constitution of 1848 is its only one. It is changed when two Legislatures in a row pass an amendment and voters approve it.", "Voters elect six statewide officers, 132 lawmakers and seven Supreme Court justices for ten-year terms.", "The governor's partial veto can strike parts of a spending bill. Two-thirds of the members present in each house can override a veto."],

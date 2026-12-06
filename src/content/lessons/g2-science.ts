@@ -349,6 +349,12 @@ export const lessons: GradeLessons = {
     ["Many years is a long time.", "That is a slow change."],
     "slow",
   ),
+  "science/ar-g2-habitats": lesson(
+    ["A habitat is a place where a living thing lives.", "Different habitats have different plants and animals: alligators in wetlands, deer in forests, frogs in ponds.", "Comparing counts of living things shows which places have more variety."],
+    "A forest and a parking lot: which usually has more kinds of animals?",
+    ["Natural places have more kinds of life.", "A forest has more variety than a parking lot."],
+    "the forest",
+  ),
   "science/ak-g2-habitats": lesson(
     ["A habitat is a place where a living thing lives.", "Caribou live on the tundra. Moose live in forests. Sea otters live in the ocean.", "Each habitat gives its animals food, water and shelter."],
     "Which animal lives on the sea ice: a polar bear or a camel?",

@@ -387,7 +387,7 @@
       "punctuation-4 text=0dfe0aed42 std=f67e6420cd q=be1c03e75d",
       "word-builders text=31c0e4d41e std=870c262e7f q=ca7b8000df",
       "sound-alikes text=810d4b50da std=5eeef4e6c5 q=8f260eb511",
-      "paragraph-power text=63c57da3d3 std=fdc8d76871 q=ef7adfdbc7",
+      "paragraph-power text=0b05312fed std=fdc8d76871 q=2a24acad34",
       "sharing-information-ab text=9eca0ce700 std=7d97b94588 q=2eab14a56b"
     ]
   },
@@ -479,13 +479,13 @@
     "units": [
       "group-talk-ab text=11c2211e75 std=c9a973f25a q=623518f5ee",
       "context-clues text=022a00b494 std=3bd7597ffb q=1fa090fae4",
-      "word-roots text=2558284043 std=89e62bd326 q=f41c90a8a3",
+      "word-roots text=2558284043 std=89e62bd326 q=55ec1b10b5",
       "reading-detectives text=de3643af3d std=efd12b9630 q=82991da95b",
       "plot-and-conflict text=b917a8e0aa std=03530ffb67 q=15e53b85a5",
       "purpose-and-structure text=d1e9ccc6e8 std=4ad0e0952a q=8fd8837f55",
       "media-smarts text=e34e2d845a std=82a081cdd2 q=06204a9b34",
       "writing-audience-ab text=f6c3e7a35d std=dca7a31fc9 q=7fd87a71ce",
-      "verb-tenses text=584119bb1d std=5854c51e80 q=19a2201812",
+      "verb-tenses text=584119bb1d std=5854c51e80 q=d5368462c3",
       "complex-sentences text=ac4c5531ea std=25b637ef12 q=e9b1d0fa47",
       "punctuation-power text=fb7f3d7d02 std=dcb846a1c4 q=c61867de33",
       "spelling-ab text=3147b604d9 std=afa24e3f0b q=32a7b0125e"
@@ -791,7 +791,7 @@
       "digital-8 text=742bfe22d6 std=806835c2a6 q=a25584c75b",
       "writing-8 text=d9bb3a4cad std=173a410708 q=1d05d6ba80",
       "grammar-and-style text=4cac16a8c8 std=d7d76f5a1c q=19aa427fa0",
-      "word-study text=e9a31820f1 std=bb595f96bb q=15f2dda6fa"
+      "word-study text=e9a31820f1 std=bb595f96bb q=d5161b7efe"
     ]
   },
   "8/math": {
@@ -806,7 +806,7 @@
       "bracket-equations-ab text=d802eb7882 std=4bdf8bb0a1 q=3719a7ef86",
       "pythagorean-theorem text=014e1086f2 std=6babe88a34 q=bcc8d87763",
       "nets-views-ab text=6df5a9626c std=70b430b6ae q=e097fdbb09",
-      "surface-area-volume text=a5298071b5 std=dcfc3f15a9 q=605671cace",
+      "surface-area-volume text=a5298071b5 std=dcfc3f15a9 q=56eeacd2e4",
       "congruence-ab text=2124f8bea5 std=124306c4cb q=0fa6ddeb25",
       "graph-critique-ab text=603cee2a96 std=5050645145 q=2011d04baf",
       "independent-events-ab text=1f0907c09b std=b79b2a54d4 q=f60240f344"
@@ -898,7 +898,7 @@
     "overview": "ed6b60abf0",
     "units": [
       "close-reading text=1934195db9 std=fdc45899e6 q=95e83bca39",
-      "literary-elements text=c987189fb1 std=61b7d739f0 q=3f207a363a",
+      "literary-elements text=c987189fb1 std=61b7d739f0 q=44fd38f912",
       "voices-and-perspectives text=4a64b8eb2c std=60f695bdc1 q=bcac63bd34",
       "argument-and-rhetoric text=b5525b0494 std=ed21d9804e q=ce069191ec",
       "digital-9 text=a08ac85319 std=a7bd89ef20 q=d6d4822cdd",
@@ -914,8 +914,8 @@
       "rational-numbers text=023c4c6316 std=e0e8be82dc q=29cdd814c4",
       "square-roots-ab text=9dac6ac303 std=85e0221914 q=20b8564979",
       "polynomials text=608ddf33d1 std=b8ba864509 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=536c071598 q=4823df05ba",
-      "linear-relations text=d5718915ca std=8015b3add0 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=536c071598 q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=8015b3add0 q=c2016c0863",
       "similarity-and-scale text=541110d627 std=f6e3df8496 q=85409fefdf",
       "circles-ab text=0bfecda34b std=e9804bd5e1 q=92547dc066",
       "surface-area-ab text=c4da6bfbc4 std=91bfa2ceb5 q=6490b0cb05",

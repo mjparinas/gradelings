@@ -359,7 +359,7 @@
       "super-sentences text=127a9846e3 std=dbc0ec6f91 q=cee1adb645",
       "punctuation-power text=4d8fc1b29b std=6f7aa96a0f q=becd5bff7e",
       "sound-alikes text=810d4b50da std=ff6a38231c q=8f260eb511",
-      "paragraph-power text=63c57da3d3 std=49b09f287c q=ef7adfdbc7"
+      "paragraph-power text=0b05312fed std=49b09f287c q=2a24acad34"
     ]
   },
   "4/math": {
@@ -419,7 +419,8 @@
       "gouts text=be0812c122 std=b5c930a22a q=51ab4a36e1",
       "descriptions text=66785fc698 std=621e9d308f q=8607aadf86",
       "communautes-francophones text=86bfbbfa4b std=c15bd4fc1b q=7aff41852e",
-      "respect text=d02cfdf800 std=daaf295793 q=a0feb345ec"
+      "respect text=d02cfdf800 std=daaf295793 q=a0feb345ec",
+      "sk-cf5-predire text=d12d83aa9c std=71e222c2d2 q=3e7e0065da"
     ]
   },
   "5/immersion": {
@@ -432,6 +433,7 @@
       "bande-dessinee text=39408874d4 std=bf36848252 q=5e51b9d597",
       "biographie text=5657db047e std=bf36848252 q=2d05ec729d",
       "fait-ou-opinion text=125aecb360 std=bf36848252 q=917bb0c7ce",
+      "sk-imm5-ecoute text=921c30dbc4 std=50cd0f1f44 q=bd17503074",
       "sk-imm5-cultures text=35147677a0 std=d6d5ae7a1f q=a5776ed952"
     ]
   },
@@ -443,8 +445,8 @@
       "figurative-language text=dca8bec883 std=bdeefd4ee3 q=b4536542fa",
       "purpose-and-structure text=d1e9ccc6e8 std=ae642af7fa q=8fd8837f55",
       "context-clues text=022a00b494 std=2a8833eae5 q=1fa090fae4",
-      "word-roots text=2558284043 std=3dbb48dcee q=f41c90a8a3",
-      "verb-tenses text=584119bb1d std=a82804b881 q=19a2201812",
+      "word-roots text=2558284043 std=3dbb48dcee q=55ec1b10b5",
+      "verb-tenses text=584119bb1d std=a82804b881 q=d5368462c3",
       "complex-sentences text=ac4c5531ea std=8eb8806f9e q=e9b1d0fa47",
       "punctuation-power text=fb7f3d7d02 std=b720884b66 q=c61867de33",
       "media-smarts text=e34e2d845a std=4084fdb932 q=06204a9b34"
@@ -570,7 +572,7 @@
       "static-electricity-6 text=ec58626304 std=54c5221040 q=79cb8b85db",
       "circuits-6 text=27c1c49ae7 std=a8119a3987 q=b13f95ae26",
       "flight-6 text=11653360ba std=eae1b0a0e1 q=6c940cc325",
-      "solar-system text=6be0e2dfe8 std=c35b4d4f2a q=80b6cb3757",
+      "solar-system text=6be0e2dfe8 std=c35b4d4f2a q=220545a1e2",
       "earth-moon-sun-6 text=c2c46cb4eb std=a0c82366c8 q=e8ec6a4bf9",
       "weight-and-space-tech-6 text=b331f772e6 std=f7bc8570fe q=8a90828d65",
       "sk-electricity-use text=ec67a661ec std=a72cd09b7b q=a05054b1a7"
@@ -698,7 +700,7 @@
       "histoires text=8017f84d91 std=eec5a7ff9f q=78f5cc8700",
       "monde-francophone text=cf85dc9873 std=868eca18bc q=504f08976c",
       "culture-et-respect text=be0e54b470 std=6548d1aed8 q=a4be45297f",
-      "sk-cf8-contributions text=dc2c098cb2 std=1d018beeb7 q=7b8351f623"
+      "sk-cf8-contributions text=dc2c098cb2 std=1d018beeb7 q=5b5eca3b20"
     ]
   },
   "8/immersion": {
@@ -728,7 +730,7 @@
       "argument-and-media text=38bdc7838c std=666bbc1a10 q=e3455a12dd",
       "digital-8 text=742bfe22d6 std=bb1f111c57 q=a25584c75b",
       "forms-features-8 text=612838fad2 std=d814b11a31 q=d9c6eb4303",
-      "word-study text=e9a31820f1 std=a2d5a170ad q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=a2d5a170ad q=d5161b7efe",
       "grammar-and-style text=4cac16a8c8 std=bb72623629 q=19aa427fa0",
       "writing-8 text=d9bb3a4cad std=30a22e4bbd q=1d05d6ba80"
     ]
@@ -744,7 +746,7 @@
       "patterns-8 text=7c93ec8f67 std=b65deecb4c q=353e03d493",
       "linear-equations text=1e22122340 std=171d9d6835 q=4ba669b446",
       "pythagorean-theorem text=014e1086f2 std=f8ea581095 q=bcc8d87763",
-      "surface-area-volume text=a5298071b5 std=f9cc7b10b7 q=605671cace",
+      "surface-area-volume text=a5298071b5 std=f9cc7b10b7 q=56eeacd2e4",
       "transformations-8 text=872e7f5b99 std=9cf2a8206e q=d810f846d6",
       "probability-and-data text=49496b876e std=351a191acb q=6bec01e463"
     ]
@@ -817,7 +819,7 @@
     "overview": "aae79d5369",
     "units": [
       "close-reading text=1934195db9 std=7db4e677d1 q=95e83bca39",
-      "literary-elements text=c987189fb1 std=e12396dac1 q=3f207a363a",
+      "literary-elements text=c987189fb1 std=e12396dac1 q=44fd38f912",
       "devices-9 text=320de0c79d std=2929f86745 q=37465042ac",
       "voices-and-perspectives text=4a64b8eb2c std=446ec4246c q=bcac63bd34",
       "argument-and-rhetoric text=b5525b0494 std=ba2b23f06a q=ce069191ec",
@@ -833,8 +835,8 @@
     "units": [
       "exponent-laws text=14558089af std=b897559587 q=8fb7aa1d0b",
       "rational-numbers text=023c4c6316 std=51d5ada126 q=29cdd814c4",
-      "linear-relations text=d5718915ca std=f402f882f7 q=5737c7d8a8",
-      "multi-step-equations text=834b6c0c60 std=079e53ca74 q=4823df05ba",
+      "linear-relations text=d5718915ca std=f402f882f7 q=c2016c0863",
+      "multi-step-equations text=834b6c0c60 std=079e53ca74 q=b8b374bbc8",
       "polynomials text=608ddf33d1 std=47679e163f q=3a3e17fe5c",
       "similarity-and-scale text=541110d627 std=184b3ad3d8 q=85409fefdf",
       "statistics-in-society text=9e4081b498 std=9859400427 q=bae78cb576"

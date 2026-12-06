@@ -2,15 +2,17 @@ import type { Entry } from "../kit";
 
 // Iowa social studies: the units Iowa uses from other frameworks, per grade ("<grade>/social"). The Iowa Academic
 // Content Standards for Social Studies (adopted January 2026) number each standard within its grade: "SS.4.14" in
-// Kindergarten to Grade 8, and "SS.9-12.Gov.13", "SS.9-12.Econ.5" or "SS.9-12.FL.4" in the high school courses. Each
-// grade has a theme: Me and My Community (K), Places Near and Far (1), Our State (2), America's Early Story (3), Our New
-// Nation (4), Our Changing Nation (5), Ancient and Medieval World Studies (6), Modern World Studies (7) and U.S. History
-// and Civics (8). Grade 9 is the high school government course, with economics and financial literacy.
+// Kindergarten to Grade 8, and "SS.9-12.Gov.13", "SS.9-12.Econ.5", "SS.9-12.FL.4", "SS.9-12.US.*" and "SS.9-12.WH.*" in
+// the high school courses. Each grade has a theme: Me and My Community (K), Places Near and Far (1), Our State (2),
+// America's Early Story (3), Our New Nation (4), Our Changing Nation (5), Ancient and Medieval World Studies (6), Modern
+// World Studies (7) and U.S. History and Civics (8). Grade 9 covers high school government, economics and financial
+// literacy, plus adopted high school US and world history units.
 //
 // Only general units free of Canadian content and of other states' places are adopted, and never another state's units
 // about its Tribes. Iowa's own units (rules in Iowa, Iowa places and festivals, Iowa's Native nations, communities and
-// symbols, explorers of the Upper Mississippi, settling Iowa, immigrants to Iowa, Iowa and change, money choices, Iowa
-// in the world, Iowa and the nation, and governing Iowa) are in ../units.
+// symbols, explorers of the Upper Mississippi, Native governments, credit, settling Iowa, immigrants, protecting
+// financial information, Iowa and change, money choices, Iowa geography compared with the world, Iowa in the world,
+// Iowa and the nation, Grade 8 personal finance, and governing Iowa) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {
   "k/social": [
     ["all-about-me", "share", "SS.K.6; SS.K.7", "a child's roles in family, school and community, and how people are alike and different"],
@@ -109,5 +111,30 @@ export const PLAN_SOCIAL: Record<string, Entry[]> = {
     ["ca-g9-elections", "adopt", "SS.9-12.Gov.13", "the electoral process and election systems in the United States"],
     ["ca-g9-civic-action", "adopt", "SS.9-12.Gov.11; SS.9-12.8", "patterns of political action and activism, and democratic ways to make decisions"],
     ["ca-g9-media", "adopt", "SS.9-12.Gov.12; SS.9-12.4", "the influence of the media and interest groups, and judging the credibility of sources"],
+    // High school US history (industrialization through the present, plus earlier eras already similar to Grade 8).
+    ["ca-g8-divided-nation", "adopt", "SS.9-12.US.4; SS.9-12.US.6", "sectional conflict and the ideologies that shaped the road to the Civil War"],
+    ["ca-g8-civil-war", "adopt", "SS.9-12.US.4; SS.9-12.US.7", "the causes and course of the Civil War, and civic examples from the era"],
+    ["wa-g8-reconstruction", "adopt", "SS.9-12.US.5; SS.9-12.US.7", "the consequences of the Civil War and Reconstruction"],
+    ["wa-g8-westward", "adopt", "SS.9-12.US.9; SS.9-12.US.10; SS.9-12.US.11", "westward expansion, migration and Native American displacement"],
+    ["ca-g8-industrial-america", "adopt", "SS.9-12.US.8; SS.9-12.US.9; SS.9-12.WH.20; SS.9-12.WH.22", "industrialization, inventions and how industry changed societies"],
+    ["ny-g8-workers-progressives", "adopt", "SS.9-12.US.14; SS.9-12.US.15; SS.9-12.US.16", "labor, social movements and Progressive Era reforms"],
+    ["ny-g8-expansion-empire", "adopt", "SS.9-12.US.19; SS.9-12.US.20; SS.9-12.WH.24", "US expansion overseas and the new wave of imperialism"],
+    ["ny-g8-world-war-i", "adopt", "SS.9-12.US.19; SS.9-12.US.20; SS.9-12.WH.29; SS.9-12.WH.32", "the causes, course and effects of World War I"],
+    ["ny-g8-roaring-twenties", "adopt", "SS.9-12.US.23; SS.9-12.US.24; SS.9-12.US.26", "social and technological change in the 1920s"],
+    ["ny-g8-great-depression", "adopt", "SS.9-12.US.25; SS.9-12.US.27; SS.9-12.US.28", "the Great Depression and government responses"],
+    ["ny-g8-world-war-ii", "adopt", "SS.9-12.US.29; SS.9-12.US.30; SS.9-12.US.31; SS.9-12.WH.29; SS.9-12.WH.30", "the causes and effects of World War II and the rise of dictators"],
+    ["ny-g8-cold-war", "adopt", "SS.9-12.US.35; SS.9-12.US.36; SS.9-12.US.37; SS.9-12.WH.34; SS.9-12.WH.35", "containment, Korea and Vietnam, and the Cold War global order"],
+    ["ny-g8-civil-rights", "adopt", "SS.9-12.US.42; SS.9-12.US.43; SS.9-12.US.46", "civil rights and other reform movements after 1945"],
+    ["ny-g8-postwar-america", "adopt", "SS.9-12.US.39; SS.9-12.US.44; SS.9-12.US.47", "postwar society, government and globalization"],
+    ["ny-g8-great-society", "adopt", "SS.9-12.US.42; SS.9-12.US.43; SS.9-12.US.45", "Great Society reforms and trust in government"],
+    ["ny-g8-new-era", "adopt", "SS.9-12.US.48; SS.9-12.US.52; SS.9-12.US.53; SS.9-12.WH.39; SS.9-12.WH.43", "the end of the Cold War, globalization and challenges after 1990"],
+    // High school world history clusters.
+    ["ny-g9-atlantic-world", "adopt", "SS.9-12.WH.1; SS.9-12.WH.2; SS.9-12.WH.3; SS.9-12.WH.4", "Early Modern trade, the Columbian Exchange and Atlantic connections"],
+    ["or-g7-exploration-and-empire", "adopt", "SS.9-12.WH.5; SS.9-12.WH.7; SS.9-12.WH.9", "maritime empires and the long-term impacts of expansion"],
+    ["ca-g7-renaissance-cities", "adopt", "SS.9-12.WH.10; SS.9-12.WH.14", "the Renaissance and the spread of new ideas in print"],
+    ["ca-g7-reformation-world", "adopt", "SS.9-12.WH.11; SS.9-12.WH.13", "the Reformation and changing religious traditions"],
+    ["ca-g7-science-enlightenment", "adopt", "SS.9-12.WH.12", "the Scientific Revolution and the Enlightenment"],
+    ["ny-g9-absolutism-enlightenment", "adopt", "SS.9-12.WH.6; SS.9-12.WH.12", "empires, absolute monarchs and Enlightenment challenges to authority"],
+    ["or-g7-age-of-revolutions", "adopt", "SS.9-12.WH.15; SS.9-12.WH.16; SS.9-12.WH.17; SS.9-12.WH.19", "Atlantic revolutions and the ideas that spread them"],
   ],
 };

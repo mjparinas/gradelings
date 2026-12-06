@@ -59,7 +59,21 @@ export const LESSONS: GradeLessons = {
     ],
     "cheap, rich farmland",
   ),
+  "social/ia-g4-protect-info": lesson(
+    [
+      "A PIN and a password are secrets that unlock cards and accounts. Keep them private.",
+      "Never share account numbers in chats, posts or with strangers who ask.",
+      "Phishing messages try to scare you into clicking. Stop and ask a trusted adult.",
+    ],
+    "What should you do if a text offers a prize for your bank password?",
+    [
+      "Real prizes do not need your password.",
+      "Tell a trusted adult instead of replying.",
+    ],
+    "refuse and tell a trusted adult",
+  ),
   "social/ia-g4-immigrants": lesson(
+
     [
       "Push factors make people leave home, like war or hunger. Pull factors draw them, like land and jobs.",
       "Germans, Dutch, Norwegians, Danes, Czechs and Irish settled in Iowa in the 1800s, often in towns together.",

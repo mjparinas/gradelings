@@ -82,4 +82,30 @@ export const LESSONS: GradeLessons = {
     ],
     "Marquette and Jolliet",
   ),
+  "social/ia-g3-native-government": lesson(
+    [
+      "Many Native nations shared power in councils of leaders and clan groups, not one king alone.",
+      "Ioway, Sauk, Ho-Chunk, Dakota and Omaha nations with Iowa homelands used councils and clans.",
+      "The Meskwaki Nation is sovereign today: citizens elect a tribal council that governs the Settlement near Tama.",
+    ],
+    "What does it mean that the Meskwaki Nation is sovereign?",
+    [
+      "Sovereign means a nation governs itself.",
+      "The Meskwaki Nation has its own elected leaders.",
+    ],
+    "it governs itself",
+  ),
+  "social/ia-g3-credit": lesson(
+    [
+      "Credit means buying now and paying later. You promise to repay what you borrow.",
+      "Stores and banks may charge interest, which is extra money for the cost of borrowing.",
+      "Before using credit, ask: can we pay this back on time?",
+    ],
+    "What is interest?",
+    [
+      "Lenders take a risk when they lend money.",
+      "They charge extra money for that service.",
+    ],
+    "extra money charged for borrowing",
+  ),
 };

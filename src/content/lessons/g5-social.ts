@@ -691,6 +691,12 @@ export const lessons: GradeLessons = {
     ["It leaves the United States.", "Goods sold out of a country are exports."],
     "an export",
   ),
+  "social/ar-g5-flag-etiquette": lesson(
+    ["The American and Arkansas flags should be treated with respect and should not touch the ground.", "Half-staff shows mourning. At night, light an outdoor flag or take it down.", "Flags symbolize nations and can mark borders and identity around the world."],
+    "The flag flies halfway down the pole. What does that usually mean?",
+    ["Halfway down is half-staff.", "It shows respect and mourning."],
+    "respect and mourning",
+  ),
   "social/ar-g5-people-environment": lesson(
     ["People adapt to their environment, like building homes on stilts where floods are common.", "People also change it: dams, levees, irrigation and terraces help, but cutting forests can destroy habitats.", "Sustainability means using resources so there is enough for the future."],
     "What is it called when land turns into desert after drought and overgrazing?",

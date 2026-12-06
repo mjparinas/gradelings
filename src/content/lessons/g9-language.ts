@@ -217,6 +217,12 @@ export const lessons: GradeLessons = {
     ["Think about bias.", "Whether the funding influenced the findings."],
     "whether the funding influenced the findings",
   ),
+  "language/wi-g9-speaker-evidence": lesson(
+    ["A speaker’s point of view is the position they take. Reasoning links evidence to that claim.", "Ethos builds trust, pathos stirs emotion and logos uses facts and logic. Name which one a speaker leans on.", "Fallacies: false dilemma offers only two choices, bandwagon leans on popularity, a straw man warps the other side, cherry-picking hides facts."],
+    "A speaker says her opponent “wants to abolish all homework” when he only suggested less. What is this?",
+    ["She has exaggerated his real position.", "Attacking a twisted version of a view is a straw man."],
+    "a straw man",
+  ),
   "language/fl-g9-writer-craft": lesson(
     ["Narratives need techniques, transitions and a clear point of view.", "Arguments support claims with logical reasoning and credible evidence from sources.", "Expository writing analyzes information; revise for coherence and style."],
     "What makes evidence credible in an argument?",

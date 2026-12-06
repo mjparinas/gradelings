@@ -487,6 +487,12 @@ export const lessons: GradeLessons = {
     ["Lava is melted rock.", "Rock that forms from cooled melted rock is igneous."],
     "igneous",
   ),
+  "science/ar-g7-resources": lesson(
+    ["Earth's mineral, energy and groundwater resources are uneven because past geology concentrated them.", "Scientists use data such as weather models, flood maps and seismographs to forecast hazards.", "Designs and planning, from levees to land-use maps, help reduce harm."],
+    "Why aren't oil, gas and metal ores found equally everywhere?",
+    ["Geologic processes concentrate resources in some places.", "Distribution is uneven."],
+    "past geologic processes concentrated them",
+  ),
   "science/ar-g7-earth-surface": lesson(
     ["Matching coastlines, fossils and rocks on far-apart continents show they were once joined.", "Plates pull apart at mid-ocean ridges and collide to fold rock and build mountains, like the Ouachitas long ago.", "Some changes are sudden (earthquakes); others take millions of years (mountain building)."],
     "Is a landslide a fast or a very slow change to Earth’s surface?",

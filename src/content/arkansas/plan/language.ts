@@ -9,6 +9,9 @@ import type { Entry } from "../kit";
 // Kindergarten to Grade 3 cite its phonological awareness, phonics and encoding standards, and the later grades its
 // vocabulary, comprehension, writing, research and language standards. Grade 9 cites the Grade 9 codes ("9.RC.5.RL").
 // The placement follows California's Common Core plan, re-cited to the Arkansas standards each unit practises.
+// Period/region literature pairs (6–9.RC.10.RL with matching 6–9.RC.17.RI) are Arkansas own units in
+// units/language-g6.ts … language-g9.ts (ar-g6-world-literature, ar-g7-american-literature-early,
+// ar-g8-american-literature-1850, ar-g9-arkansas-literature), not share/adopt rows below.
 export const PLAN_LANGUAGE: Record<string, Entry[]> = {
   "k/language": [
     ["letter-partners", "share", "K.FR.4.CP; K.FR.20.F", "recognizing and naming upper- and lowercase letters"],

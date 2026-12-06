@@ -22,7 +22,7 @@ interface Meta {
   standards: readonly [codes: string, text: string];
 }
 
-const toBank = ([prompt, right, wrong, hint]: Q): BankItem => ({ prompt, right, wrong, hint });
+const toBank = ([prompt, right, wrong, hint, , visual]: Q): BankItem => ({ prompt, right, wrong, hint, visual });
 
 /** Questions from a bank: core items only when easy, more stretch items as difficulty rises (as in bankUnit). */
 export function fromItems(items: Q[], count: number, d: Difficulty): Question[] {

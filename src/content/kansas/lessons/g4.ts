@@ -4,6 +4,16 @@ import { lesson, type GradeLessons } from "../../lessons";
 // carries the original's lesson (with Kansas examples where the original named its own state) under its own id,
 // and a unit borrowed from another grade carries the lesson it has there.
 export const LESSONS: GradeLessons = {
+  "language/ks-g4-revision-and-evidence": lesson(
+    [
+      "When you revise, look for a place where a clearer detail or a better connection would help your reader.",
+      "A speaker’s claim is what they want you to believe or do. A reason tells why.",
+      "Evidence is a fact, example, or observation the speaker uses to support a claim.",
+    ],
+    "A speaker says, “Let’s plant a tree by the bench. The bench has no shade after lunch.” What observation supports the claim?",
+    ["The speaker wants to plant a tree.", "The detail about the bench explains why the tree would help."],
+    "The bench has no shade after lunch.",
+  ),
   "science/ks-g4-earth-hazards": lesson(
     [
       "Maps show patterns: many mountains, volcanoes and earthquakes are along the edges of Earth's plates.",

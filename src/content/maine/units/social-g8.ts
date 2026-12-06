@@ -1,10 +1,12 @@
-import type { Unit } from "../../types";
+import { pick, randInt, shuffle, textChoice } from "../../random";
+import type { Question, Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
 import { NATION_MORE } from "./social-more";
-import { timelineUnit, type Dated } from "./kit";
+import { fromItems, mixUnit, timelineUnit, type Dated, type Difficulty } from "./kit";
 
-// Maine Grade 8 social studies: Maine in the history of the United States from statehood to Reconstruction, and the
-// Mainers who shaped the national debates over slavery, union and reform (History 1 and 2, Civics & Government 3).
+// Maine Grade 8 social studies: Maine in the history of the United States from statehood to Reconstruction, the
+// Mainers who shaped the national debates over slavery, union and reform (History 1 and 2, Civics & Government 3), and
+// personal finance for the Grades 6–8 Learning Results (Personal Finance).
 
 const NATION: Q[] = [
   ["Maine separated from Massachusetts and became a state in…", "1820", ["1776", "1861"], "It was the 23rd state."],
@@ -30,6 +32,9 @@ const NATION: Q[] = [
   ["The 15th Amendment, ratified in 1870, said the right to vote cannot be denied because of…", "race", ["age", "income"], "Women still could not vote in most places."],
   ["Lumber from Maine's forests in the 1800s was shipped mostly from the port of…", "Bangor", ["Augusta", "Presque Isle"], "Bangor was once called the lumber capital of the world."],
   ["Which statement about Wabanaki Nations in the 1800s is accurate?", "they kept their communities and governments while losing much of their land", ["they all left Maine", "they had no contact with the state"], "Wabanaki Nations continue in Maine today.", true],
+  ["In the 1800s, Maine's government and Wabanaki Nations often disagreed about…", "land, hunting and fishing rights", ["the color of the state flag", "which ocean to use"], "Treaties and later laws shaped those disputes."],
+  ["Wabanaki Nations in the 1800s…", "continued as living communities with their own leaders", ["vanished from Maine", "moved only to museums"], "Penobscot, Passamaquoddy, Maliseet and Mi'kmaq communities endured."],
+  ["A fair history of Maine in the 1800s includes…", "Wabanaki Nations as well as settlers and immigrants", ["only mill owners", "only national presidents"], "Many peoples shaped the state.", true],
   ["Why did Maine's statehood matter for the national debate over slavery?", "it showed Congress balancing free and slave states", ["it ended slavery", "it started the Civil War"], "Each new state changed the balance in the Senate.", true],
   ["The Aroostook War shows that…", "a border dispute can be settled by diplomacy", ["every dispute must lead to war", "Maine had no border"], "No soldier died in battle.", true],
   ["A historian reading Chamberlain's own account of Gettysburg should…", "compare it with other soldiers' accounts", ["accept every detail as fact", "ignore it completely"], "Memoirs can be biased or forget details.", true],
@@ -72,13 +77,102 @@ const TIMELINE_ITEMS: Q[] = [
   ["Why do historians call 1820 a turning point for Maine?", "Maine became its own state", ["Maine joined Canada", "Maine's capital moved to Augusta"], "Augusta became the capital in 1832.", true],
 ];
 
+const FINANCE: Q[] = [
+  ["Scarcity means…", "there is not enough of something for everyone who wants it", ["there is unlimited money", "prices never change"], "Scarcity forces people to choose."],
+  ["Because of scarcity, every spending choice has an…", "opportunity cost", ["unlimited refund", "interest-free gift"], "Choosing one option means giving up another."],
+  ["Income is…", "money earned from work or other sources", ["only money spent on food", "a type of tax"], "Wages are one form of income."],
+  ["Expenses are…", "money paid out for goods and services", ["money saved only", "bank interest only"], "Rent, food and phone bills are expenses."],
+  ["A budget compares…", "income with expenses", ["two sports scores", "two map scales"], "It shows whether a plan adds up."],
+  ["A fixed expense stays…", "about the same each month, like rent", ["different every hour", "forever unpaid"], "Variable expenses change more often."],
+  ["A variable expense…", "changes from month to month, like groceries", ["never changes", "is always zero"], "Heating bills can be variable too."],
+  ["Which factor often shapes a spending decision?", "needs, wants, prices and how much income you have", ["only the day of the week", "only the store's logo"], "People weigh several factors."],
+  ["Saving regularly helps you…", "reach a goal and handle surprises", ["avoid all choices", "erase scarcity"], "Small amounts add up."],
+  ["An emergency fund is money set aside for…", "unexpected costs", ["planned vacations only", "daily snacks only"], "A car repair is a common example."],
+  ["Wages are…", "pay for work, often by the hour", ["a type of tax", "a bank fee"], "Salary is pay by the year or month."],
+  ["If expenses are higher than income, a budget is…", "in the red, and choices must change", ["perfect", "impossible to adjust"], "Cut spending, raise income, or both."],
+  ["Putting money in a savings account at a bank or credit union…", "keeps it safer and may earn interest", ["spends it at once", "turns it into a loan you owe"], "Deposits can earn a little interest."],
+  ["Paying yourself first means…", "saving a set amount before other spending", ["spending every dollar first", "skipping all bills"], "It builds saving into the plan."],
+  ["Which is the best first step when making a spending decision?", "list needs, wants, income and prices", ["buy the first thing you see", "ignore your budget"], "A clear process leads to better choices.", true],
+  ["Why might two teens with the same wage save different amounts?", "their expenses, goals and habits differ", ["saving is illegal for one of them", "banks refuse one of them"], "Personal situations shape savings.", true],
+  ["Choosing a cheaper phone plan so you can save more is an example of…", "a trade-off based on priorities", ["ignoring scarcity", "raising income automatically"], "You give up one option to gain another.", true],
+  ["Work, wages, income and expenses belong in a budget because…", "they show what you can spend and save", ["they replace all choices", "they are only for businesses"], "Personal finance starts with those numbers.", true],
+];
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+function moneyChoice(prompt: string, right: number, wrong: number[], hint: string): Question {
+  const others = [...new Set([...wrong, right * 2, right + 10].filter((w) => w > 0 && w !== right))].slice(0, 3);
+  return textChoice(prompt, usd(right), others.map(usd), hint);
+}
+
+function budgetLeft(): Question {
+  const rent = randInt(3, 8) * 10;
+  const food = randInt(2, 5) * 10;
+  const left = randInt(2, 8) * 10;
+  const income = rent + food + left;
+  return moneyChoice(
+    `You earn ${usd(income)} this month. Rent is ${usd(rent)} and food is ${usd(food)}. How much is left for other spending and saving?`,
+    left,
+    [income - rent, rent + food, income],
+    `${usd(income)} − ${usd(rent)} − ${usd(food)} = ${usd(left)}.`,
+  );
+}
+
+function saveWeeks(): Question {
+  const per = pick([5, 10, 15, 20]);
+  const weeks = randInt(4, 12);
+  const goal = per * weeks;
+  const wrongs = [...new Set([weeks + 2, weeks + 4, Math.max(1, weeks - 2), per, weeks * 2].filter((w) => w !== weeks))]
+    .slice(0, 3)
+    .map((w) => `${w} weeks`);
+  return textChoice(
+    `You want to save ${usd(goal)} and can put aside ${usd(per)} each week. How many weeks will it take?`,
+    `${weeks} weeks`,
+    wrongs,
+    `${goal} ÷ ${per} = ${weeks}.`,
+  );
+}
+
+function afterExpense(): Question {
+  const wage = pick([12, 14, 15, 16, 18]);
+  const hours = pick([5, 8, 10, 12]);
+  const earned = wage * hours;
+  const cost = pick([10, 15, 20, 25, 30].filter((c) => c < earned));
+  const left = earned - cost;
+  return moneyChoice(
+    `You earn ${usd(wage)} an hour for ${hours} hours, then spend ${usd(cost)} on supplies. How much money do you have left?`,
+    left,
+    [earned, cost, earned + cost],
+    `${usd(wage)} × ${hours} = ${usd(earned)}. Subtract ${usd(cost)}.`,
+  );
+}
+
+function tradeOff(): Question {
+  const a = pick([20, 25, 30, 40]);
+  const b = pick([10, 15, 20]);
+  const both = a + b;
+  return textChoice(
+    `A jacket costs ${usd(a)} and a game costs ${usd(b)}. You have only ${usd(a)}. What is the opportunity cost of buying the jacket?`,
+    `you cannot buy the ${usd(b)} game with that money`,
+    [`you earn ${usd(both)}`, `the jacket becomes free`, `both items cost ${usd(b)}`],
+    `Spending ${usd(a)} on the jacket means giving up the game for now.`,
+  );
+}
+
+const MAKERS = [budgetLeft, saveWeeks, afterExpense, tradeOff];
+
+function financeSet(d: Difficulty): Question[] {
+  const n = d === 1 ? 3 : 4;
+  return [...fromItems(FINANCE, 8 - n, d), ...shuffle(MAKERS).slice(0, n).map((make) => make())];
+}
+
 export const SOCIAL_8: Unit[] = [
   bankUnit({
     id: "me-g8-maine-and-nation",
     title: "Maine and the Nation",
     emoji: "🎖️",
     blurb: "From statehood to Reconstruction",
-    parentNote: "Maine in United States history from 1820 to Reconstruction: statehood and the Missouri Compromise, the Aroostook War, the Maine Law and reform, Mainers in the fight over slavery (Stowe, Russwurm, Lovejoy, Hamlin), the 20th Maine and the Civil War, and the Reconstruction amendments.",
+    parentNote: "Maine in United States history from 1820 to Reconstruction: statehood and the Missouri Compromise, the Aroostook War, the Maine Law and reform, Mainers in the fight over slavery (Stowe, Russwurm, Lovejoy, Hamlin), the 20th Maine and the Civil War, Wabanaki Nations in the 1800s, and the Reconstruction amendments.",
     standards: ["History 1; History 2; Civics & Government 3", "turning points, events and people in the history of Maine and the United States, and issues of unity and diversity"],
     items: [...NATION, ...NATION_MORE],
   }),
@@ -91,5 +185,14 @@ export const SOCIAL_8: Unit[] = [
     standards: ["History 1", "major eras, turning points, events and timeframes in the history of Maine and the United States"],
     events: EVENTS,
     items: TIMELINE_ITEMS,
+  }),
+  mixUnit({
+    id: "me-g8-personal-finance",
+    title: "Budgets & Choices",
+    emoji: "💵",
+    blurb: "Income, expenses and trade-offs",
+    parentNote: "Personal finance for Grades 6–8: scarcity and opportunity cost, factors in spending and saving, wages and income, expenses, budgets and emergency funds, with seeded number questions on leftovers, savings goals and trade-offs.",
+    standards: ["Personal Finance", "how scarcity shapes choices, factors in spending and saving, and using income, expenses and budgets to make financial decisions"],
+    make: financeSet,
   }),
 ];

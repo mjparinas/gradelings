@@ -5,6 +5,7 @@ import { gradeLabel } from "@/lib/gradeLabel";
 import { getFramework } from "@/content/frameworks";
 import { dayKey, type Profile } from "@/lib/model";
 import { parentHighlight } from "@/lib/parentHighlight";
+import { homeHelpHref } from "@/lib/homeHelp";
 import { levelInfo, subjectSummaries } from "@/lib/proficiency";
 import { nextUp } from "@/lib/nextup";
 import { practiceUnitRefs, getUnitRef } from "@/content";
@@ -105,6 +106,9 @@ function ChildCard({ p }: { p: Profile }) {
           <FocusUnit p={p} />
           <GoalPlanCard p={p} />
           <RewardGoal p={p} />
+          <a href={homeHelpHref(p.id)} className="mt-4 flex min-h-11 items-center font-semibold underline">
+            💡 Quick ideas to try at home with {p.name}
+          </a>
         </div>
       </details>
       <HelpAsks p={p} />

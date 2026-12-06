@@ -5,10 +5,12 @@ import type { Entry } from "../kit";
 // history standards ("C.1", "G.2", "E.3", "H.1", with indicators such as "C.1.a"); Grade 3 is about Maryland. Grades 4,
 // 5 and 8 are United States history in units named by their own codes: Grade 4 Worlds Collide, Colonization and the
 // Revolution ("WC.1", "RC.4", "AR.3"), Grade 5 the government, the Civil War and civil rights ("AG.1", "CN.1",
-// "CA.4"), Grade 8 colonial America to the Gilded Age ("CL.1", "FN.2", "GE.2", "CW.3", "GI.1"). Grades 6 and 7 share the
-// 2025 framework of eight geographic themes ("6/7.2.1", "6/7.7.2"); this app teaches the ancient world, religions and
-// early trade in Grade 6 and the world from about 600 to 1900 in Grade 7. Grade 9 is American Government, the high
-// school course Maryland tests ("SOG.2", "LB.1", "JB.2", "EP.3"). Only general units free of Canadian content are
+// "CA.4"), Grade 8 colonial America to the Gilded Age ("CL.1", "FN.2", "GE.2", "CW.3", "GI.1"), plus Maryland's own
+// units on the Louisiana Purchase ("NN.2"), Jacksonian Democracy ("GE.3") and westward expansion ("GE.5"). Grades 6
+// and 7 share the 2025 framework of eight geographic themes ("6/7.2.1", "6/7.7.2"); this app teaches the ancient world,
+// religions and early trade in Grade 6, and Grade 7 carries the world from about 600 past 1900 into industrialization,
+// globalization, apartheid and the Middle East (own units, because the two grades share one framework). Grade 9 is
+// American Government, the high school course Maryland tests ("SOG.2", "LB.1", "JB.2", "EP.3"). Only general units free of Canadian content are
 // adopted, and never another state's units about its Tribes. Maryland's own units (its symbols, economy, land, history
 // and government) are in ../units.
 export const PLAN_SOCIAL: Record<string, Entry[]> = {

@@ -53,4 +53,13 @@ describe("Wyoming", () => {
       expect(unit?.u.parentNote, id).toMatch(/Northern Arapaho/);
     }
   });
+
+  it("covers Grade 9 sample-space events and evaluating science claims", () => {
+    const math = wyoming.find(({ u }) => u.id === "wy-g9-sample-spaces");
+    const science = wyoming.find(({ u }) => u.id === "wy-g9-evaluating-claims");
+    expect(math?.c).toMatchObject({ grade: "9", subject: "math" });
+    expect(science?.c).toMatchObject({ grade: "9", subject: "science" });
+    expect(math?.u.standards["us-wy"]).toMatch(/^S\.CP\.1 · /);
+    expect(science?.u.standards["us-wy"]).toMatch(/^HS-ETS1-5 · /);
+  });
 });

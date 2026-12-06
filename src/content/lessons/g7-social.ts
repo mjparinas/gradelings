@@ -943,6 +943,12 @@ export const lessons: GradeLessons = {
     ["The purchase was in 1803; statehood came in 1836.", "1836 − 1803 = 33."],
     "33 years",
   ),
+  "social/ar-g7-precolumbian": lesson(
+    ["Pre-Columbian means before 1492. Societies across North America differed by place.", "Mississippian towns built mounds and farmed corn, beans and squash. Ancestral Puebloans built stone and cliff dwellings. Maya cities used writing and calendars.", "Compare food, homes and trade with archaeology and other sources; keep sacred practices out of the comparison."],
+    "Mississippian societies are especially known for building what?",
+    ["Towns often included flat-topped earthworks.", "They built large earthen mounds."],
+    "earthen mounds",
+  ),
   "social/ar-g7-westward": lesson(
     ["Manifest Destiny was the belief that the United States should spread across North America.", "The Indian Removal Act of 1830 forced nations west; many people died on the Trail of Tears, and many routes crossed Arkansas.", "The Mexican-American War (1846–1848) added the Southwest, and each new territory raised the question of slavery."],
     "Which president signed the Indian Removal Act of 1830?",
@@ -1224,6 +1230,24 @@ export const lessons: GradeLessons = {
     "Which mountains are the highest in the world?",
     ["They are in southern Asia.", "Mount Everest is part of them."],
     "the Himalayas",
+  ),
+  "social/ga-g7-southwest-asia-government": lesson(
+    ["Israel is a parliamentary democracy; Turkey is a presidential democracy.", "Saudi Arabia is an autocratic monarchy with limited citizen choice.", "Compare how much real power citizens have to choose leaders."],
+    "Which Southwest Asian country in this unit is an autocratic monarchy?",
+    ["Democracies hold meaningful elections.", "This country is led by a king."],
+    "Saudi Arabia",
+  ),
+  "social/ga-g7-southern-eastern-asia-government": lesson(
+    ["Japan and India are parliamentary democracies; South Korea is a presidential democracy.", "North Korea is an autocracy; China is a communist state with limited competitive elections.", "Citizen participation is the key comparison."],
+    "Which country is a presidential democracy?",
+    ["Japan and India use parliamentary systems.", "South Korea elects a president."],
+    "South Korea",
+  ),
+  "social/ga-g7-southern-eastern-asia-economies": lesson(
+    ["Japan and South Korea lean market; North Korea leans command; China and India are mixed.", "Specialization, tariffs, quotas, embargos and currency exchange shape Asian trade.", "Literacy, capital goods, resources and entrepreneurship influence growth."],
+    "Why does Japan import many raw materials and export cars and electronics?",
+    ["Japan has few natural resources.", "It specializes in high-value manufactured goods."],
+    "it has few raw materials, so it specializes and trades",
   ),
   // Indiana (us-in)
 "social/in-g7-japan": lesson(

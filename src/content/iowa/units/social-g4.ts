@@ -3,9 +3,10 @@ import { bankUnit, type Q } from "../own";
 
 // Iowa Grade 4 social studies, Our New Nation: how Iowa's population changed from mostly Native American to mostly
 // settlers from Europe and the eastern states (SS.4.14), what happened when these groups met (SS.4.15), and the
-// policies meant to bring settlers west (SS.4.16); and the immigrants who came to Iowa, where they settled and why
+// policies meant to bring settlers west (SS.4.16); the immigrants who came to Iowa, where they settled and why
 // (SS.4.18, SS.4.19), the policies that welcomed or restricted them (SS.4.22), their civic virtues (SS.4.23) and Iowa's
-// cultural makeup past and present (SS.4.21). The Revolution, westward expansion and budgets are adopted units.
+// cultural makeup past and present (SS.4.21); and protecting personal financial information (SS.4.26). The Revolution,
+// westward expansion and budgets are adopted units.
 
 const SETTLING: Q[] = [
   ["The Black Hawk Purchase opened land along the Mississippi to settlers in…", "1833", ["1492", "1776", "1950"], "It followed the Black Hawk War of 1832."],
@@ -70,6 +71,37 @@ const IMMIGRANTS: Q[] = [
   ["Today Iowa's cultural makeup includes Native, European, Latino, Black, Asian and African communities, and many…", "farm families", ["ocean fishing villages", "mountain ski towns", "desert oases"], "Agriculture shapes much of Iowa's culture.", true],
 ];
 
+const PROTECT: Q[] = [
+  ["A PIN is a…", "secret number that unlocks a card or account", ["public phone number", "school grade", "street address"], "PIN stands for personal identification number."],
+  ["You should treat a PIN like…", "a secret password", ["a sticker to share", "a joke", "a team cheer"], "Only you and a trusted grown-up should know it."],
+  ["If a friend asks for your bank account number, you should…", "say no and tell a trusted adult", ["text it right away", "post it online", "write it on the board"], "Account numbers are private."],
+  ["A strong password is…", "long and hard for others to guess", ["your first name only", "1234", "the word password"], "Mix letters and numbers when you can."],
+  ["Phishing is when someone…", "tricks you into giving secret information", ["goes fishing at a lake", "pays your bills", "teaches math"], "Fake messages can look real."],
+  ["A message that says \"Click now or lose your money!\" is often…", "a trick to scare you into clicking", ["a gift from school", "always from a bank", "required homework"], "Scare tactics are a warning sign."],
+  ["Before sharing personal information online, ask…", "a trusted adult", ["a stranger in a chat", "anyone with a funny video", "no one ever and click anyway"], "Grown-ups help you decide."],
+  ["Keeping your login secret helps…", "protect your family's money and accounts", ["make passwords weaker", "share accounts faster", "erase banks"], "Privacy is safety."],
+  ["You should not say your PIN out loud…", "in a crowded store or on a video", ["only at home with a parent who already helps you", "into a megaphone", "on a live stream for fun"], "Others might overhear."],
+  ["If you lose a bank card, a grown-up should…", "tell the bank right away", ["wait a year", "post the number online", "ignore it"], "Quick action limits harm."],
+  ["Account numbers belong…", "in private places, not on social posts", ["on posters", "in group chats for fun", "on classroom doors"], "Public posts are unsafe."],
+  ["A real bank will rarely ask you to…", "email your full password", ["help you in a branch", "mail a letter", "call their printed number"], "Be careful with unexpected asks."],
+  ["Covering the keypad when you enter a PIN…", "keeps nearby eyes from seeing it", ["makes the card break", "stops the machine forever", "shares the PIN"], "A simple habit helps."],
+  ["Sharing passwords with classmates…", "puts your accounts at risk", ["makes you safer", "is required by banks", "improves grades"], "Keep passwords private."],
+  ["If an email offers a free prize for your bank info, it is likely…", "a scam", ["a school award", "always true", "from a teacher"], "Free prizes that ask for bank info are suspicious."],
+  ["Personal financial information includes…", "PINs, passwords and account numbers", ["favorite colors only", "pet names only", "lunch menus"], "Money secrets stay private."],
+  ["Using the same easy password everywhere is…", "risky because one leak opens many accounts", ["the safest choice", "required by law", "better than long passwords"], "Unique passwords are safer."],
+  ["A trusted adult can help you…", "set safe habits for cards and logins", ["post PINs online", "share account numbers", "ignore warnings"], "Families learn together."],
+  ["Why do stores ask for a PIN with a debit card?", "to check that you are allowed to use the account", ["to learn your birthday song", "to share it with strangers", "to erase money"], "The PIN proves it's you."],
+  ["If a website looks odd and asks for your full card number, you should…", "stop and ask a grown-up", ["type everything fast", "send a photo of the card", "guess the password for them"], "Slow down when something feels wrong."],
+  ["Keeping paper with account numbers in a safe place…", "protects information from being stolen", ["helps thieves", "is useless", "replaces passwords"], "Paper can be private too."],
+  ["Logging out of a shared computer…", "keeps the next person out of your accounts", ["shares your password", "saves thieves time", "turns off privacy"], "End the session."],
+  ["A pop-up that says your device is infected and demands a card number is often…", "a scare tactic scam", ["a school lesson", "always the real bank", "required by law"], "Don't pay through scary pop-ups."],
+  ["Protecting financial information matters because…", "thieves can steal money or open fake accounts", ["money cannot be stolen", "banks ban privacy", "PINs are public"], "Privacy prevents loss."],
+  ["How should you answer a stranger who asks for your family's bank password?", "politely refuse and tell a trusted adult", ["whisper it once", "email it later", "post a hint online"], "Strangers should not get that info.", true],
+  ["Why might a fake text use a bank's name?", "to make the trick look believable", ["banks never have names", "texts cannot fake names", "kids must reply"], "Look-alike messages are common.", true],
+  ["What is one calm step if you clicked a suspicious link?", "tell a trusted adult right away", ["send more personal data", "hide the device forever", "share the link with friends"], "Quick honesty helps fix mistakes.", true],
+  ["Which habit best protects a debit card?", "keep the PIN secret and report a lost card", ["tape the PIN to the card", "lend the card to anyone", "photo both sides for social media"], "Secrecy plus quick reports help.", true],
+];
+
 export const SOCIAL_4: Unit[] = [
   bankUnit({
     id: "ia-g4-settling-iowa",
@@ -88,5 +120,14 @@ export const SOCIAL_4: Unit[] = [
     parentNote: "The immigrants who came to Iowa and why: German, Dutch, Norwegian, Danish, Czech, Irish, Welsh and Italian settlers in the 1800s, Mexican railroad workers, Tai Dam and Bosnian refugees and today's Latino communities; push and pull factors; policies that welcomed or restricted newcomers, such as Iowa's 1870 booklet for immigrants, the Chinese Exclusion Act and the 1918 Babel Proclamation; and the civic virtues of building new communities.",
     standards: ["SS.4.18; SS.4.21; SS.4.22; SS.4.23", "where immigrant groups settled, Iowa's cultural makeup, policies that encouraged or restricted immigration, and the civic virtues of immigrant groups"],
     items: IMMIGRANTS,
+  }),
+  bankUnit({
+    id: "ia-g4-protect-info",
+    title: "Protect Your Info",
+    emoji: "🔒",
+    blurb: "PINs, passwords and careful clicks",
+    parentNote: "Why it matters to protect personal financial information, and how: keeping PINs and passwords secret, not sharing account numbers, spotting phishing-style scare tactics, and asking a trusted adult before sharing private details.",
+    standards: ["SS.4.26", "why it is important and ways to protect personal financial information"],
+    items: PROTECT,
   }),
 ];

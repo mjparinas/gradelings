@@ -77,8 +77,8 @@ export type Visual =
   | { type: "tenFrame"; filled: number; extra?: number }
   /** Geometry figures: crossing lines, angles on a line, triangles, similar figures, regular polygons. */
   | DiagramVisual
-  /** An analog clock. */
-  | { type: "clock"; hour: number; minute: number }
+  /** An analog clock. When `hourOnly`, the minute hand is hidden (hour-hand practice). */
+  | { type: "clock"; hour: number; minute: number; hourOnly?: boolean }
   /** A number line; `blankAt` shows a "?" at that value, `jumps` draws hops. */
   | {
       type: "numberLine";
@@ -259,6 +259,18 @@ export interface InputQuestion extends BaseQuestion {
   suffix?: string;
 }
 
+/**
+ * Type a short word or phrase on the device keyboard (Grades 5–9). Closed answers only: matched to
+ * `answer` / `accept` after a forgiving normalise (case, spaces, punctuation, CA/US spelling).
+ */
+export interface WriteQuestion extends BaseQuestion {
+  kind: "write";
+  /** The canonical answer, Canadian spelling, at most 30 characters. */
+  answer: string;
+  /** Other answers that also count (synonyms or short alt phrasings). */
+  accept?: string[];
+}
+
 /** Tap parts of a bar until exactly `target` of its `parts` equal parts are shaded. */
 export interface ShadeQuestion extends BaseQuestion {
   kind: "shade";
@@ -358,6 +370,7 @@ export type Question =
   | OrderQuestion
   | SortQuestion
   | InputQuestion
+  | WriteQuestion
   | ShadeQuestion
   | PlaceQuestion
   | MatchQuestion

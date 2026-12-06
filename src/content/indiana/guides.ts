@@ -196,7 +196,7 @@ export const INDIANA_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} is Algebra I, with some geometry, and English classes read and write more closely. Science is Biology and Integrated Chemistry and Physics. Social studies in ${APP_NAME} is United States Government, which every Indiana student takes for graduation, including Indiana's own state and local government, plus the core ideas of Economics.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} is Algebra I, and English classes read and write more closely. Science is Biology and Integrated Chemistry and Physics. Social studies in ${APP_NAME} is United States Government, which every Indiana student takes for graduation, including Indiana's own state and local government, plus the core ideas of Economics.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

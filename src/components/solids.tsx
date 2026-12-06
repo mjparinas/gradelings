@@ -88,7 +88,7 @@ function BoxSolid({ labels, cube }: { labels?: SolidLabels; cube?: boolean }) {
         <>
           {labels?.length && <T x={x0 + fw / 2} y={y1 + 16}>{labels.length}</T>}
           {labels?.height && <T x={x0 - 6} y={y0 + fh / 2} anchor="end">{labels.height}</T>}
-          {labels?.width && <T x={x1 + dx / 2 + 4} y={y1 + dy / 2 + 18} anchor="start">{labels.width}</T>}
+          {labels?.width && <T x={x1 + dx / 2 + 6} y={y1 + dy / 2 + 10} anchor="start">{labels.width}</T>}
         </>
       )}
     </g>
@@ -125,7 +125,7 @@ function StackedSolid({ labels }: { labels?: SolidLabels }) {
       {labels?.edge && <T x={cx + s / 2} y={cy - s / 2}>{labels.edge}</T>}
       {labels?.length && <T x={x0 + fw / 2} y={y1 + 16}>{labels.length}</T>}
       {labels?.height && <T x={x0 - 6} y={y0 + fh / 2} anchor="end">{labels.height}</T>}
-      {labels?.width && <T x={x1 + dx / 2 + 4} y={y1 + dy / 2 + 18} anchor="start">{labels.width}</T>}
+      {labels?.width && <T x={x1 + dx / 2 + 6} y={y1 + dy / 2 + 10} anchor="start">{labels.width}</T>}
     </g>
   );
 }
@@ -234,8 +234,8 @@ function PyramidSolid({ labels }: { labels?: SolidLabels }) {
 // ---------- Nets ----------
 
 /** Scale a net drawn in its own units to fit the picture, centred, with its measurements on its edges. */
-function Net({ width, height, children }: { width: number; height: number; children: (s: number) => ReactNode }) {
-  const s = Math.min(212 / width, 150 / height);
+function Net({ width, height, labelMargin = 0, children }: { width: number; height: number; labelMargin?: number; children: (s: number) => ReactNode }) {
+  const s = Math.min((212 - 2 * labelMargin) / width, (150 - 2 * labelMargin) / height);
   return <g transform={`translate(${(W - width * s) / 2} ${(H - height * s) / 2})`}>{children(s)}</g>;
 }
 
@@ -243,6 +243,16 @@ const netLine = { stroke: INK, strokeWidth: 2, strokeLinejoin: "round" as const 
 
 function rect(x: number, y: number, w: number, h: number, fill: string, key: string) {
   return <rect key={key} x={x} y={y} width={w} height={h} fill={fill} {...netLine} />;
+}
+
+/** A dimension bracket from one end of an outer edge to the other. */
+function NetDimension({ x, y, span, label, vertical }: { x: number; y: number; span: number; label: string; vertical?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})${vertical ? " rotate(-90)" : ""}`}>
+      <path d={`M 0 -10 V -4 M 0 -7 H ${span} M ${span} -10 V -4`} fill="none" stroke={INK} strokeWidth="1.5" />
+      <T x={span / 2} y={-18}>{label}</T>
+    </g>
+  );
 }
 
 function BoxNet({ labels, cube }: { labels?: SolidLabels; cube?: boolean }) {
@@ -253,8 +263,9 @@ function BoxNet({ labels, cube }: { labels?: SolidLabels; cube?: boolean }) {
   const h = ph;
   const tw = 2 * h + l;
   const th = 2 * h + 2 * w;
+  const hasDimensions = !cube && (labels?.length || labels?.width || labels?.height);
   return (
-    <Net width={tw} height={th}>
+    <Net width={tw} height={th} labelMargin={hasDimensions ? 15 : 0}>
       {(s) => (
         <g>
           {rect(h * s, 0, l * s, h * s, p[1], "back")}
@@ -267,13 +278,9 @@ function BoxNet({ labels, cube }: { labels?: SolidLabels; cube?: boolean }) {
             labels?.edge && <T x={(h + l / 2) * s} y={(h + w / 2) * s}>{labels.edge}</T>
           ) : (
             <>
-              {labels?.length && <T x={(h + l / 2) * s} y={(h + w / 2) * s}>{labels.length}</T>}
-              {labels?.width && (
-                <g transform={`rotate(-90 ${(h / 2) * s} ${(h + w / 2) * s})`}>
-                  <T x={(h / 2) * s} y={(h + w / 2) * s}>{labels.width}</T>
-                </g>
-              )}
-              {labels?.height && <T x={(h + l / 2) * s} y={(h + w + h / 2) * s}>{labels.height}</T>}
+              {labels?.length && <NetDimension x={h * s} y={0} span={l * s} label={labels.length} />}
+              {labels?.width && <NetDimension x={0} y={(h + w) * s} span={w * s} label={labels.width} vertical />}
+              {labels?.height && <NetDimension x={(h + l) * s} y={h * s} span={h * s} label={labels.height} />}
             </>
           )}
         </g>

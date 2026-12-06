@@ -4,6 +4,28 @@ import { copyOf, from } from "./kit";
 
 /** Arkansas's own Grade 6 science units (`ar-` ids): copies of other states' units without their places, plus Arkansas items. */
 export const UNITS: Unit[] = [
+  // A copy of wa-g6-weather without its questions about other states' places.
+  copyOf(
+    from(washingtonScience6, "wa-g6-weather"),
+    {
+      id: "ar-g6-weather",
+      title: "Weather Systems",
+      emoji: "🌧️",
+      blurb: "The water cycle, air masses and fronts.",
+      parentNote:
+        "Practices how the sun and gravity drive the water cycle (6-ESS2-4) and how air masses and fronts change the weather (6-ESS2-5), with Arkansas examples such as Gulf moisture and cold fronts that can spark storms. Building physical water-cycle or air-mass models is an offline companion; the app uses diagrams and datasets only.",
+      standards: ["6-ESS2-4; 6-ESS2-5", "the water cycle driven by the sun and gravity, and how air masses change the weather"],
+    },
+    [
+      ["Warm, moist air from the Gulf moving over Arkansas often brings…", "humid weather and thunderstorms", ["snowstorms every day", "dry desert air", "no clouds ever"], "Moist air makes clouds and rain."],
+      ["When a cold front pushes into warm, humid air over Arkansas, it often causes…", "thunderstorms", ["a week of still heat with no change", "calm, clear skies only", "the air to freeze solid overnight"], "Warm air is forced up quickly."],
+      ["Rain that falls in the Ozarks flows downhill because of…", "gravity", ["magnetism", "sunlight alone", "the moon's color"], "Water flows downhill."],
+      ["A large body of air with similar temperature and humidity is an…", "air mass", ["front", "jet stream", "aquifer"], "Air masses can be huge."],
+      ["The boundary between two air masses is a…", "front", ["ridge only", "trough of a wave", "valley"], "Weather often changes there."],
+      ["A barometer reading drops quickly. What weather is likely?", "a storm", ["clear skies", "no change", "a long heat wave with no clouds"], "Falling pressure often means a storm is coming.", true],
+      ["Why does gravity matter in the water cycle?", "It pulls precipitation and runoff downhill", ["It makes water evaporate", "It forms clouds by itself", "It heats oceans"], "Down to the sea.", true],
+    ],
+  ),
   // A copy of wa-g6-design without its questions about other states' places.
   copyOf(
     from(washingtonScience6, "wa-g6-design"),

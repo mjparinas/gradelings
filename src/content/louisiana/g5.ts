@@ -1,5 +1,5 @@
 import type { Course } from "../types";
-import type { Pool } from "../placement";
+import { courseOf, type Pool } from "../placement";
 import { units as albertaG5Science_units } from "../alberta/g5-science";
 import { STORY_READER_5 as californiaUnitsLanguageG5_STORY_READER_5 } from "../california/units/language-g5";
 import { INFO_READER_5 as californiaUnitsLanguageG5_INFO_READER_5 } from "../california/units/language-g5";
@@ -20,6 +20,7 @@ import { SPELLING_5 as washingtonUnitsLanguageSpelling_SPELLING_5 } from "../was
 import { G5_UNITS as washingtonUnitsMathMiddle_G5_UNITS } from "../washington/units/math-middle";
 import { SCIENCE_5 as washingtonUnitsScience35_SCIENCE_5 } from "../washington/units/science-35";
 import { withLessons } from "../lessons";
+import { las } from "./cite";
 import { louisianaGrade } from "./kit";
 import { LESSONS } from "./lessons/g5";
 import { OWN } from "./units/own-g5";
@@ -34,4 +35,17 @@ const POOL: Pool = {
   social: [...californiaUnitsSocialG7_SOCIAL_7, ...gradesG8Social_course.units, ...newYorkUnitsSocialG9_UNITS, ...oregonUnitsSocialG67_OWN_SOCIAL_7, ...newYorkUnitsSocialG5_UNITS],
 };
 
-export const courses: Course[] = withLessons(louisianaGrade("5", POOL, OWN), LESSONS);
+const french = courseOf("us-la", las, "5", "core-french", [
+  "Recognize familiar French words and short phrases in everyday contexts.",
+  "Understand simple questions and responses about age, interests, and people.",
+], {
+  share: {
+    "sons-et-accents": ["MOD.CLL.NL.2.3", "recognizing basic French sounds, accents, and familiar letter patterns"],
+    nombres: ["MOD.COD.NL.1.1", "recognizing and using French numbers in simple number games"],
+    "genre-et-nombre": ["MOD.CLL.NL.2.3", "recognizing basic vocabulary for gender and number of familiar nouns"],
+    gouts: ["MOD.CLL.NL.1.2; MOD.CLL.NL.2.2", "understanding and answering simple questions about likes and dislikes"],
+    descriptions: ["MOD.CLL.NL.2.2; MOD.CLL.NL.2.3", "understanding simple descriptions and familiar vocabulary"],
+  },
+});
+
+export const courses: Course[] = [...withLessons(louisianaGrade("5", POOL, OWN), LESSONS), french];

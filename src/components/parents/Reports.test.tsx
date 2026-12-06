@@ -52,9 +52,15 @@ function practice(): AppEvent[] {
 }
 
 beforeEach(() => {
+  // Pin noon so "yesterday" never sits on a day boundary (CI can start a shard just before midnight UTC).
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-06-15T12:00:00.000Z"));
   useStore.setState({ profiles: [kid("a", "Ava")], settings: {}, events: practice(), activeId: "a", family: { plan: "premium", trialEndsAt: 0, updatedAt: 1 } });
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("ReportsPage", () => {
   it("asks for a child first when there are none", () => {

@@ -5,7 +5,8 @@ import { coursesInFramework } from "../index";
 import { hashSeed, withSeed } from "../random";
 import type { MistakeQuestion, Question } from "../types";
 import { withRich } from "./index";
-import { factsAndOpinions, frenchHobbies, frenchLinkers, mapLines, spanishFoods, agreementError, deviceExamples, ecosystemRoles, elementSymbols, gasGiants, heatAdded, idiomMeanings, newtonsLaws, notParallel, rootMeanings, storyElements, betweenZeroAndNegativeOne, distributeMistake, exponentLaws, fractionAddMistake, linearEquationMistake, perfectSquares, rightTriangles, decimalFractions, equalFractions, fractionDecimals, fractionWords, integerLineMistake, mixedNumberMistake, multiplyMistake, oneStepMistake, percentFractions, twoStepMistake, equivalentFill } from "./questions";
+import { factsAndOpinions, frenchHobbies, frenchLinkers, mapLines, spanishFoods, agreementError, deviceExamples, ecosystemRoles, elementSymbols, gasGiants, heatAdded, idiomMeanings, newtonsLaws, notParallel, rootMeanings, storyElements, wordRootWrite, betweenZeroAndNegativeOne, distributeMistake, exponentLaws, fractionAddMistake, linearEquationMistake, perfectSquares, rightTriangles, decimalFractions, equalFractions, fractionDecimals, fractionWords, integerLineMistake, mixedNumberMistake, multiplyMistake, oneStepMistake, percentFractions, twoStepMistake, equivalentFill } from "./questions";
+import { isRightTypedAnswer } from "@/lib/typedAnswer";
 import { RICH } from "./units";
 
 const seeds = Array.from({ length: 12 }, (_, i) => i);
@@ -109,7 +110,7 @@ describe("question kinds shape", () => {
   it("every rich question is one of the new kinds", () => {
     const kinds = new Set<Question["kind"]>();
     for (const units of Object.values(RICH)) for (const source of Object.values(units)) for (const q of withSeed(3, () => source({ difficulty: 2 }))) kinds.add(q.kind);
-    expect([...kinds].sort()).toEqual(["fill", "highlight", "match", "mistake", "multi", "say", "tiles"]);
+    expect([...kinds].sort()).toEqual(["fill", "highlight", "match", "mistake", "multi", "say", "tiles", "write"]);
   });
 });
 
@@ -296,8 +297,7 @@ describe("Grade 6 to 9 language and science questions", () => {
   it("matching questions for sayings, devices, story elements and Newton's laws have distinct sides", () => {
     for (let s = 0; s < 60; s++)
       withSeed(s, () => {
-        for (const q of [...idiomMeanings(), ...deviceExamples(), ...storyElements(), ...newtonsLaws()]) {
-          if (q.kind !== "match") throw new Error("kind");
+        for (const q of [...idiomMeanings(), ...deviceExamples(), ...storyElements(), ...newtonsLaws()].filter((x) => x.kind === "match")) {
           expect(new Set(q.pairs.map((p) => p.left.label)).size).toBe(q.pairs.length);
           expect(new Set(q.pairs.map((p) => p.right.label)).size).toBe(q.pairs.length);
         }
@@ -312,6 +312,21 @@ describe("Grade 6 to 9 language and science questions", () => {
           const q = make()[0];
           if (q.kind !== "multi") throw new Error("kind");
           for (const c of q.choices) expect(q.answers.includes(c.id), c.label).toBe(truth.has(c.label));
+        }
+      });
+  });
+  it("write pilots have short closed answers that match forgivingly", () => {
+    for (let s = 0; s < 40; s++)
+      withSeed(s, () => {
+        for (const make of [wordRootWrite, gasGiants, elementSymbols, rootMeanings, storyElements]) {
+          const writes = make().filter((q) => q.kind === "write");
+          expect(writes.length).toBeGreaterThan(0);
+          for (const q of writes) {
+            if (q.kind !== "write") continue;
+            expect(q.answer.length).toBeLessThanOrEqual(30);
+            expect(isRightTypedAnswer(q.answer, q.answer.toUpperCase(), q.accept)).toBe(true);
+            checkQuestion(q, { grade: "7" });
+          }
         }
       });
   });

@@ -22,6 +22,7 @@ import { AccountPage, AuthForm } from "./Account";
 import { ChildrenPage } from "./Children";
 import { FirstChild } from "./FirstChild";
 import { Gate } from "./Gate";
+import { HelpAtHomeLink, HelpAtHomePage } from "./HelpAtHome";
 import { Overview } from "./Overview";
 import { PlacementPage } from "./Placement";
 import { ReportCardsPage } from "./ReportCards";
@@ -152,6 +153,7 @@ function Shell({ children, active, pending }: { children: ReactNode; active: str
       <div className="print:hidden">
         <FeedbackLink audience="parent" signedIn={Boolean(family.account)} />
         <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pb-6 text-center">
+          <HelpAtHomeLink />
           <WhatsNewLink />
           {videosOn && <a href="#/videos" className="text-sm font-semibold text-ink-soft underline">Training videos</a>}
         </p>
@@ -203,6 +205,9 @@ const Section = memo(function Section({ hash, billing, onBilling }: { hash: stri
       break;
     case "whats-new":
       page = <WhatsNewPage />;
+      break;
+    case "at-home":
+      page = <HelpAtHomePage childId={path[1]} />;
       break;
     case "reports":
       page = <ReportsPage childId={path[1]} />;

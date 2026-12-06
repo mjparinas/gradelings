@@ -691,7 +691,7 @@ export const FEATURE_EMAILS: FeatureEmail[] = [
     subject: "What we keep about your child (very little)",
     preheader: "A first name, a grade and practice results. That's it.",
     title: "Private by design",
-    intro: "We store very little about each child: a first name or nickname, a grade, an optional birth year, an avatar and practice results. No photos, no voice recordings and no free text from children.",
+    intro: "We store very little about each child: a first name or nickname, a grade, an optional birth year, an avatar and practice results. No photos, no voice recordings, no chat and no free-form writing. In Grades 5 to 9 a short typed answer on a closed question may be kept when missed (up to 30 characters).",
     points: [
       "No ads, ever. We never sell data.",
       "You can export everything or delete everything, any time.",
@@ -932,6 +932,24 @@ export const FEATURE_EMAILS: FeatureEmail[] = [
     shot: parents("#/overview", "Ways to help", "Practice cue"),
     alt: "The Practice cue picker under Ways to help on the parent Overview",
     flag: "practice-routine",
+  },
+  {
+    id: "help-at-home",
+    tier: "free",
+    subject: "Five minutes, no supplies: ideas for home",
+    preheader: "Quick ideas for each subject, picked for your child's grade.",
+    title: "Help at home",
+    intro: "Want to help but not sure where to start? The parent area now has quick ideas for each child, a few minutes each, with nothing to buy.",
+    points: [
+      "Three ideas each for math, reading and writing, science and social studies, plus what children that age usually work on.",
+      "Only the subjects your child has switched on, at the level they practise each one at.",
+      "Find it under Overview > Ways to help, or Help at home at the bottom of the parent area.",
+      "Help at home is free for every family.",
+    ],
+    dyk: "A short, calm try beats a long session. Pick one idea, keep it light and stop while it's still fun.",
+    button: { label: "See ideas for home", path: "/parents/#/at-home" },
+    shot: parents("#/at-home"),
+    alt: "Help at home ideas in the parent area, with quick activities for math and reading",
   },
 ];
 

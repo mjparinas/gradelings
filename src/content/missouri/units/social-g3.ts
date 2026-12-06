@@ -299,7 +299,7 @@ export const SOCIAL_3: Unit[] = [
     blurb: "A border state, and how Missouri changed after",
     parentNote:
       "The Dred Scott case and its effect on the nation, Missouri as a divided border state in the Civil War, and how education, transportation and communication changed Missouri afterward.",
-    standards: ["3.H.3.E.a; 3.H.3.G.a; 3.H.3.G.c; 3.H.3.B.b", "the Dred Scott decision, Missouri's role in the Civil War as a border state, and changes since the war"],
+    standards: ["3.H.3.E.a; 3.H.3.G.a; 3.H.3.G.b; 3.H.3.G.c; 3.H.3.B.b", "the Dred Scott decision, Missouri's role in the Civil War as a border state, the war's consequences in Missouri, and changes since"],
     items: CIVIL_WAR,
   }),
   bankUnit({
@@ -309,7 +309,7 @@ export const SOCIAL_3: Unit[] = [
     blurb: "The constitution, the three branches and you",
     parentNote:
       "The purposes of the Missouri Constitution and its Bill of Rights, how state laws are made and changed, the General Assembly, governor and courts, settling disputes peacefully, and how citizens take part.",
-    standards: ["3.PC.1.B.a; 3.PC.1.B.b; 3.PC.1.B.c; 3.GS.2.A.a; 3.GS.2.B.a; 3.GS.2.D.a; 3.PC.1.D.a", "the Missouri Constitution, how state laws are made, the three branches of Missouri's government, and responsible citizenship"],
+    standards: ["3.PC.1.B.a; 3.PC.1.B.b; 3.PC.1.B.c; 3.PC.1.C.a; 3.GS.2.A.a; 3.GS.2.B.a; 3.GS.2.D.a; 3.PC.1.D.a", "the Missouri Constitution, how state laws are made, how individual rights are protected in the state, the three branches of Missouri's government, and responsible citizenship"],
     items: GOVERNING,
   }),
   bankUnit({

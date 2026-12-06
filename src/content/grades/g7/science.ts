@@ -437,8 +437,8 @@ const CHEM_BANK: Item[] = [
     hint: "Metals are usually shiny, bendable and good conductors. Copper is used in electrical wires.",
   },
   {
-    prompt: "Which property is typical of a solid non-metal, such as sulphur?",
-    right: "dull and brittle",
+    prompt: "Which description usually fits a solid non-metal like sulphur?",
+    right: "dull and breaks easily",
     wrong: ["shiny and bendable", "a good conductor of electricity", "easy to hammer into thin sheets"],
     hint: "Non-metals are usually poor conductors, and as solids they tend to be dull and break easily.",
   },

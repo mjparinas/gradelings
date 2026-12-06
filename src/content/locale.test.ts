@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COURSES } from "./all";
 import { canadianWords, gradeName, localeOf, localizeCopy, localizeQuestion, localizeText, localizeUnit, questionText, regionKind, US_SPELLING, usNumbers, usSpelling } from "./locale";
 import { FRAMEWORKS, getFramework } from "./frameworks";
+import { coursesInFramework } from "./index";
 import { withSeed } from "./random";
 import type { Question, Unit } from "./types";
 
@@ -24,6 +25,20 @@ describe("US spelling", () => {
       if (text.startsWith("Count")) expect(out).toBe("Count the colors?");
       else expect(out).toBe(text);
     }
+  });
+
+  it("uses US spelling for sulphur in shared science content", () => {
+    const text = "Sulphur is an element.";
+    expect(localizeText(text, "en-CA")).toBe(text);
+    expect(localizeText(text, "en-US")).toBe("Sulfur is an element.");
+    expect(usSpelling("Katherine Johnson was born in White Sulphur Springs.")).toBe("Katherine Johnson was born in White Sulphur Springs.");
+    const gradeSixScience = COURSES.filter((c) => c.grade === "6" && c.subject === "science");
+    const unit = coursesInFramework(gradeSixScience, "us-nc")[0]?.units.find((u) => u.id === "atoms-and-elements");
+    expect(unit).toBeDefined();
+    const questions = Array.from({ length: 20 }, (_, seed) => withSeed(seed, () => unit!.generate({ difficulty: 2 }))).flat();
+    const question = questions.find((q) => q.kind === "choice" && q.prompt.includes("solid non-metal like sulfur"));
+    expect(question?.kind).toBe("choice");
+    if (question?.kind === "choice") expect(question.choices.find((c) => c.id === question.answer)?.label).toBe("dull and breaks easily");
   });
 
   it("only maps a Canadian word to a different word", () => {

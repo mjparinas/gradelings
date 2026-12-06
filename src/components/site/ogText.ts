@@ -84,6 +84,7 @@ export function cardQuestion(q: Question): OgQuestion | undefined {
     return { prompt: q.prompt, choices: q.choices.map((c) => c.label) };
   }
   if (q.kind === "input") return { prompt: q.prompt, suffix: q.suffix && plain(q.suffix) ? q.suffix : undefined };
+  if (q.kind === "write") return { prompt: q.prompt };
   return undefined;
 }
 

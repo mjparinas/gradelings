@@ -48,7 +48,7 @@ export const FOCUS: Record<string, string[]> = {
   "4/science": SCIENCE("Energy and waves, plant and animal structures, and Earth's changing surface", "making models and comparing solutions"),
   "5/science": SCIENCE("Matter and its changes, energy in food webs, and Earth's systems and the sun and stars", "measuring, graphing and designing devices"),
   "6/science": SCIENCE("Cells and body systems, plant reproduction, heat and thermal energy, weather and climate, and resources", "analyzing data and building models"),
-  "7/science": SCIENCE("Atoms and chemical reactions, ecosystems and energy flow, the rock cycle and Earth's surface", "arguing from evidence"),
+  "7/science": SCIENCE("Atoms and chemical reactions, ecosystems and energy flow, the rock cycle, Earth's surface, resources and natural hazards", "arguing from evidence"),
   "8/science": SCIENCE("Forces and motion, energy and waves, heredity and natural selection, Earth's history, and the solar system", "planning investigations and using math"),
   "9/science": SCIENCE("Biology and physical science: cells, DNA and heredity, ecosystems, matter, forces and energy", "explaining with evidence and models"),
 

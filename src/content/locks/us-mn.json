@@ -317,7 +317,7 @@
       "super-sentences text=127a9846e3 std=40832463ba q=cee1adb645",
       "word-builders text=31c0e4d41e std=049505880e q=ca7b8000df",
       "sound-alikes text=810d4b50da std=064b50b3cd q=f98b14b28a",
-      "paragraph-power text=63c57da3d3 std=b840d7839f q=885b2d81f3",
+      "paragraph-power text=0b05312fed std=b840d7839f q=abfa4dee49",
       "grammar-4 text=fde06ce4d5 std=dc4aea8177 q=5f70cefe50",
       "wa-g4-media-and-sources text=2a7358cba8 std=09e6baf8c7 q=934ad941b1",
       "wa-g4-spelling-rules text=5e5052b56c std=481887c5c5 q=aa8d1f716c",
@@ -381,7 +381,7 @@
       "figurative-language text=dca8bec883 std=aafa4cbe70 q=5d50f18ae7",
       "purpose-and-structure text=d1e9ccc6e8 std=93797bab42 q=b07dca097e",
       "context-clues text=022a00b494 std=6aeee4c645 q=2eb1ac232b",
-      "word-roots text=2558284043 std=fd025d19a7 q=09a2072023",
+      "word-roots text=2558284043 std=fd025d19a7 q=5b9a7b3f7d",
       "complex-sentences text=ac4c5531ea std=89ec8a5fd4 q=541e2d5520",
       "punctuation-power text=fb7f3d7d02 std=c031e312df q=c61867de33",
       "media-smarts text=e34e2d845a std=ea66bcb02b q=943a38fda8",
@@ -487,7 +487,7 @@
   "6/science": {
     "overview": "6493a4087b",
     "units": [
-      "solar-system text=6be0e2dfe8 std=6bb905a7ee q=ec7758be5b",
+      "solar-system text=6be0e2dfe8 std=6bb905a7ee q=7240e18ed2",
       "rock-cycle text=c0862523ac std=4900e4cec3 q=6a0197b296",
       "mn-g6-plate-tectonics text=c060119be2 std=63972823f9 q=a22dde157d",
       "mn-g6-earth-surface text=72923a1f5e std=974dcfc774 q=89a6f83ed4",
@@ -602,7 +602,7 @@
     "units": [
       "close-reading text=b5e48e1704 std=14f08ebbc6 q=9a7ad6cfde",
       "literary-devices text=807aa8d25d std=fdbf179dca q=92bd771be1",
-      "word-study text=e9a31820f1 std=1501dadd0d q=15f2dda6fa",
+      "word-study text=e9a31820f1 std=1501dadd0d q=d5161b7efe",
       "irony-satire-8 text=4b6cba0527 std=68db7c5463 q=291e5761a1",
       "narrator-8 text=b609477509 std=1fb075b746 q=6c18973e7e",
       "forms-features-8 text=612838fad2 std=b6029646db q=bb2163dc62",
@@ -635,13 +635,13 @@
     "units": [
       "particles-and-matter text=5f907e8fe3 std=06b38d35bc q=0be7609581",
       "light-and-radiation text=9e640798cf std=5e00e92c32 q=9cc1a70761",
-      "atoms-and-elements text=7c83b3e634 std=4ff2eb1fd3 q=7e2eecbebf",
+      "atoms-and-elements text=7c83b3e634 std=4ff2eb1fd3 q=1442a05703",
       "circuits-and-static text=b28ece42b0 std=b96fd8241f q=a01cfadf82",
       "wa-g8-fields text=8fbd720783 std=b5a194f160 q=603f693f54",
       "newtons-laws text=82d3736748 std=bef0b86ea5 q=de7396dbf8",
       "nb-motion-forces-8 text=a3e4ee29f0 std=6e7f4191d1 q=4f1a481301",
       "wa-g8-energy text=b848db1d45 std=e4ea1658fd q=cdf3dadeb8",
-      "wa-g7-reactions text=ab228d4e77 std=29309218a8 q=cfd3d54d6f",
+      "wa-g7-reactions text=ab228d4e77 std=29309218a8 q=487a148e3f",
       "wa-g6-thermal text=f69707e753 std=2e817b5342 q=369cdfaaee"
     ]
   },
@@ -671,7 +671,7 @@
     "overview": "7d6e4523b9",
     "units": [
       "close-reading text=1934195db9 std=b18f177537 q=f9de480cb6",
-      "literary-elements text=c987189fb1 std=356a145309 q=6bb0625bc1",
+      "literary-elements text=c987189fb1 std=356a145309 q=c7e8aa4405",
       "grammar-and-style text=8039e9ed51 std=632bcf4ab6 q=dba6ff55c7",
       "word-parts-9 text=2f90f3f2bb std=9991cd76ef q=12c40c9d05",
       "devices-9 text=320de0c79d std=9b32c8bc49 q=2531ff43de",
@@ -689,8 +689,8 @@
     "units": [
       "exponent-laws text=14558089af std=18a645cd33 q=8fb7aa1d0b",
       "polynomials text=608ddf33d1 std=aa0a2e38f2 q=3a3e17fe5c",
-      "multi-step-equations text=834b6c0c60 std=93e01fc824 q=4823df05ba",
-      "linear-relations text=d5718915ca std=b819f86394 q=5737c7d8a8",
+      "multi-step-equations text=834b6c0c60 std=93e01fc824 q=b8b374bbc8",
+      "linear-relations text=d5718915ca std=b819f86394 q=c2016c0863",
       "statistics-in-society text=9e4081b498 std=9d45f38c2a q=bae78cb576",
       "number-sets-9 text=2e841b16e4 std=c44bf1a887 q=0bb5534a95",
       "expressions-9 text=c4cbafb40c std=d731838bc9 q=a48fbbb76c",
@@ -711,7 +711,7 @@
     "units": [
       "cells-from-cells text=bf9b3d6d2e std=c07a7590d2 q=17bf1b2a92",
       "reproduction text=d702789bd4 std=794efd12b3 q=c9637838d5",
-      "atoms-and-electrons text=5dc2e26422 std=26c5edb36b q=77c28ee671",
+      "atoms-and-electrons text=5dc2e26422 std=26c5edb36b q=8665bb8257",
       "bonding-and-reactions text=8a0ea04bc7 std=1e7c947461 q=05ec43f844",
       "electric-current text=2c145f84d8 std=e6d33f19e3 q=5b1b6f1973",
       "photosynthesis-respiration-9 text=aa7d1dc3bb std=4f37b7130a q=a8703c2a22",

@@ -39,7 +39,7 @@ export const FOCUS: Record<string, string[]> = {
   "6/language": ELA("analyzing arguments and sources", "argument writing with evidence"),
   "7/language": ELA("evaluating claims and media", "argument and research writing"),
   "8/language": ELA("analyzing how authors build meaning", "writing that weighs evidence and counterclaims"),
-  "9/language": ELA("complex literature and information texts", "argument, analysis and research"),
+  "9/language": ELA("complex literature and information texts", "argument, analysis, evidence, revision and listening carefully to a speaker's claims"),
 
   "k/science": ["Pushes and pulls", "Weather and climate", "What plants and animals need"],
   "1/science": ["Light and sound", "How plants and animals survive and grow", "Patterns of the sun, moon and stars"],
@@ -61,5 +61,5 @@ export const FOCUS: Record<string, string[]> = {
   "6/social": ["Early humans and the first civilizations", "Ancient Greece, Rome, China and India", "Beliefs, trade and the spread of ideas"],
   "7/social": ["The world from 500 to 1500: Africa, Asia, the Americas and Europe", "Three worlds meet: exploration and its effects", "Governments, economies and cultures of the Americas"],
   "8/social": ["United States history from the Revolution to Reconstruction", "The Constitution, rights and citizenship", "Industry, reform and the Civil War, and New Jersey's part in them"],
-  "9/social": ["Civics: how government works in New Jersey and the United States", "Rights, voting and taking part", "Money smarts: earning, saving, credit and investing"],
+  "9/social": ["Civics: how government works in New Jersey and the United States", "Rights, voting, fairness and civil liberties", "Industry and labor in New Jersey after Reconstruction, plus money smarts"],
 };

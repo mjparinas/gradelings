@@ -18,6 +18,9 @@ describe("Kentucky", () => {
         "ky-g1-kentucky-government",
         "ky-g2-kentucky-laws",
         "ky-g3-kentucky-and-the-world",
+        "ky-g3-world-regions-maps",
+        "ky-g7-maps-600-1600",
+        "ky-g7-inquiry-600-1600",
         "ky-g4-colonial-kentucky",
         "ky-g5-kentucky-settlers",
         "ky-g8-kentucky-and-the-nation",
@@ -30,7 +33,9 @@ describe("Kentucky", () => {
     const social = (grade: string) => kentucky.filter(({ c }) => c.grade === grade && c.subject === "social").map(({ u }) => u.id);
     expect(social("4")).toEqual(expect.arrayContaining(["wa-g5-thirteen-colonies", "ky-g4-colonial-kentucky", "ky-g4-colonial-government"]));
     expect(social("5")).toEqual(expect.arrayContaining(["ca-g5-revolution", "ca-g5-constitution", "ky-g5-citizenship"]));
+    expect(social("3")).toEqual(expect.arrayContaining(["ky-g3-kentucky-and-the-world", "ky-g3-world-regions-maps", "ky-g3-world-inventors"]));
     expect(social("6")).toEqual(expect.arrayContaining(["ca-g6-greece-rome", "ky-g6-greece-rome-kentucky"]));
+    expect(social("7")).toEqual(expect.arrayContaining(["ky-g7-maps-600-1600", "ky-g7-inquiry-600-1600", "ca-g7-rome-byzantium"]));
     expect(social("8")).toContain("ky-g8-kentucky-and-the-nation");
     expect(social("9")).toEqual(expect.arrayContaining(["ca-g9-three-branches", "ky-g9-governing-kentucky", "ky-g9-personal-finance"]));
   });

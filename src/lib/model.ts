@@ -148,7 +148,7 @@ export type AppEvent = EventBase &
         q?: string;
         /** The question's right answer as text, for plain choice and typed questions (`answerLabel`; flag `recent-problems`). Lets a parent see the answer to a question that was missed. */
         a?: string;
-        /** What the child answered on a first-try miss (`answerLabel`), so a parent sees the slip and a teacher the common one. Never free text: always one of the question's own choices or a typed number. */
+        /** What the child answered on a first-try miss (`answerLabel`), so a parent sees the slip and a teacher the common one. A choice's own label, a typed number (`input`), or a short closed `write` answer (Grades 5–9). */
         g?: string;
         /** The reading level (grade scale) of the passage the question was about, for passage questions in English. */
         rl?: number;

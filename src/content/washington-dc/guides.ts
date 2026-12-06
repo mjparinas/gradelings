@@ -7,7 +7,9 @@ import type { FrameworkGuides } from "../guides";
 // tools, precision, structure and repeated reasoning. They are taught inside math lessons, not graded as a subject of
 // their own. The assessment page covers the DC Comprehensive Assessments of Progress in Education (DC CAPE: DC ELA and
 // DC Math in grades 3 to 8 and high school courses, DC Science in grades 5 and 8 and high school biology), from OSSE's
-// DC CAPE page, its introduction for families and its performance level tables. No French here, so no French guide.
+// DC CAPE page, its introduction for families and its performance level tables: five levels through spring 2026, then
+// DC CAPE Next from spring 2027, with Smarter Balanced tests in language arts and math, four levels and no Algebra II
+// test. No French here, so no French guide.
 // Record: gradelings-research/washington-dc/README.md.
 
 export const WASHINGTON_DC_GUIDES: FrameworkGuides = {
@@ -163,11 +165,11 @@ export const WASHINGTON_DC_GUIDES: FrameworkGuides = {
       "Every spring, students in the District take statewide tests called DC CAPE, the DC Comprehensive Assessments of Progress in Education. DC ELA and DC Math cover grades 3 to 8 and some high school courses, and DC Science covers grades 5 and 8 and high school biology. The tests are separate from the report card and from class grades.",
     grades: ["3", "4", "5", "6", "7", "8", "9"],
     facts: [
-      { title: "Who takes them", body: "DC ELA and DC Math: grades 3 to 8, then the high school courses ELA I and ELA II, and Algebra I, Geometry and Algebra II. DC Science: grades 5 and 8 and high school biology. Students with the most significant cognitive disabilities may take the Multi-State Alternate Assessment (MSAA) instead." },
+      { title: "Who takes them", body: "DC ELA and DC Math: grades 3 to 8, then high school courses (ELA I and ELA II, and Algebra I, Geometry and, through spring 2026, Algebra II). Which high school tests a student takes depends on the courses they are in. DC Science: grades 5 and 8 and high school biology. Students with the most significant cognitive disabilities may take the Multi-State Alternate Assessment (MSAA) instead." },
       { title: "When", body: "In spring, in a testing window OSSE sets each year. Each school sets its own days within it, and caregivers hear from the school about which tests their child will take." },
       { title: "The early grades", body: "In kindergarten to 2nd grade there are no statewide tests, but schools check early reading during the year to plan extra help. These checks aren't graded." },
-      { title: "What they cover", body: "DC CAPE checks DC's language arts and math standards (the Common Core) and its science standards (the Next Generation Science Standards). It is taken on a computer. It replaced the PARCC tests DC used from 2015 to 2023, with the same kinds of questions and comparable results." },
-      { title: "How results are described", body: "Language arts and math scores run from 650 to 850 and fall in one of five performance levels. Level 4 means a student met expectations for the grade, and Level 5 that they exceeded them. Score reports go home to caregivers in the fall." },
+      { title: "What they cover", body: "DC CAPE checks DC's language arts and math standards (the Common Core) and its science standards (the Next Generation Science Standards). It is taken on a computer. It replaced the PARCC tests DC used from 2015 to 2023, with the same kinds of questions and comparable results. From spring 2027, DC CAPE Next uses the Smarter Balanced tests in language arts and math, and the Algebra II test is dropped." },
+      { title: "How results are described", body: "Through spring 2026, language arts and math scores ran from 650 to 850 and fell in one of five performance levels: Level 4 meant a student met expectations for the grade, and Level 5 that they exceeded them. From spring 2027, DC CAPE Next reports four levels, and Level 3 means a student met expectations. Score reports go home to caregivers in the fall." },
       { title: "Report card link", body: "Test scores don't change your child's report card. They are one more snapshot for families, teachers and schools." },
     ],
     prepare: [
@@ -183,12 +185,12 @@ export const WASHINGTON_DC_GUIDES: FrameworkGuides = {
         a: "The DC Comprehensive Assessments of Progress in Education are the District's statewide tests: DC ELA and DC Math in grades 3 to 8 and high school courses, and DC Science in grades 5 and 8 and high school biology. They are given on a computer in the spring and check DC's standards.",
       },
       {
-        q: "What do the five levels mean?",
-        a: "Levels 1 to 3 show a student hasn't yet fully met the grade's expectations, from not yet meeting them (Level 1) to approaching them (Level 3). Level 4 means the student met expectations, and Level 5 that they exceeded them.",
+        q: "What do the levels mean?",
+        a: "Through spring 2026 there were five performance levels: Levels 1 to 3 showed a student hadn't yet fully met the grade's expectations, Level 4 meant they met them, and Level 5 that they exceeded them. From spring 2027, DC CAPE Next has four levels, and Level 3 means a student met expectations, so compare a score with the level names on its own report, not with older reports.",
       },
       {
         q: "Is DC CAPE the same as PARCC?",
-        a: "DC took PARCC tests in language arts and math from 2015 to 2023. OSSE now builds its own tests, named DC CAPE from 2024. OSSE says the questions and the experience are nearly the same, and results are comparable with earlier years.",
+        a: "DC took PARCC tests in language arts and math from 2015 to 2023. OSSE then built its own tests, named DC CAPE from 2024, with nearly the same questions and comparable results. From spring 2027, DC CAPE Next uses the Smarter Balanced tests in language arts and math instead.",
       },
       {
         q: "Are test scores part of my child's report card?",
@@ -242,7 +244,7 @@ export const WASHINGTON_DC_GUIDES: FrameworkGuides = {
       lookFor: "Look for comments on managing a heavier workload, showing steps in math and supporting an argument with evidence from a text.",
     },
     "9": {
-      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies is World History and Geography I, from early humans and the first farmers to ancient empires, belief systems, trade networks and the empires of about 1600, plus world heritage and who should own artifacts. High school students take DC CAPE in the courses it covers, such as ELA I and Algebra I.`,
+      overview: `9th grade is the first year of high school. Math in ${APP_NAME} covers high school algebra (expressions, equations, functions and data), and English classes read and write more closely. Social studies in ${APP_NAME} covers the District's high school courses: World History and Geography I and II, from early humans to the world since 1945; US History II, from Reconstruction to the civil rights movement; Government and Civics; and DC History and Government, from the Nacotchtank, Piscataway and Pamunkey peoples to Home Rule and the statehood debate. Schools choose which courses come in 9th grade. High school students take DC CAPE in the courses it covers, which depend on the courses each student is in, such as ELA I and Algebra I.`,
       lookFor: "Look for comments on planning ahead for course choices and credits, explaining reasoning in math and weighing perspectives in social studies and English.",
     },
   },

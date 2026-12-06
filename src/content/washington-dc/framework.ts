@@ -105,7 +105,7 @@ export const WASHINGTON_DC: Framework = {
       },
       {
         title: "State tests are separate",
-        body: "Students take the DC CAPE tests (District of Columbia Comprehensive Assessments of Progress in Education) in English language arts and math from 3rd to 8th grade and in some high school courses, and in science in 5th and 8th grade and high school biology. Results come in a separate report with five performance levels, not on the report card. Level 4 and Level 5 mean a student met or exceeded expectations.",
+        body: "Students take the DC CAPE tests (District of Columbia Comprehensive Assessments of Progress in Education) in English language arts and math from 3rd to 8th grade and in some high school courses, and in science in 5th and 8th grade and high school biology. Results come in a separate report, not on the report card. Through spring 2026 there were five performance levels, and Level 4 and Level 5 meant a student met or exceeded expectations. From spring 2027, DC CAPE Next uses Smarter Balanced tests in language arts and math with four levels, and Level 3 means a student met expectations.",
       },
     ],
     faqs: [

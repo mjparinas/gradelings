@@ -2,7 +2,8 @@ import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
 import { timelineUnit, type Dated } from "./kit";
 
-// New Jersey Grade 4 social studies, New Jersey history and government: the Lenni-Lenape then and now (6.1.5.HistoryCC.6,
+// New Jersey Grade 4 social studies, New Jersey history and government: the Lenni-Lenape then and now (keep this bank
+// light until partner review with Lenape communities; see docs/frameworks/new-jersey.md Known gaps) (6.1.5.HistoryCC.6,
 // 6.1.5.HistoryCC.8, 6.1.5.HistoryUP.4), the Dutch, Swedish and English colony, with slavery told plainly
 // (6.1.5.HistoryCC.5, 6.1.5.HistoryCC.12, 6.1.5.HistoryCC.14), New Jersey as the Crossroads of the Revolution and the
 // third state (6.1.5.HistoryCC.1, 6.1.5.HistoryCC.3), canals, railroads, inventors and newcomers (6.1.5.HistoryCC.9,

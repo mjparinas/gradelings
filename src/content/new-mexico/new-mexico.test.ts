@@ -35,9 +35,16 @@ describe("New Mexico", () => {
     expect(social("9")).toEqual(expect.arrayContaining(["nm-g9-governing-new-mexico", "nm-g9-us-government", "nm-g9-personal-finance"]));
   });
 
-  it("cites New Mexico's own science expectations where it teaches them", () => {
-    const cites = (code: string) => newMexico.some(({ u }) => (u.standards["us-nm"] ?? "").includes(code));
-    expect(cites("MS-ESS3-3 NM")).toBe(true);
-    expect(cites("HS-LS2-7 NM")).toBe(true);
+  it.each([
+    ["1-SS-1 NM", "1", "nm-g1-science-together"],
+    ["5-SS-1 NM", "5", "nm-g5-science-improves-lives"],
+    ["MS-ESS3-3 NM", "7", "nm-g7-resources"],
+    ["HS-LS2-7 NM", "9", "nm-g9-ecosystems"],
+    ["HS-SS-1 NM", "9", "nm-g9-national-lab-science"],
+    ["HS-SS-2 NM", "9", "nm-g9-water-decisions"],
+  ])("teaches %s in grade %s science", (code, grade, id) => {
+    const entries = newMexico.filter(({ u }) => u.standards["us-nm"]?.split(" · ")[0].split("; ").includes(code));
+    expect(entries.map(({ key }) => key)).toEqual([`${grade}/science/${id}`]);
+    expect(entries[0].u.lesson).toBeDefined();
   });
 });
