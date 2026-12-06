@@ -38,7 +38,11 @@ export function alreadyTested(tree, candidates) {
   });
 }
 
-/** Commits that might already have covered `sha`, never `sha` itself (that check is this run). */
+/**
+ * Commits that might already have covered `sha`, never `sha` itself (that check is this run).
+ * @param {{ sha: string, headSha?: string, parentShas?: string[], pullHeadShas?: string[] }} args
+ * @returns {string[]}
+ */
 export function candidateShas({ sha, headSha, parentShas = [], pullHeadShas = [] }) {
   const out = new Set();
   if (headSha) out.add(headSha);
