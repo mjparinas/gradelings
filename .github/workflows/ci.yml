@@ -1,8 +1,11 @@
 name: CI
 
 on:
+  # Main takes a merge of a commit staging already tested, and its ruleset requires no check,
+  # so a push there does not run this workflow. A pull request into main still does, and skips
+  # the suite when that tree already passed (the nightly promote).
   push:
-    branches: [main, staging]
+    branches: [staging]
   pull_request:
 
 # A newer push to the same branch cancels the older run.
@@ -28,7 +31,8 @@ env:
 jobs:
   # A pull request that changes only documents, the iOS app or the Android app can't break the site, so the
   # jobs below are skipped for it ("CI passed" still reports, because a skipped job is not a failure).
-  # Every push to main or staging runs everything.
+  # A push to staging, and a pull request whose merge is a tree CI already tested, do the same: stamp
+  # "CI passed" and stop (scripts/ci-reuse.mjs). That is what the nightly promote looks for on staging.
   changes:
     name: What changed
     runs-on: ubuntu-24.04
@@ -36,17 +40,33 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      checks: read
+      statuses: read
     outputs:
-      code: ${{ steps.files.outputs.code }}
-      ui: ${{ steps.files.outputs.ui }}
+      code: ${{ steps.files.outputs.code || 'false' }}
+      ui: ${{ steps.files.outputs.ui || 'false' }}
+      reuse: ${{ steps.reuse.outputs.reuse }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          # Fetch file contents only for what is checked out. The research PDFs moved to the
+          # gradelings-research repository, but older commits still hold them.
+          filter: blob:none
+          fetch-depth: 1
+      - id: reuse
+        env:
+          PR_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
+        run: node scripts/ci-reuse.mjs decide
       - id: files
+        if: steps.reuse.outputs.reuse != 'true'
         uses: actions/github-script@v9
         with:
           script: |
             if (context.eventName !== 'pull_request') {
               core.setOutput('code', 'true');
-              core.setOutput('ui', 'true');
+              // Browsers run on pull requests only. A staging push that still needs the suite
+              # (its tree changed in the merge) does not start them again.
+              core.setOutput('ui', 'false');
               return;
             }
             const files = await github.paginate(github.rest.pulls.listFiles, {
@@ -62,7 +82,7 @@ jobs:
             core.setOutput('code', String(code));
             // Curriculum content (units, lessons, locks, guides) is covered by the unit tests and the build, which makes every
             // page. The browser scripts drive screens and flows, so a pull request that touches nothing but src/content/ and
-            // quiet files skips them. Pushes to main and staging never run them anyway.
+            // quiet files skips them. A push never runs them, and main does not run this workflow.
             const contentOnly = /^(src\/content\/|docs\/|ios\/|android\/)|\.md$/;
             const ui = files.some((f) => !contentOnly.test(f.filename) || (f.previous_filename && !contentOnly.test(f.previous_filename)));
             core.info(`UI code touched: ${ui}`);
@@ -207,10 +227,10 @@ jobs:
           # gradelings-research repository, but older commits still hold them.
           filter: blob:none
       - uses: ./.github/actions/setup
-      # Next's incremental build cache, so unchanged files aren't compiled again. It is about 2 GB,
-      # so only main saves it and pull requests reuse main's: a copy saved on every pull request
-      # push filled the repository's 10 GB cache, which then threw out the node_modules and browser
-      # caches every job needs.
+      # Next's incremental build cache, so unchanged files aren't compiled again. It is about 2 GB.
+      # A push to staging saves it: staging is the default branch, so pull requests can restore it.
+      # Pull requests only restore. A copy saved on every pull request filled the repository's
+      # 10 GB cache and threw out the node_modules and browser caches every job needs.
       - uses: actions/cache/restore@v6
         with:
           path: .next/cache
@@ -243,7 +263,7 @@ jobs:
           path: next-build.tar.zst
           compression-level: 0
           retention-days: 1
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
         uses: actions/cache/save@v6
         continue-on-error: true
         with:
@@ -256,8 +276,8 @@ jobs:
   devices:
     name: Browser · ${{ matrix.name }}
     needs: [changes, build]
-    # Pull requests only: a merge to main already passed these, so main keeps just types, lint,
-    # unit tests and the build (which saves the Next cache) to save Actions minutes.
+    # Pull requests only, and only when the diff can change a screen. A staging push does not
+    # start them again, and main does not run this workflow.
     if: github.event_name == 'pull_request' && needs.changes.outputs.ui == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -364,6 +384,9 @@ jobs:
     needs: [changes, static, unit, coverage, build, devices, browser]
     if: always()
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: write
     steps:
       - name: Every job succeeded
         run: |
@@ -371,3 +394,20 @@ jobs:
           if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "true" ]; then
             exit 1
           fi
+      # The tree this run checked out, posted only when the suite actually ran (or this run is
+      # skipping because an earlier one did). A docs-only pull request never built, so it leaves
+      # no status and the staging push still runs the suite. On a pull request the status goes on
+      # the head, which is the commit the merge leaves behind.
+      - uses: actions/checkout@v7
+        if: success() && (needs.changes.outputs.code == 'true' || needs.changes.outputs.reuse == 'true')
+        with:
+          filter: blob:none
+          fetch-depth: 1
+      - name: Remember the tested tree
+        if: success() && (needs.changes.outputs.code == 'true' || needs.changes.outputs.reuse == 'true')
+        continue-on-error: true
+        env:
+          TARGET_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/ci-reuse.mjs record
