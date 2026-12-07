@@ -1,13 +1,13 @@
 import type { OwnUnits } from "../../placement";
 import type { SubjectId } from "../../types";
 import { SCIENCE_COPIES_4 } from "./copies";
-import { ELAPSED_TIME_4 } from "./math-g4";
+import { DECIMAL_ADD_SUBTRACT_4, ELAPSED_TIME_4, PROBABILITY_4, SOLID_FIGURES_4 } from "./math-g4";
 import { SCIENCE_4 } from "./science";
 import { SOCIAL_4 } from "./social-g4";
 
 /** Virginia's own Grade 4 units. */
 export const OWN: Partial<Record<SubjectId, OwnUnits>> = {
-  math: { units: [ELAPSED_TIME_4] },
+  math: { units: [ELAPSED_TIME_4, DECIMAL_ADD_SUBTRACT_4, SOLID_FIGURES_4, PROBABILITY_4] },
   science: { units: [...SCIENCE_COPIES_4, ...SCIENCE_4] },
   social: {
     units: SOCIAL_4,

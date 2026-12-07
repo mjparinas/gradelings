@@ -245,7 +245,8 @@
       "ny-g1-american-symbols text=2a7c05d064 std=c4593a11bf q=8d619485e3",
       "ca-g2-work-and-money text=29d8f69f16 std=38f95ba03c q=3daba19f0f",
       "pe-needs-and-wants-1 text=feb7f0d4f1 std=1dcda44a56 q=ab4a4e507f",
-      "ny-g2-jobs-and-taxes text=1fd11a1219 std=aa7639e55f q=482e5cb66a"
+      "ny-g2-jobs-and-taxes text=1fd11a1219 std=aa7639e55f q=482e5cb66a",
+      "ut-g2-resource-stewardship text=c3737153cd std=fcc890a2fc q=95b7376e28"
     ]
   },
   "3/language": {
@@ -316,7 +317,8 @@
       "communities-compared text=38aa387c10 std=5f7030f010 q=20e81812b4",
       "ut-g3-money-and-voting text=f39c3ddac4 std=97c00f6465 q=1f5091fd5a",
       "ut-g3-first-amendment text=c7a30208ad std=e960e69fd5 q=c4531bd286",
-      "ut-g3-taxes-and-budgets text=7d63c76a78 std=8f3cdbf4f5 q=6771fa9dbe"
+      "ut-g3-taxes-and-budgets text=7d63c76a78 std=8f3cdbf4f5 q=6771fa9dbe",
+      "ut-g3-community-choices text=1e3ecf79e1 std=9cbbe538d0 q=f649ca79a2"
     ]
   },
   "3/spanish": {
@@ -646,7 +648,9 @@
       "wa-g8-selection text=9af384fbd6 std=ee1455f02d q=a225d53251",
       "ca-g8-embryos text=46f9510ea2 std=8e6c868634 q=594a94b5eb",
       "ut-g7-earth-surface text=b1f6d21d29 std=82c2513072 q=2c5cd9b1c2",
-      "ut-g7-earth-history text=0ef0466687 std=58295db4f5 q=e12b7ef3ea"
+      "ut-g7-earth-history text=0ef0466687 std=58295db4f5 q=e12b7ef3ea",
+      "ut-g7-earth-interior-hazards text=397856d117 std=e3982f83d5 q=e7382a167a",
+      "ut-g7-reproduction-adaptations text=fb38a2198d std=e919841839 q=4017d7eb70"
     ]
   },
   "7/social": {
@@ -732,6 +736,7 @@
       "ca-g8-population-resources text=ad02402e3c std=5464953448 q=7d3a017855",
       "ca-g6-human-impact text=8d04fb23b9 std=1bfe404132 q=e8e81a8802",
       "ut-g8-resources text=59596366b4 std=0e8f77348c q=7115e76a9f",
+      "ut-g8-phase-change-design text=fd58f7d616 std=a1b2cbb322 q=cf378055a1",
       "ut-g8-carbon-energy-flow text=6b58a8bd3d std=1ab41ac956 q=fd2086d205",
       "ut-g8-global-temperatures text=d410c8108d std=14c477ac40 q=35b538e469"
     ]
@@ -827,7 +832,13 @@
       "ca-g9-climate-feedbacks text=294b68d3fa std=6b720f078e q=1c06419890",
       "ca-g9-humans-and-earth text=c5991ada04 std=79498c9bb1 q=fe6ec3db9f",
       "ca-g9-resources text=8c64d966db std=ab10595df3 q=4e2c013ca5",
-      "ut-g9-ecosystems text=da69b0898f std=868d6256fd q=8ebf095f60"
+      "ut-g9-ecosystems text=da69b0898f std=868d6256fd q=8ebf095f60",
+      "ut-g9-cells-at-work text=3e8dff7b8e std=3e99f9310d q=866738c02f",
+      "ut-g9-biology-design text=0be9aa2859 std=151acbf7e1 q=8f9a3e8990",
+      "ut-g9-sun-and-space text=9e261c116c std=c3e4dee6c7 q=cb399acbce",
+      "ut-g9-water-and-oceans text=425f8243fd std=141ead394b q=7921a93083",
+      "ut-g9-weather-and-disasters text=31f6f9c702 std=bd1a1b19c5 q=7a252ee921",
+      "ut-g9-carbon-and-climate-records text=f496f83e00 std=290653416c q=8786d6e888"
     ]
   },
   "9/social": {
@@ -848,7 +859,9 @@
       "quality-of-life-8 text=ab03dce91a std=e8fdcde339 q=f1129c533e",
       "ga-g7-economies text=3f5b889c85 std=7443043d90 q=8b13040c05",
       "az-g8-supply-demand text=1c77997248 std=cd4e9f0eae q=46468612cb",
-      "tx-g6-economies text=cf80c128fc std=1e084c772e q=3a96689cde"
+      "tx-g6-economies text=cf80c128fc std=1e084c772e q=3a96689cde",
+      "ut-g9-issues-and-movement text=bd905598ea std=78fc9f8e44 q=4811529187",
+      "ut-g9-globalization-development text=843bdadca6 std=97c451e67a q=25fa4332d1"
     ]
   },
   "9/spanish": {

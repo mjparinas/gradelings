@@ -24,14 +24,27 @@ const linesOf = (u: (typeof utah)[number]["u"]) =>
   [u.title, u.blurb, u.parentNote ?? "", ...sampleOf((o) => u.generate(o)).map(questionText)].join("\n").split("\n");
 
 describe("Utah", () => {
-  it("includes own units for Utah gap standards in Grade 8 science and Grade 3 social", () => {
+  it("includes own units for Utah gap standards in science and social studies", () => {
     const ids = utah.map(({ u }) => u.id);
     expect(ids).toEqual(
       expect.arrayContaining([
         "ut-g8-carbon-energy-flow",
         "ut-g8-global-temperatures",
+        "ut-g8-phase-change-design",
+        "ut-g7-earth-interior-hazards",
+        "ut-g7-reproduction-adaptations",
+        "ut-g9-cells-at-work",
+        "ut-g9-biology-design",
+        "ut-g9-sun-and-space",
+        "ut-g9-water-and-oceans",
+        "ut-g9-weather-and-disasters",
+        "ut-g9-carbon-and-climate-records",
         "ut-g3-first-amendment",
         "ut-g3-taxes-and-budgets",
+        "ut-g3-community-choices",
+        "ut-g2-resource-stewardship",
+        "ut-g9-issues-and-movement",
+        "ut-g9-globalization-development",
       ]),
     );
   });
