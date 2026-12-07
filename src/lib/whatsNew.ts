@@ -24,6 +24,32 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-06",
+    headline: "A livelier home page, and more state practice with Indigenous peoples and nations",
+    items: [
+      {
+        kind: "new",
+        title: "Try Gradelings right on the home page",
+        body: "The sample questions on our home page now react as you answer: the character cheers when you get one right, shows the XP you would earn, and gives a kind score at the end. You can also try a quick round of some of the games, meet the buddies and see how they grow, and watch the sample report climb. Around holidays the page dresses up too, and a polite moose may stroll past if you pause for a while.",
+      },
+      {
+        kind: "new",
+        title: "More units about Native nations, today",
+        body: "Connecticut Grade 9 has a new unit on Tribal Nations and the state, Rhode Island Grade 8 has one on the Narragansett Nation, Delaware Grade 4 covers its tribes today, and Nebraska Grade 4 covers Tribal governments today. Each has a short lesson.",
+      },
+      {
+        kind: "new",
+        title: "New Utah and Virginia units",
+        body: "Utah gets new science units in Grades 7 to 9 and new social studies units in Grades 2, 3 and 9. Virginia gets new math units in Grades 4 to 8.",
+      },
+      {
+        kind: "fixed",
+        title: "A clearer equal-fractions question",
+        body: "We reworded an equal-fractions question so it is easier to understand what it is asking.",
+      },
+    ],
+  },
+  {
     day: "2026-12-05",
     headline: "Typed short answers for Grades 5 to 9, and more state and province practice",
     items: [
