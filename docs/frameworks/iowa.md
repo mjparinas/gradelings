@@ -48,7 +48,7 @@
   - The Meskwaki Nation (the Sac and Fox Tribe of the Mississippi in Iowa, whose Settlement near Tama began in 1857) is named in the present tense as a living nation with its own government.
   - Other nations with homelands in Iowa (the Ioway, Sauk, Ho-Chunk, Dakota and Omaha) are named. Treaties and removal are told plainly and briefly.
   - Nothing sacred or ceremonial is included.
-  - Keep present-tense living nations and no sacred or ceremonial detail when the content grows (owner waived partner review for the Grade 3 Native government unit).
+  - Keep present-tense living nations and no sacred or ceremonial detail when the content grows; it doesn't wait for partner review (`docs/decisions/2026-12-03-no-partner-review-gate.md`).
 
 ## Report card
 

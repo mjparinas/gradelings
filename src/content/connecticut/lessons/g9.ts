@@ -68,4 +68,17 @@ export const LESSONS: GradeLessons = {
     ],
     "they fall",
   ),
+  "social/ct-g9-tribal-nations": lesson(
+    [
+      "Connecticut recognizes five tribes as self-governing: the Mashantucket Pequot, Mohegan, Eastern Pequot, Schaghticoke and Golden Hill Paugussett.",
+      "The Mashantucket Pequot and the Mohegan are also recognized by the United States, which deals with them government to government.",
+      "Tribal, state, town and national governments each have their own jobs, and they settle shared questions by agreement or in court.",
+    ],
+    "Which body makes the Mohegan Tribe's own laws?",
+    [
+      "The Mohegan Tribe is a sovereign nation with its own constitution.",
+      "Its constitution gives lawmaking to the elected Tribal Council.",
+    ],
+    "the Mohegan Tribal Council",
+  ),
 };

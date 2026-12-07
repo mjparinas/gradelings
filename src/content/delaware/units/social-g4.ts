@@ -69,6 +69,39 @@ const PEOPLES: Q[] = [
   ["The fur trade connected the people of the Delaware River to…", "markets in Europe", ["the moon", "nowhere", "only one town"], "Trade linked people far apart.", true],
 ];
 
+// The Nanticoke Indian Tribe and the Lenape Indian Tribe of Delaware today, as communities with their own governments
+// (H.4.4-5.a, C.1.4-5.a), with old laws as primary sources (H.2.4-5.a). Facts follow Delaware's 2016 session laws
+// (80 Del. Laws chs. 346 and 367), the Delaware Public Archives and DNREC. The two tribes are named as distinct peoples,
+// in the present tense; nothing sacred or ceremonial is asked.
+const TRIBES_TODAY: Q[] = [
+  ["How many tribes does the State of Delaware recognize today?", "two", ["none", "ten", "fifty"], "They are the Nanticoke Indian Tribe and the Lenape Indian Tribe of Delaware."],
+  ["The Nanticoke Indian Tribe's home community is near the town of…", "Millsboro", ["Newark", "Wilmington", "Smyrna"], "Millsboro is in Sussex County."],
+  ["The Lenape Indian Tribe of Delaware's home community is in and around…", "Cheswold", ["Lewes", "Rehoboth Beach", "Seaford"], "Cheswold is in Kent County, north of Dover."],
+  ["The Nanticoke Indian Tribe's home community is in which county?", "Sussex County", ["New Castle County", "Kent County"], "It is Delaware's southern county."],
+  ["In 2016, Delaware passed laws, signed by Governor Jack Markell, that recognize both tribes as…", "tribes with their own governing bodies", ["new counties", "state parks", "private companies"], "Recognition says the tribes govern themselves."],
+  ["Delaware first recognized the Nanticoke by law in…", "1881", ["1609", "1787", "2020"], "That makes the Nanticoke Delaware's first state-recognized tribe."],
+  ["Delaware's 1881 law let the Nanticoke…", "run their own school district", ["build a navy", "print their own money", "elect the governor"], "Families wanted schools for their children."],
+  ["The Nanticoke Indian Museum in Millsboro is the only…", "Native American museum in Delaware", ["museum in the United States", "building in Sussex County", "school in Delaware"], "The tribe runs it to share its own history."],
+  ["The Nanticoke Indian Center, the tribe's headquarters, was built about a hundred years ago as a…", "school for Native children", ["lighthouse", "railroad station", "fort"], "Today it is the tribe's headquarters."],
+  ["For many years, Lenape children around Cheswold went to their own…", "schools", ["airports", "factories", "ships"], "Those schools closed in the 1960s, when Delaware's schools were desegregated."],
+  ["In the early 1990s, Lenape elders in Cheswold formed the Lenape Indian Tribe of Delaware to…", "celebrate and share their history", ["leave Delaware", "stop teaching their history", "start a navy"], "They chose to be proud of who they are."],
+  ["Many tribes are led by a chief and a…", "tribal council", ["king and queen", "General Assembly", "school bus driver"], "Tribal members elect their leaders."],
+  ["Who chooses the leaders of the Nanticoke and Lenape tribes?", "the tribe's own members", ["the governor of Delaware", "the President", "the mayor of Dover"], "Tribes govern themselves."],
+  ["Recognition by the state lets tribal artists sell their work as…", "official Indian-made products", ["state flags", "postage stamps", "lottery tickets"], "A federal law protects Native artists' work."],
+  ["The Lenape Indian Tribe of Delaware is working to build a…", "cultural center in Cheswold", ["seaport", "highway", "space station"], "It will share the tribe's history."],
+  ["Which is a way the Nanticoke and Lenape keep their history and culture strong today?", "teaching young people their history", ["hiding their history", "forgetting the past", "moving to the ocean"], "Communities pass on what they know."],
+  ["Why do tribes in Delaware ask the state to recognize them?", "so the state treats them as governments with their own leaders", ["so they can stop being Native", "so they must move away", "so they lose their land"], "Recognition respects a tribe's right to govern itself."],
+  ["The Nanticoke and the Lenape are two different peoples. That means each tribe has…", "its own government, history and community", ["the same leader", "one chief for all Native people", "no leaders"], "Each Native nation is its own people."],
+  ["The Nanticoke Indian Association was formed in…", "1922", ["1609", "1787", "2016"], "It helped the community stay together.", true],
+  ["In the 2010 Census, Lenape people in Delaware could, for the first time, write…", "Lenape as their own group", ["any made-up name", "only their town", "nothing at all"], "The Census counts who lives in the United States.", true],
+  ["Many Lenape people were pushed west in the 1700s and 1800s. The Delaware Tribe of Indians and the Delaware Nation, Lenape tribes recognized by the United States, are in…", "Oklahoma", ["Hawaii", "Alaska", "Florida"], "Settlers took more and more Lenape land.", true],
+  ["Lenape communities today are in Delaware, New Jersey, Oklahoma and…", "Wisconsin", ["Hawaii", "Alaska", "Arizona"], "Each community has its own government.", true],
+  ["The Nanticoke Indian Tribe, the Lenape Indian Tribe of Delaware and a Nanticoke Lenni-Lenape tribe in New Jersey work together in a…", "confederation of tribes", ["sports league", "state legislature", "shipping company"], "Each tribe keeps its own government.", true],
+  ["In 2021, the Nanticoke Indian Tribe bought land near Millsboro with help from…", "a conservation group", ["the British army", "a railroad", "a pirate crew"], "Owning land helps the tribe care for places that matter to it.", true],
+  ["About how many members does the Nanticoke Indian Tribe have?", "more than 700", ["about 5", "about 7 million", "none"], "Many members live in Delaware, and some live far away.", true],
+  ["Which is a primary source that shows the Nanticoke had their own schools in 1881?", "the law the General Assembly passed that year", ["a cartoon made last year", "a video game", "a story set on the moon"], "Old laws are primary sources.", true],
+];
+
 const FIRST_STATE: Q[] = [
   ["Delaware's nickname is the…", "First State", ["Sunshine State", "Empire State", "Silver State"], "It was the first state to join the United States."],
   ["On December 7, 1787, Delaware became the first state to approve the…", "US Constitution", ["Magna Carta", "Declaration of Independence", "Bill of Rights only"], "That day is Delaware Day."],
@@ -231,6 +264,15 @@ export const SOCIAL_4: Unit[] = [
     parentNote: "The Lenape and Nanticoke peoples, who have lived in Delaware for thousands of years and live here today, Henry Hudson and the Dutch at Zwaanendael, the Swedish and Finnish settlers of New Sweden and Fort Christina, the English and William Penn, the fur trade, the diseases and land loss that followed, and different ideas about land. Kept light and in the present tense.",
     standards: ["H.4.4-5.a; H.3.4-5.a", "Native American inhabitants before European contact and the exploration and settlement of Delaware, and why accounts of the same events differ"],
     items: PEOPLES,
+  }),
+  bankUnit({
+    id: "de-g4-tribes-today",
+    title: "Delaware's Tribes Today",
+    emoji: "🏡",
+    blurb: "The Nanticoke and Lenape tribes and their governments",
+    parentNote: "The Nanticoke Indian Tribe near Millsboro and the Lenape Indian Tribe of Delaware around Cheswold today: two distinct peoples with their own governments and leaders their members choose, Delaware's recognition of the Nanticoke in 1881 and of both tribes by law in 2016, the Nanticoke's own school district, museum and center, the Lenape community's schools and cultural center, Lenape communities in other states, and old laws as primary sources.",
+    standards: ["H.4.4-5.a; C.1.4-5.a; H.2.4-5.a", "Delaware's Native American communities and their connections with Delaware and United States history, how tribal governments are structured and what they are for, and using primary sources"],
+    items: TRIBES_TODAY,
   }),
   bankUnit({
     id: "de-g4-first-state",

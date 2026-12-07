@@ -12,4 +12,4 @@
 
 ## Known gaps
 
-- Colorado: Ute, Cheyenne and Arapaho content is light and needs partner (Tribal) review before it grows; Holocaust and genocide standards still have no unit of their own; Grade 9 now has bounded HS history and geography pilots (`co-g9-us-since-reconstruction`, `co-g9-people-and-places`), but fuller maps of HS.H and HS.G expectations remain open (see `gradelings-research/colorado/README.md`).
+- Colorado: Ute, Cheyenne and Arapaho content is light; Holocaust and genocide standards still have no unit of their own; Grade 9 now has bounded HS history and geography pilots (`co-g9-us-since-reconstruction`, `co-g9-people-and-places`), but fuller maps of HS.H and HS.G expectations remain open (see `gradelings-research/colorado/README.md`).

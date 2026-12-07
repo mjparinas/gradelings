@@ -60,6 +60,42 @@ const ECONOMICS_EXTRA: Q[] = [
   ["Connecticut ships goods to other countries through ports like New London and New Haven. That shows…", "economic interdependence", ["isolation", "barter only"], "Countries rely on each other for goods.", true],
 ];
 
+// Tribal nations as governments next to the state, towns and the United States (CG.Civ.1.a), and how tribal nations and
+// their citizens have worked through courts, Congress and their own institutions (CG.Civ.5.b). Facts follow Conn. Gen.
+// Stat. §§ 47-59a, 47-59b and 47-63, the Bureau of Indian Affairs' notices, and the Mohegan Tribe's and Mashantucket
+// Pequot Tribal Nation's own published government and law pages. Each nation is named on its own; nothing sacred or
+// ceremonial is asked.
+const TRIBAL_NATIONS: Q[] = [
+  ["Connecticut law names five tribes as self-governing: the Mashantucket Pequot, the Mohegan, the Schaghticoke, the Golden Hill Paugussett and the…", "Eastern Pequot", ["Pilgrims", "Puritans"], "The Eastern Pequot reservation is in North Stonington."],
+  ["Which two tribal nations in Connecticut are recognized by both the state and the United States?", "the Mashantucket Pequot and the Mohegan", ["the Schaghticoke and the Golden Hill Paugussett", "the Eastern Pequot and the Schaghticoke"], "Federal recognition sets up a government-to-government relationship."],
+  ["The Mashantucket Pequot Reservation is in the town of…", "Ledyard", ["Kent", "Trumbull"], "It is in southeastern Connecticut."],
+  ["The Mohegan Reservation is on the Thames River in…", "Uncasville", ["Kent", "Trumbull"], "Uncasville is a village in the town of Montville."],
+  ["The Schaghticoke reservation is in the town of…", "Kent", ["Ledyard", "Groton"], "It lies west of the Housatonic River."],
+  ["The Golden Hill Paugussett have two reservations, one in Trumbull and one in…", "Colchester", ["Hartford", "Stamford"], "The Colchester land is the larger of the two."],
+  ["Under Connecticut law, each self-governing tribe has the power to decide…", "who its members are", ["who the governor is", "the state's sales tax"], "Tribes also choose their own form of government."],
+  ["The Mohegan Tribe's laws are made by its elected…", "Tribal Council", ["General Assembly", "town meeting"], "Council members serve four-year terms."],
+  ["Alongside the Mohegan Tribal Council, a Council of Elders oversees…", "the tribe's courts and the care of its culture", ["the US Navy", "Connecticut's public schools"], "The Mohegan constitution splits power between the two councils."],
+  ["The Mashantucket Pequot Tribal Nation runs its own police department and…", "tribal court", ["state legislature", "federal mint"], "A tribal court hears cases that arise on tribal land."],
+  ["A government-to-government relationship means the United States deals with a federally recognized tribe as…", "another government", ["a private club", "a county office"], "Tribal nations are sovereign."],
+  ["The state body with a representative from each of the five tribes is the…", "Indian Affairs Council", ["Board of Regents", "Supreme Court"], "It advises the state on Indian affairs and reports to the governor."],
+  ["The Mashantucket Pequot Tribal Nation gained federal recognition through an act of Congress in…", "1983", ["1965", "2005"], "The same act settled a land claim."],
+  ["The Mohegan Tribe gained federal recognition through the Bureau of Indian Affairs in…", "1994", ["1983", "1639"], "The Bureau reviews a tribe's history, community and government."],
+  ["The Mohegan Tribe uses the diaries of Fidelia Fielding, who died in 1908, to help…", "bring back the Mohegan-Pequot language", ["design new state highways", "write the state constitution"], "Cornell University returned the diaries to the tribe in 2020."],
+  ["Which job belongs to a tribal government on its own reservation?", "making laws for its land and members", ["printing US money", "declaring war on another country"], "Some powers belong only to the national government."],
+  ["Which job belongs to the State of Connecticut, not to a tribe or a town?", "issuing driver's licenses", ["running a tribal court", "holding a town meeting"], "The state's Department of Motor Vehicles issues licenses."],
+  ["Tribal governments in Connecticut provide their members with services such as…", "housing, health care and education programs", ["passports", "mail delivery"], "Like states and towns, tribal nations serve their people."],
+  ["Why might a tribal nation seek federal recognition?", "to have a government-to-government relationship with the United States", ["to stop being a sovereign nation", "to become part of a town"], "Recognized tribes can also take part in federal programs."],
+  ["Lynn Malerba, a leader of the Mohegan Tribe, became the first Native American to serve as…", "Treasurer of the United States", ["governor of Connecticut", "chief justice of the Supreme Court"], "Her signature was printed on US paper money."],
+  ["Samson Occom, a Mohegan minister of the 1700s, is remembered for…", "preaching, writing and raising money for a school", ["inventing the cotton gin", "writing the Fundamental Orders"], "Money he raised in England helped found Dartmouth College."],
+  ["The Mashantucket Pequot land claim, settled by Congress in 1983, said reservation land had been sold in the 1800s…", "without the federal approval the law required", ["with the tribe's full agreement", "to pay for the State Capitol"], "A federal law of 1790 says Native land can't be sold without the United States' approval.", true],
+  ["The Eastern Pequot and the Schaghticoke won federal recognition in 2002 and 2004, but in 2005 the Bureau of Indian Affairs…", "reversed those decisions", ["moved their reservations", "made them states"], "Both tribes are still recognized by Connecticut.", true],
+  ["Fidelia Fielding kept her diaries in Mohegan-Pequot because…", "fewer and fewer people still spoke it", ["it was the language of the state courts", "English had not reached Connecticut"], "She wanted the language kept for the future.", true],
+  ["The Mashantucket Pequot Tribal Nation and the Mohegan Tribe each pay the State of Connecticut a share of…", "slot machine revenue from their casinos", ["their members' state tax refunds", "every tribal court fine"], "The state passes part of this money on to towns.", true],
+  ["When a tribal government and the state disagree about who governs a piece of land, the question is often settled by…", "federal courts or agreements between the governments", ["a vote of one town", "the oldest person present"], "Tribal, state and federal law all apply.", true],
+  ["The Pequot War of 1636 to 1638 ended with the Treaty of Hartford, which tried to…", "end the Pequot Nation and even its name", ["create the state of Connecticut", "free enslaved people"], "The Pequot people endured, and the Mashantucket and Eastern Pequot govern themselves today.", true],
+  ["The Mashantucket Pequot Museum and Research Center, run by the tribal nation, opened in…", "1998", ["1776", "1903"], "It shares Pequot history told by the Pequot.", true],
+];
+
 const MAINE = (id: string) => from(MAINE_9, id);
 
 export const SOCIAL_9: Unit[] = [
@@ -99,4 +135,14 @@ export const SOCIAL_9: Unit[] = [
     },
     ECONOMICS_EXTRA,
   ),
+  bankUnit({
+    id: "ct-g9-tribal-nations",
+    title: "Tribal Nations and Connecticut",
+    emoji: "⚖️",
+    blurb: "Tribal, state and federal governments side by side",
+    parentNote:
+      "The five tribal nations Connecticut recognizes as self-governing (Mashantucket Pequot, Mohegan, Eastern Pequot, Schaghticoke and Golden Hill Paugussett) and their reservations, federal recognition and the government-to-government relationship, how the Mohegan and Mashantucket Pequot govern themselves (councils, courts, police), which jobs belong to tribal, state, town and national governments, the Indian Affairs Council, land claims and the courts, the Mohegan-Pequot language work, and leaders from Samson Occom to Lynn Malerba.",
+    standards: ["CG.Civ.1.a; CG.Civ.5.b", "the functions of local, state, tribal and national governments, and how tribal nations and their leaders have addressed problems through courts, Congress and their own institutions"],
+    items: TRIBAL_NATIONS,
+  }),
 ];

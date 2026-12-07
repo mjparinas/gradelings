@@ -16,4 +16,4 @@
 - ELA: original composition / live discussion / presentations / passage-level oral fluency still have no unit; selected response already covers several writing/listening subskills; Grade 9 practises evaluating a speaker (`wi-g9-speaker-evidence`, `ELA.9-10.SL.3`).
 - Grade 9 math covers algebra, functions, number and statistics; geometry from Wisconsin’s first two high-school years is not practised yet (owner decision).
 - Act 30 Holocaust practice is in Grades 7 and 9 (`al-g9-holocaust`); other genocides beyond that bank are still light.
-- First Nations content is light and needs partner review (`gradelings-research/wisconsin/README.md`).
+- First Nations content is light (`gradelings-research/wisconsin/README.md`).

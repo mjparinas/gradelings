@@ -140,4 +140,17 @@ export const LESSONS: GradeLessons = {
     ],
     "Caesar Rodney",
   ),
+  "social/de-g4-tribes-today": lesson(
+    [
+      "Delaware recognizes two tribes today: the Nanticoke Indian Tribe near Millsboro and the Lenape Indian Tribe of Delaware around Cheswold.",
+      "Each tribe is its own people with its own government, led by leaders its members choose.",
+      "Delaware first recognized the Nanticoke in 1881, and laws signed in 2016 recognize both tribes.",
+    ],
+    "Who chooses the leaders of the Lenape Indian Tribe of Delaware?",
+    [
+      "The tribe governs itself.",
+      "So its own members choose its leaders.",
+    ],
+    "the tribe's own members",
+  ),
 };

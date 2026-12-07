@@ -4,6 +4,54 @@ import { lesson, type GradeLessons } from "../../lessons";
 // other states' units (the original's lesson with Utah examples), and units Utah teaches in a different grade from the
 // original (the lesson they have there).
 export const LESSONS: GradeLessons = {
+  "social/ut-g9-issues-and-movement": lesson(
+    ["Geographic reasoning asks where a problem happens, why there and how people and places affect each other.", "Good actions fit the place: wetlands for floods, wildlife crossings for habitat loss, cleaner air on inversion days.", "Push factors drive people out and pull factors draw them in; migration changes both the cities people reach and the places they leave."],
+    "War forces a family to leave home, and jobs draw them to a city. Which is the push factor?",
+    ["A push factor drives people away.", "The war forced them out."],
+    "the war",
+  ),
+  "social/ut-g9-globalization-development": lesson(
+    ["Globalization connects the world through trade, travel, media and ideas.", "It brings opportunities, like new markets and shared ideas, and challenges, like local traditions fading.", "Judge development by poverty, standard of living, the environment, Indigenous peoples, gender equality and education, and ask if it can last."],
+    "A new mine brings jobs but pollutes a river farmers use. What is this an example of?",
+    ["There is a benefit and a cost.", "Gaining one thing means giving up another."],
+    "a trade-off between economic benefits and environmental costs",
+  ),
+  "science/ut-g9-cells-at-work": lesson(
+    ["Cells are built for their jobs: muscle cells have many mitochondria, leaf cells many chloroplasts, nerve cells long branches.", "The cell membrane controls what goes in and out. Diffusion and osmosis move particles from more crowded to less crowded areas.", "Active transport uses energy to pump particles the other way. Together these keep conditions inside the cell stable."],
+    "A red blood cell is placed in pure water. What happens and why?",
+    ["The cell has more dissolved material inside than pure water does.", "Water moves in by osmosis, so the cell swells."],
+    "it swells as water moves in by osmosis",
+  ),
+  "science/ut-g9-biology-design": lesson(
+    ["Biotechnology changes or reads genes to solve problems, such as bacteria that make human insulin.", "Natural selection can cause problems: when one drug or weed killer is overused, resistant individuals survive and spread.", "Judge a solution by its criteria (goals), its constraints (limits) and evidence comparing results with and without it."],
+    "Why do bacteria resistant to an antibiotic become more common when it is overused?",
+    ["The antibiotic kills the bacteria it can.", "Resistant bacteria survive and reproduce, so their share grows."],
+    "the drug selects for resistant bacteria, which survive and multiply",
+  ),
+  "science/ut-g9-sun-and-space": lesson(
+    ["The Sun shines by fusing hydrogen into helium in its core, turning a little mass into a lot of energy.", "It is about 4.6 billion years old, with about 5 billion years left before it swells into a red giant and ends as a white dwarf.", "To solve a space challenge, break it into smaller problems, set criteria and constraints, then test and improve."],
+    "What process makes the Sun's energy?",
+    ["It happens in the Sun's core.", "Hydrogen nuclei join to make helium."],
+    "nuclear fusion",
+  ),
+  "science/ut-g9-water-and-oceans": lesson(
+    ["Water expands when it freezes, so ice in cracks wedges rock apart. Water also dissolves and carries minerals.", "Water stores a lot of heat, so oceans and big lakes warm and cool slowly and keep nearby places milder.", "Wind drives surface currents; cold, salty water is denser and sinks, driving deep currents that move heat around Earth."],
+    "Which is denser: warm fresh water or cold salty water?",
+    ["Cooling water makes it denser.", "Adding salt makes it denser too."],
+    "cold salty water",
+  ),
+  "science/ut-g9-weather-and-disasters": lesson(
+    ["Latitude, elevation, mountains and nearby water all shape a place's weather. Air cools as elevation rises.", "Air masses carry the temperature and humidity of where they formed; wind blows from high pressure to low pressure.", "We can't stop most hazards, so good solutions reduce harm: building codes, defensible space, warnings and floodplain rules."],
+    "Why is the dry side of a mountain range often called a rain shadow?",
+    ["Moist air rises up the windward side and drops its rain.", "The air sinks and warms on the far side, so little rain falls."],
+    "the mountains wring out the rain before the air reaches it",
+  ),
+  "science/ut-g9-carbon-and-climate-records": lesson(
+    ["Carbon moves among the air, oceans, rocks and living things. Burning fossil fuels moves it from rocks to the air.", "More carbon dioxide strengthens the greenhouse effect and makes the ocean more acidic.", "Ice cores, tree rings and old shorelines record past climate; trends in those records support predictions."],
+    "Fuels add 10 units of carbon to the air each year and sinks remove 5. What happens to the carbon in the air?",
+    ["Find what is added minus what is removed.", "10 − 5 = 5."],
+    "it rises by 5 units each year",
+  ),
   "science/ut-g9-ecosystems": lesson(
     ["A population grows until limits stop it at the carrying capacity, so a logistic curve levels off.", "Density-dependent factors, like disease, grow stronger in crowds; density-independent ones, like storms, don't.", "Only about 10% of energy passes to each next trophic level. Producers are the first level."],
     "Disease spreads faster in a crowded population. Density-dependent or density-independent?",

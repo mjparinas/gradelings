@@ -36,6 +36,6 @@
 
 - ELA includes writing and speaking subskills, including paragraph structure, discussion choices, proofreading, and argument revision. Original composition, live discussion or presentations, handwriting, and oral reading fluency need practice formats beyond the current question banks.
 - Grade 9 science includes Biology, Physical Science, and a coastal data pilot citing Environmental Science. The remaining Environmental Science expectations and the separate Chemistry and Physics courses are outside this coverage.
-- Native content covers public civic information and archaeology. Coverage is limited, and partner review has not taken place.
+- Native content covers public civic information and archaeology. Coverage is limited.
 - Core French is available in 5th grade. Other grades and French Immersion are outside the pilot.
 - The [2026 ELA standards](https://doe.louisiana.gov/about/news-releases/release/2026/04/13/louisiana-strengthens-classroom-focus-on-the-science-of-reading--grammar--and-cursive-writing) take effect in the 2027–28 school year. The [social studies standards](https://doe.louisiana.gov/docs/default-source/academic-curriculum/k-12-louisiana-student-standards-for-social-studies.pdf) carry a July 10, 2026 update. Recheck each when the Department publishes a new edition.

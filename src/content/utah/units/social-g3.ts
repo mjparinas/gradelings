@@ -1,7 +1,8 @@
 import type { Unit } from "../../types";
 import { bankUnit, type Q } from "../own";
 
-// Utah Grade 3 social studies: First Amendment rights (3.1.4) and taxes, budgets and spending (3.3.6).
+// Utah Grade 3 social studies: First Amendment rights (3.1.4), taxes, budgets and spending (3.3.6),
+// and how the choices of individuals and leaders affect a community (3.3.7).
 
 const FIRST_AMENDMENT: Q[] = [
   ["The First Amendment is part of the…", "Bill of Rights", ["Constitution's article on voting only", "Utah state flag"], "The first ten amendments protect individual freedoms."],
@@ -61,6 +62,36 @@ const TAXES: Q[] = [
   ["Understanding taxes and budgets helps Utah families…", "see how public decisions affect schools and services", ["avoid all community life", "never vote as adults"], "Civics connects to daily life.", true],
 ];
 
+const CHOICES: Q[] = [
+  ["Buying bread from a bakery in your own town helps the community because…", "the money helps a local business and its workers", ["the bakery has to close", "nobody gets paid"], "Money spent locally stays close to home."],
+  ["Volunteering at a food bank is…", "giving your time to help others for free", ["a job that pays a lot", "a kind of tax"], "Volunteers help because they care."],
+  ["When adults vote for a mayor, they are…", "choosing who will lead their city", ["buying a city", "breaking a rule"], "Voting lets people choose leaders."],
+  ["A city council decides to build a new library. How might this change the community's future?", "more people can borrow books and learn", ["fewer people can read", "nothing will change"], "Leaders' choices affect everyone in a community."],
+  ["Neighbors pick up trash at a park in Ogden. What is the effect?", "the park is cleaner and safer for everyone", ["the park gets dirtier", "the park closes"], "One group's choice helps many people."],
+  ["Which choice helps a community?", "shoveling snow off an older neighbor's sidewalk", ["leaving trash on the street", "breaking a playground swing"], "Helping others makes a community stronger."],
+  ["A mayor decides to add bike lanes. One likely effect is that…", "biking becomes safer", ["no one can ride bikes", "cars must stop forever"], "Leaders' choices change how people get around."],
+  ["Why is it important for citizens to vote?", "their choices help decide the community's future", ["voting is only for fun", "leaders choose themselves"], "Votes decide who leads and what laws pass."],
+  ["Kids in Logan run a lemonade stand to raise money for an animal shelter. This shows that…", "children's choices can help their community too", ["only adults can help", "shelters don't need help"], "Anyone can make a difference."],
+  ["A town leader chooses to plant trees along Main Street. In the future, the street will likely…", "have more shade and cleaner air", ["be hotter", "have no sidewalks"], "Trees grow and help for many years."],
+  ["If many people stop shopping at local stores, the stores might…", "close, and workers could lose their jobs", ["get much bigger", "hire more people"], "Businesses need customers."],
+  ["Donating books to the school library is an example of…", "a good citizen's choice", ["a law", "a tax"], "Sharing helps the whole school."],
+  ["A city decides to fix an old bridge. Why is that a good choice for the future?", "people can cross it safely for years", ["it makes the river dry up", "nobody uses bridges"], "Taking care of things now prevents problems later."],
+  ["Which person is making a choice that helps the community's future?", "a student who recycles at school", ["a person who wastes water", "a person who litters"], "Small choices add up for everyone."],
+  ["Volunteers clean up the shore of the Great Salt Lake. Who benefits?", "the birds, visitors and the whole community", ["only the volunteers", "nobody"], "Caring for shared places helps many."],
+  ["A school board decides to start a garden at school. One effect is that students…", "learn how food grows", ["can't go outside", "have less space to learn"], "Leaders' choices shape what kids can do."],
+  ["What does a community leader do?", "makes decisions that affect the people who live there", ["only plays games", "lives in another country"], "Leaders work for their community."],
+  ["Which is a choice a family can make to support local farmers?", "buying vegetables at a farmers market", ["throwing away food", "never eating vegetables"], "Farmers markets sell food grown nearby."],
+  ["A town votes to build a new park. Some people want a soccer field and some want a playground. How can they decide?", "talk, listen and vote on a plan", ["fight about it", "give up on the park"], "Communities solve problems together."],
+  ["When neighbors help each other after a big snowstorm, the community becomes…", "stronger and more caring", ["weaker", "emptier"], "Working together builds trust."],
+  ["A city leader chooses to save money for a new fire station. Why might that help in the future?", "firefighters can reach homes faster", ["fires will stop happening", "fewer people will be safe"], "Planning ahead keeps people safe."],
+  ["Which choice could hurt a community's future?", "pouring oil down a storm drain", ["planting flowers", "voting in an election"], "Storm drains often flow to rivers and lakes."],
+  ["A new family moves to town. Inviting them to a neighborhood event helps because…", "they feel welcome and part of the community", ["they will move away", "it makes the street louder"], "Welcoming people builds community."],
+  ["Leaders and citizens both make choices. Why do their choices matter?", "together they shape what the community will be like", ["only leaders' choices matter", "choices never matter"], "Everyone has a part.", true],
+  ["A town has money for only one project: a new pool or fixing old roads. Choosing one means…", "the other project must wait", ["both happen at once", "nothing happens"], "Every choice has a trade-off.", true],
+  ["Many volunteers help at a Utah community fair each year. If no one volunteered, the fair might…", "not happen", ["get bigger", "cost less"], "Volunteers make many events possible.", true],
+  ["Voters pass a plan to build a new school. How does this choice affect the community's future?", "more children have room to learn for years to come", ["fewer children can go to school", "it only matters for one day"], "Votes can shape a community for a long time.", true],
+];
+
 export const SOCIAL_3: Unit[] = [
   bankUnit({
     id: "ut-g3-first-amendment",
@@ -81,5 +112,15 @@ export const SOCIAL_3: Unit[] = [
       "Why governments collect taxes, how budgets set trade-offs, and how Utah examples such as schools, roads and parks are funded. Simulating a class budget is best done at school.",
     standards: ["3.3.6", "why governments collect taxes and how they decide spending"],
     items: TAXES,
+  }),
+  bankUnit({
+    id: "ut-g3-community-choices",
+    title: "Choices That Shape a Community",
+    emoji: "🏘️",
+    blurb: "How what people and leaders choose changes a community's future",
+    parentNote:
+      "How the choices of individuals and leaders affect a community and its future: supporting local businesses, volunteering, voting and leaders' decisions about parks, roads and schools, with Utah examples. Class discussions about a real local choice go further than this practice.",
+    standards: ["3.3.7", "how the choices of individuals and leaders affect their community and its future, such as supporting local businesses, volunteering and voting"],
+    items: CHOICES,
   }),
 ];
