@@ -129,6 +129,14 @@ describe("Delaware", () => {
     expect(text).toMatch(/Lenape and Nanticoke people(s)? (have|live)|live in Delaware today|communities in Delaware today/);
   });
 
+  it("teaches the Nanticoke and Lenape tribes today as two governments, with a lesson", () => {
+    const unit = delaware.find(({ u }) => u.id === "de-g4-tribes-today");
+    expect(unit?.key).toBe("4/social/de-g4-tribes-today");
+    expect(unit!.u.standards["us-de"]!.split(" · ")[0].split("; ")).toEqual(expect.arrayContaining(["H.4.4-5.a", "C.1.4-5.a"]));
+    expect(unit!.u.lesson).toBeTruthy();
+    for (const name of ["Nanticoke Indian Tribe", "Lenape Indian Tribe of Delaware", "Millsboro", "Cheswold"]) expect(unit!.u.parentNote).toContain(name);
+  });
+
   it("adds Grade 9 evidence-and-revision practice for writing citations kids can practise", () => {
     const unit = delaware.find(({ u }) => u.id === "de-g9-evidence-and-revision");
     expect(unit, "own Grade 9 language unit").toBeTruthy();

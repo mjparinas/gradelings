@@ -12,5 +12,5 @@
 
 ## Known gaps
 
-- Missouri: Osage, Missouria and Mississippian content is light and needs partner review before it grows (use *Missouri's First Peoples* as the review packet; keep living nations in the present tense and exclude sacred or ceremonial details).
+- Missouri: Osage, Missouria and Mississippian content is light (*Missouri's First Peoples* is the place to grow it; keep living nations in the present tense and exclude sacred or ceremonial details).
 - Social studies codes that still lack authoritative wording in the checked-in outcomes (empty in teacher views and not recovered from the State Board grids or crosswalks): 4.GS.2.A.a, 4.PC.1.B.a, 6-8.AH.4.CC.B, 6-8.AH.4.EC.C, 6-8.GEO.2.G.A, 6-8.GEO.2.GS.A, 6-8.WH.1.PC.B, 9-12.GV.3.CC.C, 9-12.GV.3.PC.A, 9-12.GV.4.EC.A. Tools-of-inquiry codes 2.TS.7.B.a, 2.TS.7.C.a, 2.TS.7.C.b and 2.TS.7.E.b, plus 9-12.GV.2.EC.A, now have recovered wording in `docs/research/missouri/outcomes.json` but are not yet cited where Grade 2 / Government practice does not match.
