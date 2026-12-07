@@ -680,6 +680,7 @@ Details are in the sections above; this list only names features that aren't des
 
 - **Known content gaps** are listed in each framework's own file, `docs/frameworks/<slug>.md` ("Known gaps"), so a new state never edits this list. Cross-cutting gaps:
   - Charging for the school plan isn't built (needs the owner's pricing decision), and roster import has not been run against live Google Classroom, Clever or ClassLink accounts.
+  - Scored open-ended writing, live speaking, and oral reading fluency are not planned any time soon (`docs/decisions/2026-12-06-no-scored-open-response.md`). Related selected-response practice stays. Do not treat this as waiting on a decision about how those answers would be checked.
 - **iOS Safari:** the owner tested on an iPad and it works well. The device layout tests pass in real WebKit. An iPhone check is not needed.
 - **Deployment:** production is live at `https://www.gradelings.com` (Vercel `iad1`, Turso `aws-us-east-1`, Google Play Android app). Live CAD/USD Stripe billing, Search Console, the daily cron and the production walk-throughs were confirmed by the owner on December 3, 2026. Remaining post-launch checks (Turso restore drill, legal review, BC content review) are tracked in `docs/DEPLOY.md` section 6.
 - **Legal and content:** `/privacy/` and `/terms/` are drafts needing a lawyer's review; `CONTACT_EMAIL` and `MAILING_ADDRESS` are set in `src/lib/brand.ts`, while `LEGAL_NAME` (`"Gradelings"`) still needs updating if a legal entity is registered.
