@@ -25,6 +25,11 @@ describe("isRightAnswer", () => {
     expect(isRightAnswer(frac, "9/12")).toBe(false);
   });
   it("accepts a typographic minus", () => expect(isRightAnswer({ ...base, answer: "-7", keypad: "integer" }, "−7")).toBe(true));
+  it("accepts comma-grouped and space-grouped entries for big numbers", () => {
+    const big: Q = { ...base, answer: "196361", prompt: "What number is 10 000 less than 206 361?" };
+    expect(isRightAnswer(big, "196,361")).toBe(true);
+    expect(isRightAnswer(big, "196 361")).toBe(true);
+  });
 });
 
 describe("InputQuestion", () => {
@@ -98,5 +103,17 @@ describe("InputQuestion", () => {
     await userEvent.click(screen.getByRole("button", { name: "−" }));
     await userEvent.click(screen.getByRole("button", { name: "3" }));
     expect(screen.getByLabelText("Your answer: -3")).toBeInTheDocument();
+  });
+
+  it("reveals a big answer with commas so it reads as one number", () => {
+    render(
+      <InputQuestion
+        q={{ ...base, answer: "196361", prompt: "What number is 10 000 less than 206 361?" }}
+        status="revealed"
+        onAttempt={vi.fn()}
+        onSlip={vi.fn()}
+      />,
+    );
+    expect(screen.getByLabelText("Your answer: 196,361")).toBeInTheDocument();
   });
 });

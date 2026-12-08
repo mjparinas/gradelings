@@ -25,7 +25,8 @@ import { verdict } from "@/lib/abVerdict";
 import type { Segment } from "@/lib/adminEmails";
 import { MAIN_ID, SkipLink } from "@/components/SkipLink";
 import { QuestionVisual } from "@/components/visuals";
-import type { ReportDetails } from "@/lib/questionReport";
+import { formatReportAnswer, type ReportDetails } from "@/lib/questionReport";
+import { reportReasonLabel } from "@/lib/reportReasons";
 
 // The site-wide admin panel. Only accounts listed in ADMIN_EMAILS (with a confirmed email) get past the
 // server; everyone else sees a sign-in form or "not an admin". It talks to /api/admin/* only, so it stays
@@ -1323,13 +1324,13 @@ function ReportedScreen({ details }: { details: ReportDetails }) {
         <ul className="flex flex-wrap gap-2" aria-label="Choices">
           {details.choices.map((c, i) => (
             <li key={i} className={`rounded-lg border px-3 py-1 font-read ${c === details.answer ? "border-good-dark bg-good/15 font-bold" : "border-black/15"}`}>
-              {c}
+              {formatReportAnswer(c)}
               {c === details.answer && <span className="sr-only"> (right answer)</span>}
             </li>
           ))}
         </ul>
       )}
-      {details.answer && <p className="text-sm">Right answer: <b>{details.answer}</b></p>}
+      {details.answer && <p className="text-sm">Right answer: <b>{formatReportAnswer(details.answer)}</b></p>}
     </div>
   );
 }
@@ -1356,7 +1357,7 @@ function Reports() {
             <p className="font-read text-lg">{r.prompt}</p>
             {r.details && <ReportedScreen details={r.details} />}
             <p className="text-sm">
-              <b>{r.reason}</b> · {r.count} {r.count === 1 ? "report" : "reports"} · last {day(r.latest)}
+              <b>{reportReasonLabel(r.reason)}</b> · {r.count} {r.count === 1 ? "report" : "reports"} · last {day(r.latest)}
             </p>
             <button type="button" disabled={busy} className={`${quiet} mt-2`} onClick={() => void act("/api/admin/reports/", "DELETE", { unitKey: r.unitKey, prompt: r.prompt }, "Cleared.")}>
               Clear

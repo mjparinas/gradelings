@@ -116,7 +116,20 @@ export function detailLines(d: ReportDetails | undefined): string[] {
   if (!d) return [];
   const lines: string[] = [];
   if (d.choices) lines.push(`Choices: ${d.choices.join(" · ")}`);
-  if (d.answer) lines.push(`Answer: ${d.answer}`);
+  if (d.answer) lines.push(`Answer: ${formatReportAnswer(d.answer)}`);
   if (d.visual) lines.push(`Picture: ${d.visual.type}${d.visual.type === "equation" ? ` (${d.visual.text})` : ""}`);
   return lines;
+}
+
+/**
+ * Groups a plain or space-separated whole number with commas (196361 → "196,361"), so a big
+ * answer reads as one number in the admin report — clearer than thin spaces.
+ */
+export function formatReportAnswer(text: string): string {
+  return text.replace(/^-?\d{1,3}(?:[\s\u00A0\u202F]\d{3})+(?!\.\d)|^-?\d{5,}(?!\.\d)/, (n) => {
+    const neg = /^-/.test(n);
+    const digits = n.replace(/\D/g, "");
+    const body = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return neg ? `−${body}` : body;
+  });
 }

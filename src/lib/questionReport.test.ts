@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanReportDetails, detailLines, reportDetails } from "./questionReport";
+import { cleanReportDetails, detailLines, formatReportAnswer, reportDetails } from "./questionReport";
 
 describe("reportDetails", () => {
   it("carries a choice question's options, its right answer by label and its picture", () => {
@@ -59,6 +59,21 @@ describe("detailLines", () => {
       "Answer: 8",
       "Picture: equation (2 × 4 = ?)",
     ]);
+    expect(detailLines({ answer: "196361" })).toEqual(["Answer: 196,361"]);
     expect(detailLines(undefined)).toEqual([]);
+  });
+});
+
+describe("formatReportAnswer", () => {
+  it("groups whole numbers with commas, and leaves short numbers and words alone", () => {
+    expect(formatReportAnswer("196361")).toBe("196,361");
+    expect(formatReportAnswer("10000")).toBe("10,000");
+    expect(formatReportAnswer("196\u00A0361")).toBe("196,361");
+    expect(formatReportAnswer("10 000")).toBe("10,000");
+    expect(formatReportAnswer("4726")).toBe("4726");
+    expect(formatReportAnswer("12 cm")).toBe("12 cm");
+    expect(formatReportAnswer("marble")).toBe("marble");
+    expect(formatReportAnswer("-15000")).toBe("−15,000");
+    expect(formatReportAnswer("3.14159")).toBe("3.14159");
   });
 });
