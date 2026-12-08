@@ -5,13 +5,15 @@ import { replay } from "@/lib/juice";
 import { onControl, shortcutBlocked } from "@/lib/keys";
 import { sounds } from "@/lib/sound";
 import type { InputQuestion as Q } from "@/content/types";
+import { formatReportAnswer } from "@/lib/questionReport";
 import { isLocked, type QuestionProps } from "./types";
 
 // An on-screen keypad, so answers never depend on a phone keyboard popping up.
 // A hardware keyboard works too.
 
 function normalise(text: string): string {
-  let t = text.trim().replace(/−/g, "-").replace(/\s+/g, "");
+  // Drop grouping commas/spaces so "196,361" and "196 361" still match "196361".
+  let t = text.trim().replace(/−/g, "-").replace(/[,\s]/g, "");
   if (/^-?\d*\.\d+$/.test(t)) t = String(Number(t));
   if (/^-?\d+$/.test(t)) t = String(Number(t));
   return t;
@@ -45,7 +47,8 @@ export function InputQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
   const box = useRef<HTMLDivElement>(null);
   const locked = isLocked(status);
   const pad = q.keypad ?? "number";
-  const shown = status === "revealed" ? q.answer : entry;
+  // Revealed big answers use commas so "196361" reads as one number, not a wall of digits.
+  const shown = status === "revealed" ? formatReportAnswer(q.answer) : entry;
 
   const keys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", pad === "integer" ? "−" : pad === "decimal" ? "." : pad === "fraction" ? "/" : "", "0", "⌫"];
 

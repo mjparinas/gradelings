@@ -8,3 +8,8 @@ export const REPORT_REASONS = [
 ] as const;
 
 export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
+
+/** The words an admin sees for a stored reason id; unknown older values pass through. */
+export function reportReasonLabel(id: string): string {
+  return REPORT_REASONS.find((r) => r.id === id)?.label ?? id;
+}

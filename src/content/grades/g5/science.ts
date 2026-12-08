@@ -1239,7 +1239,7 @@ const ROCK_BANK: Item[] = [
   },
   {
     hard: true,
-    prompt: "Limestone is heated and squeezed deep underground. What does it become?",
+    prompt: "Limestone is heated and squeezed deep underground. Which metamorphic rock does it become?",
     right: "marble",
     wrong: ["granite", "sandstone", "pumice"],
     hint: "Marble is the metamorphic form of limestone. Both are made mostly of the same mineral, calcite.",
