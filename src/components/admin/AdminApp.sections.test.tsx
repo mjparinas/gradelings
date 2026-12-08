@@ -508,14 +508,19 @@ describe("AdminApp question reports and change log", () => {
   it("lists reported questions, most reported first, and clears one", async () => {
     asAdmin((url, method) => {
       if (url === "/api/admin/reports/" && method === "GET") {
-        return { reports: [{ unitKey: "3/math/counting", prompt: "How many apples?", reason: "Wrong answer", count: 3, latest: Date.now() }, { unitKey: "2/language/rhymes", prompt: "Which rhymes?", reason: "Confusing", count: 1, latest: Date.now() }] };
+        return {
+          reports: [
+            { unitKey: "3/math/counting", prompt: "How many apples?", reason: "wrong-answer", count: 3, latest: Date.now() },
+            { unitKey: "2/language/rhymes", prompt: "Which rhymes?", reason: "unclear", count: 1, latest: Date.now() },
+          ],
+        };
       }
     });
     const user = await openTab("Reports");
     const items = await screen.findAllByRole("listitem");
     expect(items[0]).toHaveTextContent("3/math/counting");
-    expect(items[0]).toHaveTextContent(/Wrong answer · 3 reports · last /);
-    expect(items[1]).toHaveTextContent(/Confusing · 1 report · last /);
+    expect(items[0]).toHaveTextContent(/The answer looks wrong · 3 reports · last /);
+    expect(items[1]).toHaveTextContent(/I don’t understand the question · 1 report · last /);
     await user.click(within(items[0]).getByRole("button", { name: "Clear" }));
     expect(sent("/api/admin/reports/", "DELETE")).toEqual({ unitKey: "3/math/counting", prompt: "How many apples?" });
     expect(await screen.findByText("Cleared.")).toBeInTheDocument();
@@ -535,6 +540,15 @@ describe("AdminApp question reports and change log", () => {
               frameworks: ["ca-bc", "us-wa"],
               details: { choices: ["8", "10", "12", "4"], answer: "8", visual: { type: "equation", text: "2 × 4 = ?" } },
             },
+            {
+              unitKey: "5/math/numbers-to-a-million",
+              prompt: "What number is 10 000 less than 206 361?",
+              reason: "wrong-answer",
+              count: 1,
+              latest: Date.now(),
+              frameworks: ["ca-bc"],
+              details: { answer: "196361" },
+            },
             { unitKey: "3/math/odd", prompt: "Odd picture", reason: "other", count: 1, latest: Date.now(), frameworks: [], details: { visual: { type: "no-such-picture" } } },
           ],
         };
@@ -547,6 +561,9 @@ describe("AdminApp question reports and change log", () => {
     const choices = within(report).getByRole("list", { name: "Choices" });
     expect(within(choices).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["8 (right answer)", "10", "12", "4"]);
     expect(report).toHaveTextContent("Right answer: 8");
+    const big = (await screen.findByText("What number is 10 000 less than 206 361?")).closest("li")!;
+    expect(big).toHaveTextContent("The answer looks wrong");
+    expect(big).toHaveTextContent("Right answer: 196,361");
     expect(screen.getByText("Odd picture")).toBeInTheDocument();
   });
 
