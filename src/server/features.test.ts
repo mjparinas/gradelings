@@ -627,3 +627,31 @@ describe("trial-ended-email phase", () => {
     await setFlag("trial-ended-email", { enabled: false, rollout: 100 });
   });
 });
+
+describe("cancel-comeback-email phase", () => {
+  it("sends one warm comeback only when the flag is on after a paid plan is canceled", async () => {
+    const { runDaily } = await import("@/server/dailyJob");
+    const { setFlag } = await import("@/server/flags");
+    const now = Date.now();
+    const f = await family("cancel-comeback@example.com");
+    await dbm.run(
+      "UPDATE families SET stripe_customer = 'cus_cb', cancelled_at = ?, subscription_status = 'canceled', plan = 'free', billing_event_at = ? WHERE id = ?",
+      [now - 2 * 86_400_000, now - 86_400_000, f.familyId],
+    );
+
+    const off = await runDaily({ origin: "http://localhost", now });
+    expect(off.cancelComebacks).toBe(0);
+
+    await setFlag("cancel-comeback-email", { enabled: true, rollout: 100 });
+    await setFlag("redeem-codes", { enabled: true, rollout: 100 });
+    const on = await runDaily({ origin: "http://localhost", now });
+    expect(on.cancelComebacks).toBeGreaterThanOrEqual(1);
+    const sent = email.outbox().filter((m) => m.to === "cancel-comeback@example.com" && m.subject.includes("sorry to see you go"));
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toContain("COMEBACK");
+
+    await runDaily({ origin: "http://localhost", now: now + 86_400_000 });
+    expect(email.outbox().filter((m) => m.to === "cancel-comeback@example.com" && m.subject.includes("sorry to see you go"))).toHaveLength(1);
+    await setFlag("cancel-comeback-email", { enabled: false, rollout: 100 });
+  });
+});

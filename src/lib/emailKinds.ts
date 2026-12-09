@@ -10,6 +10,7 @@ export const EMAIL_KINDS = {
   "trial-recap": "Trial recap",
   "trial-ending": "Trial ending",
   "trial-ended": "Trial ended",
+  "cancel-comeback": "Cancel comeback",
   weekly: "Weekly report",
   reminder: "Practice reminder",
   "year-review": "Year in review",
