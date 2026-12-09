@@ -167,7 +167,7 @@ export function goToStripe(url: string) {
 
 /** A billing portal link for this family. Stripe's links are short-lived, so it is fetched when needed. */
 export async function billingPortalUrl(flow?: "pause"): Promise<string> {
-  return (await post<{ url: string }>("/api/billing/portal/", flow ? { flow } : {})).url;
+  return (await post<{ url: string }>("/api/billing/portal/", flow ? { flow } : undefined)).url;
 }
 
 export async function openBillingPortal(flow?: "pause") {
