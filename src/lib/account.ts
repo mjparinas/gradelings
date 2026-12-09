@@ -166,15 +166,15 @@ export function goToStripe(url: string) {
 }
 
 /** A billing portal link for this family. Stripe's links are short-lived, so it is fetched when needed. */
-export async function billingPortalUrl(): Promise<string> {
-  return (await post<{ url: string }>("/api/billing/portal/")).url;
+export async function billingPortalUrl(flow?: "pause"): Promise<string> {
+  return (await post<{ url: string }>("/api/billing/portal/", flow ? { flow } : {})).url;
 }
 
-export async function openBillingPortal() {
-  goToStripe(await billingPortalUrl());
+export async function openBillingPortal(flow?: "pause") {
+  goToStripe(await billingPortalUrl(flow));
 }
 
-export async function devBilling(action: "subscribe" | "cancel", interval: "month" | "year" = "month") {
+export async function devBilling(action: "subscribe" | "cancel" | "pause" | "resume", interval: "month" | "year" = "month") {
   const { family } = await post<{ family: FamilyInfo }>("/api/billing/dev/", { action, interval });
   adopt(family);
 }

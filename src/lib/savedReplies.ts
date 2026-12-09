@@ -14,7 +14,7 @@ export const DEFAULT_REPLIES: SavedReply[] = [
   {
     id: "billing",
     title: "Billing and cancelling",
-    body: `Thanks for getting in touch — happy to help with billing.\n\nYou can see your plan, update your card or cancel any time in the Parent area under Subscription. If you cancel, everything stays open until the end of the period you've paid for. After that, the first ${FREE_UNITS_PER_COURSE} units of every course and a summary of each child's report stay free forever; later units, full reports, Math Facts and the games lock until you rejoin.\n\nAny payment is refunded in full within ${REFUND_DAYS} days when you ask — no reason needed. If something was charged by mistake, just reply and I'll sort it out.`,
+    body: `Thanks for getting in touch — happy to help with billing.\n\nYou can see your plan, update your card, pause or cancel any time in the Parent area under Subscription. If you only need a break, Pause stops billing for one or three months and keeps your place so you can resume later. If you cancel, everything stays open until the end of the period you've paid for. After that (or while paused), the first ${FREE_UNITS_PER_COURSE} units of every course and a summary of each child's report stay free; later units, full reports, Math Facts and the games lock until you resume or rejoin.\n\nAny payment is refunded in full within ${REFUND_DAYS} days when you ask — no reason needed. If something was charged by mistake, just reply and I'll sort it out.`,
   },
   {
     id: "add-child",

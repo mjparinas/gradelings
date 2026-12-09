@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canUse, currencyFor, CURRENCY_NAME, firstChargeAt, pricesFor, PRICES_BY_CURRENCY, MIN_TRIAL_CARRY_MS, FREE_UNITS_PER_COURSE, hasCodeAccess, hasPaidPlan, isLifetime, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, PRICES, trialDaysLeft, unitOpen, upgradeOffer } from "./plan";
+import { canUse, currencyFor, CURRENCY_NAME, firstChargeAt, pricesFor, PRICES_BY_CURRENCY, MIN_TRIAL_CARRY_MS, FREE_UNITS_PER_COURSE, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, PRICES, trialDaysLeft, unitOpen, upgradeOffer } from "./plan";
 import type { FamilyInfo } from "./model";
 
 const family = (overrides: Partial<FamilyInfo> = {}) => ({
@@ -54,6 +54,17 @@ describe("family plan access", () => {
       expect(upgradeOffer(paid, 1)).toBeNull();
     }
     expect(hasPaidPlan(family({ subscription: { status: "canceled" } as never }))).toBe(false);
+  });
+
+  it("treats a paused subscription as free access with an open membership to resume", () => {
+    const paused = family({ plan: "free", trialEndsAt: 0, subscription: { status: "paused" } as never });
+    expect(isPaused(paused)).toBe(true);
+    expect(isPremium(paused, 1)).toBe(false);
+    expect(hasPaidPlan(paused)).toBe(false);
+    expect(hasOpenSubscription(paused)).toBe(true);
+    expect(upgradeOffer(paused, 1)).toBeNull();
+    expect(unitOpen(paused, 0, 1)).toBe(true);
+    expect(unitOpen(paused, FREE_UNITS_PER_COURSE, 1)).toBe(false);
   });
 
   it("limits expired free plans to the first units in each course", () => {

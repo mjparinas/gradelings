@@ -4,7 +4,7 @@ import { countryOf } from "@/lib/country";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { APP_NAME } from "@/lib/brand";
 import { billingPortalUrl, devBilling, goToStripe, loadReferral, openBillingPortal, redeemCode, refreshAccount, resendVerification, startCheckout, type BillingInfo, type ReferralInfo } from "@/lib/account";
-import { firstChargeAt, FREE_UNITS_PER_COURSE, hasCodeAccess, hasPaidPlan, isLifetime, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, CURRENCY_NAME, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
+import { firstChargeAt, FREE_UNITS_PER_COURSE, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, CURRENCY_NAME, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
 import { savedPromoCode } from "@/lib/promoCode";
 import { inviteLink, rememberMyInvite } from "@/lib/referral";
 import { useRoute } from "@/lib/router";
@@ -48,6 +48,7 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
   const inIosApp = useSyncExternalStore(noSubscribe, isIosApp, () => false);
   const premium = isPremium(family);
   const paid = hasPaidPlan(family);
+  const paused = isPaused(family);
   const chargeAt = firstChargeAt(family.trialEndsAt, Boolean(family.subscription));
   const subscribed = Boolean(family.subscription && ["active", "trialing", "past_due"].includes(family.subscription.status));
   const offer = upgradeOffer(family);
@@ -67,7 +68,7 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
   }, [checkout, fromPortal, onBilling]);
 
   const hasPortal = Boolean(billing?.stripe) && billing?.portal !== false;
-  const portalReady = subscribed && hasPortal && !inStoreApp;
+  const portalReady = (subscribed || paused) && hasPortal && !inStoreApp;
   const [portal, setPortal] = useState<{ url: string; at: number } | null>(null);
   useEffect(() => {
     if (!portalReady) return;
@@ -84,8 +85,9 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
     if (portal && isFresh(portal.at)) {
       setBusy(true);
       goToStripe(portal.url);
-    } else void run(openBillingPortal);
+    } else void run(() => openBillingPortal());
   };
+  const pauseBilling = () => void run(() => openBillingPortal("pause"));
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -113,9 +115,11 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
   return (
     <>
       <PageTitle
-        title={paid ? "Subscription" : "Subscribe"}
+        title={paid || paused ? "Subscription" : "Subscribe"}
         sub={
-          paid
+          paused
+            ? "Your membership is paused. Resume any time to open everything again."
+            : paid
             ? "One family membership covers all your children."
             : inStoreApp
               ? "This app can't take a payment. A family membership shows up here once you sign in."
@@ -124,13 +128,15 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
               : "The free trial is optional. Subscribe whenever you're ready, including before you've tried the app."
         }
       />
-      {!inStoreApp && !paid && <PromoBanner showLink={false} className="mb-5 rounded-2xl" />}
+      {!inStoreApp && !paid && !paused && <PromoBanner showLink={false} className="mb-5 rounded-2xl" />}
       {checkout === "success" && <Panel className="mb-5 border-good bg-good-soft">🎉 Thank you! Your membership is active.</Panel>}
       <div className="grid gap-5 lg:grid-cols-2">
         <Panel title="Your plan">
           <p className="text-2xl font-bold">
             {lifetime
               ? "⭐ Premium · lifetime access"
+              : paused
+                ? "Paused"
               : paid && !subscribed && codeAccess
                 ? "⭐ Premium from your code"
                 : paid
@@ -142,7 +148,11 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
           {!inStoreApp && <StakeLines className="mt-2" />}
           {!inStoreApp && <LockedInterestLines className="mt-2" />}
           {codeAccess && !lifetime && <p className="text-ink-soft">Free access until {longDate(family.accessUntil!)}</p>}
-          {subscribed && family.subscription?.cancelAt ? (
+          {paused ? (
+            <p className="text-ink-soft">
+              {say("Billing is on hold. You're on the free plan for now; resume when you're ready and nothing is deleted.")}
+            </p>
+          ) : subscribed && family.subscription?.cancelAt ? (
             <p className="text-ink-soft">
               {family.subscription.status === "trialing"
                 ? say(`Cancelled. Your free trial runs until ${longDate(family.subscription.cancelAt)}, then the plan ends and you won't be charged.`)
@@ -171,11 +181,11 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
           </ul>
         </Panel>
 
-        <Panel title={subscribed ? "Manage" : paid ? "Your membership" : "Choose a plan"}>
+        <Panel title={subscribed || paused ? "Manage" : paid ? "Your membership" : "Choose a plan"}>
           {inStoreApp ? (
             <p className="font-read">
-              {paid ? (
-                "Billing changes aren't made in this app. Your membership stays active on every device you sign in to."
+              {paid || paused ? (
+                "Billing changes aren't made in this app. Your membership stays on every device you sign in to."
               ) : (
                 "This app can't take a payment. If your family has a membership, sign in with the same account and it shows up here."
               )}
@@ -188,23 +198,16 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
               </a>
               <PlanChoices />
             </div>
-          ) : paid && !subscribed ? (
-            <p className="font-read">
-              {lifetime
-                ? "Your code gives your family lifetime access. There's nothing to pay."
-                : codeAccess
-                  ? `Your code gives your family everything until ${longDate(family.accessUntil!)}. You can subscribe here when it ends.`
-                  : "Your membership is active."}
-            </p>
-          ) : subscribed ? (
+          ) : paused ? (
             <div className="flex flex-col gap-3">
+              <p className="font-read">Resume to open every unit again. You can also cancel for good from billing.</p>
               {hasPortal ? (
                 <button type="button" disabled={busy} aria-busy={busy} className="rounded-xl bg-[#253047] px-4 py-3 font-bold text-white disabled:opacity-80" onClick={manageBilling}>
-                  {busy ? "Opening billing…" : "Manage billing, change plan or cancel"}
+                  {busy ? "Opening billing…" : "Resume or manage billing"}
                 </button>
               ) : billing?.dev ? (
-                <button type="button" disabled={busy} className="rounded-xl border border-line px-4 py-3 font-semibold" onClick={() => void run(() => devBilling("cancel"))}>
-                  Cancel (development mode)
+                <button type="button" disabled={busy} className="rounded-xl bg-[#253047] px-4 py-3 font-bold text-white" onClick={() => void run(() => devBilling("resume"))}>
+                  Resume (development mode)
                 </button>
               ) : billing?.stripe ? (
                 <p className="font-read">{`Your membership wasn't set up through card billing, so there is nothing to change here. Contact us if you need a hand.`}</p>
@@ -219,6 +222,56 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
                 </>
               )}
             </div>
+          ) : paid && !subscribed ? (
+            <p className="font-read">
+              {lifetime
+                ? "Your code gives your family lifetime access. There's nothing to pay."
+                : codeAccess
+                  ? `Your code gives your family everything until ${longDate(family.accessUntil!)}. You can subscribe here when it ends.`
+                  : "Your membership is active."}
+            </p>
+          ) : subscribed ? (
+            <div className="flex flex-col gap-3">
+              {!family.subscription?.cancelAt && family.subscription?.status !== "trialing" && (
+                <p className="font-read text-ink-soft">Need a break instead of cancelling? You can pause billing for a while and resume later.</p>
+              )}
+              {hasPortal ? (
+                <>
+                  <button type="button" disabled={busy} aria-busy={busy} className="rounded-xl bg-[#253047] px-4 py-3 font-bold text-white disabled:opacity-80" onClick={manageBilling}>
+                    {busy ? "Opening billing…" : "Manage billing, change plan or cancel"}
+                  </button>
+                  {!family.subscription?.cancelAt && family.subscription?.status !== "trialing" && (
+                    <button type="button" disabled={busy} className="rounded-xl border border-line px-4 py-3 font-semibold" onClick={pauseBilling}>
+                      Pause subscription
+                    </button>
+                  )}
+                </>
+              ) : billing?.dev ? (
+                <>
+                  {family.subscription?.status !== "trialing" && (
+                    <button type="button" disabled={busy} className="rounded-xl border border-line px-4 py-3 font-semibold" onClick={() => void run(() => devBilling("pause"))}>
+                      Pause (development mode)
+                    </button>
+                  )}
+                  <button type="button" disabled={busy} className="rounded-xl border border-line px-4 py-3 font-semibold" onClick={() => void run(() => devBilling("cancel"))}>
+                    Cancel (development mode)
+                  </button>
+                </>
+              ) : billing?.stripe ? (
+                <p className="font-read">{`Your membership wasn't set up through card billing, so there is nothing to change here. Contact us if you need a hand.`}</p>
+              ) : billing ? (
+                <p className="font-read">{`Billing changes aren't available right now. Please try again later or contact us.`}</p>
+              ) : (
+                <>
+                  <p className="font-read">{`We couldn't load your billing details. Check your connection and try again.`}</p>
+                  <button type="button" className="rounded-xl border border-line px-4 py-3 font-semibold" onClick={() => void refreshAccount().then(onBilling)}>
+                    Try again
+                  </button>
+                </>
+              )}
+            </div>
+          ) : hasOpenSubscription(family) ? (
+            <p className="font-read">Your membership is still linked to this account. Open Manage billing if you need a hand.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {family.discount && (

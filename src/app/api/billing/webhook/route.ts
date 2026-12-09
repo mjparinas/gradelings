@@ -8,9 +8,10 @@ import { recordInvoice, recordRefund } from "@/server/payments";
 import { fulfilGift, isPaidGift } from "@/server/gifts";
 import { verifyWebhook } from "@/server/stripe";
 
-// Stripe tells us when a subscription starts, renews, changes or ends.
+// Stripe tells us when a subscription starts, renews, pauses, resumes, changes or ends.
 // Configure the endpoint in Stripe for: checkout.session.completed,
 // customer.subscription.created, customer.subscription.updated, customer.subscription.deleted,
+// (paused/resumed also arrive as updated, and as customer.subscription.paused / .resumed),
 // (a paid gift checkout also makes the gift code),
 // and, for the admin dashboard's revenue numbers, invoice.paid and charge.refunded.
 
