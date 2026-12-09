@@ -47,6 +47,7 @@ describe("SubscriptionPage", () => {
     render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
     expect(screen.getByRole("heading", { name: "Subscribe" })).toBeInTheDocument();
     expect(screen.getByText(/you can subscribe now, before it ends/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("How your free trial works")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Create an account to subscribe" })).toHaveAttribute("href", "#/account?next=subscription");
     expect(screen.getByRole("link", { name: /Subscribe yearly/ })).toHaveAttribute("href", "#/account?next=subscription");
   });
@@ -77,6 +78,22 @@ describe("SubscriptionPage", () => {
     expect(screen.getByRole("button", { name: /Subscribe yearly/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Subscribe monthly/ })).toBeEnabled();
     expect(screen.getByText(/keeps your free days.*first payment is on/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("How your free trial works")).toBeInTheDocument();
+    expect(screen.getByText(/No card needed/)).toBeInTheDocument();
+  });
+
+  it("hides the free-trial timeline in the store apps, where payments are not offered", () => {
+    state.android = true;
+    state.ios = false;
+    state.family = {
+      plan: "trial",
+      trialEndsAt: Date.now() + 5 * 86_400_000,
+      updatedAt: 1,
+      account: { email: "parent@example.com", familyId: "fam", verified: true },
+    };
+    render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    expect(screen.queryByLabelText("How your free trial works")).not.toBeInTheDocument();
+    expect(screen.queryByText(/No card needed/)).not.toBeInTheDocument();
   });
 
   it("states the refund promise beside the plan buttons on the web, and not in the Android app", () => {
@@ -303,12 +320,31 @@ describe("SubscriptionPage billing actions", () => {
     expect(screen.getByRole("heading", { name: "Subscription" })).toBeInTheDocument();
     expect(screen.getByText("⭐ Premium (yearly)")).toBeInTheDocument();
     expect(screen.getByText("Renews March 3, 2027")).toBeInTheDocument();
+    expect(screen.getByText(/Need a break instead of cancelling/)).toBeInTheDocument();
     // The portal link is fetched as the page opens, so the button leaves straight away.
     await waitFor(() => expect(billingPortalUrl).toHaveBeenCalled());
     await Promise.resolve();
     fireEvent.click(screen.getByRole("button", { name: "Manage billing, change plan or cancel" }));
     expect(goToStripe).toHaveBeenCalledWith("https://billing.stripe.com/p/session/ready");
     expect(screen.getByRole("button", { name: "Opening billing…" })).toBeDisabled();
+  });
+
+  it("opens the pause flow from Subscription, and resumes a paused plan from Manage", async () => {
+    state.family = { plan: "premium", trialEndsAt: 0, updatedAt: 1, account, subscription: { status: "active", interval: "month", currentPeriodEnd: Date.UTC(2027, 2, 3, 12) } };
+    const { unmount } = render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pause subscription" }));
+    await waitFor(() => expect(openBillingPortal).toHaveBeenCalledWith("pause"));
+    unmount();
+    vi.mocked(openBillingPortal).mockClear();
+    state.family = { plan: "free", trialEndsAt: 0, updatedAt: 1, account, subscription: { status: "paused", interval: "month" } };
+    render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    expect(screen.getByText("Paused")).toBeInTheDocument();
+    expect(screen.getByText(/Billing is on hold/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Subscribe monthly/ })).not.toBeInTheDocument();
+    await waitFor(() => expect(billingPortalUrl).toHaveBeenCalled());
+    await Promise.resolve();
+    fireEvent.click(screen.getByRole("button", { name: "Resume or manage billing" }));
+    expect(goToStripe).toHaveBeenCalled();
   });
 
   it("fetches the portal link on click when it couldn't be fetched ahead", async () => {
@@ -368,10 +404,12 @@ describe("SubscriptionPage billing actions", () => {
     }
   });
 
-  it("cancels a simulated subscription in development mode", async () => {
-    state.family = { plan: "free", trialEndsAt: 0, updatedAt: 1, account, subscription: { status: "trialing", interval: "month" } };
+  it("pauses or cancels a simulated subscription in development mode", async () => {
+    state.family = { plan: "free", trialEndsAt: 0, updatedAt: 1, account, subscription: { status: "active", interval: "month", currentPeriodEnd: Date.UTC(2027, 2, 3, 12) } };
     render(<SubscriptionPage billing={{ stripe: false, dev: true }} onBilling={() => {}} />);
     expect(screen.getByText("⭐ Premium (monthly)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Pause (development mode)" }));
+    await waitFor(() => expect(devBilling).toHaveBeenCalledWith("pause"));
     fireEvent.click(screen.getByRole("button", { name: "Cancel (development mode)" }));
     await waitFor(() => expect(devBilling).toHaveBeenCalledWith("cancel"));
   });

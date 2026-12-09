@@ -56,6 +56,7 @@ describe("top landing pages", () => {
     const { container } = render(<PricingPage />);
     expect(screen.getByRole("heading", { name: "Pricing questions" })).toBeInTheDocument();
     expect(faqQuestions(container)).toContain("How much does it cost per child?");
+    expect(screen.getByRole("heading", { name: "How your free trial works" })).toBeInTheDocument();
   });
 
   it("teacher hub: both ways students join, co-teachers and the US consent line", () => {

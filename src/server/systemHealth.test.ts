@@ -369,7 +369,18 @@ describe("errors (Sentry)", () => {
 describe("payments (Stripe)", () => {
   const S = "https://api.stripe.com/v1/";
   const price = (id: string, unit_amount: number, currency: string, interval: string, extra: object = {}) => ({ id, active: true, livemode: true, unit_amount, currency, recurring: { interval }, ...extra });
-  const EVENTS = ["checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "charge.refunded", "invoice.payment_failed", "charge.dispute.created"];
+  const EVENTS = [
+    "checkout.session.completed",
+    "customer.subscription.created",
+    "customer.subscription.updated",
+    "customer.subscription.deleted",
+    "customer.subscription.paused",
+    "customer.subscription.resumed",
+    "invoice.paid",
+    "charge.refunded",
+    "invoice.payment_failed",
+    "charge.dispute.created",
+  ];
   /** A live Stripe account set up the way docs/DEPLOY.md says, with any route replaced. */
   function healthyStripe(over: Record<string, unknown> = {}) {
     return stubFetch({
@@ -381,7 +392,7 @@ describe("payments (Stripe)", () => {
       [`${S}prices/price_mu`]: price("price_mu", 1499, "usd", "month"),
       [`${S}prices/price_yu`]: price("price_yu", 11999, "usd", "year"),
       [`${S}webhook_endpoints`]: { data: [{ id: "we_1", url: "https://www.example.com/api/billing/webhook/", status: "enabled", enabled_events: EVENTS, livemode: true }] },
-      [`${S}billing_portal/configurations`]: { data: [{ active: true, is_default: true }] },
+      [`${S}billing_portal/configurations`]: { data: [{ active: true, is_default: true, features: { subscription_pause: { enabled: true } } }] },
       [`${S}tax/settings`]: { status: "active" },
       [`${S}checkout/sessions`]: { id: "cs_1" },
       ...over,
@@ -410,8 +421,9 @@ describe("payments (Stripe)", () => {
     expect(row(c, "USD yearly price")).toMatchObject({ value: "119.99 USD every year, active", state: "ok" });
     expect(row(c, "Test checkout (CAD)")).toMatchObject({ state: "ok" });
     expect(row(c, "Test checkout (USD)")).toMatchObject({ state: "ok" });
-    expect(row(c, "Webhook events")).toMatchObject({ value: "All 8 the app needs", state: "ok" });
+    expect(row(c, "Webhook events")).toMatchObject({ value: "All 10 the app needs", state: "ok" });
     expect(row(c, "Billing portal")).toMatchObject({ state: "ok" });
+    expect(row(c, "Portal pause")).toMatchObject({ value: "Parents can pause for a break", state: "ok" });
     expect(row(c, "Stripe Tax (US checkout)")).toMatchObject({ value: "Active", state: "ok" });
     // Each test checkout is closed straight after it opens, so nobody can pay it.
     expect(calls.filter((x) => x.url === `${S}checkout/sessions`)).toHaveLength(2);
@@ -450,7 +462,10 @@ describe("payments (Stripe)", () => {
     expect(row(c, "CAD yearly price")).toMatchObject({ value: "price_y charges 99.99 CAD but the site shows 119.99 CAD.", state: "down" });
     expect(row(c, "USD monthly price")).toMatchObject({ value: "price_mu is archived, so checkout refuses it.", state: "down" });
     expect(row(c, "Test checkout (USD)")).toMatchObject({ value: "Stripe refused it: Stripe Tax has not been activated on your account.", state: "down" });
-    expect(row(c, "Webhook events")).toMatchObject({ value: "Missing: invoice.paid, charge.refunded, invoice.payment_failed, charge.dispute.created", state: "warn" });
+    expect(row(c, "Webhook events")).toMatchObject({
+      value: "Missing: customer.subscription.paused, customer.subscription.resumed, invoice.paid, charge.refunded, invoice.payment_failed, charge.dispute.created",
+      state: "warn",
+    });
   });
 
   it("is down with a test key on the live site, or no webhook to this site", async () => {

@@ -31,6 +31,7 @@ describe("checkout", () => {
       "line_items[0][quantity]": "1",
       client_reference_id: "fam1",
       "subscription_data[metadata][family_id]": "fam1",
+      "subscription_data[billing_mode][type]": "flexible",
       "metadata[family_id]": "fam1",
       success_url: "https://app.test/parents/#/subscription?checkout=success",
       cancel_url: "https://app.test/parents/#/subscription?checkout=cancelled",
@@ -93,6 +94,35 @@ describe("portal, credits and coupons", () => {
     expect(await createPortal("cus_1", "https://app.test")).toBe("https://billing.stripe.com/p/1");
     expect(fetchMock.mock.calls[0][0]).toBe("https://api.stripe.com/v1/billing_portal/sessions");
     expect(form()).toEqual({ customer: "cus_1", return_url: "https://app.test/parents/#/subscription?portal=done" });
+  });
+
+  it("deep-links to pause after migrating a classic subscription to flexible billing", async () => {
+    fetchMock
+      .mockResolvedValueOnce(ok({ data: [{ id: "sub_1", status: "active", cancel_at_period_end: false, current_period_end: 2_000_000_000 }] }))
+      .mockResolvedValueOnce(ok({ id: "sub_1", billing_mode: { type: "classic" } }))
+      .mockResolvedValueOnce(ok({ id: "sub_1", billing_mode: { type: "flexible" } }))
+      .mockResolvedValueOnce(ok({ url: "https://billing.stripe.com/p/pause" }));
+    expect(await createPortal("cus_1", "https://app.test", { flow: "pause" })).toBe("https://billing.stripe.com/p/pause");
+    expect(String(fetchMock.mock.calls[2][0])).toBe("https://api.stripe.com/v1/subscriptions/sub_1/migrate");
+    expect(form(2)).toEqual({ "billing_mode[type]": "flexible" });
+    expect(form(3)).toEqual({
+      customer: "cus_1",
+      return_url: "https://app.test/parents/#/subscription?portal=done",
+      "flow_data[type]": "subscription_pause",
+      "flow_data[subscription_pause][subscription]": "sub_1",
+    });
+  });
+
+  it("skips migrate when the subscription is already flexible, and refuses pause with no live plan", async () => {
+    fetchMock
+      .mockResolvedValueOnce(ok({ data: [{ id: "sub_2", status: "active", cancel_at_period_end: false, current_period_end: 2_000_000_000 }] }))
+      .mockResolvedValueOnce(ok({ id: "sub_2", billing_mode: { type: "flexible" } }))
+      .mockResolvedValueOnce(ok({ url: "https://billing.stripe.com/p/2" }));
+    await createPortal("cus_2", "https://app.test", { flow: "pause" });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(String(fetchMock.mock.calls[2][0])).toContain("billing_portal/sessions");
+    fetchMock.mockResolvedValueOnce(ok({ data: [{ id: "sub_x", status: "canceled" }] }));
+    await expect(createPortal("cus_3", "https://app.test", { flow: "pause" })).rejects.toThrow("no active subscription to pause");
   });
 
   it("credits a customer as a negative balance, whatever sign is passed", async () => {

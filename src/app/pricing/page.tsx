@@ -4,6 +4,7 @@ import { appJsonLd, breadcrumbJsonLd } from "@/components/site/jsonld";
 import { PricingWithCurrency } from "@/components/site/PricingSwitch";
 import { offersUsd, siteCurrencies } from "@/components/site/provinces";
 import { Crumbs, SitePage, SubscribeActions } from "@/components/site/SiteChrome";
+import { TrialTimeline } from "@/components/site/TrialTimeline";
 import { AndroidCta } from "@/components/site/AndroidCta";
 import { FRAMEWORKS } from "@/content/frameworks";
 import { APP_NAME } from "@/lib/brand";
@@ -45,6 +46,7 @@ export default function PricingPage() {
         <li>✓ Changed your mind? Full refund if you ask within {REFUND_DAYS} days of any payment.</li>
         <li>✓ After the trial, the first {FREE_UNITS_PER_COURSE} units of every course stay free forever.</li>
       </ul>
+      <TrialTimeline className="mt-12 max-w-2xl" />
       <section className="mt-12 max-w-2xl" aria-labelledby="how-it-works">
         <h2 id="how-it-works" className="text-2xl font-bold">
           How pricing works

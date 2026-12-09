@@ -479,6 +479,8 @@ export const STRIPE_EVENTS = [
   "customer.subscription.created",
   "customer.subscription.updated",
   "customer.subscription.deleted",
+  "customer.subscription.paused",
+  "customer.subscription.resumed",
   "invoice.paid",
   "charge.refunded",
   "invoice.payment_failed",
@@ -624,7 +626,10 @@ export async function paymentsCheck(now = Date.now()): Promise<HealthCheck> {
       }),
     ),
     webhookEndpointRows(key, live),
-    stripeGet<{ data: { active: boolean }[] }>(key, "billing_portal/configurations?is_default=true&limit=1"),
+    stripeGet<{ data: { active: boolean; features?: { subscription_pause?: { enabled?: boolean } } }[] }>(
+      key,
+      "billing_portal/configurations?is_default=true&limit=1",
+    ),
     currencies.includes("USD") ? stripeGet<{ status?: string }>(key, "tax/settings") : null,
     currencies.length ? checkoutTest(key, [...currencies], now) : null,
   ]);
@@ -651,10 +656,17 @@ export async function paymentsCheck(now = Date.now()): Promise<HealthCheck> {
   }
   if (tax) rows.push({ label: "Stripe Tax (US checkout)", value: tax.ok ? (tax.data.status === "active" ? "Active" : "Not finished in Stripe") : tax.message, state: tax.ok && tax.data.status === "active" ? "ok" : "warn" });
   rows.push(...endpoint);
+  const portalOk = portal.ok && portal.data.data.some((c) => c.active);
+  const pauseOn = portal.ok && portal.data.data.some((c) => c.active && c.features?.subscription_pause?.enabled);
   rows.push({
     label: "Billing portal",
-    value: portal.ok ? (portal.data.data.some((c) => c.active) ? "Set up" : "No default portal, so Manage subscription fails") : portal.message,
-    state: portal.ok && portal.data.data.some((c) => c.active) ? "ok" : "warn",
+    value: portal.ok ? (portalOk ? "Set up" : "No default portal, so Manage subscription fails") : portal.message,
+    state: portalOk ? "ok" : "warn",
+  });
+  rows.push({
+    label: "Portal pause",
+    value: !portal.ok ? portal.message : pauseOn ? "Parents can pause for a break" : "Off: turn on Pause subscriptions (1 and 3 months) in Stripe",
+    state: !portal.ok ? "warn" : pauseOn ? "ok" : "warn",
   });
   const undelivered = failed?.data ?? [];
   if (failed) rows.push({ label: "Undelivered events in 7 days", value: String(undelivered.length), state: undelivered.length ? "warn" : "ok" });

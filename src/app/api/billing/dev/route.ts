@@ -14,6 +14,16 @@ export async function POST(req: Request) {
   const now = Date.now();
   if (body.action === "cancel") {
     await run("UPDATE families SET subscription_status = 'canceled', plan = 'free', cancelled_at = ?, updated_at = ? WHERE id = ?", [now, now, session.familyId]);
+  } else if (body.action === "pause") {
+    // Mirrors Stripe's paused status: billing stops and the family is on the free plan until they resume.
+    await run("UPDATE families SET subscription_status = 'paused', plan = 'free', cancel_at = NULL, cancelled_at = NULL, updated_at = ? WHERE id = ?", [now, session.familyId]);
+  } else if (body.action === "resume") {
+    const interval = body.interval === "year" ? "year" : "month";
+    const end = now + (interval === "year" ? 365 : 30) * 86_400_000;
+    await run(
+      "UPDATE families SET subscription_status = 'active', subscription_interval = ?, current_period_end = ?, plan = 'premium', cancel_at = NULL, cancelled_at = NULL, updated_at = ? WHERE id = ?",
+      [interval, end, now, session.familyId],
+    );
   } else {
     const interval = body.interval === "year" ? "year" : "month";
     const end = now + (interval === "year" ? 365 : 30) * 86_400_000;

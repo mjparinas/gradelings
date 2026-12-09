@@ -15,8 +15,13 @@ export async function POST(req: Request) {
   const body = ((await readJson(req)) ?? {}) as { interval?: string };
   const interval = body.interval === "year" ? "year" : "month";
   const family = await getFamilyRow(session.familyId);
-  if (family && ["active", "trialing", "past_due"].includes(family.subscription_status ?? "")) {
-    return error(409, "You already have a subscription. Use Manage billing to change or cancel it.");
+  if (family && ["active", "trialing", "past_due", "paused"].includes(family.subscription_status ?? "")) {
+    return error(
+      409,
+      family.subscription_status === "paused"
+        ? "Your subscription is paused. Use Manage billing to resume it."
+        : "You already have a subscription. Use Manage billing to change, pause or cancel it.",
+    );
   }
   // A US family pays in US dollars, with US sales tax worked out by Stripe Tax.
   const currency = currencyFor(toCountryCode(family?.country));
