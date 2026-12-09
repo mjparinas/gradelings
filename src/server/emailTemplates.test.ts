@@ -6,6 +6,7 @@ import { EMAIL_FONTS, EMAIL_IMAGES, EMAIL_WORDMARK } from "@/lib/emailImages";
 import { EMAIL_SHOTS } from "@/lib/emailImages";
 import { FEATURE_TIPS, tipForWeek } from "@/lib/emailFeatures";
 import { PLAY_STORE_URL } from "@/lib/brand";
+import { COMEBACK_CODE } from "@/lib/promo";
 import * as t from "./emailTemplates";
 import { layout } from "./emailLayout";
 
@@ -197,7 +198,11 @@ describe("conversion copy (owner, November 2026)", () => {
     expect(ending.subject).toBe("3 days left: here's how Maya and Leo did on Gradelings");
     expect(ending.text).toContain("Thanks for trying Gradelings with Maya and Leo");
     expect(ending.text).toContain("See plans and prices: " + O + "/pricing/");
-    expect(ending.text).toContain("There's no rush");
+    expect(ending.text).toContain("you're not alone");
+    expect(ending.text).toContain("picks up right where each child left off");
+    expect(ending.text).toContain("$119.99/year");
+    expect(ending.text).toContain("From Team Gradelings");
+    expect(ending.text).not.toMatch(/last chance/i);
     expect(t.trialEndingEmail("a@example.com", O, 3, []).subject).toBe("Your Gradelings free trial ends in 3 days");
   });
   it("sends a family with no practice to a first session, not an empty recap", () => {
@@ -209,12 +214,35 @@ describe("conversion copy (owner, November 2026)", () => {
     expect(ca.subject).toBe("Your Gradelings trial ended — Maya's progress is safe");
     expect(ca.text).toContain("Everything they practised is saved and nothing is lost.");
     expect(ca.text).toContain("Maya has 2 started units waiting for the family plan: Fractions and Place value.");
+    expect(ca.text).toContain("practice stuck");
     expect(ca.text).toContain("See plans and prices: " + O + "/pricing/");
     expect(ca.text).toContain("refunded in full within 14 days");
     expect(ca.text).toContain("There's no rush");
+    expect(ca.text).toContain("From Team Gradelings");
     const us = t.trialEndedEmail("a@example.com", O, active, "US");
     expect(us.text).toContain("practiced");
     expect(us.text).not.toContain("practised");
+    expect(us.text).toContain("US$119.99/year");
+  });
+});
+
+describe("cancel comeback email (Math Makers pattern)", () => {
+  const kids = [{ name: "Maya", answers: 40, activeDays: 3, minutes: 30 }];
+  it("apologizes, offers COMEBACK when redeem codes are on, and signs off from the team", () => {
+    const e = t.cancelComebackEmail("a@example.com", O, kids, "CA", true);
+    expect(e.kind).toBe("cancel-comeback");
+    expect(e.subject).toBe("We're sorry to see you go");
+    expect(e.text).toContain("sorry to see you go");
+    expect(e.text).toContain(COMEBACK_CODE);
+    expect(e.text).toContain("Redeem code: " + O + "/parents/#/subscription");
+    expect(e.text).toContain("Maya's practice stuck");
+    expect(e.text).toContain("From Team Gradelings");
+    expect(e.text).not.toMatch(/last chance|24 hours/i);
+  });
+  it("skips the code and points to pricing when redeem codes are off", () => {
+    const e = t.cancelComebackEmail("a@example.com", O, kids, "CA", false);
+    expect(e.text).not.toContain(COMEBACK_CODE);
+    expect(e.text).toContain("See plans and prices: " + O + "/pricing/");
   });
 });
 

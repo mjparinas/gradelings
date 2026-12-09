@@ -120,6 +120,7 @@ async function apply(req: Request, event: StripeEvent, obj: Record<string, unkno
         `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?, stripe_customer = COALESCE(stripe_customer, ?)${discount} WHERE id = ?`,
         [...args, obj.customer as string, familyId],
       );
+      if (premium) await run("UPDATE parents SET cancel_comeback_at = NULL WHERE family_id = ? AND family_role = 'owner'", [familyId]);
     } else {
       await run(
         `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?${discount} WHERE stripe_customer = ?`,

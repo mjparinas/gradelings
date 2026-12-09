@@ -289,6 +289,9 @@ const SCHEMA = [
   // admin access isn't reachable from the agent; an existing row is left alone, so changing or disabling it in the admin sticks.
   `INSERT OR IGNORE INTO redeem_codes (code, kind, days, max_uses, note, created_at)
     VALUES ('FRIENDS', 'access', NULL, 10, 'Friends and family: lifetime access, 10 uses', CAST(strftime('%s', 'now') AS INTEGER) * 1000)`,
+  // Comeback after cancelling the family plan (cancel-comeback-email): discount on the next checkout.
+  `INSERT OR IGNORE INTO redeem_codes (code, kind, percent_off, duration, note, created_at)
+    VALUES ('COMEBACK', 'discount', 20, 'once', 'Comeback after cancelling the family plan', CAST(strftime('%s', 'now') AS INTEGER) * 1000)`,
   // Site-wide sales (src/server/promo.ts): a banner on the public pages naming a redeem code, from starts_at to ends_at.
   `CREATE TABLE IF NOT EXISTS promotions (
     id TEXT PRIMARY KEY,
@@ -524,6 +527,7 @@ const PARENT_COLUMNS: [string, string][] = [
   ["trial_notice_at", "INTEGER"],
   ["trial_recap_at", "INTEGER"],
   ["trial_ended_at", "INTEGER"],
+  ["cancel_comeback_at", "INTEGER"],
   ["practice_reminders", "INTEGER NOT NULL DEFAULT 0"],
   ["last_nudge_at", "INTEGER"],
   // 'parent' for ordinary accounts, 'student' for a class-owned student account (no email, no password).

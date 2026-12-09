@@ -3,7 +3,8 @@ import { APP_NAME, CONTACT_EMAIL, PLAY_STORE_URL } from "@/lib/brand";
 import { EMAIL_SHOTS } from "@/lib/emailImages";
 import { layout, type Spotlight } from "./emailLayout";
 import { CONSENT_NOTICE } from "@/lib/coppa";
-import { FREE_UNITS_PER_COURSE, MAX_CHILDREN, REFUND_DAYS, SUBSCRIBE_HREF } from "@/lib/plan";
+import { FREE_UNITS_PER_COURSE, MAX_CHILDREN, REFUND_DAYS, SUBSCRIBE_HREF, pricesFor } from "@/lib/plan";
+import { COMEBACK_CODE, COMEBACK_PERCENT_OFF } from "@/lib/promo";
 import type { CountryCode } from "@/lib/country";
 import { stakeLine } from "@/lib/paywall";
 import { tipForWeek } from "@/lib/emailFeatures";
@@ -133,6 +134,16 @@ const WHAT_YOU_GET = `${APP_NAME} gives children curriculum-matched practice in 
 
 const KEEP_FREE = `After the trial, the first ${FREE_UNITS_PER_COURSE} units of every course and a summary of each child's report stay free forever. The family plan keeps every unit, mode, game and full report open for up to ${MAX_CHILDREN} children.`;
 
+const QUIET_EMPATHY = "If practice has been quieter lately, you're not alone. Short sessions still count.";
+const RESUME_VALUE = `${APP_NAME} picks up right where each child left off — grade-matched practice, games and reports stay ready when you are.`;
+const TEAM_CLOSE = ["Cheers!", `From Team ${APP_NAME}`];
+
+/** One honest sentence about the family plan prices for the family's country. */
+export function familyPlanPriceLine(country?: CountryCode): string {
+  const prices = pricesFor(country);
+  return `The family plan keeps everything open for up to ${MAX_CHILDREN} children (${prices.year.label}, ${prices.year.note}, or ${prices.month.label}). There's no rush.`;
+}
+
 /** Mid-trial: what the trial has done so far. Sent once, to parents whose children have practised. */
 export function trialRecapEmail(to: string, origin: string, daysLeft: number, children: TrialChild[], country?: CountryCode): Email {
   return layout({
@@ -144,10 +155,14 @@ export function trialRecapEmail(to: string, origin: string, daysLeft: number, ch
     heading: "Your trial so far",
     body: [
       ...recapLines(children),
+      QUIET_EMPATHY,
+      RESUME_VALUE,
       `${daysLeft} ${daysLeft === 1 ? "day" : "days"} of the free trial left. Regular short sessions are what make skills stick, and the days you have left are the easiest time to build the habit.`,
       "Everything is open until then: every unit, the games, Adventure and the full reports in the Parent area. Open the reports to see what each child is strong at and what's worth another go.",
       KEEP_FREE,
+      familyPlanPriceLine(country),
       `You can subscribe now, before the trial ends. You'll be charged at checkout and the paid plan starts that day. If it isn't right for your family, we'll refund any payment in full within ${REFUND_DAYS} days.`,
+      ...TEAM_CLOSE,
     ],
     hero: EMAIL_SHOTS.reports,
     spotlight: {
@@ -176,9 +191,13 @@ export function trialEndingEmail(to: string, origin: string, daysLeft: number, c
       ...(recap.length
         ? [`Thanks for trying ${APP_NAME} with ${who}. Here's what the trial has done:`, ...recap, "That's a good start, and regular short sessions are what make it stick."]
         : [`Your children haven't had a long session yet. Ten minutes today is enough to see how ${APP_NAME} matches their grade before the trial ends.`]),
+      QUIET_EMPATHY,
+      RESUME_VALUE,
       WHAT_YOU_GET,
       KEEP_FREE,
-      `If ${recap.length ? "it's been working for your family" : "you'd like to keep going"}, you can subscribe before the trial ends to keep everything open. The plans and prices are on our pricing page. You'll be charged at checkout and the paid plan starts that day, with a full refund within ${REFUND_DAYS} days if it isn't right for your family. There's no rush and nothing to do if you'd like to stay on the free units. No card was needed to start.`,
+      familyPlanPriceLine(country),
+      `If ${recap.length ? "it's been working for your family" : "you'd like to keep going"}, you can subscribe before the trial ends to keep everything open. You'll be charged at checkout and the paid plan starts that day, with a full refund within ${REFUND_DAYS} days if it isn't right for your family. Nothing you need to do if you'd like to stay on the free units. No card was needed to start.`,
+      ...TEAM_CLOSE,
     ],
     hero: EMAIL_SHOTS.adventure,
     spotlight: {
@@ -218,8 +237,13 @@ export function trialEndedEmail(to: string, origin: string, children: TrialChild
       ...(who
         ? [`Thanks for trying ${APP_NAME} with ${who}. Everything they practised is saved and nothing is lost.`, ...lines]
         : [`Thanks for trying ${APP_NAME}. Everything on your family's account is saved and nothing is lost.`]),
+      who
+        ? `We hope ${who}'s practice stuck — and that ${APP_NAME} still feels like a kind place to come back to.`
+        : `We hope ${APP_NAME} still feels like a kind place to come back to whenever you're ready.`,
       KEEP_FREE,
-      `Whenever you're ready to open everything back up, the plans and prices are on our pricing page. Any payment is refunded in full within ${REFUND_DAYS} days if it isn't right for your family. There's no rush and nothing you need to do.`,
+      familyPlanPriceLine(country),
+      `Whenever you're ready to open everything back up, the pricing page has the details. Any payment is refunded in full within ${REFUND_DAYS} days if it isn't right for your family. There's no rush and nothing you need to do.`,
+      ...TEAM_CLOSE,
     ],
     hero: EMAIL_SHOTS.reports,
     spotlight: {
@@ -229,6 +253,60 @@ export function trialEndedEmail(to: string, origin: string, children: TrialChild
       paid: true,
     },
     button: { label: "See plans and prices", url: `${origin}/pricing/` },
+  });
+}
+
+/**
+ * Sent once after a paid family plan ends from a cancellation (flag `cancel-comeback-email`).
+ * Math Makers-style apology and a real COMEBACK redeem code when `redeem-codes` is on.
+ */
+export function cancelComebackEmail(
+  to: string,
+  origin: string,
+  children: TrialChild[] = [],
+  country?: CountryCode,
+  redeemCode = false,
+): Email {
+  const active = children.filter((c) => c.answers > 0);
+  const names = active.map((c) => c.name);
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  const hope = who
+    ? `Secretly, we hope ${who}'s practice stuck — and that ${APP_NAME} still feels like a kind place to come back to.`
+    : `Secretly, we hope ${APP_NAME} still feels like a kind place to come back to.`;
+  const offer = redeemCode
+    ? `Would you give the family plan another try for less? Redeem the code ${COMEBACK_CODE} under Subscription (${COMEBACK_PERCENT_OFF}% off your first payment). ${familyPlanPriceLine(country)}`
+    : "";
+  return layout({
+    country,
+    kind: "cancel-comeback",
+    to,
+    origin,
+    subject: "We're sorry to see you go",
+    heading: "We're sorry to see you go",
+    body: [
+      hope,
+      ...(redeemCode
+        ? [offer, "Everything your family practised is still saved. Started units reopen the moment you join again."]
+        : [
+            familyPlanPriceLine(country),
+            "Everything your family practised is still saved. Started units reopen the moment you join again.",
+            `Any payment is refunded in full within ${REFUND_DAYS} days if it isn't right for your family.`,
+          ]),
+      ...TEAM_CLOSE,
+    ],
+    hero: EMAIL_SHOTS.games,
+    spotlight: {
+      title: "Pick up right where you left off",
+      body:
+        "Every started unit, mode, game and full report reopens with the family plan, for up to " +
+        MAX_CHILDREN +
+        " children. Progress is never wiped.",
+      accent: 4,
+      paid: true,
+    },
+    button: redeemCode
+      ? { label: "Redeem code", url: `${origin}${SUBSCRIBE_HREF}` }
+      : { label: "See plans and prices", url: `${origin}/pricing/` },
   });
 }
 

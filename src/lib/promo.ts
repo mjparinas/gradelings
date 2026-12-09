@@ -6,6 +6,9 @@
 
 /** The code made for founding families (seeded in src/server/db.ts): 33% off every payment, for life. */
 export const FOUNDER_CODE = "FOUNDER";
+/** After a family cancels the paid plan (`cancel-comeback-email`), seeded in src/server/db.ts. */
+export const COMEBACK_CODE = "COMEBACK";
+export const COMEBACK_PERCENT_OFF = 20;
 
 export const PROMO_LIMITS = { headline: 90, body: 220 } as const;
 
