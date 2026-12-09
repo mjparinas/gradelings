@@ -24,6 +24,22 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-08",
+    headline: "Big-number answers are easier to type",
+    items: [
+      {
+        kind: "fixed",
+        title: "Large numbers can be typed with commas or spaces",
+        body: "When a question has a big whole-number answer, your child can now type it with commas or spaces, like 196,361 or 196 361, and it counts as the same answer.",
+      },
+      {
+        kind: "fixed",
+        title: "A clearer rock question in Grade 5 science",
+        body: "We reworded a question about which rock limestone becomes so it is easier to understand what it is asking.",
+      },
+    ],
+  },
+  {
     day: "2026-12-06",
     headline: "A livelier home page, and more state practice with Indigenous peoples and nations",
     items: [

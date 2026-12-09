@@ -12,6 +12,7 @@ import { useSay } from "@/lib/say";
 import { useStore } from "@/lib/store";
 import { isIosApp, isStoreApp } from "@/lib/twa";
 import { PromoBanner } from "@/components/site/PromoBanner";
+import { TrialTimeline } from "@/components/site/TrialTimeline";
 import { PageTitle, Panel } from "./common";
 import { LockedInterestLines, StakeLines } from "./MembersOnly";
 
@@ -192,6 +193,7 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
             </p>
           ) : !family.account ? (
             <div className="flex flex-col gap-3">
+              {offer === "trial" && <TrialTimeline compact headed={false} className="rounded-xl bg-paper px-3 py-3" />}
               <p className="font-read">Create a parent account, then pick monthly or yearly. You can subscribe without starting the free trial.</p>
               <a href="#/account?next=subscription" className="btn btn-good min-h-12 px-4 text-lg">
                 Create an account to subscribe
@@ -280,11 +282,14 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
                 </p>
               )}
               {offer === "trial" && (
-                <p className="font-read">
-                  {chargeAt
-                    ? `Subscribing now keeps everything open and keeps your free days. Your card is saved at checkout and the first payment is on ${longDate(chargeAt)}, when the trial ends. Cancel before then and you pay nothing.`
-                    : "Subscribing now keeps everything open. You're charged at checkout and the paid plan starts that day."}
-                </p>
+                <>
+                  <TrialTimeline compact headed={false} className="rounded-xl bg-paper px-3 py-3" />
+                  <p className="font-read">
+                    {chargeAt
+                      ? `Subscribing now keeps everything open and keeps your free days. Your card is saved at checkout and the first payment is on ${longDate(chargeAt)}, when the trial ends. Cancel before then and you pay nothing.`
+                      : "Subscribing now keeps everything open. You're charged at checkout and the paid plan starts that day."}
+                  </p>
+                </>
               )}
               {needsEmail && billing?.stripe && (
                 <div className="rounded-xl bg-[#fff6e5] p-3 text-sm">

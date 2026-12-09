@@ -47,6 +47,7 @@ describe("SubscriptionPage", () => {
     render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
     expect(screen.getByRole("heading", { name: "Subscribe" })).toBeInTheDocument();
     expect(screen.getByText(/you can subscribe now, before it ends/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("How your free trial works")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Create an account to subscribe" })).toHaveAttribute("href", "#/account?next=subscription");
     expect(screen.getByRole("link", { name: /Subscribe yearly/ })).toHaveAttribute("href", "#/account?next=subscription");
   });
@@ -77,6 +78,22 @@ describe("SubscriptionPage", () => {
     expect(screen.getByRole("button", { name: /Subscribe yearly/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Subscribe monthly/ })).toBeEnabled();
     expect(screen.getByText(/keeps your free days.*first payment is on/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("How your free trial works")).toBeInTheDocument();
+    expect(screen.getByText(/No card needed/)).toBeInTheDocument();
+  });
+
+  it("hides the free-trial timeline in the store apps, where payments are not offered", () => {
+    state.android = true;
+    state.ios = false;
+    state.family = {
+      plan: "trial",
+      trialEndsAt: Date.now() + 5 * 86_400_000,
+      updatedAt: 1,
+      account: { email: "parent@example.com", familyId: "fam", verified: true },
+    };
+    render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    expect(screen.queryByLabelText("How your free trial works")).not.toBeInTheDocument();
+    expect(screen.queryByText(/No card needed/)).not.toBeInTheDocument();
   });
 
   it("states the refund promise beside the plan buttons on the web, and not in the Android app", () => {
