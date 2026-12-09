@@ -133,11 +133,15 @@ export const HELP: HelpSection[] = [
       },
       {
         q: "How do I cancel?",
-        a: "In Parent area → Subscription, open the billing portal and cancel. You keep access until the end of the period you’ve paid for and won’t be charged again.",
+        a: "In Parent area → Subscription, open the billing portal and cancel. You keep access until the end of the period you’ve paid for and won’t be charged again. If you only need a break, choose Pause instead: billing stops for one or three months, you stay on the free plan, and you can resume any time.",
+      },
+      {
+        q: "Can I pause instead of cancelling?",
+        a: `Yes. Under Subscription, tap Pause subscription (or open the billing portal and choose Pause). Billing stops at the end of the period you’ve paid for, for one or three months. While it’s paused you’re on the free plan (the first ${FREE_UNITS_PER_COURSE} units of every course stay open). Progress, trophies and coins are kept. Resume from Subscription when you’re ready; Stripe also resumes automatically at the end of the pause if payment succeeds.`,
       },
       {
         q: "What changes after the trial or if I cancel?",
-        a: `You go back to the free plan. The first ${FREE_UNITS_PER_COURSE} units of every course stay open. Adventure, Review, Speed Run, Challenge, the arcade games, later units and the full parent reports need the family plan; a summary of each child’s report stays free. Nothing is deleted: your children’s progress, trophies and coins are kept, and everything is there again if you subscribe.`,
+        a: `You go back to the free plan. The first ${FREE_UNITS_PER_COURSE} units of every course stay open. Adventure, Review, Speed Run, Challenge, the arcade games, later units and the full parent reports need the family plan; a summary of each child’s report stays free. Nothing is deleted: your children’s progress, trophies and coins are kept, and everything is there again if you subscribe. Pausing works the same way for access, except your membership can resume without a new checkout.`,
       },
       {
         q: "Does the plan renew automatically?",

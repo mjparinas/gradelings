@@ -260,6 +260,9 @@ describe("billing and codes", () => {
     await account.openBillingPortal();
     expect(calls[1].body).toBeUndefined();
     expect(location.href).toBe("https://billing.stripe.com/p/1");
+    await account.openBillingPortal("pause");
+    expect(calls[2].body).toEqual({ flow: "pause" });
+    expect(location.href).toBe("https://billing.stripe.com/p/1");
   });
 
   it("doesn't leave the page when checkout fails", async () => {

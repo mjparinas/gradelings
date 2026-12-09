@@ -98,6 +98,8 @@ export function checkoutParams(opts: CheckoutOptions): Record<string, string> {
     "line_items[0][quantity]": "1",
     client_reference_id: opts.familyId,
     "subscription_data[metadata][family_id]": opts.familyId,
+    // Flexible billing is required for Stripe's customer-portal pause (docs/decisions/2026-12-08-pause-subscription.md).
+    "subscription_data[billing_mode][type]": "flexible",
     "metadata[family_id]": opts.familyId,
     success_url: `${opts.origin}/parents/#/subscription?checkout=success`,
     cancel_url: `${opts.origin}/parents/#/subscription?checkout=cancelled`,
@@ -196,13 +198,34 @@ export async function createCoupon(opts: { percentOff: number; duration: "once" 
   return (await stripe<{ id: string }>("coupons", params)).id;
 }
 
-export async function createPortal(customer: string, origin: string): Promise<string> {
-  const session = await stripe<{ url: string }>("billing_portal/sessions", {
+export type PortalFlow = "pause";
+
+/**
+ * Opens Stripe's billing portal. Pass `flow: "pause"` to land on the pause screen for the family's
+ * live subscription (migrating classic billing to flexible first when Stripe still has it on classic).
+ */
+export async function createPortal(customer: string, origin: string, opts?: { flow?: PortalFlow }): Promise<string> {
+  const params: Record<string, string> = {
     customer,
     // The query tells the Subscription page to pick up a change made in the portal (src/components/parents/Subscription.tsx).
     return_url: `${origin}/parents/#/subscription?portal=done`,
-  });
+  };
+  if (opts?.flow === "pause") {
+    const sub = (await listSubscriptions(customer)).find((s) => s.status === "active" || s.status === "past_due");
+    if (!sub) throw new Error("There's no active subscription to pause.");
+    await ensureFlexibleBilling(sub.id);
+    params["flow_data[type]"] = "subscription_pause";
+    params["flow_data[subscription_pause][subscription]"] = sub.id;
+  }
+  const session = await stripe<{ url: string }>("billing_portal/sessions", params);
   return session.url;
+}
+
+/** Portal pause only works on flexible billing; one-way migrate when Stripe still has the plan on classic. */
+export async function ensureFlexibleBilling(subscription: string): Promise<void> {
+  const sub = await stripeGet<{ billing_mode?: { type?: string } }>(`subscriptions/${encodeURIComponent(subscription)}`);
+  if (sub.billing_mode?.type === "flexible") return;
+  await stripe(`subscriptions/${encodeURIComponent(subscription)}/migrate`, { "billing_mode[type]": "flexible" });
 }
 
 /** One page of paid invoices, newest first, for the admin dashboard's "Import from Stripe". */

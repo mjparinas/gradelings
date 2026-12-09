@@ -169,8 +169,8 @@ describe("subscription events", () => {
     expect(await row(h.id)).toMatchObject({ subscription_interval: null, current_period_end: null });
   });
 
-  it("keeps premium while trialing or past due, and ends it when cancelled or unpaid", async () => {
-    for (const [status, plan] of [["trialing", "premium"], ["past_due", "premium"], ["canceled", "free"], ["unpaid", "free"], ["incomplete_expired", "free"]] as const) {
+  it("keeps premium while trialing or past due, and ends it when cancelled, unpaid or paused", async () => {
+    for (const [status, plan] of [["trialing", "premium"], ["past_due", "premium"], ["canceled", "free"], ["unpaid", "free"], ["incomplete_expired", "free"], ["paused", "free"]] as const) {
       const f = await family();
       await send(event("customer.subscription.updated", sub(f.id, { status })));
       expect((await row(f.id)).plan).toBe(plan);
@@ -178,6 +178,14 @@ describe("subscription events", () => {
     const g = await family();
     await send(event("customer.subscription.deleted", sub(g.id)));
     expect(await row(g.id)).toMatchObject({ subscription_status: "canceled", plan: "free" });
+  });
+
+  it("restores premium when a paused subscription resumes", async () => {
+    const f = await family();
+    await send(event("customer.subscription.paused", sub(f.id, { status: "paused" })));
+    expect(await row(f.id)).toMatchObject({ subscription_status: "paused", plan: "free" });
+    await send(event("customer.subscription.resumed", sub(f.id, { status: "active" })));
+    expect(await row(f.id)).toMatchObject({ subscription_status: "active", plan: "premium" });
   });
 
   it("notes when a plan will end and when it was cancelled, and clears both once resumed", async () => {
