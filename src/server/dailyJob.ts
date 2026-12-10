@@ -11,7 +11,7 @@ import { query, run } from "@/server/db";
 import { sendEmail } from "@/server/email";
 import { inviteLink } from "@/lib/referral";
 import { ensureReferralCode } from "@/server/referral";
-import { classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndedEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
+import { cancelComebackEmail, classDigestEmail, inactiveClassEmail, reminderEmail, yearReviewEmail, trialEndedEmail, trialEndingEmail, trialRecapEmail, weeklyEmail, type ReminderChild, type TrialChild, type WeeklyChild } from "@/server/emailTemplates";
 import { sendDigest } from "@/server/alerts";
 import { runAutomations } from "@/server/automations";
 import { runFeatureSeries, type SeriesRun } from "@/server/featureSeries";
@@ -58,7 +58,7 @@ const WEEKLY_CATCH_UP_DAYS = 2;
 /** After this many runs in one day that still left work undone, the admins are told. */
 export const STUCK_AFTER_RUNS = 4;
 
-export const PHASES = ["cleanup", "recaps", "trial-notices", "trial-ended", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
+export const PHASES = ["cleanup", "recaps", "trial-notices", "trial-ended", "cancel-comeback", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export interface DailyState {
@@ -102,6 +102,7 @@ export interface DailyResult {
   trialNotices: number;
   trialRecaps: number;
   trialEnded: number;
+  cancelComebacks: number;
   weekly: number;
   pushes: number;
   reminders: number;
@@ -154,6 +155,7 @@ export async function runDaily(opts: DailyOptions): Promise<DailyResult> {
     trialNotices: 0,
     trialRecaps: 0,
     trialEnded: 0,
+    cancelComebacks: 0,
     weekly: 0,
     pushes: 0,
     reminders: 0,
@@ -206,6 +208,7 @@ const PHASE_RUNNERS: Record<Phase, (ctx: Ctx) => Promise<boolean>> = {
   recaps: trialRecaps,
   "trial-notices": trialNotices,
   "trial-ended": trialEndedEmails,
+  "cancel-comeback": cancelComebackEmails,
   reminders: practiceReminders,
   weekly: weeklyReports,
   push: pushNotifications,
@@ -391,6 +394,35 @@ async function trialEndedEmails(ctx: Ctx): Promise<boolean> {
       }
     } catch (e) {
       console.error("[trial ended] failed for one family", (e as Error).message);
+    }
+  }
+  return true;
+}
+
+// Paid plan cancelled and access ended within the last 7 days, flag `cancel-comeback-email` on, not told yet.
+async function cancelComebackEmails(ctx: Ctx): Promise<boolean> {
+  const { now, origin, result } = ctx;
+  const lapsed = await query<{ id: string; email: string; family_id: string; country: string | null }>(
+    `SELECT p.id, p.email, p.family_id, f.country FROM parents p JOIN families f ON f.id = p.family_id
+     WHERE p.family_role = 'owner' AND p.email_verified_at IS NOT NULL AND NOT ${teacherOnly("p")} AND p.cancel_comeback_at IS NULL
+       AND f.stripe_customer IS NOT NULL AND f.cancelled_at IS NOT NULL AND f.plan = 'free' AND f.subscription_status = 'canceled'
+       AND COALESCE(f.access_until, 0) < ? AND f.billing_event_at <= ? AND f.billing_event_at >= ?`,
+    [now, now, now - 7 * DAY],
+  );
+  for (const t of lapsed) {
+    if (ctx.over()) return false;
+    try {
+      if (!(await isFlagOn("cancel-comeback-email", t.family_id))) continue;
+      ctx.worked++;
+      const children = await trialChildren(t.family_id, now).catch(() => []);
+      const redeem = await isFlagOn("redeem-codes", t.family_id);
+      const sent = await sendEmail(cancelComebackEmail(t.email, origin, children, toCountryCode(t.country), redeem));
+      if (sent.ok) {
+        await run("UPDATE parents SET cancel_comeback_at = ? WHERE id = ?", [now, t.id]);
+        result.cancelComebacks++;
+      }
+    } catch (e) {
+      console.error("[cancel comeback] failed for one family", (e as Error).message);
     }
   }
   return true;
