@@ -24,6 +24,22 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-09",
+    headline: "Pause your subscription, and see how the free trial works",
+    items: [
+      {
+        kind: "new",
+        title: "Pause instead of cancelling",
+        body: "On the Subscription page you can now pause your plan for 1 or 3 months instead of cancelling. Billing stops while you are paused, your children's progress stays safe, and you can resume whenever you are ready without signing up again.",
+      },
+      {
+        kind: "new",
+        title: "See how the free trial works",
+        body: "The pricing page and the Subscription page now show a simple timeline of your free trial: what happens today, when you get a mid-trial check-in, and what happens on the last day. There is no card needed to start, and you are only charged if you choose to subscribe.",
+      },
+    ],
+  },
+  {
     day: "2026-12-08",
     headline: "Big-number answers are easier to type",
     items: [
