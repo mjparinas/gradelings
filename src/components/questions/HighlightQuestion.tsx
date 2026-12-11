@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { HighlightQuestion as Q } from "@/content/types";
 import { sounds } from "@/lib/sound";
+import { SpokenText } from "../SpokenText";
 import { CheckButton } from "./CheckButton";
 import { isLocked, type QuestionProps } from "./types";
 
@@ -33,6 +34,7 @@ export function HighlightQuestion({ q, status, onAttempt, onSpeak }: QuestionPro
       <p className="font-read text-xl text-ink-soft">{many ? `Tap ${q.answers.length} words.` : "Tap the word."}</p>
       <p className="flex flex-wrap justify-center gap-x-1 gap-y-2 rounded-2xl bg-white p-4 font-read text-2xl leading-relaxed shadow-sm sm:text-3xl">
         {q.words.map((w, i) => {
+          const spokenAt = q.words.slice(0, i).reduce((n, word) => n + word.length + 1, 0);
           const on = shown.includes(i);
           const bad = checked && status === "retry" && on && !q.answers.includes(i);
           return (
@@ -55,7 +57,7 @@ export function HighlightQuestion({ q, status, onAttempt, onSpeak }: QuestionPro
                   : "border-transparent hover:bg-ink/5"
               }`}
             >
-              {w}
+              <SpokenText text={w} region="highlight" offset={spokenAt} />
             </button>
           );
         })}

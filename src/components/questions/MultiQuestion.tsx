@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { MultiQuestion as Q } from "@/content/types";
 import { sounds } from "@/lib/sound";
+import { SpokenText } from "../SpokenText";
 import { Coin, Shape } from "../visuals";
 import { CheckButton } from "./CheckButton";
 import { isLocked, type QuestionProps } from "./types";
@@ -32,7 +33,7 @@ export function MultiQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5">
       <p className="font-read text-xl text-ink-soft">Tap every one that fits.</p>
       <div className={`grid w-full gap-3 sm:gap-4 ${tiles ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 max-w-2xl"}`}>
-        {q.choices.map((c) => {
+        {q.choices.map((c, i) => {
           const on = shown.includes(c.id);
           // After a miss, flag the picks that don't belong so the child can untick them.
           const bad = checked && status === "retry" && on && !q.answers.includes(c.id);
@@ -59,7 +60,7 @@ export function MultiQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
               )}
               <span lang={q.choicesLang} className="font-read leading-tight">
                 <span aria-hidden="true">{on ? "☑ " : "☐ "}</span>
-                {c.label}
+                <SpokenText text={c.label} region={`choice:${i}`} />
               </span>
             </button>
           );

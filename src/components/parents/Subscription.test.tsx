@@ -410,6 +410,8 @@ describe("SubscriptionPage billing actions", () => {
     expect(screen.getByText("⭐ Premium (monthly)")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Pause (development mode)" }));
     await waitFor(() => expect(devBilling).toHaveBeenCalledWith("pause"));
+    // Pause disables the billing buttons until it finishes, and a click on a disabled button is ignored.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Cancel (development mode)" })).toBeEnabled());
     fireEvent.click(screen.getByRole("button", { name: "Cancel (development mode)" }));
     await waitFor(() => expect(devBilling).toHaveBeenCalledWith("cancel"));
   });

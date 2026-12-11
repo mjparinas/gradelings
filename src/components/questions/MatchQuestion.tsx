@@ -6,6 +6,7 @@ import type { MatchQuestion as Q } from "@/content/types";
 import { useDrag } from "@/lib/drag";
 import { burstFrom, replay } from "@/lib/juice";
 import { sounds } from "@/lib/sound";
+import { SpokenText } from "../SpokenText";
 import { isLocked, type QuestionProps } from "./types";
 
 type Side = "left" | "right";
@@ -83,7 +84,9 @@ export function MatchQuestion({ q, status, onAttempt, onSlip, onSpeak }: Questio
         }`}
       >
         {s.emoji && <span className={s.picture ? "text-5xl leading-none" : "text-3xl"}>{s.emoji}</span>}
-        <span className={s.picture ? "sr-only" : ""}>{s.label}</span>
+        <span className={s.picture ? "sr-only" : ""}>
+          <SpokenText text={s.label} region={`match:${side}:${id}`} />
+        </span>
         {isDone && <span aria-hidden="true">✓</span>}
       </button>
     );

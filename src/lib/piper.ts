@@ -425,13 +425,19 @@ export function stopPiper() {
  * Says `text` with the Piper voice for `language`. Resolves when it has finished (or been
  * stopped); rejects if it fails before saying anything, so the caller can use a device voice.
  */
-export function speakPiper(text: string, language: SpeechLanguage, rate = 1): Promise<void> {
+export function speakPiper(
+  text: string,
+  language: SpeechLanguage,
+  rate = 1,
+  onAudio?: (info: { spoken: string; sentence: string; duration: number; index: number }) => void,
+): Promise<void> {
   stopPiper();
   // Created and resumed now, while a tap may still count as the user asking for sound.
   audio ??= new AudioContext();
   if (audio.state === "suspended") void audio.resume();
   const ac = audio;
-  const sentences = splitSentences(piperText(text, language));
+  const spoken = piperText(text, language);
+  const sentences = splitSentences(spoken);
   if (sentences.length === 0) return Promise.resolve();
   const id = ++nextId;
   const w = getWorker();
@@ -488,6 +494,7 @@ export function speakPiper(text: string, language: SpeechLanguage, rate = 1): Pr
         src.connect(ac.destination);
         at = Math.max(at, ac.currentTime + 0.02);
         src.start(at);
+        onAudio?.({ spoken, sentence: sentences[made - 1] ?? "", duration: buffer.duration, index: made - 1 });
         at += buffer.duration;
         started = true;
         playing++;

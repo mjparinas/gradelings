@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { SpokenText } from "./SpokenText";
 import { coinName, type Currency } from "@/content/money";
 import type { ShapeName, Visual } from "@/content/types";
 import { SolidPicture } from "./solids";
@@ -993,7 +994,7 @@ export function QuestionVisual({ visual }: { visual: Visual }) {
         <div className="w-full max-w-2xl rounded-2xl border-[3px] border-[#f3c6dc] bg-[#fff7fb] px-5 py-4">
           {visual.lines.map((line, i) => (
             <p key={i} className="font-read text-xl leading-relaxed sm:text-2xl">
-              {line}
+              <SpokenText text={line} region={`story:${i}`} />
             </p>
           ))}
         </div>
@@ -1001,13 +1002,17 @@ export function QuestionVisual({ visual }: { visual: Visual }) {
     case "passage":
       return (
         <article className="max-h-[45vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-[3px] border-[#f3c6dc] bg-[#fff7fb] px-5 py-4">
-          {visual.title && <h3 className="mb-2 text-xl font-bold">{visual.title}</h3>}
+          {visual.title && (
+            <h3 className="mb-2 text-xl font-bold">
+              <SpokenText text={visual.title} region="passage:title" />
+            </h3>
+          )}
           {visual.paragraphs.map((p, i) =>
             p === "" ? (
               <div key={i} aria-hidden className="h-4" />
             ) : (
               <p key={i} className="mb-2 whitespace-pre-line font-read text-lg leading-relaxed sm:text-xl">
-                {p}
+                <SpokenText text={p} region={`passage:${i}`} />
               </p>
             ),
           )}
