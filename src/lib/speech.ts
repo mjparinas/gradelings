@@ -9,6 +9,57 @@
 // device voice; until it's here, or if it fails, the device voice reads.
 
 import { autoDownloadPiper, markPiperFailed, piperCanSpeak, piperMightSpeak, piperWanted, resetOldVoiceChoices, speakPiper, stopPiper } from "./piper";
+import { speechWordHooks } from "./speechHooks";
+
+export type { SpeechWordEvent, SpeechWordHooks } from "./speechHooks";
+export { setSpeechWordHooks } from "./speechHooks";
+
+let wordOriginal = "";
+let wordLanguage: SpeechLanguage = "en";
+let wordEngine: "device" | "piper" = "device";
+let estimateTimers: ReturnType<typeof setTimeout>[] = [];
+let sawBoundary = false;
+let piperSearch = 0;
+
+function clearEstimates() {
+  for (const t of estimateTimers) clearTimeout(t);
+  estimateTimers = [];
+}
+
+function reportWord(spoken: string, charIndex: number, charLength: number) {
+  speechWordHooks()?.onWord?.({ original: wordOriginal, spoken, charIndex, charLength, language: wordLanguage, engine: wordEngine });
+}
+
+function scheduleWords(spoken: string, durationMs: number, offset = 0) {
+  const words: { start: number; length: number }[] = [];
+  const re = /\S+/g;
+  for (let m = re.exec(spoken); m; m = re.exec(spoken)) words.push({ start: m.index, length: m[0].length });
+  if (words.length === 0) return;
+  const weights = words.map((w) => Math.max(1, w.length));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let at = 0;
+  words.forEach((word, i) => {
+    const delay = at;
+    estimateTimers.push(setTimeout(() => reportWord(spoken, offset + word.start, word.length), delay));
+    at += (weights[i] / total) * durationMs;
+  });
+}
+
+function estimateDeviceWords(spoken: string) {
+  clearEstimates();
+  sawBoundary = false;
+  // Underline the first word as speech starts. If the voice reports word boundaries, those take over.
+  reportWord(spoken, 0, spoken.match(/^\S+/)?.[0].length ?? 1);
+  const words = spoken.match(/\S+/g) ?? [];
+  const letters = words.reduce((n, w) => n + Math.max(1, w.length), 0);
+  const duration = Math.max(400, (letters * 70) / RATE);
+  estimateTimers.push(
+    setTimeout(() => {
+      if (sawBoundary) return;
+      scheduleWords(spoken, duration);
+    }, 220),
+  );
+}
 
 /** English is the app's language; French is for French Immersion and Core French questions, Spanish for Spanish. */
 export type SpeechLanguage = "en" | "fr" | "es";
@@ -211,7 +262,8 @@ const DEFAULT_LANG: Record<SpeechLanguage, string> = { en: "en-CA", fr: "fr-CA",
 function utter(text: string, option: VoiceOption | undefined, onFail?: () => void, language: SpeechLanguage = "en", onDone?: () => void) {
   if (!hasSynth()) return onDone?.();
   const synth = window.speechSynthesis;
-  const u = new SpeechSynthesisUtterance(forSpeech(text, language));
+  const spoken = forSpeech(text, language);
+  const u = new SpeechSynthesisUtterance(spoken);
   const voice = option ? synth.getVoices().find((v) => v.voiceURI === option.uri) : undefined;
   if (voice) u.voice = voice;
   // Older Android Chrome reports "en_US", which isn't a valid language tag.
@@ -219,24 +271,49 @@ function utter(text: string, option: VoiceOption | undefined, onFail?: () => voi
   // Natural pitch: raising it makes good voices sound processed.
   u.rate = RATE;
   u.pitch = 1;
+  u.onboundary = (e) => {
+    if (current !== u) return;
+    if (e.name && e.name !== "word") return;
+    sawBoundary = true;
+    clearEstimates();
+    const len = e.charLength || (spoken.slice(e.charIndex).match(/^\S+/)?.[0].length ?? 1);
+    reportWord(spoken, e.charIndex, len);
+  };
+  u.onstart = () => {
+    if (current !== u) return;
+    wordEngine = "device";
+    wordLanguage = language;
+    estimateDeviceWords(spoken);
+  };
   u.onend = () => {
     if (current === u) current = undefined;
+    clearEstimates();
     onDone?.();
   };
   u.onerror = (e) => {
     if (current === u) current = undefined;
+    clearEstimates();
     if (e.error === "interrupted" || e.error === "canceled") return;
     if (onFail) onFail();
     else onDone?.();
   };
   current = u;
+  const start = () => {
+    wordEngine = "device";
+    wordLanguage = language;
+    synth.speak(u);
+    // Some voices never fire onstart. Start the underline anyway.
+    estimateDeviceWords(spoken);
+  };
   const wait = isAndroid() ? cancelledAt + ANDROID_CANCEL_GAP - Date.now() : 0;
-  if (wait <= 0) return synth.speak(u);
+  if (wait <= 0) return start();
   const id = run;
-  speakTimer = setTimeout(() => id === run && synth.speak(u), wait);
+  speakTimer = setTimeout(() => id === run && start(), wait);
 }
 
 function queue(text: string, voiceUri: string | null | undefined, language: SpeechLanguage, onDone?: () => void) {
+  wordOriginal = text;
+  wordLanguage = language;
   // A named voice (the device-voice preview in Settings) always uses that voice.
   if (voiceUri !== undefined) return queueDevice(text, voiceUri, language, onDone);
   // Hearing a question (the speaker button, in any grade) is the moment to fetch that language's voice.
@@ -246,8 +323,29 @@ function queue(text: string, voiceUri: string | null | undefined, language: Spee
   void piperWanted(language).then((wanted) => {
     if (id !== run) return;
     if (!wanted) return queueDevice(text, voiceUri, language, onDone);
-    speakPiper(forSpeech(text, language), language, PIPER_RATE[language]).then(
-      () => id === run && onDone?.(),
+    wordEngine = "piper";
+    piperSearch = 0;
+    speakPiper(forSpeech(text, language), language, PIPER_RATE[language], (info) => {
+      if (id !== run) return;
+      clearEstimates();
+      const at = Math.max(0, info.spoken.indexOf(info.sentence, piperSearch));
+      piperSearch = at + info.sentence.length;
+      const words: { start: number; length: number }[] = [];
+      const re = /\S+/g;
+      for (let m = re.exec(info.sentence); m; m = re.exec(info.sentence)) words.push({ start: m.index, length: m[0].length });
+      const weights = words.map((w) => Math.max(1, w.length));
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      const durationMs = Math.max(200, info.duration * 1000);
+      let delay = 0;
+      words.forEach((word, i) => {
+        estimateTimers.push(setTimeout(() => id === run && reportWord(info.spoken, at + word.start, word.length), delay));
+        delay += (weights[i] / total) * durationMs;
+      });
+    }).then(
+      () => {
+        clearEstimates();
+        if (id === run) onDone?.();
+      },
       () => {
         markPiperFailed(language);
         if (id === run) queueDevice(text, voiceUri, language, onDone);
@@ -275,6 +373,7 @@ export function speak(text: string, voiceUri?: string | null, language: SpeechLa
   if (!canSpeak()) return;
   watch();
   cancelAll();
+  speechWordHooks()?.onTap?.(text);
   queue(text, voiceUri, language);
 }
 
@@ -293,6 +392,8 @@ function cancelAll() {
   run++;
   clearTimeout(pauseTimer);
   clearTimeout(speakTimer);
+  clearEstimates();
+  speechWordHooks()?.onClear?.();
   stopPiper();
   if (!hasSynth()) return;
   const synth = window.speechSynthesis;
@@ -318,7 +419,10 @@ export function speakSegments(segments: readonly SpeechPiece[], events: SpeechEv
   let i = 0;
   const next = () => {
     if (id !== run) return;
-    if (i >= segments.length) return events.onDone?.();
+    if (i >= segments.length) {
+      speechWordHooks()?.onClear?.();
+      return events.onDone?.();
+    }
     const index = i++;
     const piece = segments[index];
     const go = () => {

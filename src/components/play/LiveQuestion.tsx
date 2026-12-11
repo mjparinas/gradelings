@@ -8,6 +8,7 @@ import { useChildSay } from "@/lib/say";
 import { speakQuestion } from "@/lib/readaloud";
 import { useActiveProfile, useChildSettings, useStore } from "@/lib/store";
 import type { ChoiceQuestion } from "@/content/types";
+import { SpokenText } from "../SpokenText";
 import { Coin, QuestionVisual, Shape } from "../visuals";
 
 // A question the child's teacher is asking the class right now. It needs a connection: the device
@@ -148,7 +149,7 @@ function Takeover({ state, live }: { state: LiveState; live: LiveForChild }) {
         </button>
       )}
       <p lang={q.lang} className="font-read text-xl font-bold sm:text-2xl">
-        {q.prompt}
+        <SpokenText text={q.prompt} region="prompt" />
       </p>
       {q.visual && (
         <div lang={q.visualLang ?? q.lang} className="mt-3">
@@ -156,7 +157,7 @@ function Takeover({ state, live }: { state: LiveState; live: LiveForChild }) {
         </div>
       )}
       <div className={`mt-3 grid gap-3 ${q.choices.length === 2 ? "grid-cols-2" : tiles || q.choices.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
-        {q.choices.map((c) => {
+        {q.choices.map((c, i) => {
           const isRight = revealed && c.id === live.answer;
           const isMine = live.mine === c.id;
           return (
@@ -175,7 +176,7 @@ function Takeover({ state, live }: { state: LiveState; live: LiveForChild }) {
               {c.shape && <Shape shape={c.shape} size={56} />}
               {c.coin && <Coin cents={c.coin} currency={q.currency} />}
               <span lang={q.choicesLang ?? q.lang} className="font-read leading-tight">
-                {c.label}
+                <SpokenText text={c.label} region={`choice:${i}`} />
                 {isRight && <span aria-hidden="true"> ✓</span>}
               </span>
             </button>

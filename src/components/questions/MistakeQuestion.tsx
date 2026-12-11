@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { MistakeQuestion as Q } from "@/content/types";
+import { SpokenText } from "../SpokenText";
 import { isLocked, type QuestionProps } from "./types";
 
 export function MistakeQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>) {
@@ -42,7 +43,7 @@ export function MistakeQuestion({ q, status, onAttempt, onSpeak }: QuestionProps
                   show ? (status === "revealed" ? "btn-primary" : "btn-good") : isWrong ? "btn-nudge opacity-60" : ""
                 } ${locked && !show ? "opacity-50" : ""}`}
               >
-                {s}
+                <SpokenText text={s} region={`mistake:${i}`} />
                 {show && <span aria-hidden="true"> ← mistake</span>}
               </button>
             </li>

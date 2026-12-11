@@ -5,6 +5,7 @@ import { useDrag } from "@/lib/drag";
 import { burstFrom, replay } from "@/lib/juice";
 import { sounds } from "@/lib/sound";
 import type { SortQuestion as Q } from "@/content/types";
+import { SpokenText } from "../SpokenText";
 import { isLocked, type QuestionProps } from "./types";
 
 export function SortQuestion({ q, status, onAttempt, onSlip, onSpeak }: QuestionProps<Q>) {
@@ -68,7 +69,7 @@ export function SortQuestion({ q, status, onAttempt, onSlip, onSpeak }: Question
                 }`}
               >
                 <span className={`text-4xl ${isSel ? "animate-wiggle" : ""}`}>{item.emoji}</span>
-                {item.label}
+                <SpokenText text={item.label} region={`sort-item:${item.id}`} />
               </button>
             </div>
           );
@@ -78,7 +79,7 @@ export function SortQuestion({ q, status, onAttempt, onSlip, onSpeak }: Question
 
       {selected && !locked && (
         <p className="font-read text-xl text-ink-soft">
-          Where does <b className="text-ink">{selected.label}</b> go? Tap a basket.
+          Where does <b className="text-ink"><SpokenText text={selected.label} region={`sort-item:${selected.id}`} /></b> go? Tap a basket.
         </p>
       )}
 
@@ -100,7 +101,9 @@ export function SortQuestion({ q, status, onAttempt, onSlip, onSpeak }: Question
               className="btn btn-soft min-h-52 flex-col justify-start gap-2 p-4"
             >
               <span className="text-5xl">{bin.emoji}</span>
-              <span className="text-2xl font-bold capitalize sm:text-3xl">{bin.label}</span>
+              <span className="text-2xl font-bold capitalize sm:text-3xl">
+                <SpokenText text={bin.label} region={`sort-bin:${bin.id}`} />
+              </span>
               <span className="flex flex-wrap justify-center gap-1.5">
                 {inside.map((i) => (
                   <span key={i.id} className="animate-drop-in rounded-xl bg-white px-2 py-1 text-3xl shadow-sm" title={i.label}>

@@ -6,6 +6,7 @@ import type { FillQuestion as Q } from "@/content/types";
 import { useDrag } from "@/lib/drag";
 import { replay } from "@/lib/juice";
 import { sounds } from "@/lib/sound";
+import { SpokenText } from "../SpokenText";
 import { CheckButton } from "./CheckButton";
 import { isLocked, type QuestionProps } from "./types";
 
@@ -65,9 +66,15 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5">
       <p ref={lineRef} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 rounded-2xl bg-white p-4 font-read text-2xl leading-loose shadow-sm sm:text-3xl">
-        {pieces.map((piece, i) => (
+        {pieces.map((piece, i) => {
+          const spokenAt = pieces.slice(0, i).reduce((n, part) => n + part.length + 3, 0);
+          return (
           <span key={i} className="contents">
-            {piece && <span>{piece}</span>}
+            {piece && (
+              <span>
+                <SpokenText text={piece} region="fill" offset={spokenAt} />
+              </span>
+            )}
             {i < blanks &&
               (shown[i] ? (
                 <button
@@ -83,7 +90,7 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
                     status === "revealed" ? "btn-primary" : wrongAt.includes(i) ? "btn-nudge" : status === "correct" ? "btn-good" : "btn-soft"
                   }`}
                 >
-                  {shown[i]}
+                  <SpokenText text={shown[i]!} region="fill-word" />
                 </button>
               ) : (
                 <span
@@ -97,7 +104,8 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
                 />
               ))}
           </span>
-        ))}
+          );
+        })}
       </p>
       {!locked && (
         <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Word bank">
@@ -114,7 +122,7 @@ export function FillQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q>
                 {...(used ? {} : drag(w))}
                 className={`btn min-h-14 px-4 font-read text-2xl ${used ? "opacity-30" : ""}`}
               >
-                {w}
+                <SpokenText text={w} region="fill-word" />
               </button>
             );
           })}

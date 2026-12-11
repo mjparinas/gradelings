@@ -13,6 +13,7 @@ import { useActiveProfile, useChildSettings, useStore } from "@/lib/store";
 import { useBand } from "../band";
 import { Critter, SpeechBubble } from "../Critter";
 import { Dialog, Page, ProgressBar } from "../ui";
+import { SpokenText } from "../SpokenText";
 import { QuestionVisual } from "../visuals";
 import { QuestionBody } from "./Session";
 
@@ -156,7 +157,9 @@ export function PlacementTest({ subject }: { subject: SubjectId }) {
           <Critter id={meta.mascot} mood="happy" size={band === "little" ? 110 : 88} className="sm:hidden" />
           <Critter id={meta.mascot} mood="happy" size={band === "little" ? 140 : 116} className="hidden sm:block" />
           <SpeechBubble className="mt-2 flex-1">
-            <p className={`font-read font-bold leading-snug ${band === "little" ? "text-3xl sm:text-4xl" : band === "big" ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>{q.prompt}</p>
+            <p className={`font-read font-bold leading-snug ${band === "little" ? "text-3xl sm:text-4xl" : band === "big" ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>
+              <SpokenText text={q.prompt} region="prompt" />
+            </p>
           </SpeechBubble>
         </div>
         <div className="flex flex-1 flex-col justify-center gap-6">
