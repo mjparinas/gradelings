@@ -18,31 +18,140 @@ let wordOriginal = "";
 let wordLanguage: SpeechLanguage = "en";
 let wordEngine: "device" | "piper" = "device";
 let estimateTimers: ReturnType<typeof setTimeout>[] = [];
+let followTimer: ReturnType<typeof setTimeout> | undefined;
+let estimateGen = 0;
+let piperFollowGen = 0;
+let piperSpans: PiperSpan[] = [];
+let piperLast = "";
 let sawBoundary = false;
 let piperSearch = 0;
+let boundaryQueued: (() => void) | null = null;
+let boundaryOpen = false;
+let boundaryFrame = 0;
+let boundaryRelease: ReturnType<typeof setTimeout> | undefined;
+
+/** When each spoken word should start, as a share of the utterance, weighted by word length. */
+export interface WordCue {
+  at: number;
+  start: number;
+  length: number;
+}
+
+interface PiperSpan {
+  startsAt: number;
+  duration: number;
+  now: () => number;
+  spoken: string;
+  offset: number;
+  cues: WordCue[];
+}
+
+export function wordCues(text: string, durationMs: number): WordCue[] {
+  const words: { start: number; length: number }[] = [];
+  const re = /\S+/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) words.push({ start: m.index, length: m[0].length });
+  const weights = words.map((w) => Math.max(1, w.length));
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  let at = 0;
+  return words.map((word, i) => {
+    const cue = { at, start: word.start, length: word.length };
+    at += (weights[i] / total) * durationMs;
+    return cue;
+  });
+}
+
+/** The word that should be underlined at this moment. A late update lands here instead of replaying skipped words. */
+export function cueIndexAt(cues: readonly WordCue[], elapsedMs: number): number {
+  if (cues.length === 0 || elapsedMs < 0) return -1;
+  let i = 0;
+  while (i + 1 < cues.length && cues[i + 1].at <= elapsedMs) i++;
+  return i;
+}
 
 function clearEstimates() {
   for (const t of estimateTimers) clearTimeout(t);
   estimateTimers = [];
+  clearTimeout(followTimer);
+  followTimer = undefined;
+  estimateGen++;
+  piperFollowGen++;
+  piperSpans = [];
+  piperLast = "";
+  boundaryQueued = null;
+  boundaryOpen = false;
+  clearTimeout(boundaryRelease);
+  boundaryRelease = undefined;
+  if (boundaryFrame && typeof cancelAnimationFrame === "function") cancelAnimationFrame(boundaryFrame);
+  boundaryFrame = 0;
 }
 
 function reportWord(spoken: string, charIndex: number, charLength: number) {
   speechWordHooks()?.onWord?.({ original: wordOriginal, spoken, charIndex, charLength, language: wordLanguage, engine: wordEngine });
 }
 
-function scheduleWords(spoken: string, durationMs: number, offset = 0) {
-  const words: { start: number; length: number }[] = [];
-  const re = /\S+/g;
-  for (let m = re.exec(spoken); m; m = re.exec(spoken)) words.push({ start: m.index, length: m[0].length });
-  if (words.length === 0) return;
-  const weights = words.map((w) => Math.max(1, w.length));
-  const total = weights.reduce((a, b) => a + b, 0);
-  let at = 0;
-  words.forEach((word, i) => {
-    const delay = at;
-    estimateTimers.push(setTimeout(() => reportWord(spoken, offset + word.start, word.length), delay));
-    at += (weights[i] / total) * durationMs;
-  });
+function scheduleFollow(tick: () => void) {
+  followTimer = setTimeout(tick, 40);
+}
+
+/** Show the word that belongs to the current time, so a stalled page catches up in one step. */
+function followEstimatedWords(spoken: string, durationMs: number, startedAt: number, gen: number) {
+  const cues = wordCues(spoken, durationMs);
+  let last = -1;
+  const tick = () => {
+    if (gen !== estimateGen || sawBoundary) return;
+    const elapsed = Date.now() - startedAt;
+    const i = cueIndexAt(cues, elapsed);
+    if (i >= 0 && i !== last) {
+      last = i;
+      const cue = cues[i];
+      reportWord(spoken, cue.start, cue.length);
+    }
+    if (elapsed < durationMs) scheduleFollow(tick);
+  };
+  tick();
+}
+
+function followPiper(gen: number) {
+  const tick = () => {
+    if (gen !== piperFollowGen) return;
+    const clock = piperSpans[0]?.now;
+    if (clock) {
+      const now = clock();
+      let active: PiperSpan | undefined;
+      for (const span of piperSpans) {
+        if (now + 0.03 >= span.startsAt && now < span.startsAt + span.duration) active = span;
+      }
+      if (active) {
+        const elapsed = Math.max(0, (now - active.startsAt) * 1000);
+        const i = cueIndexAt(active.cues, elapsed);
+        const cue = active.cues[i];
+        const key = `${active.startsAt}:${i}`;
+        if (cue && key !== piperLast) {
+          piperLast = key;
+          reportWord(active.spoken, active.offset + cue.start, cue.length);
+        }
+      }
+    }
+    if (gen === piperFollowGen && piperSpans.length > 0) scheduleFollow(tick);
+  };
+  tick();
+}
+
+/** Keep the latest word boundary and show it on the next frame, so a stall does not replay skipped words. */
+function deliverBoundary(apply: () => void) {
+  boundaryQueued = apply;
+  if (boundaryOpen) return;
+  boundaryOpen = true;
+  const release = () => {
+    boundaryOpen = false;
+    boundaryFrame = 0;
+    boundaryRelease = undefined;
+    const next = boundaryQueued;
+    boundaryQueued = null;
+    next?.();
+  };
+  if (typeof requestAnimationFrame === "function") boundaryFrame = requestAnimationFrame(release);
+  else boundaryRelease = setTimeout(release, 16);
 }
 
 function estimateDeviceWords(spoken: string) {
@@ -53,10 +162,12 @@ function estimateDeviceWords(spoken: string) {
   const words = spoken.match(/\S+/g) ?? [];
   const letters = words.reduce((n, w) => n + Math.max(1, w.length), 0);
   const duration = Math.max(400, (letters * 70) / RATE);
+  const startedAt = Date.now();
+  const gen = estimateGen;
   estimateTimers.push(
     setTimeout(() => {
-      if (sawBoundary) return;
-      scheduleWords(spoken, duration);
+      if (sawBoundary || gen !== estimateGen) return;
+      followEstimatedWords(spoken, duration, startedAt, gen);
     }, 220),
   );
 }
@@ -274,10 +385,21 @@ function utter(text: string, option: VoiceOption | undefined, onFail?: () => voi
   u.onboundary = (e) => {
     if (current !== u) return;
     if (e.name && e.name !== "word") return;
+    const first = !sawBoundary;
     sawBoundary = true;
-    clearEstimates();
+    if (first) {
+      for (const t of estimateTimers) clearTimeout(t);
+      estimateTimers = [];
+      clearTimeout(followTimer);
+      followTimer = undefined;
+      estimateGen++;
+    }
     const len = e.charLength || (spoken.slice(e.charIndex).match(/^\S+/)?.[0].length ?? 1);
-    reportWord(spoken, e.charIndex, len);
+    const charIndex = e.charIndex;
+    deliverBoundary(() => {
+      if (current !== u) return;
+      reportWord(spoken, charIndex, len);
+    });
   };
   u.onstart = () => {
     if (current !== u) return;
@@ -325,22 +447,37 @@ function queue(text: string, voiceUri: string | null | undefined, language: Spee
     if (!wanted) return queueDevice(text, voiceUri, language, onDone);
     wordEngine = "piper";
     piperSearch = 0;
+    piperSearch = 0;
+    piperSpans = [];
+    piperLast = "";
     speakPiper(forSpeech(text, language), language, PIPER_RATE[language], (info) => {
       if (id !== run) return;
-      clearEstimates();
       const at = Math.max(0, info.spoken.indexOf(info.sentence, piperSearch));
       piperSearch = at + info.sentence.length;
-      const words: { start: number; length: number }[] = [];
-      const re = /\S+/g;
-      for (let m = re.exec(info.sentence); m; m = re.exec(info.sentence)) words.push({ start: m.index, length: m[0].length });
-      const weights = words.map((w) => Math.max(1, w.length));
-      const total = weights.reduce((a, b) => a + b, 0) || 1;
       const durationMs = Math.max(200, info.duration * 1000);
-      let delay = 0;
-      words.forEach((word, i) => {
-        estimateTimers.push(setTimeout(() => id === run && reportWord(info.spoken, at + word.start, word.length), delay));
-        delay += (weights[i] / total) * durationMs;
+      piperSpans.push({
+        startsAt: info.startsAt,
+        duration: info.duration,
+        now: info.now,
+        spoken: info.spoken,
+        offset: at,
+        cues: wordCues(info.sentence, durationMs),
       });
+      // A later sentence can be ready before the one still playing has finished, so follow the audio clock.
+      if (piperSpans.length === 1) followPiper(piperFollowGen);
+      else {
+        const now = info.now();
+        const active = piperSpans.find((span) => now + 0.03 >= span.startsAt && now < span.startsAt + span.duration);
+        if (active) {
+          const elapsed = Math.max(0, (now - active.startsAt) * 1000);
+          const i = cueIndexAt(active.cues, elapsed);
+          const cue = active.cues[i];
+          if (cue) {
+            piperLast = `${active.startsAt}:${i}`;
+            reportWord(active.spoken, active.offset + cue.start, cue.length);
+          }
+        }
+      }
     }).then(
       () => {
         clearEstimates();

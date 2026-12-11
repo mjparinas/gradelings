@@ -429,7 +429,7 @@ export function speakPiper(
   text: string,
   language: SpeechLanguage,
   rate = 1,
-  onAudio?: (info: { spoken: string; sentence: string; duration: number; index: number }) => void,
+  onAudio?: (info: { spoken: string; sentence: string; duration: number; index: number; startsAt: number; now: () => number }) => void,
 ): Promise<void> {
   stopPiper();
   // Created and resumed now, while a tap may still count as the user asking for sound.
@@ -494,7 +494,14 @@ export function speakPiper(
         src.connect(ac.destination);
         at = Math.max(at, ac.currentTime + 0.02);
         src.start(at);
-        onAudio?.({ spoken, sentence: sentences[made - 1] ?? "", duration: buffer.duration, index: made - 1 });
+        onAudio?.({
+          spoken,
+          sentence: sentences[made - 1] ?? "",
+          duration: buffer.duration,
+          index: made - 1,
+          startsAt: at,
+          now: () => ac.currentTime,
+        });
         at += buffer.duration;
         started = true;
         playing++;
