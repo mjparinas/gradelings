@@ -704,14 +704,17 @@ main[tabindex="-1"]:focus {
 /* The word a built-in voice is saying during read-aloud. */
 .spoken-word {
   text-decoration-line: underline;
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.16em;
+  text-decoration-style: wavy;
+  text-decoration-color: #0f6b41;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
   text-decoration-skip-ink: none;
 }
 
 @media (forced-colors: active) {
   .spoken-word {
     text-decoration-line: underline;
+    text-decoration-style: wavy;
     text-decoration-color: CanvasText;
   }
 }
