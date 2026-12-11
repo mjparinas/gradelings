@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-10",
+    headline: "Read-aloud now underlines each word as it is spoken",
+    items: [
+      {
+        kind: "new",
+        title: "Follow along with the spoken word",
+        body: "When a question is read out loud, the word being spoken is now underlined in green, in the question, the hints and the answer choices. It helps young readers match the sounds they hear to the words on the screen, and it keeps pace with the voice.",
+      },
+    ],
+  },
+  {
     day: "2026-12-09",
     headline: "Pause your subscription, and see how the free trial works",
     items: [
