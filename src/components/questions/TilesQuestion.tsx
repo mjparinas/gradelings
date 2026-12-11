@@ -6,6 +6,7 @@ import type { TilesQuestion as Q } from "@/content/types";
 import { useDrag } from "@/lib/drag";
 import { replay } from "@/lib/juice";
 import { sounds } from "@/lib/sound";
+import { SpokenText } from "../SpokenText";
 import { CheckButton } from "./CheckButton";
 import { isLocked, type QuestionProps } from "./types";
 
@@ -88,7 +89,7 @@ export function TilesQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
                 big ? "h-20 min-w-16 px-3 text-5xl" : "min-h-16 px-4 font-read text-2xl"
               }`}
             >
-              {label(id)}
+              <SpokenText text={label(id)} region={`tile:${id}`} />
             </button>
           );
         })}
@@ -108,7 +109,7 @@ export function TilesQuestion({ q, status, onAttempt, onSpeak }: QuestionProps<Q
                 {...(used ? {} : drag(String(t.id)))}
                 className={`btn ${used ? "opacity-30" : ""} ${big ? "h-20 min-w-16 px-3 text-5xl" : "min-h-16 px-4 font-read text-2xl"}`}
               >
-                {t.label}
+                <SpokenText text={t.label} region={`tile:${t.id}`} />
               </button>
             );
           })}

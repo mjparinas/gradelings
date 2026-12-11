@@ -7,6 +7,7 @@ import { replay } from "@/lib/juice";
 import { useCheckShortcut } from "@/lib/keys";
 import { sounds } from "@/lib/sound";
 import type { OrderQuestion as Q } from "@/content/types";
+import { SpokenText } from "../SpokenText";
 import { isLocked, type QuestionProps } from "./types";
 
 export function OrderQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
@@ -93,7 +94,7 @@ export function OrderQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
                   }`}
                 >
                   {item.emoji && <span className="text-3xl">{item.emoji}</span>}
-                  {item.label}
+                  <SpokenText text={item.label} region={`order:${item.id}`} />
                 </button>
               ) : (
                 <div
@@ -124,7 +125,7 @@ export function OrderQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
                   className={`btn ${compact ? "h-20 min-w-20 px-3 text-4xl" : "min-h-16 px-4 font-read text-xl sm:text-2xl"}`}
                 >
                   {item.emoji && <span className="text-3xl">{item.emoji}</span>}
-                  {item.label}
+                  <SpokenText text={item.label} region={`order:${item.id}`} />
                 </button>
               </div>
             ))}

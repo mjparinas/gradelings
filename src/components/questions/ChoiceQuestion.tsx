@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Choice, ChoiceQuestion as Q } from "@/content/types";
 import { choiceIndexForKey, shortcutBlocked } from "@/lib/keys";
+import { SpokenText } from "../SpokenText";
 import { Coin, Shape } from "../visuals";
 import { isLocked, type QuestionProps } from "./types";
 
@@ -88,7 +89,7 @@ export function ChoiceQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
                 </>
               )}
               <span lang={q.choicesLang} className={layout === "tiles" ? "font-read leading-tight" : ""}>
-                {c.label}
+                <SpokenText text={c.label} region={`choice:${i}`} />
                 {/* A tick as well as the green, for children who can't tell green from orange. */}
                 {showRight && <span aria-hidden="true"> ✓</span>}
               </span>

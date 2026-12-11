@@ -17,6 +17,7 @@ import { speakSegments, stopSpeaking } from "@/lib/speech";
 import { shelves, spanishStoriesFor, storyTarget } from "@/lib/stories";
 import { useActiveProfile, useChildSettings, useDerived, useStore } from "@/lib/store";
 import type { Status } from "../questions/types";
+import { SpokenText } from "../SpokenText";
 import { useBand } from "../band";
 import { Critter, SpeechBubble } from "../Critter";
 import { Page, ProgressBar } from "../ui";
@@ -416,7 +417,9 @@ function Reader({ story }: { story: Story }) {
           <div className="flex animate-rise-in items-start gap-2 sm:gap-4">
             <Critter id="ruby" mood={status === "retry" ? "oops" : status === "correct" ? "cheer" : "think"} size={little ? 100 : 84} />
             <SpeechBubble className="mt-2 flex-1">
-              <h1 className={`font-read font-bold leading-snug ${little ? "text-3xl" : "text-2xl"}`}>{q.prompt}</h1>
+              <h1 className={`font-read font-bold leading-snug ${little ? "text-3xl" : "text-2xl"}`}>
+                <SpokenText text={q.prompt} region="prompt" />
+              </h1>
             </SpeechBubble>
             <button type="button" className="btn btn-soft h-14 w-14 shrink-0 text-2xl" aria-label="Read it to me" onClick={() => speakQuestion(q)}>
               🔊

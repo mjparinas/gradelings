@@ -62,6 +62,7 @@ import { SortQuestion } from "../questions/SortQuestion";
 import type { QuestionProps, Status } from "../questions/types";
 import { Dialog, Page, ProgressBar } from "../ui";
 import { QuestionVisual } from "../visuals";
+import { SpokenText } from "../SpokenText";
 import { makePlan, type Item, type Plan } from "./plans";
 import { factSummary, getFactSet } from "@/lib/facts";
 import { useAllowed } from "./useAllowed";
@@ -557,7 +558,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
           <Critter id={guide && band !== "little" ? subjectGuide(guide, companion) : companion} mood={mood} size={band === "little" ? 140 : 116} className="hidden sm:block short:hidden" />
           <SpeechBubble className="mt-2 flex-1">
             <p lang={q.lang} className={`font-read font-bold leading-snug ${band === "little" ? "text-3xl sm:text-4xl" : band === "big" ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>
-              {q.prompt}
+              <SpokenText text={q.prompt} region="prompt" />
             </p>
           </SpeechBubble>
         </div>
@@ -567,7 +568,7 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
               {hinted ? (
                 <p className="max-w-2xl rounded-2xl border-[3px] border-help bg-help-soft px-4 py-3 text-center font-read text-lg leading-snug sm:text-xl">
                   <span aria-hidden="true">💡 </span>
-                  {q.hint}
+                  <SpokenText text={q.hint} region="hint" />
                 </p>
               ) : (
                 <button type="button" className="btn btn-soft min-h-12 px-5 text-lg" onClick={showHint}>
@@ -711,7 +712,9 @@ function FeedbackBar({
           <span className={`flex h-14 w-14 shrink-0 animate-pop-in items-center justify-center rounded-full text-3xl text-[#0f172a] ${theme.iconBg}`}>{theme.icon}</span>
           <div>
             <p className={`text-2xl font-bold sm:text-3xl ${theme.text}`}>{message}</p>
-            <p className="font-read text-lg leading-snug text-ink sm:text-xl">{hint}</p>
+            <p className="font-read text-lg leading-snug text-ink sm:text-xl">
+              <SpokenText text={hint} region="hint" />
+            </p>
             {help && (
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {help.onVideo && (
