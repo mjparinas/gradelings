@@ -24,6 +24,22 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-10",
+    headline: "Read-aloud now underlines each word as it is spoken",
+    items: [
+      {
+        kind: "new",
+        title: "Follow along with the spoken word",
+        body: "When a lesson is read aloud, the word being spoken now gets a green wavy underline. It shows in the question and in the answer choices, including hints, story lines, passages and a tapped answer, and it clears when reading stops. This helps children follow along and connect the spoken word to the written one.",
+      },
+      {
+        kind: "fixed",
+        title: "Underline keeps up with the voice",
+        body: "If read-aloud stalls for a moment, the underline now jumps to the word being spoken instead of racing through the words it missed. It then carries on at the speaking pace.",
+      },
+    ],
+  },
+  {
     day: "2026-12-09",
     headline: "Pause your subscription, and see how the free trial works",
     items: [
