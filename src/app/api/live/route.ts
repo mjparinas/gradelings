@@ -19,7 +19,7 @@ import type { LiveForChild, LiveQuestionData } from "@/lib/live";
  */
 export const maxDuration = 30;
 
-export async function GET(req: Request) {
+async function poll(req: Request) {
   const session = await getSession(req, { student: true });
   if (!session) return json({ live: null, timer: null, goal: null });
   const params = new URL(req.url).searchParams;
@@ -41,6 +41,21 @@ export async function GET(req: Request) {
   const revealed = found.row.revealed_at != null;
   const live: LiveForChild = { id: found.row.id, className: found.className, question, mine: found.mine, ...(revealed ? { answer, hint } : {}) };
   return json({ live, timer, goal, ...extra });
+}
+
+// A dropped connection to the database ("fetch failed") must not become a 500 on a device that polls
+// every few seconds: try once more, then answer "nothing open" and let the device poll again.
+export async function GET(req: Request) {
+  try {
+    return await poll(req);
+  } catch {
+    try {
+      return await poll(req);
+    } catch (err) {
+      console.error("[live] poll failed; answering empty", err instanceof Error ? err.message : "unknown");
+      return json({ live: null, timer: null, goal: null });
+    }
+  }
 }
 
 /** Sends a child's answer (`{ questionId, profileId, choice }`). The first answer counts. */
