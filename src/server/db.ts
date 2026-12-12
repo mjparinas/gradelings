@@ -814,9 +814,36 @@ export async function db(): Promise<Client> {
   return c;
 }
 
+/**
+ * Whether a database error is a passing network fault: a dropped connection ("fetch failed", a socket the
+ * other side closed or reset, a timeout) or the database's proxy answering 502, 503 or 504. Turso sometimes
+ * closes an idle keep-alive connection just as a serverless function reuses it; the next request works.
+ */
+export function isTransientDbError(e: unknown): boolean {
+  for (let err = e, depth = 0; err && depth < 4; depth++) {
+    const { message, code, cause } = err as { message?: unknown; code?: unknown; cause?: unknown };
+    if (typeof code === "string" && /^(UND_ERR_SOCKET|UND_ERR_CLOSED|UND_ERR_CONNECT_TIMEOUT|ECONNRESET|ETIMEDOUT|EPIPE|EAI_AGAIN)$/.test(code)) return true;
+    if (typeof message === "string" && /fetch failed|other side closed|socket hang up|HTTP status 50[234]\b/i.test(message)) return true;
+    err = cause;
+  }
+  return false;
+}
+
+/** A plain SELECT, safe to send twice. Writes are never repeated: a dropped answer may hide a write that went through. */
+function readOnly(sql: string): boolean {
+  return /^\s*SELECT\b/i.test(sql);
+}
+
 export async function query<T = Record<string, unknown>>(sql: string, args: InValue[] = []): Promise<T[]> {
-  const res = await (await db()).execute({ sql, args });
-  return res.rows as unknown as T[];
+  try {
+    const res = await (await db()).execute({ sql, args });
+    return res.rows as unknown as T[];
+  } catch (e) {
+    if (!readOnly(sql) || !isTransientDbError(e)) throw e;
+    // One more try on a fresh request; a second failure is a real outage and goes up as before.
+    const res = await (await db()).execute({ sql, args });
+    return res.rows as unknown as T[];
+  }
 }
 
 export async function run(sql: string, args: InValue[] = []): Promise<number> {
