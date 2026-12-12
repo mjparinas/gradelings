@@ -4,6 +4,7 @@ import { answerLive, liveForChild, recordPresence } from "@/server/live";
 import { childWatch, waitForChange } from "@/server/liveWatch";
 import { timerForChild } from "@/server/classTimer";
 import { goalForChild } from "@/server/classGoal";
+import { isDroppedConnection } from "@/server/droppedConnection";
 import type { LiveForChild, LiveQuestionData } from "@/lib/live";
 
 // Live questions, from a child's device. A class student's narrow session may use this route as well
@@ -20,6 +21,16 @@ import type { LiveForChild, LiveQuestionData } from "@/lib/live";
 export const maxDuration = 30;
 
 export async function GET(req: Request) {
+  try {
+    return await poll(req);
+  } catch (err) {
+    // The database connection dropped mid-request: the device keeps what it shows and asks again shortly.
+    if (isDroppedConnection(err)) return error(503, "Try again shortly.");
+    throw err;
+  }
+}
+
+async function poll(req: Request) {
   const session = await getSession(req, { student: true });
   if (!session) return json({ live: null, timer: null, goal: null });
   const params = new URL(req.url).searchParams;

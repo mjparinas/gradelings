@@ -18,7 +18,9 @@ const KEYS: Record<string, KonamiStep> = {
   a: "a",
 };
 
-export function stepForKey(key: string): KonamiStep | null {
+/** A key's step, or null. Some keydown events (autofill, IME, some keyboards) carry no `key` at all. */
+export function stepForKey(key: string | undefined): KonamiStep | null {
+  if (typeof key !== "string") return null;
   return KEYS[key.length === 1 ? key.toLowerCase() : key] ?? null;
 }
 

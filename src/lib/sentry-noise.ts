@@ -6,7 +6,9 @@ import type { ErrorEvent } from "@sentry/nextjs";
 /**
  * Errors from scripts other apps put in the page (Zalo's in-app browser, zaloJSV2), and a device
  * whose storage is full or cancels a write: the browser cannot save to IndexedDB or localStorage,
- * which nothing we ship can fix. The app keeps working from memory and syncs again later.
+ * which nothing we ship can fix. The app keeps working from memory and syncs again later. Safari's
+ * own IndexedDB process failing ("An internal error was encountered in the Indexed Database
+ * server") is the same: the browser's storage broke, not our code.
  */
 export const IGNORE_ERRORS = [
   /\bzaloJSV2\b/,
@@ -14,6 +16,7 @@ export const IGNORE_ERRORS = [
   /Encountered disk full/,
   /FILE_ERROR_NO_SPACE/,
   /AbortError: The device's storage cancelled a save/i,
+  /internal error was encountered in the Indexed Database server/i,
 ];
 
 /**

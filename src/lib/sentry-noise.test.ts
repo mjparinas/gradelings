@@ -37,6 +37,12 @@ describe("Sentry noise", () => {
     expect(ignored("AbortError: The user cancelled the request.")).toBe(false);
   });
 
+  it("ignores Safari's IndexedDB process failing", () => {
+    const ignored = (m: string) => IGNORE_ERRORS.some((r) => r.test(m));
+    expect(ignored("UnknownError: An internal error was encountered in the Indexed Database server")).toBe(true);
+    expect(ignored("UnknownError: An internal error was encountered in the sync worker")).toBe(false);
+  });
+
   it("drops Failed-to-fetch noise whose stack is only a foreign /__DLD__/ frontend bundle", () => {
     const foreign = "/__DLD__39e5750368b30edc75af3b176c449b445e076d021fbf70ee5f56abcf5138c2ce/resources/frontend.min.js";
     expect(

@@ -22,6 +22,8 @@ describe("konami", () => {
     expect(stepForKey("ArrowUp")).toBe("up");
     expect(stepForKey("B")).toBe("b");
     expect(stepForKey("x")).toBeNull();
+    // Autofill and some IME keydown events have no key at all.
+    expect(stepForKey(undefined)).toBeNull();
     expect(stepForGesture(0, -80)).toBe("up");
     expect(stepForGesture(90, 10)).toBe("right");
     expect(stepForGesture(5, 5)).toBeNull();
