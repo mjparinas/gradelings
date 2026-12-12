@@ -14,6 +14,8 @@ export const IGNORE_ERRORS = [
   /Encountered disk full/,
   /FILE_ERROR_NO_SPACE/,
   /AbortError: The device's storage cancelled a save/i,
+  // Chrome's IndexedDB failing inside the browser itself (storage fault); sync.ts already treats UnknownError as a storage problem.
+  /UnknownError: An internal error was encountered in the Indexed Database server/i,
 ];
 
 /**
