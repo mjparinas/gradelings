@@ -24,6 +24,22 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-11",
+    headline: "Fewer errors from brief connection drops and keyboard glitches",
+    items: [
+      {
+        kind: "fixed",
+        title: "Steadier during brief connection drops",
+        body: "If the connection to our servers drops for a moment, Gradelings now tries again once instead of showing an error. Devices waiting for a live class activity also carry on checking, so they are less likely to get stuck.",
+      },
+      {
+        kind: "fixed",
+        title: "Typing with autofill and on-screen keyboards",
+        body: "Autofill and some on-screen keyboards no longer cause an error while a child is typing.",
+      },
+    ],
+  },
+  {
     day: "2026-12-10",
     headline: "Read-aloud now underlines each word as it is spoken",
     items: [
