@@ -18,7 +18,9 @@ const KEYS: Record<string, KonamiStep> = {
   a: "a",
 };
 
-export function stepForKey(key: string): KonamiStep | null {
+export function stepForKey(key: string | undefined): KonamiStep | null {
+  // Autofill and some on-screen keyboards send key events with no key at all.
+  if (typeof key !== "string") return null;
   return KEYS[key.length === 1 ? key.toLowerCase() : key] ?? null;
 }
 

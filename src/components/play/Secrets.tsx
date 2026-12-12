@@ -42,7 +42,7 @@ export function SecretsListener() {
       // Secret words are typed on a physical keyboard, never inside a text box.
       const target = e.target as HTMLElement | null;
       if (target?.closest?.("input, textarea, select, [contenteditable='true']")) return;
-      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (typeof e.key !== "string" || e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
       typed = (typed + e.key.toLowerCase()).slice(-8);
       for (const word of Object.keys(WORDS)) {
         if (typed.endsWith(word)) {
