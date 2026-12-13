@@ -44,3 +44,9 @@ describe("konami taps", () => {
     expect(feed("tap")).toBe(false);
   });
 });
+
+import { stepForKey as stepForKeyGuard } from "./konami";
+import { it as itGuard, expect as expectGuard } from "vitest";
+itGuard("ignores key events with no key", () => {
+  expectGuard(stepForKeyGuard(undefined)).toBeNull();
+});

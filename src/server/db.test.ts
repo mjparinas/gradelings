@@ -121,3 +121,65 @@ describe("db", () => {
     expect(error).toHaveBeenCalledWith(expect.stringContaining("DATABASE_URL and TURSO_DATABASE_URL are both unset"));
   });
 });
+
+describe("isTransientDbError", () => {
+  it("knows a dropped connection and a 502 from the database's proxy", async () => {
+    const { isTransientDbError } = await import("./db");
+    const socket = Object.assign(new TypeError("fetch failed"), { cause: Object.assign(new Error("other side closed"), { code: "UND_ERR_SOCKET" }) });
+    expect(isTransientDbError(socket)).toBe(true);
+    expect(isTransientDbError(new Error("SERVER_ERROR: Server returned HTTP status 502"))).toBe(true);
+    expect(isTransientDbError(Object.assign(new Error("x"), { code: "ECONNRESET" }))).toBe(true);
+  });
+
+  it("leaves real errors alone", async () => {
+    const { isTransientDbError } = await import("./db");
+    expect(isTransientDbError(new Error("SQLITE_CONSTRAINT: UNIQUE constraint failed"))).toBe(false);
+    expect(isTransientDbError(new Error("SERVER_ERROR: Server returned HTTP status 500"))).toBe(false);
+    expect(isTransientDbError(new Error("SERVER_ERROR: Server returned HTTP status 5023"))).toBe(false);
+    expect(isTransientDbError(null)).toBe(false);
+    expect(isTransientDbError("fetch failed")).toBe(false);
+  });
+});
+
+describe("query retries", () => {
+  function clientFailingOnce(err: Error) {
+    let failed = false;
+    return {
+      execute: vi.fn(async (stmt: unknown) => {
+        const sql = typeof stmt === "string" ? stmt : (stmt as { sql: string }).sql;
+        if (sql.startsWith("PRAGMA") || sql.includes("sqlite_master")) return { rows: [], rowsAffected: 0 };
+        if (/^(SELECT|INSERT) /.test(sql) && sql.includes("FROM_TEST") && !failed) {
+          failed = true;
+          throw err;
+        }
+        return { rows: [{ ok: 1 }], rowsAffected: 1 };
+      }),
+      batch: vi.fn(async () => []),
+    };
+  }
+  const dropped = () => Object.assign(new TypeError("fetch failed"), { cause: Object.assign(new Error("other side closed"), { code: "UND_ERR_SOCKET" }) });
+
+  it("sends a read once more after a dropped connection", async () => {
+    setEnv({ DATABASE_URL: "libsql://a.turso.io" });
+    const client = clientFailingOnce(dropped());
+    vi.doMock("@libsql/client", () => ({ createClient: vi.fn(() => client) }));
+    const { query } = await import("./db");
+    await expect(query("SELECT 1 AS ok FROM_TEST")).resolves.toEqual([{ ok: 1 }]);
+  });
+
+  it("never repeats a write", async () => {
+    setEnv({ DATABASE_URL: "libsql://a.turso.io" });
+    const client = clientFailingOnce(dropped());
+    vi.doMock("@libsql/client", () => ({ createClient: vi.fn(() => client) }));
+    const { query } = await import("./db");
+    await expect(query("INSERT INTO t VALUES (1) FROM_TEST")).rejects.toThrow("fetch failed");
+  });
+
+  it("doesn't retry a real error", async () => {
+    setEnv({ DATABASE_URL: "libsql://a.turso.io" });
+    const client = clientFailingOnce(new Error("SQLITE_ERROR: no such table"));
+    vi.doMock("@libsql/client", () => ({ createClient: vi.fn(() => client) }));
+    const { query } = await import("./db");
+    await expect(query("SELECT 1 FROM_TEST")).rejects.toThrow("no such table");
+  });
+});
