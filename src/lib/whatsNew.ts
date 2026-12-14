@@ -24,13 +24,34 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-11",
+    headline: "Fewer errors from brief connection drops and keyboard glitches",
+    items: [
+      {
+        kind: "fixed",
+        title: "Steadier during brief connection drops",
+        body: "If the connection to our servers drops for a moment, Gradelings now tries again once instead of showing an error. Devices waiting for a live class activity also carry on checking, so they are less likely to get stuck.",
+      },
+      {
+        kind: "fixed",
+        title: "Typing with autofill and on-screen keyboards",
+        body: "Autofill and some on-screen keyboards no longer cause an error while a child is typing.",
+      },
+    ],
+  },
+  {
     day: "2026-12-10",
     headline: "Read-aloud now underlines each word as it is spoken",
     items: [
       {
         kind: "new",
         title: "Follow along with the spoken word",
-        body: "When a question is read out loud, the word being spoken is now underlined in green, in the question, the hints and the answer choices. It helps young readers match the sounds they hear to the words on the screen, and it keeps pace with the voice.",
+        body: "When a lesson is read aloud, the word being spoken now gets a green wavy underline. It shows in the question and in the answer choices, including hints, story lines, passages and a tapped answer, and it clears when reading stops. This helps children follow along and connect the spoken word to the written one.",
+      },
+      {
+        kind: "fixed",
+        title: "Underline keeps up with the voice",
+        body: "If read-aloud stalls for a moment, the underline now jumps to the word being spoken instead of racing through the words it missed. It then carries on at the speaking pace.",
       },
     ],
   },

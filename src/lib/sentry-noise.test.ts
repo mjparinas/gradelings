@@ -31,6 +31,11 @@ describe("Sentry noise", () => {
     expect(ignored("UnknownError: Connection is closing because of: IO error: corrupt")).toBe(false);
   });
 
+  it("ignores Chrome's own IndexedDB internal error", () => {
+    const ignored = (m: string) => IGNORE_ERRORS.some((r) => r.test(m));
+    expect(ignored("UnknownError: An internal error was encountered in the Indexed Database server")).toBe(true);
+  });
+
   it("ignores a browser-cancelled storage transaction", () => {
     const ignored = (m: string) => IGNORE_ERRORS.some((r) => r.test(m));
     expect(ignored("AbortError: The device's storage cancelled a save.")).toBe(true);
