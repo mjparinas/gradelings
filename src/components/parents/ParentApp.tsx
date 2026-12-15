@@ -285,11 +285,12 @@ export function ParentApp() {
   const signedIn = useStore((s) => Boolean(s.family.account));
   const isStudent = useStore((s) => Boolean(s.family.account?.student));
 
-  useEffect(() => {
-    if (!ready) return;
-    setUnlocked(takeBillingPass(window.location.hash, pin?.hash ?? null));
+  // Once the store is ready the PIN hash is loaded; take the Stripe return pass here (not in an effect)
+  // so lint doesn't flag cascading renders, and so we never consume the pass before the hash is known.
+  if (ready && !billingPassChecked) {
     setBillingPassChecked(true);
-  }, [ready, pin?.hash]);
+    setUnlocked(takeBillingPass(window.location.hash, pin?.hash ?? null));
+  }
 
   useEffect(() => {
     if (ready) return;

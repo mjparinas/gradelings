@@ -173,10 +173,12 @@ function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mo
   const quickOn = useFlag("quick-five");
   const warmStartOn = useFlag("warm-start");
   const family = useStore((s) => s.family);
-  const saved = resume && resumeOn ? unfinishedFor(profile.id, mode, scope) : undefined;
-  const seed = saved?.seed ?? hashSeed(`${profile.id}:${mode}:${scope}:${skill ?? ""}:${Date.now()}`);
-  const [plan] = useState<Plan | null>(() =>
-    makePlan({
+  // Seed, focus and goal timing are fixed when the session opens (Date.now only inside this initializer).
+  const [{ plan, seed, saved }] = useState(() => {
+    const now = Date.now();
+    const saved = resume && resumeOn ? unfinishedFor(profile.id, mode, scope) : undefined;
+    const seed = saved?.seed ?? hashSeed(`${profile.id}:${mode}:${scope}:${skill ?? ""}:${now}`);
+    const plan = makePlan({
       mode,
       scope,
       skill,
@@ -192,11 +194,12 @@ function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mo
       short: settings?.shortSessions,
       quick: quick && quickOn,
       readingLevel: matchReading ? estimateReadingLevel(derivedNow.reading ?? [], profile.grade) : undefined,
-      focus: activeFocus(settings, Date.now())?.unit,
-      goalUnits: goalsOn && settings?.goalPlan && family && canUse(family, "goalPlan") ? goalBoostUnits(settings?.goalPlan, (k) => unitLevel(derivedNow.units[k]), Date.now()) : undefined,
+      focus: activeFocus(settings, now)?.unit,
+      goalUnits: goalsOn && settings?.goalPlan && family && canUse(family, "goalPlan") ? goalBoostUnits(settings?.goalPlan, (k) => unitLevel(derivedNow.units[k]), now) : undefined,
       warmStart: warmStartOn && !resume,
-    }),
-  );
+    });
+    return { plan, seed, saved };
+  });
   if (!plan) {
     return (
       <Page className="items-center justify-center gap-4 text-center">

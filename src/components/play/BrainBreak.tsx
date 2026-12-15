@@ -9,6 +9,7 @@ import { go } from "@/lib/router";
 import { sounds } from "@/lib/sound";
 import { dayKey } from "@/lib/model";
 import { useActiveProfile } from "@/lib/store";
+import { useNow } from "@/lib/useNow";
 import { useBand } from "../band";
 import { Page, ProgressBar } from "../ui";
 import { Companion } from "./Companion";
@@ -26,7 +27,7 @@ export function BrainBreak() {
   const little = band === "little";
   const [round, setRound] = useState(0);
   // A new set for each child, day and "another break", so it is never the same five twice in a row.
-  const day = dayKey(Date.now());
+  const day = dayKey(useNow());
   const puzzles = useMemo(() => breakSet(band, `${profile.id}:${day}:${round}`), [band, profile.id, day, round]);
   const [index, setIndex] = useState(0);
   const [misses, setMisses] = useState<number[]>([]);
