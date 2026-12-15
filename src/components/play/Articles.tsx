@@ -8,7 +8,9 @@ import { celebrate } from "@/lib/juice";
 import { go } from "@/lib/router";
 import { sounds } from "@/lib/sound";
 import { speakSegments, stopSpeaking } from "@/lib/speech";
+import { dayKey } from "@/lib/model";
 import { useActiveProfile, useChildSettings } from "@/lib/store";
+import { useNow } from "@/lib/useNow";
 import { useBand } from "../band";
 import { Page } from "../ui";
 import { BackButton } from "./Practice";
@@ -62,7 +64,7 @@ function Reader({ article }: { article: Article }) {
   const [n, setN] = useState(-1); // -1 = reading, 0.. = question
   const [misses, setMisses] = useState<number[]>([]);
   const [solved, setSolved] = useState(false);
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayKey(useNow());
   const q = articleQuestion(article, Math.max(0, n), `${profile.id}:${day}`);
   const revealed = misses.length >= 2;
   const asking = n >= 0;

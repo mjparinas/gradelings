@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgeBand } from "@/content/types";
 import { articleQuestion, articlesFor } from "@/content/articles";
+import { dayKey } from "@/lib/model";
 import { BandProvider } from "../band";
 
 const h = vi.hoisted(() => ({ go: vi.fn(), log: vi.fn(), speak: vi.fn(), autoRead: false }));
@@ -20,7 +21,7 @@ import { ArticleLibrary, ArticleReader } from "./Articles";
 
 const show = (ui: React.ReactElement, band: AgeBand = "middle") => render(<BandProvider value={band}>{ui}</BandProvider>);
 const art = articlesFor("middle")[0];
-const day = new Date().toISOString().slice(0, 10);
+const day = dayKey(Date.now());
 const q = (n: number) => articleQuestion(art, n, `p1:${day}`);
 
 beforeEach(() => {

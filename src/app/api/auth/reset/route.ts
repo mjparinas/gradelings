@@ -14,8 +14,9 @@ export async function POST(req: Request) {
   const parent = rows[0];
   if (!parent) return error(400, "This link has expired or was already used. Please ask for a new one.");
   await run("UPDATE parents SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?", [await hashPassword(password), Date.now(), parentId]);
-  // Anyone signed in with the old password is signed out everywhere.
+  // Anyone signed in with the old password is signed out everywhere; sign-in and magic links stop working too.
   await run("DELETE FROM sessions WHERE parent_id = ?", [parentId]);
+  await run("DELETE FROM auth_tokens WHERE parent_id = ?", [parentId]);
   const { token, maxAge } = await createSession(parentId, parent.family_id, req);
   const family = toFamilyInfo((await getFamilyRow(parent.family_id))!, parent.email, true, false, parent.family_role === "adult");
   return json({ family }, { cookie: sessionCookie(token, maxAge) });

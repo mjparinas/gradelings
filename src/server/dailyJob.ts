@@ -521,7 +521,7 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
           const h = homework.get(sub.profile_id);
           if (h) message = childMessage(h.waiting, h.title);
         }
-        if (message && (await sendPush(sub, message, day, { markDay })) === "sent") result.pushes++;
+        if (message && (await sendPush(sub, message, day, { markDay, cheer: !markDay && sub.kind === "parent" && !!cheers.length })) === "sent") result.pushes++;
       }
     } catch (e) {
       console.error("[push] failed for one family", (e as Error).message);

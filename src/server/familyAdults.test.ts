@@ -126,6 +126,18 @@ describe("second adult", () => {
     expect(cancelled.invites).toEqual([]);
   });
 
+  it("deletes classes the removed adult owned", async () => {
+    const o = await owner("owner-cls@example.com");
+    const a = await joinAs(o, "adult-cls@example.com");
+    const adultId = (await dbm.query<{ id: string }>("SELECT id FROM parents WHERE email = ?", ["adult-cls@example.com"]))[0].id;
+    await dbm.run("UPDATE parents SET account_type = 'teacher' WHERE id = ?", [adultId]);
+    await dbm.run("INSERT INTO classes (id, owner_parent_id, name, grade, framework, join_code, created_at, last_activity_at) VALUES ('cls_rm', ?, 'Room 9', '4', 'ca-bc', 'JOINCLS9', ?, ?)", [adultId, Date.now(), Date.now()]);
+    const adultRow = (await list(o)).adults.find((x: { email: string }) => x.email === "adult-cls@example.com")!;
+    expect((await adults.DELETE(req(`/api/account/adults/?id=${encodeURIComponent(adultRow.id)}`, "DELETE", undefined, o))).status).toBe(200);
+    expect(await dbm.query("SELECT id FROM classes WHERE id = 'cls_rm'")).toHaveLength(0);
+    expect((await me.GET(req("/api/auth/me/", "GET", undefined, a))).status).toBe(401);
+  });
+
   it("lets an adult leave, and the owner can't", async () => {
     const o = await owner("owner-g@example.com");
     const a = await joinAs(o, "adult-g@example.com");

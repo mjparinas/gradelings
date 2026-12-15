@@ -14,7 +14,7 @@ const noSubscribe = () => () => {};
 
 /** Shown when a child opens something the free plan doesn't include. Kids can't buy; a grown-up subscribes from the parent area. */
 export function MembershipLock({ open, onClose, item }: { open: boolean; onClose: () => void; item?: string }) {
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const signedIn = useStore((s) => Boolean(s.family.account));
   const activeId = useStore((s) => s.activeId);
   const rememberInterest = useFlag("locked-interest");

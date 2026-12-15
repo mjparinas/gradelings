@@ -1,7 +1,7 @@
 import { toCountryCode } from "@/lib/country";
 import { appOrigin, error, getSession, json, readJson, sameOrigin } from "@/server/auth";
 import { pendingDiscount, stripeCouponFor } from "@/server/codes";
-import { currencyFor, firstChargeAt } from "@/lib/plan";
+import { currencyFor, firstChargeAt, hadPaidSubscription } from "@/lib/plan";
 import { getFamilyRow } from "@/server/family";
 import { createCheckout, stripeConfigured, stripePrices } from "@/server/stripe";
 
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const discount = await pendingDiscount(family?.discount_code);
     const coupon = discount ? await stripeCouponFor(discount) : null;
     // Subscribing during the trial keeps the days left: the first charge is when the trial ends.
-    const startAt = family ? firstChargeAt(Number(family.trial_ends_at), Boolean(family.subscription_status)) : null;
+    const startAt = family ? firstChargeAt(Number(family.trial_ends_at), hadPaidSubscription(family.subscription_status)) : null;
     const url = await createCheckout({ interval, familyId: session.familyId, email: session.email, customer: family?.stripe_customer, origin, coupon, firstChargeAt: startAt, currency });
     return json({ url });
   } catch (e) {

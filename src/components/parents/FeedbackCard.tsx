@@ -27,7 +27,7 @@ export function FeedbackCard() {
   const now = useNow();
   const [hidden, setHidden] = useState(false);
   const snoozed = useSyncExternalStore(noSubscribe, () => feedbackSnoozed(Date.now()), () => true);
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const shareSnoozedNow = useSyncExternalStore(noSubscribe, () => shareSnoozed(Date.now()), () => true);
   // The share card shows on the same good week; this one waits until it is gone (or never shows). Feedback is welcome in the store apps too: it sells nothing.
   const shareShowing = shareOn && !inStoreApp && !shareSnoozedNow;
