@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgeBand } from "@/content/types";
 import { breakSet } from "@/content/breaks";
+import { dayKey } from "@/lib/model";
 import { BandProvider } from "../band";
 
 const h = vi.hoisted(() => ({ go: vi.fn(), log: vi.fn() }));
@@ -20,7 +21,7 @@ vi.mock("./Companion", () => ({ Companion: () => null }));
 import { BrainBreak } from "./BrainBreak";
 
 const show = (band: AgeBand = "middle") => render(<BandProvider value={band}>{<BrainBreak />}</BandProvider>);
-const set = (band: AgeBand) => breakSet(band, `p1:${new Date().toISOString().slice(0, 10)}:0`);
+const set = (band: AgeBand) => breakSet(band, `p1:${dayKey(Date.now())}:0`);
 const choice = (text: string) => screen.getByRole("button", { name: text });
 
 beforeEach(() => {

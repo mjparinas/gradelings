@@ -62,4 +62,11 @@ describe("unfinished lessons", () => {
   it("links back into the same lesson", () => {
     expect(resumeHref(lesson())).toBe("#/session?mode=practice&scope=3%2Fmath%2Fadd&resume=1");
   });
+
+  it("keeps the question seed and recent keys so a resume rebuilds the same lesson", () => {
+    saveUnfinished("p1", lesson({ seed: 42, recent: ["3/math/add", "3/math/sub"] }));
+    const u = loadUnfinished("p1", NOW);
+    expect(u?.seed).toBe(42);
+    expect(u?.recent).toEqual(["3/math/add", "3/math/sub"]);
+  });
 });

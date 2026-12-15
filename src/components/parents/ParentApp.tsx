@@ -4,6 +4,7 @@ import { StorageFullNotice } from "@/components/StorageFullNotice";
 import Link from "next/link";
 import { memo, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { APP_NAME, WORDMARK_COLOURS } from "@/lib/brand";
+import { consentNeeded } from "@/lib/coppa";
 import { finishGoogleSignIn, refreshAccount, type BillingInfo } from "@/lib/account";
 import { takeBillingPass } from "@/lib/billingReturn";
 import { hasPaidPlan, isPremium, trialDaysLeft } from "@/lib/plan";
@@ -60,11 +61,14 @@ const automated = () => typeof navigator !== "undefined" && navigator.webdriver 
 
 function SyncBadge() {
   const sync = useStore((s) => s.sync);
-  const account = useStore((s) => s.family.account);
+  const family = useStore((s) => s.family);
+  const account = family.account;
   const locale = useLocale();
   const text = !account
     ? "Saved on this device"
-    : sync.status === "syncing"
+    : consentNeeded(family)
+      ? "On this device until a grown-up agrees"
+      : sync.status === "syncing"
       ? "Syncing…"
       : sync.status === "offline"
         ? "Offline · will sync later"
@@ -84,7 +88,7 @@ function Shell({ children, active, pending }: { children: ReactNode; active: str
   const family = useStore((s) => s.family);
   const premium = isPremium(family);
   const paid = hasPaidPlan(family);
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const days = trialDaysLeft(family);
   const videosOn = useFlag("training-videos");
   return (
@@ -264,8 +268,10 @@ const Section = memo(function Section({ hash, billing, onBilling }: { hash: stri
 
 export function ParentApp() {
   const ready = useReady();
+  const pin = useStore((s) => s.pin);
   // Back from Stripe straight after typing the PIN: don't ask for it again (src/lib/billingReturn.ts).
-  const [unlocked, setUnlocked] = useState(() => typeof window !== "undefined" && takeBillingPass(window.location.hash));
+  const [unlocked, setUnlocked] = useState(false);
+  const [billingPassChecked, setBillingPassChecked] = useState(false);
   const [billing, setBilling] = useState<BillingInfo | null>(null);
   // Straight from the email confirmation page (?addchild=1): the first step is the child, not the PIN (see FirstChild).
   const [firstChild, setFirstChild] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("addchild") === "1");
@@ -278,6 +284,12 @@ export function ParentApp() {
   const hasPin = useStore((s) => Boolean(s.pin));
   const signedIn = useStore((s) => Boolean(s.family.account));
   const isStudent = useStore((s) => Boolean(s.family.account?.student));
+
+  useEffect(() => {
+    if (!ready) return;
+    setUnlocked(takeBillingPass(window.location.hash, pin?.hash ?? null));
+    setBillingPassChecked(true);
+  }, [ready, pin?.hash]);
 
   useEffect(() => {
     if (ready) return;
@@ -302,7 +314,7 @@ export function ParentApp() {
       });
   }, [ready]);
 
-  if (!ready) return <LoadingScreen />;
+  if (!ready || !billingPassChecked) return <LoadingScreen />;
   if (isStudent) return <ClassAccountNotice />;
   // No PIN has been made on this device yet, so there is nothing to unlock: a returning parent's "Sign in" link goes
   // straight to the form instead of asking them to invent a PIN first. Signing in then leads to the PIN screen as usual.

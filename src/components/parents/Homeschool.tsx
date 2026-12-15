@@ -102,7 +102,7 @@ function RangePicker({ now, range, onChange }: { now: number; range: { from: num
 
 /** The free plan sees what the pack is and, outside the store apps, where to get it. */
 function MembersOnly({ what }: { what: string }) {
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const say = useSay();
   return (
     <Panel>

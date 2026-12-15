@@ -8,6 +8,7 @@ import { celebrate } from "@/lib/juice";
 import { go } from "@/lib/router";
 import { sounds } from "@/lib/sound";
 import { speakSegments, stopSpeaking } from "@/lib/speech";
+import { dayKey } from "@/lib/model";
 import { useActiveProfile, useChildSettings } from "@/lib/store";
 import { useBand } from "../band";
 import { Page } from "../ui";
@@ -65,7 +66,7 @@ function Reader({ card }: { card: ExploreCard }) {
   const [lit, setLit] = useState(-1);
   const [asking, setAsking] = useState(false);
   const [round, setRound] = useState(0);
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayKey(Date.now());
   const q = useMemo(() => exploreQuestion(card, `${profile.id}:${day}:${round}`), [card, profile.id, day, round]);
   const [misses, setMisses] = useState<number[]>([]);
   const [solved, setSolved] = useState(false);

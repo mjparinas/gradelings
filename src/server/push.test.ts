@@ -71,6 +71,21 @@ describe("sending", () => {
     expect(sendNotification).toHaveBeenCalledTimes(1);
   });
 
+  it("records cheers separately so a job resume does not resend them", async () => {
+    sendNotification.mockResolvedValue({});
+    const s = await stored(13);
+    expect(await push.sendPush(s, msg, "2026-11-20", { markDay: false, cheer: true })).toBe("sent");
+    const again = (await push.subscriptionsOf("fam2")).find((x) => x.endpoint === s.endpoint)!;
+    expect(again.last_day).toBeNull();
+    expect(again.last_cheer_day).toBe("2026-11-20");
+    expect(await push.sendPush(again, msg, "2026-11-20", { markDay: false, cheer: true })).toBe("skipped");
+    expect(sendNotification).toHaveBeenCalledTimes(1);
+    // A weekly summary can still go out on a day that already had a cheer.
+    const afterCheer = (await push.subscriptionsOf("fam2")).find((x) => x.endpoint === s.endpoint)!;
+    expect(await push.sendPush(afterCheer, msg, "2026-11-20")).toBe("sent");
+    expect(sendNotification).toHaveBeenCalledTimes(2);
+  });
+
   it("deletes a device the browser says is gone, and keeps one that merely failed", async () => {
     const gone = await stored(11);
     sendNotification.mockRejectedValueOnce({ statusCode: 410 });

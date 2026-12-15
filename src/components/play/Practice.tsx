@@ -333,8 +333,10 @@ export function UnitList({ subject, grade }: { subject: SubjectId; grade?: Grade
 export function SpeedPicker() {
   const profile = useActiveProfile()!;
   const settings = useChildSettings();
+  const family = useStore((s) => s.family);
   const d = useDerived();
   const band = useBand();
+  const [locked, setLocked] = useState(false);
   const courses = coursesForGrade(profile.grade, profile.framework).filter((c) => (settings?.enabledSubjects ?? []).includes(c.subject));
   const options = [{ scope: "mix", title: "Mix it up", icon: "🎲", colour: "#7c4fe0", dark: "#5d34c4" }].concat(
     courses.map((c) => {
@@ -354,7 +356,7 @@ export function SpeedPicker() {
           <div key={o.scope} className="animate-rise-in" style={{ animationDelay: `${i * 60}ms` }}>
             <button
               type="button"
-              onClick={() => go("/session", { mode: "speed", scope: o.scope })}
+              onClick={() => (family && canUse(family, "speed") ? go("/session", { mode: "speed", scope: o.scope }) : setLocked(true))}
               className="btn min-h-36 w-full flex-col gap-1 p-4"
               style={{ "--btn-bg": o.colour, "--btn-edge": o.dark, "--btn-fg": onColour(o.colour) } as CSSProperties}
             >
@@ -365,6 +367,7 @@ export function SpeedPicker() {
           </div>
         ))}
       </div>
+      <MembershipLock open={locked} item="Speed Run" onClose={() => setLocked(false)} />
     </Page>
   );
 }

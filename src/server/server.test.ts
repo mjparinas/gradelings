@@ -143,6 +143,8 @@ describe("password reset", () => {
     const token = tokenIn(lastEmail().text);
 
     expect((await reset.POST(post("/api/auth/reset/", { token, password: "short" }))).status).toBe(400);
+    const parentId = (await dbm.query<{ id: string }>("SELECT id FROM parents WHERE email = ?", ["r@example.com"]))[0].id;
+    const magic = await auth.createAuthToken(parentId, "magic", 60_000);
     const done = await reset.POST(post("/api/auth/reset/", { token, password: "brand new pass" }));
     expect(done.status).toBe(200);
     expect((await done.json()).family.account.verified).toBe(true);
@@ -150,6 +152,7 @@ describe("password reset", () => {
 
     // The old session is gone and only the new password works.
     expect((await me.GET(new Request("http://localhost/api/auth/me/", { headers: { cookie: oldCookie } }))).status).toBe(401);
+    expect(await auth.consumeAuthToken(magic, "magic")).toBeNull();
     expect((await login.POST(post("/api/auth/login/", { email: "r@example.com", password: "old password 1" }))).status).toBe(401);
     expect((await login.POST(post("/api/auth/login/", { email: "r@example.com", password: "brand new pass" }))).status).toBe(200);
   });
@@ -724,9 +727,12 @@ describe("account security", () => {
     expect(all).toHaveLength(2);
     expect(all.filter((s: { current: boolean }) => s.current)).toHaveLength(1);
 
+    const parentId = (await dbm.query<{ id: string }>("SELECT id FROM parents WHERE email = ?", ["devices@example.com"]))[0].id;
+    const magic = await auth.createAuthToken(parentId, "magic", 60_000);
     // Wrong current password is refused; the right one changes it and signs the other device out.
     expect((await password.POST(post("/api/auth/password/", { current: "nope nope", password: "brand new pass" }, cookie))).status).toBe(403);
     expect((await password.POST(post("/api/auth/password/", { current: "correct horse", password: "brand new pass" }, cookie))).status).toBe(200);
+    expect(await auth.consumeAuthToken(magic, "magic")).toBeNull();
     expect((await list(second)).status).toBe(401);
     expect((await list(cookie)).status).toBe(200);
     expect((await login.POST(post("/api/auth/login/", { email: "devices@example.com", password: "brand new pass" }))).status).toBe(200);

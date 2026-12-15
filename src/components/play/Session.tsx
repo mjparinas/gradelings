@@ -24,7 +24,8 @@ import { nudgeFor, praiseFor } from "@/lib/feedback";
 import { streakMoment } from "@/lib/streakMoments";
 import { activeFocus } from "@/lib/focus";
 import { goalBoostUnits } from "@/lib/goalPlan";
-import { canUse } from "@/lib/plan";
+import { canUse, featureForMode, type Feature } from "@/lib/plan";
+import { hashSeed } from "@/content/random";
 import { effectiveGoal } from "@/lib/goal";
 import { dayKey, type Mode } from "@/lib/model";
 import { nextUp } from "@/lib/nextup";
@@ -66,6 +67,8 @@ import { SpokenText } from "../SpokenText";
 import { makePlan, type Item, type Plan } from "./plans";
 import { factSummary, getFactSet } from "@/lib/facts";
 import { useAllowed } from "./useAllowed";
+import { useClasswork } from "./useClasswork";
+import { MembershipLock } from "./MembershipLock";
 import { useNow } from "@/lib/useNow";
 import { timerChoice } from "@/lib/timers";
 import { isLivePaused } from "@/lib/livePause";
@@ -125,7 +128,39 @@ interface Result {
   unitKey?: string;
 }
 
+const MODE_LOCK_LABEL: Partial<Record<Feature, string>> = {
+  adventure: "Adventure",
+  review: "Review",
+  speed: "Speed Run",
+  facts: "Math Facts",
+  challenge: "Challenge",
+  arcade: "Arcade",
+};
+
+function useSessionLock(mode: Mode, scope: string): string | null {
+  const profile = useActiveProfile()!;
+  const family = useStore((s) => s.family);
+  const allowed = useAllowed();
+  const classwork = useClasswork();
+  const assigned = useMemo(() => new Set(classwork.map((a) => a.ref.key)), [classwork]);
+  return useMemo(() => {
+    const feat = featureForMode(mode);
+    if (feat && family && !canUse(family, feat)) return MODE_LOCK_LABEL[feat] ?? "This lesson";
+    if (mode === "practice" || mode === "challenge") {
+      const ref = getUnitRef(scope, profile.framework);
+      if (ref && !allowed(ref) && !assigned.has(ref.key)) return ref.unit.title;
+    }
+    return null;
+  }, [mode, scope, family, allowed, assigned, profile.framework]);
+}
+
 export function Session({ mode, scope, skill, resume = false, quick = false }: { mode: Mode; scope: string; skill?: string; resume?: boolean; quick?: boolean }) {
+  const lockItem = useSessionLock(mode, scope);
+  if (lockItem) return <MembershipLock open item={lockItem} onClose={() => go("/")} />;
+  return <SessionBody mode={mode} scope={scope} skill={skill} resume={resume} quick={quick} />;
+}
+
+function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mode: Mode; scope: string; skill?: string; resume?: boolean; quick?: boolean }) {
   const profile = useActiveProfile()!;
   const settings = useChildSettings();
   const band = useBand();
@@ -138,11 +173,14 @@ export function Session({ mode, scope, skill, resume = false, quick = false }: {
   const quickOn = useFlag("quick-five");
   const warmStartOn = useFlag("warm-start");
   const family = useStore((s) => s.family);
+  const saved = resume && resumeOn ? unfinishedFor(profile.id, mode, scope) : undefined;
+  const seed = saved?.seed ?? hashSeed(`${profile.id}:${mode}:${scope}:${skill ?? ""}:${Date.now()}`);
   const [plan] = useState<Plan | null>(() =>
     makePlan({
       mode,
       scope,
       skill,
+      seed,
       grade: profile.grade,
       framework: profile.framework,
       subjectGrades,
@@ -169,17 +207,18 @@ export function Session({ mode, scope, skill, resume = false, quick = false }: {
       </Page>
     );
   }
-  return <Runner plan={plan} resumeOn={resumeOn} resume={resume && resumeOn ? resumable(plan, profile.id) : undefined} />;
+  const resumeState = resume && resumeOn ? resumable(plan, profile.id, saved) : undefined;
+  return <Runner plan={plan} resumeOn={resumeOn} resume={resumeState} seed={seed} />;
 }
 
 /** The saved place in this lesson, when it still fits the questions the plan has. */
-function resumable(plan: Plan, profileId: string): Unfinished | undefined {
-  const saved = unfinishedFor(profileId, plan.mode, plan.scope);
-  if (!saved || plan.total === undefined || saved.results.length >= plan.total) return undefined;
-  return saved;
+function resumable(plan: Plan, profileId: string, saved?: Unfinished | null): Unfinished | undefined {
+  const u = saved ?? unfinishedFor(profileId, plan.mode, plan.scope);
+  if (!u || plan.total === undefined || u.results.length >= plan.total) return undefined;
+  return u;
 }
 
-function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfinished; resumeOn?: boolean }) {
+function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: Unfinished; resumeOn?: boolean; seed: number }) {
   const profile = useActiveProfile()!;
   const say = useChildSay();
   const settings = useChildSettings();
@@ -199,10 +238,10 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
   // A lesson picked up again carries on its clock from where it stopped.
   const [started] = useState(() => Date.now() - (resume?.ms ?? 0));
   const [now, setNow] = useState(() => Date.now());
-  const recent = useRef<string[]>([]);
+  const recent = useRef<string[]>(resume?.recent ?? []);
   const startAt = resume?.results.length ?? 0;
   const [index, setIndex] = useState(startAt);
-  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: [], derived: startDerived }));
+  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: recent.current, derived: startDerived }));
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [status, setStatus] = useState<Status>("answering");
   const [misses, setMisses] = useState(0);
@@ -231,6 +270,16 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
   const [flash, setFlash] = useState<"good" | "bad" | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const loggedUpTo = useRef(0);
+  const advanceTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const flashTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(
+    () => () => {
+      advanceTimers.current.forEach(clearTimeout);
+      flashTimers.current.forEach(clearTimeout);
+    },
+    [],
+  );
 
   const q = item?.question;
   // Time the teacher's live question held the clock still.
@@ -276,8 +325,10 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       total: plan.total!,
       ms: Date.now() - started,
       at: Date.now(),
+      seed,
+      recent: recent.current,
     });
-  }, [keepPlace, done, results, plan, profile.id, started]);
+  }, [keepPlace, done, results, plan, profile.id, started, seed]);
 
   // Countdown tick in the last 5 seconds, and time's up.
   const lastTick = useRef(0);
@@ -403,6 +454,18 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
   // would log the same question twice. This holds taps until `advance` runs.
   const settling = useRef(false);
 
+  function scheduleAdvance(ms: number) {
+    advanceTimers.current.forEach(clearTimeout);
+    advanceTimers.current = [];
+    advanceTimers.current.push(setTimeout(advance, ms));
+  }
+
+  function scheduleFlashClear() {
+    flashTimers.current.forEach(clearTimeout);
+    flashTimers.current = [];
+    flashTimers.current.push(setTimeout(() => setFlash(null), 300));
+  }
+
   function onAttempt(correct: boolean, el?: Element | null, given?: string) {
     if (!item || answered || settling.current) return;
     const fast = plan.feedback === "flash";
@@ -419,8 +482,8 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       if (fast || plan.quickCorrect) {
         setFlash("good");
         settling.current = true;
-        setTimeout(() => setFlash(null), 300);
-        setTimeout(advance, 280);
+        scheduleFlashClear();
+        scheduleAdvance(280);
         return;
       }
       setStatus("correct");
@@ -439,8 +502,8 @@ function Runner({ plan, resume, resumeOn = true }: { plan: Plan; resume?: Unfini
       setFlash("bad");
       replay(stage.current, "animate-shake");
       settling.current = true;
-      setTimeout(() => setFlash(null), 300);
-      setTimeout(advance, 450);
+      scheduleFlashClear();
+      scheduleAdvance(450);
       return;
     }
     sounds.tryAgain();

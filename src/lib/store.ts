@@ -37,6 +37,7 @@ import { getRoomItem, isRoomOwned } from "./room";
 import { getItem, isUnlocked, STARTER } from "./shop";
 import { setQuietCheck, setSoundCheck } from "./sound";
 import { forgetMyInvite } from "./referral";
+import { bumpSyncGeneration } from "./syncGen";
 import { getTrophy, newlyEarned, TIER_STYLE } from "./trophies";
 import { schoolYearOf } from "./schoolYear";
 import { afterPaint } from "./afterPaint";
@@ -223,6 +224,8 @@ export const useStore = create<State>()((set, get) => ({
     save("profiles", profiles);
     save("settings", settings);
     save("activeId", id);
+    const country = familyCountry(profiles);
+    if (country !== get().family.country) get().setFamily({ country });
     get().setSync({ dirtyProfiles: [...new Set([...get().sync.dirtyProfiles, id])] });
     return id;
   },
@@ -496,6 +499,7 @@ export const useStore = create<State>()((set, get) => ({
   dismissToast: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
 
   wipeDevice: async () => {
+    bumpSyncGeneration();
     soon = [];
     await localdb.clearAll();
     forgetMyInvite();

@@ -3,7 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { dayKey } from "@/lib/model";
 import { findPeakMoment, peakMomentHeading } from "@/lib/paywall";
-import { firstChargeAt, FREE_UNITS_PER_COURSE, MAX_CHILDREN, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
+import { firstChargeAt, FREE_UNITS_PER_COURSE, hadPaidSubscription, MAX_CHILDREN, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
 import { useFlag } from "@/lib/remoteFlags";
 import { reportUnitRefs } from "@/lib/reports";
 import { useRoute } from "@/lib/router";
@@ -29,7 +29,7 @@ export function UpgradeBanner() {
   const now = useNow();
   const peakOn = useFlag("peak-moment-banner");
   const levels = useFlag("subject-levels");
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
 
   const peak = useMemo(() => {
     if (!peakOn || !offer || inStoreApp || path[0] === "subscription") return null;
@@ -73,7 +73,7 @@ export function UpgradeBanner() {
       <p className="mt-1 text-sm text-ink-soft">Not for you? Ask within {REFUND_DAYS} days of any payment for a full refund.</p>
       {offer === "trial" && (
         <p className="mt-1 text-sm text-ink-soft">
-          {firstChargeAt(family.trialEndsAt, Boolean(family.subscription))
+          {firstChargeAt(family.trialEndsAt, hadPaidSubscription(family.subscription?.status))
             ? "You keep your free days: the first payment is when the trial ends."
             : "You're charged at checkout. The paid plan starts that day."}
         </p>

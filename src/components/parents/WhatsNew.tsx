@@ -11,7 +11,7 @@ const noSubscribe = () => () => {};
 
 /** The posts for this device and how many are new since it last looked. In a store app the list leaves out anything about paying. */
 export function useParentNews() {
-  const storeApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const storeApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const seen = useSyncExternalStore(subscribeNewsSeen, newsSeen, () => null);
   const news = parentNews(storeApp);
   const latest = news[0]?.day;

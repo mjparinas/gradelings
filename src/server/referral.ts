@@ -101,7 +101,7 @@ export async function rewardReferrer(familyId: string, now = Date.now()): Promis
   ))[0];
   if (!referrer) return false;
 
-  const paying = referrer.subscription_status && ["active", "trialing", "past_due"].includes(referrer.subscription_status);
+  const paying = referrer.subscription_status && ["active", "trialing", "past_due", "paused"].includes(referrer.subscription_status);
   if (paying && referrer.stripe_customer && stripeCancellationConfigured()) {
     // A real subscriber: take one month's price off their next invoice, in the currency they pay in.
     try {

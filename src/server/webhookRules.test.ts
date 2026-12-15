@@ -69,6 +69,18 @@ describe("webhook intake", () => {
     await send(e);
     await send(e);
     expect(alerts).toHaveLength(1);
+    const done = (await dbm.query<{ done: number }>("SELECT done FROM stripe_events WHERE id = ?", [e.id]))[0];
+    expect(done.done).toBe(1);
+  });
+
+  it("returns 503 while another worker is still applying the same event", async () => {
+    const e = event("invoice.payment_failed", { customer: "cus_busy", amount_due: 500 });
+    await dbm.run("INSERT INTO stripe_events (id, created_at, done) VALUES (?, ?, 0)", [e.id, Date.now()]);
+    expect((await send(e)).status).toBe(503);
+    expect(alerts).toHaveLength(0);
+    await dbm.run("UPDATE stripe_events SET done = 1 WHERE id = ?", [e.id]);
+    expect((await send(e)).status).toBe(200);
+    expect(alerts).toHaveLength(0);
   });
 
   it("records each handled event in the webhook log as a success", async () => {

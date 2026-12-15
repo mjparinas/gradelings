@@ -1,6 +1,6 @@
 import type { Currency } from "@/content/money";
 import { countryOf, type CountryCode } from "./country";
-import type { FamilyInfo } from "./model";
+import type { FamilyInfo, Mode } from "./model";
 
 // Subscription plans and what each one unlocks. Tune these numbers freely:
 // the whole app reads them from here.
@@ -160,6 +160,11 @@ export function upgradeOffer(family: FamilyInfo, now = Date.now()): "trial" | "f
 /** Stripe needs a trial to run at least 48 hours; an hour more covers the time spent at checkout. */
 export const MIN_TRIAL_CARRY_MS = 49 * 3_600_000;
 
+/** Statuses that mean the family already started a real subscription (not an abandoned Checkout). */
+export function hadPaidSubscription(status: string | null | undefined): boolean {
+  return Boolean(status && !["incomplete", "incomplete_expired"].includes(status));
+}
+
 /**
  * When a family that subscribes now is first charged: the end of their free trial, so subscribing
  * early never costs trial days, or null when they're charged at checkout (the trial is over or
@@ -179,6 +184,24 @@ export function canUse(family: FamilyInfo, _feature: Feature, now = Date.now()):
   return isPremium(family, now);
 }
 
+/** Premium-gated session mode, or null when access is per unit (practice, daily). */
+export function featureForMode(mode: Mode): Feature | null {
+  switch (mode) {
+    case "adventure":
+      return "adventure";
+    case "review":
+      return "review";
+    case "speed":
+      return "speed";
+    case "facts":
+      return "facts";
+    case "challenge":
+      return "challenge";
+    default:
+      return null;
+  }
+}
+
 /** On the free plan, the first few stories of each tier in the Story Library stay open (`isFreeStory`). */
 export function storyOpen(family: FamilyInfo, free: boolean, now = Date.now()): boolean {
   return free || isPremium(family, now);
@@ -186,5 +209,5 @@ export function storyOpen(family: FamilyInfo, free: boolean, now = Date.now()): 
 
 /** On the free plan, the first few units of each course stay open. */
 export function unitOpen(family: FamilyInfo, unitIndex: number, now = Date.now()): boolean {
-  return isPremium(family, now) || unitIndex < FREE_UNITS_PER_COURSE;
+  return isPremium(family, now) || (unitIndex >= 0 && unitIndex < FREE_UNITS_PER_COURSE);
 }

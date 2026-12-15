@@ -4,7 +4,7 @@ import { countryOf } from "@/lib/country";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { APP_NAME } from "@/lib/brand";
 import { billingPortalUrl, devBilling, goToStripe, loadReferral, openBillingPortal, redeemCode, refreshAccount, resendVerification, startCheckout, type BillingInfo, type ReferralInfo } from "@/lib/account";
-import { firstChargeAt, FREE_UNITS_PER_COURSE, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, CURRENCY_NAME, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
+import { firstChargeAt, FREE_UNITS_PER_COURSE, hadPaidSubscription, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, CURRENCY_NAME, pricesFor, REFUND_DAYS, TAX_NOTE, trialDaysLeft, upgradeOffer } from "@/lib/plan";
 import { savedPromoCode } from "@/lib/promoCode";
 import { inviteLink, rememberMyInvite } from "@/lib/referral";
 import { useRoute } from "@/lib/router";
@@ -44,13 +44,13 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // The server snapshot is false so the first render matches the static page.
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   // The App Store doesn't allow unlocking paid content with a code from outside Apple, so the iOS app has no "Have a code?" box.
   const inIosApp = useSyncExternalStore(noSubscribe, isIosApp, () => false);
   const premium = isPremium(family);
   const paid = hasPaidPlan(family);
   const paused = isPaused(family);
-  const chargeAt = firstChargeAt(family.trialEndsAt, Boolean(family.subscription));
+  const chargeAt = firstChargeAt(family.trialEndsAt, hadPaidSubscription(family.subscription?.status));
   const subscribed = Boolean(family.subscription && ["active", "trialing", "past_due"].includes(family.subscription.status));
   const offer = upgradeOffer(family);
   const needsEmail = Boolean(family.account && family.account.verified === false);

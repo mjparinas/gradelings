@@ -29,7 +29,7 @@ export function useFullReports(): boolean {
 export function MembersOnly({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   const family = useStore((s) => s.family);
   const say = useSay();
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const href = family.account ? "#/subscription" : "#/account?next=subscription";
   const signedIn = Boolean(family.account);
   useEffect(() => reportPaywallSeen("members-reports", signedIn), [signedIn]);
@@ -103,7 +103,7 @@ export function LockedInterestLines({ className = "" }: { className?: string }) 
   const on = useFlag("locked-interest");
   const profiles = useProfiles();
   const now = useNow();
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const offer = upgradeOffer(family);
   const lines = useMemo(() => {
     if (!on || !offer || inStoreApp) return [];

@@ -20,6 +20,7 @@ export async function POST(req: Request) {
   if (!rows[0] || current.length > 200 || !(await verifyPassword(current, rows[0].password_hash))) return error(403, "Your current password isn't right.");
   await run("UPDATE parents SET password_hash = ? WHERE id = ?", [await hashPassword(password), session.parentId]);
   await run("DELETE FROM sessions WHERE parent_id = ? AND token_hash != ?", [session.parentId, readCookieToken(req)]);
+  await run("DELETE FROM auth_tokens WHERE parent_id = ?", [session.parentId]);
   await sendEmail(passwordChangedEmail(session.email, appOrigin(req)));
   return json({ ok: true });
 }

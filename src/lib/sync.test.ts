@@ -15,7 +15,7 @@ vi.mock("./localdb", () => ({
 }));
 
 import { useStore } from "./store";
-import { STORAGE_SYNC_MESSAGE, startBackgroundSync, syncErrorMessage, syncNow } from "./sync";
+import { bumpSyncGeneration, STORAGE_SYNC_MESSAGE, startBackgroundSync, syncErrorMessage, syncNow } from "./sync";
 import { MAINTENANCE_SYNC_MESSAGE } from "./maintenance";
 
 const account = { email: "p@example.com", familyId: "fam1" };
@@ -262,6 +262,19 @@ describe("syncNow", () => {
     fetchMock.mockResolvedValueOnce(reply({ cursor: 9 }));
     await syncNow();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not merge remote data after the device store was wiped mid-sync", async () => {
+    let release!: (r: Response) => void;
+    fetchMock.mockReturnValueOnce(new Promise((r) => (release = r)));
+    const pending = syncNow();
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    bumpSyncGeneration();
+    useStore.setState({ events: [], profiles: [], activeId: null });
+    release(reply({ cursor: 99, events: [answer("remote-after-wipe")] }));
+    await pending;
+    expect(useStore.getState().events).toEqual([]);
+    expect(useStore.getState().sync.cursor).toBe(7);
   });
 });
 

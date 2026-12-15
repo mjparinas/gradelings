@@ -8,6 +8,7 @@ import { celebrate } from "@/lib/juice";
 import { go } from "@/lib/router";
 import { sounds } from "@/lib/sound";
 import { speakSegments, stopSpeaking } from "@/lib/speech";
+import { dayKey } from "@/lib/model";
 import { useActiveProfile, useChildSettings } from "@/lib/store";
 import { useBand } from "../band";
 import { Page } from "../ui";
@@ -63,7 +64,7 @@ function Reader({ rhyme }: { rhyme: Rhyme }) {
   const [lit, setLit] = useState(-1);
   const [quizzing, setQuizzing] = useState(false);
   const [round, setRound] = useState(0);
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayKey(Date.now());
   const quiz = useMemo(() => rhymeQuiz(rhyme, `${profile.id}:${day}:${round}`), [rhyme, profile.id, day, round]);
   const [qIndex, setQIndex] = useState(0);
   const [misses, setMisses] = useState<number[]>([]);

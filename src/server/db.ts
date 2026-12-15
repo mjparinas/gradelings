@@ -144,7 +144,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS roster_imports_parent ON roster_imports (parent_id)`,
   `CREATE TABLE IF NOT EXISTS stripe_events (
     id TEXT PRIMARY KEY,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    done INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE TABLE IF NOT EXISTS class_assignments (
     class_id TEXT NOT NULL,
@@ -488,7 +489,8 @@ const SCHEMA = [
     p256dh TEXT NOT NULL,
     auth TEXT NOT NULL,
     created_at INTEGER NOT NULL,
-    last_day TEXT
+    last_day TEXT,
+    last_cheer_day TEXT
   )`,
   `CREATE INDEX IF NOT EXISTS push_devices_family ON push_devices (family_id)`,
   // A family owner's invitation to a second adult. Only the SHA-256 of the token is kept; the invitation names an email, expires and is used once.
@@ -636,6 +638,9 @@ const FAMILY_COLUMNS: [string, string][] = [
 // preview itself, kept so the teacher's screen doesn't regenerate it on every refresh.
 const LIVE_COLUMNS: [string, string][] = [["next_swaps", "INTEGER DEFAULT 0"], ["next_data", "TEXT"]];
 
+const STRIPE_EVENT_COLUMNS: [string, string][] = [["done", "INTEGER NOT NULL DEFAULT 0"]];
+const PUSH_DEVICE_COLUMNS: [string, string][] = [["last_cheer_day", "TEXT"]];
+
 /** Every table that gains columns after its first release, with the columns to add. */
 const COLUMNS: [string, [string, string][]][] = [
   ["sessions", SESSION_COLUMNS],
@@ -648,6 +653,8 @@ const COLUMNS: [string, [string, string][]][] = [
   ["class_members", MEMBER_COLUMNS],
   ["students", STUDENT_COLUMNS],
   ["parents", PARENT_COLUMNS],
+  ["stripe_events", STRIPE_EVENT_COLUMNS],
+  ["push_devices", PUSH_DEVICE_COLUMNS],
 ];
 
 /**

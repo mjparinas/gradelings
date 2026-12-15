@@ -37,10 +37,15 @@ export async function POST(req: Request) {
   const obj = event.data?.object;
   if (!event.id || !obj) return new Response("ok");
   const now = Date.now();
-  // Stripe redelivers events: handle each id once.
-  if ((await run("INSERT OR IGNORE INTO stripe_events (id, created_at) VALUES (?, ?)", [event.id, now])) === 0) return new Response("ok");
+  // Stripe redelivers events: handle each id once. Concurrent delivery may see a row another worker is still applying.
+  if ((await run("INSERT OR IGNORE INTO stripe_events (id, created_at, done) VALUES (?, ?, 0)", [event.id, now])) === 0) {
+    const row = (await query<{ done: number }>("SELECT done FROM stripe_events WHERE id = ?", [event.id]))[0];
+    if (row?.done) return new Response("ok");
+    return new Response("Busy", { status: 503 });
+  }
   try {
     await apply(req, event, obj, now);
+    await run("UPDATE stripe_events SET done = 1 WHERE id = ?", [event.id]);
   } catch (e) {
     await run("DELETE FROM stripe_events WHERE id = ?", [event.id]); // let Stripe retry
     await recordWebhook("stripe", false, event.type, (e as Error).message);
@@ -48,6 +53,30 @@ export async function POST(req: Request) {
   }
   await recordWebhook("stripe", true, event.type);
   return new Response("ok");
+}
+
+async function checkoutSessionPaid(req: Request, event: StripeEvent, obj: Record<string, unknown>, now: number, at: number) {
+  // A gift is paid once and delivered as a code; it belongs to no family yet.
+  if (isPaidGift(obj)) await fulfilGift(obj, appOrigin(req), now);
+  const familyId = (obj.client_reference_id as string) ?? (obj.metadata as Record<string, string>)?.family_id;
+  // Only a paid checkout grants premium; a delayed payment method sends a later event when it clears.
+  const paid = obj.payment_status === "paid" || obj.payment_status === "no_payment_required";
+  // Only our own subscription checkout. A one-off payment on the same Stripe account (a Payment Link,
+  // where a buyer can set client_reference_id themselves) must never unlock the plan.
+  const subscription = obj.mode === "subscription" && !!obj.subscription;
+  if (familyId && paid && subscription && !(await isStale(event, familyId, undefined))) {
+    // A discount code is used up by the checkout it was applied to.
+    await run("UPDATE families SET stripe_customer = ?, subscription_status = 'active', plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ? WHERE id = ?", [
+      obj.customer as string,
+      now,
+      at,
+      familyId,
+    ]);
+    // For a US family, a paid checkout also counts as parental consent under COPPA. Recorded when there is none
+    // yet, but the app never depends on it: the Parent area asks any US family without consent directly.
+    const email = (obj.customer_details as { email?: unknown } | undefined)?.email ?? obj.customer_email;
+    await recordConsent(familyId, "payment", typeof email === "string" ? email : null, appOrigin(req), now);
+  }
 }
 
 /** Events can arrive out of order. An older one never overwrites what a newer one already set. */
@@ -67,28 +96,8 @@ async function apply(req: Request, event: StripeEvent, obj: Record<string, unkno
   if (event.type === "charge.refunded") await recordRefund(obj);
   if (event.type === "invoice.payment_failed" || event.type === "charge.dispute.created") await alertBilling(event.type, obj, now);
 
-  if (event.type === "checkout.session.completed") {
-    // A gift is paid once and delivered as a code; it belongs to no family yet.
-    if (isPaidGift(obj)) await fulfilGift(obj, appOrigin(req), now);
-    const familyId = (obj.client_reference_id as string) ?? (obj.metadata as Record<string, string>)?.family_id;
-    // Only a paid checkout grants premium; a delayed payment method sends a later event when it clears.
-    const paid = obj.payment_status === "paid" || obj.payment_status === "no_payment_required";
-    // Only our own subscription checkout. A one-off payment on the same Stripe account (a Payment Link,
-    // where a buyer can set client_reference_id themselves) must never unlock the plan.
-    const subscription = obj.mode === "subscription" && !!obj.subscription;
-    if (familyId && paid && subscription && !(await isStale(event, familyId, undefined))) {
-      // A discount code is used up by the checkout it was applied to.
-      await run("UPDATE families SET stripe_customer = ?, subscription_status = 'active', plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ? WHERE id = ?", [
-        obj.customer as string,
-        now,
-        at,
-        familyId,
-      ]);
-      // For a US family, a paid checkout also counts as parental consent under COPPA. Recorded when there is none
-      // yet, but the app never depends on it: the Parent area asks any US family without consent directly.
-      const email = (obj.customer_details as { email?: unknown } | undefined)?.email ?? obj.customer_email;
-      await recordConsent(familyId, "payment", typeof email === "string" ? email : null, appOrigin(req), now);
-    }
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+    await checkoutSessionPaid(req, event, obj, now, at);
   }
 
   if (event.type.startsWith("customer.subscription.")) {

@@ -139,6 +139,7 @@ export function giftCheckoutParams(opts: { currency: Currency; origin: string })
     "line_items[0][quantity]": "1",
     "metadata[gift]": "1",
     "metadata[gift_days]": String(GIFT_DAYS),
+    "payment_method_types[0]": "card",
     "payment_intent_data[metadata][gift]": "1",
     success_url: `${opts.origin}/account/gift/?thanks=1`,
     cancel_url: `${opts.origin}/account/gift/`,

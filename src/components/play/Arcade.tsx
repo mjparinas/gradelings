@@ -9,7 +9,9 @@ import { go } from "@/lib/router";
 import { celebrationOf } from "@/lib/shop";
 import { sounds } from "@/lib/sound";
 import { stopSpeaking } from "@/lib/speech";
+import { canUse } from "@/lib/plan";
 import { useActiveProfile, useChildSettings, useDerived, useStore } from "@/lib/store";
+import { MembershipLock } from "./MembershipLock";
 import { useBand } from "../band";
 import { SayButton } from "./BuddySays";
 import { SpeechBubble } from "../Critter";
@@ -90,11 +92,13 @@ function TimeBank() {
 export function Arcade() {
   const profile = useActiveProfile();
   const settings = useChildSettings();
+  const family = useStore((s) => s.family);
   const d = useDerived();
   const band = useBand();
   const t = gameTime(settings, d);
   const canPlay = t.enabled && t.availableSeconds > 0;
   const games = arcadeFor({ grade: profile?.grade ?? "k", subjects: settings?.enabledSubjects, framework: profile?.framework });
+  if (family && !canUse(family, "arcade")) return <MembershipLock open item="Arcade" onClose={() => go("/")} />;
   return (
     <Page className="gap-5">
       <header className="flex items-center gap-3">
@@ -155,8 +159,10 @@ function GameTile({ game: g, level, canPlay, best }: { game: GameInfo; level: nu
 export function GameScreen({ id }: { id: string }) {
   const profile = useActiveProfile()!;
   const settings = useChildSettings();
+  const family = useStore((s) => s.family);
   const band = useBand();
   const d = useDerived();
+  if (family && !canUse(family, "arcade")) return <MembershipLock open item="Arcade" onClose={() => go("/")} />;
   const info = getGame(id);
   if (!info || !COMPONENTS[id]) return null;
   const ctx = { grade: profile.grade, subjects: settings?.enabledSubjects, framework: profile.framework };
