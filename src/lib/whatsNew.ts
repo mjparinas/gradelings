@@ -24,6 +24,52 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-15",
+    headline: "Members-only modes stay members-only, and a round of smaller fixes",
+    items: [
+      {
+        kind: "fixed",
+        title: "Members-only modes show a clear note on the free plan",
+        body: "Arcade, Speed Run and the other members-only modes now show a friendly membership note on the free plan, instead of opening by mistake.",
+      },
+      {
+        kind: "fixed",
+        title: "Your free trial days are kept when you subscribe",
+        body: "Subscribing during the free trial keeps the days you have left, and an unfinished checkout no longer counts as a paid plan. In the Android and iPhone apps, the Subscription page now uses wording that fits those apps.",
+      },
+      {
+        kind: "fixed",
+        title: "Daily challenges and reports follow your own day",
+        body: "The Daily Challenge and the day-by-day numbers in reports now follow the calendar day where you are, so they change at your midnight.",
+      },
+      {
+        kind: "fixed",
+        title: "Typing a decimal that starts with a point",
+        body: "Typing a point first in a decimal answer now shows 0. so the answer is easier to read.",
+      },
+      {
+        kind: "fixed",
+        title: "Explorer trophy counts the four main subjects",
+        body: "The Explorer trophy now counts only the four main subjects, so French or Spanish practice no longer fills it early.",
+      },
+      {
+        kind: "fixed",
+        title: "Removing a child cleans up their reminders",
+        body: "When a child is removed or reset, their saved reminders and any unfinished lesson are cleared too.",
+      },
+      {
+        kind: "fixed",
+        title: "Sign-in security",
+        body: "We tightened account sign-in security.",
+      },
+      {
+        kind: "teachers",
+        title: "Monday class email skips homework that has not started",
+        body: "The Monday class email now leaves out homework scheduled for a later date, so it only covers what students can already see.",
+      },
+    ],
+  },
+  {
     day: "2026-12-11",
     headline: "Fewer errors from brief connection drops and keyboard glitches",
     items: [
