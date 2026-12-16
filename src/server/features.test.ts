@@ -514,7 +514,27 @@ describe("daily job that runs out of time", () => {
     const { runDaily, loadDailyState, PHASES } = await import("@/server/dailyJob");
     const mine = ["slow-a@example.com", "slow-b@example.com", "slow-c@example.com"];
     for (const m of mine) await optIn(m);
-    await onlyWeekly(mine);
+    // Empty accounts never get a sent timestamp. They must not block later recipients on every retry.
+    const empty = ["empty-one@example.com", "empty-two@example.com"];
+    for (const address of empty) {
+      const f = await family(address, { children: 0 });
+      await prefs.POST(req("/api/account/prefs/", "POST", { weeklyReport: true }, f.cookie));
+    }
+    // Practice-reminder parents with no quiet child must not count as work either.
+    for (const address of ["nudge-busy-a@example.com", "nudge-busy-b@example.com"]) {
+      const f = await family(address);
+      await prefs.POST(req("/api/account/prefs/", "POST", { practiceReminders: true }, f.cookie));
+    }
+    // Push devices with the flag off must not stall the push phase on every resume.
+    for (const address of ["push-idle-a@example.com", "push-idle-b@example.com"]) {
+      const f = await family(address);
+      const parent = (await dbm.query<{ id: string }>("SELECT id FROM parents WHERE family_id = ?", [f.familyId]))[0];
+      await dbm.run(
+        "INSERT INTO push_devices (endpoint_hash, family_id, parent_id, kind, endpoint, p256dh, auth, created_at) VALUES (?, ?, ?, 'parent', ?, 'k', 'a', ?)",
+        [`hash-${address}`, f.familyId, parent.id, `https://push.example.com/${address}`, Date.now()],
+      );
+    }
+    await onlyWeekly([...mine, ...empty]);
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(sunday());
 

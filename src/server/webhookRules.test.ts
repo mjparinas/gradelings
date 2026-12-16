@@ -139,8 +139,28 @@ describe("checkout", () => {
       expect((await row(f.id)).plan).not.toBe("premium");
     }
     const ok = await family();
+    // Mid-trial checkout carries the free days, so Stripe's sub is trialing until the first charge.
     await send(event("checkout.session.completed", paid(ok.id, { payment_status: "no_payment_required" })));
-    expect(await row(ok.id)).toMatchObject({ plan: "premium", subscription_status: "active", stripe_customer: "cus_co" });
+    expect(await row(ok.id)).toMatchObject({ plan: "premium", subscription_status: "trialing", stripe_customer: "cus_co" });
+  });
+
+  it("marks a carried-trial checkout as trialing, and a post-trial checkout as active", async () => {
+    const mid = await family();
+    await send(event("checkout.session.completed", paid(mid.id)));
+    expect((await row(mid.id)).subscription_status).toBe("trialing");
+    const done = await family();
+    await dbm.run("UPDATE families SET trial_ends_at = ? WHERE id = ?", [Date.now() - 86_400_000, done.id]);
+    await send(event("checkout.session.completed", paid(done.id, { customer: "cus_post" })));
+    expect((await row(done.id)).subscription_status).toBe("active");
+  });
+
+  it("does not let checkout overwrite a trialing status from subscription.created", async () => {
+    const f = await family();
+    const t = Math.floor(Date.now() / 1000);
+    await send(event("customer.subscription.created", { status: "trialing", customer: "cus_co", metadata: { family_id: f.id }, items: { data: [{ current_period_end: t + 86400 }] } }, t));
+    expect((await row(f.id)).subscription_status).toBe("trialing");
+    await send(event("checkout.session.completed", paid(f.id), t));
+    expect(await row(f.id)).toMatchObject({ plan: "premium", subscription_status: "trialing" });
   });
 
   it("finds the family in the metadata when there is no client reference, and ignores one with neither", async () => {
@@ -159,6 +179,7 @@ describe("checkout", () => {
 
   it("does not let an older event overwrite a newer one", async () => {
     const f = await family();
+    await dbm.run("UPDATE families SET trial_ends_at = ? WHERE id = ?", [Date.now() - 86_400_000, f.id]);
     const now = Math.floor(Date.now() / 1000);
     await send(event("checkout.session.completed", paid(f.id), now));
     await send(event("customer.subscription.deleted", { customer: "cus_co", metadata: { family_id: f.id } }, now - 3600));

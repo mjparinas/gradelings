@@ -106,10 +106,14 @@ describe("deleteFamilyData", () => {
     for (const t of childTables) {
       const cols = all.find((x) => x.table === t)?.cols ?? [];
       if (!cols.some((c) => c.name === "family_id")) continue;
-      if (!(await plant(t, cols, { family_id: a.id }, "a"))) continue;
-      if (await plant(t, cols, { family_id: b.id }, "b")) used.push(t);
+      // Child push rows are keyed by kind = 'child'; a planted parent row must not match.
+      const keys = t === "push_devices" ? { family_id: a.id, kind: "child" } : { family_id: a.id };
+      const other = t === "push_devices" ? { family_id: b.id, kind: "child" } : { family_id: b.id };
+      if (!(await plant(t, cols, keys, "a"))) continue;
+      if (await plant(t, cols, other, "b")) used.push(t);
     }
     expect(used.length).toBeGreaterThan(3);
+    expect(used).toContain("push_devices");
     await del.deleteChildData(a.id);
     for (const t of used) {
       expect(await count(t, "family_id", a.id), t).toBe(0);
@@ -117,5 +121,21 @@ describe("deleteFamilyData", () => {
     }
     expect(await dbm.query("SELECT id FROM parents WHERE family_id = ?", [a.id])).toHaveLength(1);
     expect(await dbm.query("SELECT id FROM families WHERE id = ?", [a.id])).toHaveLength(1);
+  });
+
+  it("deleteChildData drops child push devices and keeps a parent's", async () => {
+    const a = await family();
+    const now = Date.now();
+    await dbm.run(
+      "INSERT INTO push_devices (endpoint_hash, family_id, parent_id, kind, profile_id, endpoint, p256dh, auth, created_at) VALUES (?, ?, ?, 'child', ?, ?, 'k', 'a', ?)",
+      ["child-hash", a.id, a.parent, "profile-1", "https://push.example/child", now],
+    );
+    await dbm.run(
+      "INSERT INTO push_devices (endpoint_hash, family_id, parent_id, kind, profile_id, endpoint, p256dh, auth, created_at) VALUES (?, ?, ?, 'parent', NULL, ?, 'k', 'a', ?)",
+      ["parent-hash", a.id, a.parent, "https://push.example/parent", now],
+    );
+    await del.deleteChildData(a.id);
+    const left = await dbm.query<{ kind: string; endpoint_hash: string }>("SELECT kind, endpoint_hash FROM push_devices WHERE family_id = ?", [a.id]);
+    expect(left).toEqual([{ kind: "parent", endpoint_hash: "parent-hash" }]);
   });
 });

@@ -16,6 +16,9 @@ export function NotificationsPanel() {
   const [value, setValue] = useState(() => savedTarget());
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const kids = profiles.filter((p) => !p.deleted);
+  // A deleted child's id left in localStorage would select nothing in the radios; treat it as Nobody.
+  const shown = value === "parent" || kids.some((p) => p.id === value) ? value : "";
   useEffect(() => {
     void pushStatus().then((s) => setAvailable(s.enabled));
   }, []);
@@ -26,8 +29,9 @@ export function NotificationsPanel() {
     setBusy(true);
     try {
       if (v === "") {
-        await disablePush();
-        setValue("");
+        const message = await disablePush();
+        if (message) setError(message);
+        else setValue("");
         return;
       }
       const message = await enablePush(v === "parent" ? { kind: "parent" } : { kind: "child", profileId: v });
@@ -37,12 +41,11 @@ export function NotificationsPanel() {
       setBusy(false);
     }
   }
-  const kids = profiles.filter((p) => !p.deleted);
   return (
     <Panel title="Notifications on this device">
       <Choice
         label="Send notifications to"
-        value={value}
+        value={shown}
         options={[
           { value: "", label: "Nobody" },
           { value: "parent", label: "A grown-up" },

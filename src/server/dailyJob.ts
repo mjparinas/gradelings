@@ -438,7 +438,6 @@ async function practiceReminders(ctx: Ctx): Promise<boolean> {
   );
   for (const p of nudgeParents) {
     if (ctx.over()) return false;
-    ctx.worked++;
     try {
       const quiet: ReminderChild[] = [];
       for (const id of await familyProfileIds(p.family_id)) {
@@ -449,7 +448,10 @@ async function practiceReminders(ctx: Ctx): Promise<boolean> {
         const daysQuiet = last < 0 ? -1 : days.length - 1 - last;
         if (daysQuiet >= 3) quiet.push({ name: r.profile.name, daysQuiet });
       }
+      // No quiet child (or no children) must not count as work: with a tight budget a resumed run would
+      // otherwise stop on the same parent every time and never reach parents who do need a nudge.
       if (!quiet.length) continue;
+      ctx.worked++;
       const sent = await sendEmail(reminderEmail(p.email, origin, quiet, await unsubscribeToken(p.id), toCountryCode(p.country)));
       if (sent.ok) {
         await run("UPDATE parents SET last_nudge_at = ? WHERE id = ?", [now, p.id]);
@@ -471,8 +473,8 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
   const sunday = new Date(now).getUTCDay() === 0;
   for (const familyId of await familiesWithPush()) {
     if (ctx.over()) return false;
-    ctx.worked++;
     try {
+      // Flag off: skip without counting as work, so a tight budget can't stop on the same family every resume.
       if (!(await isFlagOn("push-notifications", familyId))) continue;
       const subs = await subscriptionsOf(familyId);
       const names: string[] = [];
@@ -507,6 +509,7 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
           if (waiting.length) homework.set(id, { waiting: waiting.length, title: getUnitRef(waiting[0].key, r.profile.framework)?.unit.title });
         }
       }
+      let attempted = false;
       for (const sub of subs) {
         let message;
         let markDay = true;
@@ -521,8 +524,12 @@ async function pushNotifications(ctx: Ctx): Promise<boolean> {
           const h = homework.get(sub.profile_id);
           if (h) message = childMessage(h.waiting, h.title);
         }
-        if (message && (await sendPush(sub, message, day, { markDay, cheer: !markDay && sub.kind === "parent" && !!cheers.length })) === "sent") result.pushes++;
+        if (!message) continue;
+        attempted = true;
+        if ((await sendPush(sub, message, day, { markDay, cheer: !markDay && sub.kind === "parent" && !!cheers.length })) === "sent") result.pushes++;
       }
+      // Nothing to send must not count as work: otherwise a resumed run stops on the same quiet family forever.
+      if (attempted) ctx.worked++;
     } catch (e) {
       console.error("[push] failed for one family", (e as Error).message);
     }
@@ -551,21 +558,21 @@ async function weeklyReports(ctx: Ctx): Promise<boolean> {
 
   const parents = await query<{ id: string; email: string; family_id: string; country: string | null }>(
     `SELECT p.id, p.email, p.family_id, f.country FROM parents p LEFT JOIN families f ON f.id = p.family_id
-     WHERE p.weekly_report = 1 AND p.email_verified_at IS NOT NULL AND NOT ${teacherOnly("p")} AND (p.last_weekly_at IS NULL OR p.last_weekly_at < ?)`,
+     WHERE p.weekly_report = 1 AND p.email_verified_at IS NOT NULL AND NOT ${teacherOnly("p")} AND (p.last_weekly_at IS NULL OR p.last_weekly_at < ?)
+       AND EXISTS (SELECT 1 FROM profiles pr WHERE pr.family_id = p.family_id AND COALESCE(json_extract(pr.data, '$.deleted'), 0) = 0)`,
     [now - 5 * DAY],
   );
   // On the first Sunday of the month the weekly email also carries a short month summary.
   const firstSunday = new Date(`${sunday}T00:00:00Z`).getUTCDate() <= 7;
   for (const p of parents) {
     if (ctx.over()) return false;
-    ctx.worked++;
     // One family's bad data must never stop everyone else's email.
     try {
       const children: WeeklyChild[] = [];
       const profiles: Profile[] = [];
       const showHomework = await isFlagOn("parent-homework", p.family_id);
       const showExtras = await isFlagOn("weekly-email-extras", p.family_id);
-      const classwork = showHomework ? await familyClasswork(p.family_id) : [];
+      const classwork = showHomework ? await familyClasswork(p.family_id, now) : [];
       const familyRow = (await isFlagOn("goal-plans", p.family_id)) ? await getFamilyRow(p.family_id) : undefined;
       const showGoals = Boolean(familyRow && canUse(toFamilyInfo(familyRow, p.email), "goalPlan", now));
       for (const id of await familyProfileIds(p.family_id)) {
@@ -590,7 +597,12 @@ async function weeklyReports(ctx: Ctx): Promise<boolean> {
           extras: showExtras ? weeklyExtraLines(r, next?.course.subject ?? homework.subject, now) : [],
         });
       }
-      if (!children.length) continue;
+      // No loadable children: mark done without counting as work so a resumed run isn't stuck here.
+      if (!children.length) {
+        await run("UPDATE parents SET last_weekly_at = ? WHERE id = ?", [now, p.id]);
+        continue;
+      }
+      ctx.worked++;
       const school = (await isFlagOn("school-year", p.family_id)) ? schoolYearLines(profiles, now) : [];
       // Once a month (the first Sunday), a week with practice also carries the parent's invite link.
       const practised = children.some((c) => c.answers > 0);
@@ -658,9 +670,10 @@ async function yearReviews(ctx: Ctx): Promise<boolean> {
   );
   for (const p of parents) {
     if (ctx.over()) return false;
-    ctx.worked++;
     try {
+      // Flag off: skip without counting as work, so a resumed run isn't stuck on the same parent.
       if (!(await isFlagOn("year-in-review", p.family_id))) continue;
+      ctx.worked++;
       const children: YearReviewChild[] = [];
       for (const id of await familyProfileIds(p.family_id)) {
         const data = await loadChildData(p.family_id, id, 7, now);
@@ -702,9 +715,10 @@ async function classDigests(ctx: Ctx): Promise<boolean> {
   );
   for (const t of teachers) {
     if (ctx.over()) return false;
-    ctx.worked++;
     try {
+      // Flag off: skip without counting as work, so a resumed run isn't stuck on the same teacher.
       if (!(await isFlagOn("teacher-monday-email", t.family_id))) continue;
+      ctx.worked++;
       const classes = await query<ClassRow>(
         `SELECT * FROM classes WHERE closed_at IS NULL AND (owner_parent_id = ? OR id IN (SELECT class_id FROM class_teachers WHERE parent_id = ?)) ORDER BY created_at`,
         [t.id, t.id],
@@ -713,7 +727,7 @@ async function classDigests(ctx: Ctx): Promise<boolean> {
       for (const cls of classes) {
         const keys = await assignmentKeys(cls.id);
         if (!keys.length) continue;
-        const { students } = await classProgressAndMisses(cls.id);
+        const { students } = await classProgressAndMisses(cls.id, now);
         if (!students.length) continue;
         for (const g of classGrades(cls)) await loadGrade(g, cls.framework);
         const unitName = (key: string) => getUnitRef(key, cls.framework)?.unit.title ?? key;

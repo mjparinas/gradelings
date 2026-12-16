@@ -33,6 +33,16 @@ describe("buildReport", () => {
     language = core.find((r) => r.course.subject === "language")!.key;
   });
 
+  it.each([[3, 8], [11, 1]])("uses local calendar boundaries across the clock change on %i/%i", (month, day) => {
+    const now = at(month, day + 1);
+    const events = [answer(math, true, at(month, day - 5, 0)), answer(math, true, at(month, day, 23, 45))];
+    const report = buildReport(events, derive(events, now), "2", "ca-bc", 7, now);
+    expect(report.totals.answers).toBe(2);
+    expect(report.days.map((d) => d.answers)).toEqual([1, 0, 0, 0, 0, 1, 0]);
+    expect(report.weeks.at(-2)?.answers).toBe(2);
+    expect(report.weeks.at(-1)?.answers).toBe(0);
+  });
+
   const windowEvents = () => [
     answer(language, true, at(10, 7, 10), { ms: 30_000 }),
     answer(math, true, START, { ms: 5000 }),

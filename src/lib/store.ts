@@ -8,6 +8,7 @@ import type { SubjectGrades } from "@/content";
 import type { FrameworkId, GradeId } from "@/content/types";
 import type { Classwork } from "./classroom";
 import { derive, type Derived } from "./derive";
+import { clearUnfinished } from "./resume";
 import * as localdb from "./localdb";
 import {
   dayKey,
@@ -41,6 +42,7 @@ import { bumpSyncGeneration } from "./syncGen";
 import { getTrophy, newlyEarned, TIER_STYLE } from "./trophies";
 import { schoolYearOf } from "./schoolYear";
 import { afterPaint } from "./afterPaint";
+import { forgetPushTarget } from "./pushClient";
 import { shiftSubjectGrades, subjectGradesFor } from "./subjectGrades";
 
 export interface Toast {
@@ -122,6 +124,12 @@ function newFamily(): FamilyInfo {
 
 // Events waiting for `logSoon` to log them after the next paint.
 let soon: NewEvent[] = [];
+
+function discardLesson(id: string, activeId: string | null) {
+  if (activeId === id) soon = [];
+  clearUnfinished(id);
+}
+
 
 // Derived stats are cached per child and recomputed only when their events change.
 const deriveCache = new Map<string, { events: AppEvent[]; resetAt: number; day: string; testCoins: boolean; value: Derived }>();
@@ -218,6 +226,7 @@ export const useStore = create<State>()((set, get) => ({
       createdAt: now,
       updatedAt: now,
     };
+    if (soon.length) get().log([]);
     const settings = { ...get().settings, [id]: defaultChildSettings(id, ageBandFor(grade) === "little", grade) };
     const profiles = [...get().profiles, profile];
     set({ profiles, settings, activeId: id });
@@ -253,15 +262,20 @@ export const useStore = create<State>()((set, get) => ({
   },
 
   removeProfile: (id) => {
+    discardLesson(id, get().activeId);
     get().updateProfile(id, { deleted: true });
     // Forget their history on this device too, so it can never be uploaded again.
     set({ events: get().events.filter((e) => e.profileId !== id) });
     void localdb.deleteProfileEvents(id);
     deriveCache.delete(id);
     if (get().activeId === id) get().setActive(null);
+    forgetPushTarget(id);
   },
 
-  resetProgress: (id) => get().updateProfile(id, { resetAt: Date.now() }),
+  resetProgress: (id) => {
+    discardLesson(id, get().activeId);
+    get().updateProfile(id, { resetAt: Date.now() });
+  },
 
   setActive: (id) => {
     // Answers waiting to be logged belong to the child who gave them.
@@ -290,7 +304,7 @@ export const useStore = create<State>()((set, get) => ({
     const incoming = soon.length ? [...soon.splice(0), ...queued] : queued;
     const state = get();
     const profile = state.profiles.find((p) => p.id === state.activeId);
-    if (!profile || !incoming.length) return;
+    if (!profile || profile.deleted || !incoming.length) return;
     const now = Date.now();
     const before = derivedFor(state, profile.id);
     const fresh = incoming.map((e, i) => ({ ...e, id: newId(), t: now + i, profileId: profile.id }) as AppEvent);
@@ -456,7 +470,7 @@ export const useStore = create<State>()((set, get) => ({
   mergeRemote: ({ events, profiles, settings, family, classwork }) => {
     const state = get();
     const known = new Set(state.events.map((e) => e.id));
-    const newEvents = events.filter((e) => !known.has(e.id));
+    const removed = new Set<string>();
     // Last write wins for profiles and settings.
     const byId = new Map(state.profiles.map((p) => [p.id, p]));
     let profilesChanged = false;
@@ -464,6 +478,12 @@ export const useStore = create<State>()((set, get) => ({
       const p = withFramework(raw);
       const mine = byId.get(p.id);
       if (!mine || p.updatedAt > mine.updatedAt) {
+        if (p.deleted || (p.resetAt ?? 0) > (mine?.resetAt ?? 0)) discardLesson(p.id, state.activeId);
+        if (p.deleted && !mine?.deleted) {
+          removed.add(p.id);
+          deriveCache.delete(p.id);
+          void localdb.deleteProfileEvents(p.id);
+        }
         byId.set(p.id, p);
         profilesChanged = true;
       }
@@ -478,13 +498,16 @@ export const useStore = create<State>()((set, get) => ({
       }
     }
     // Keep the old references when nothing changed: background sync treats a new reference as new progress.
+    const retained = removed.size ? state.events.filter((e) => !removed.has(e.profileId)) : state.events;
+    const newEvents = events.filter((e) => !known.has(e.id) && !byId.get(e.profileId)?.deleted);
     const mergedProfiles = profilesChanged ? [...byId.values()] : state.profiles;
     set({
-      events: newEvents.length ? [...state.events, ...newEvents] : state.events,
+      events: newEvents.length ? [...retained, ...newEvents] : retained,
       profiles: mergedProfiles,
       settings: settingsChanged ? mergedSettings : state.settings,
       family: family ? { ...state.family, ...family, account: state.family.account } : state.family,
     });
+    if (state.activeId && removed.has(state.activeId)) get().setActive(null);
     if (newEvents.length) void localdb.putEvents(newEvents, 1);
     if (profilesChanged) save("profiles", mergedProfiles);
     if (settingsChanged) save("settings", mergedSettings);
@@ -501,6 +524,7 @@ export const useStore = create<State>()((set, get) => ({
   wipeDevice: async () => {
     bumpSyncGeneration();
     soon = [];
+    for (const p of get().profiles) clearUnfinished(p.id);
     await localdb.clearAll();
     forgetMyInvite();
     deriveCache.clear();

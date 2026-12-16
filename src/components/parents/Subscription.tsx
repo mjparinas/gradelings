@@ -151,20 +151,36 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
           {codeAccess && !lifetime && <p className="text-ink-soft">Free access until {longDate(family.accessUntil!)}</p>}
           {paused ? (
             <p className="text-ink-soft">
-              {say("Billing is on hold. You're on the free plan for now; resume when you're ready and nothing is deleted.")}
+              {inStoreApp
+                ? say("Your membership is on hold. You're on the free plan for now; it resumes when billing is restored and nothing is deleted.")
+                : say("Billing is on hold. You're on the free plan for now; resume when you're ready and nothing is deleted.")}
             </p>
           ) : subscribed && family.subscription?.cancelAt ? (
             <p className="text-ink-soft">
-              {family.subscription.status === "trialing"
-                ? say(`Cancelled. Your free trial runs until ${longDate(family.subscription.cancelAt)}, then the plan ends and you won't be charged.`)
-                : say(`Cancelled. Premium stays on until ${longDate(family.subscription.cancelAt)}, then the plan ends and you won't be charged again.`)}
+              {inStoreApp
+                ? say(
+                    family.subscription.status === "trialing"
+                      ? `Cancelled. Your free trial runs until ${longDate(family.subscription.cancelAt)}, then the plan ends.`
+                      : `Cancelled. Premium stays on until ${longDate(family.subscription.cancelAt)}, then the plan ends.`,
+                  )
+                : family.subscription.status === "trialing"
+                  ? say(`Cancelled. Your free trial runs until ${longDate(family.subscription.cancelAt)}, then the plan ends and you won't be charged.`)
+                  : say(`Cancelled. Premium stays on until ${longDate(family.subscription.cancelAt)}, then the plan ends and you won't be charged again.`)}
             </p>
           ) : (
             subscribed &&
             family.subscription?.currentPeriodEnd && (
               <p className="text-ink-soft">
-                {family.subscription.status === "trialing" ? "Free trial until" : "Renews"} {longDate(family.subscription.currentPeriodEnd)}
-                {family.subscription.status === "trialing" && ". Your first payment is that day."}
+                {inStoreApp ? (
+                  <>
+                    {family.subscription.status === "trialing" ? "Free trial until" : "Membership through"} {longDate(family.subscription.currentPeriodEnd)}
+                  </>
+                ) : (
+                  <>
+                    {family.subscription.status === "trialing" ? "Free trial until" : "Renews"} {longDate(family.subscription.currentPeriodEnd)}
+                    {family.subscription.status === "trialing" && ". Your first payment is that day."}
+                  </>
+                )}
               </p>
             )
           )}
@@ -329,7 +345,7 @@ export function SubscriptionPage({ billing, onBilling }: { billing: BillingInfo 
           {error && <p className="mt-3 font-semibold text-nudge-dark">{error}</p>}
         </Panel>
         {family.account && !family.account.student && <ReferralPanel />}
-        {family.account && !lifetime && !inIosApp && <RedeemPanel />}
+        {family.account && !lifetime && !inIosApp && <RedeemPanel storeApp={inStoreApp} />}
         {!inStoreApp && (
           <Panel title="Give a gift">
             <p className="text-sm text-ink-soft">
@@ -399,7 +415,7 @@ function ReferralPanel() {
 }
 
 /** A box for a code from a school, a partner or a gift: free access for a while, or a discount. */
-function RedeemPanel() {
+function RedeemPanel({ storeApp = false }: { storeApp?: boolean }) {
   // A code from the sale banner is filled in, ready to redeem.
   const [code, setCode] = useState(() => savedPromoCode());
   const [busy, setBusy] = useState(false);
@@ -414,7 +430,9 @@ function RedeemPanel() {
         ok: true,
         text:
           result.kind === "discount"
-            ? `🎉 ${result.percentOff}% off is saved for when you subscribe.`
+            ? storeApp
+              ? `🎉 ${result.percentOff}% off is saved on your family account.`
+              : `🎉 ${result.percentOff}% off is saved for when you subscribe.`
             : result.accessUntil >= LIFETIME_ACCESS
               ? "🎉 Your family has lifetime access."
               : `🎉 Everything is open until ${longDate(result.accessUntil)}.`,
@@ -452,7 +470,11 @@ function RedeemPanel() {
           {busy ? "Checking…" : "Redeem"}
         </button>
       </form>
-      <p className="mt-2 text-sm text-ink-soft">A code can give your family free access for a while, or money off when you subscribe. Each code works once per family.</p>
+      <p className="mt-2 text-sm text-ink-soft">
+        {storeApp
+          ? "A code can give your family free access for a while. Each code works once per family."
+          : "A code can give your family free access for a while, or money off when you subscribe. Each code works once per family."}
+      </p>
       {message && (
         <p role="status" className={`mt-3 font-semibold ${message.ok ? "text-good-dark" : "text-nudge-dark"}`}>
           {message.text}

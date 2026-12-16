@@ -1,4 +1,4 @@
-import { getSubjectMeta, isCoreSubject, subjectsIn } from "@/content/subjects";
+import { CORE_SUBJECTS, getSubjectMeta, isCoreSubject, subjectsIn } from "@/content/subjects";
 import { isOn } from "./deviceFlags";
 import { allUnitRefs } from "@/content";
 import type { FrameworkId, GradeId, SubjectId } from "@/content/types";
@@ -266,7 +266,7 @@ export const TROPHIES: Trophy[] = [
   // Getting started
   { id: "first-answer", name: "First Steps", description: "Answer your first question.", tier: "bronze", icon: "👣", category: "Getting started", progress: count(1, (d) => d.totals.answers) },
   { id: "first-lesson", name: "Lesson Learned", description: "Finish your first lesson.", tier: "bronze", icon: "📗", category: "Getting started", progress: count(1, (d) => d.totals.sessions) },
-  { id: "explorer", name: "Explorer", description: "Answer questions in all four subjects.", tier: "bronze", icon: "🧭", category: "Getting started", progress: count(4, (d) => Object.keys(d.subjects).length) },
+  { id: "explorer", name: "Explorer", description: "Answer questions in all four subjects.", tier: "bronze", icon: "🧭", category: "Getting started", progress: count(4, (d) => CORE_SUBJECTS.filter((s) => d.subjects[s]).length) },
   { id: "all-modes", name: "Mode Master", description: "Finish a session in every mode.", tier: "silver", icon: "🎛️", category: "Modes", progress: count(ALL_MODES.length, (d) => ALL_MODES.filter((m) => d.modes[m]).length) },
 
   // Practice volume
