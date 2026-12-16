@@ -107,8 +107,12 @@ describe("deleteFamilyData", () => {
       const cols = all.find((x) => x.table === t)?.cols ?? [];
       if (!cols.some((c) => c.name === "family_id")) continue;
       // Child push rows are keyed by kind = 'child'; a planted parent row must not match.
-      const keys = t === "push_devices" ? { family_id: a.id, kind: "child" } : { family_id: a.id };
-      const other = t === "push_devices" ? { family_id: b.id, kind: "child" } : { family_id: b.id };
+      const keys: Record<string, string> = { family_id: a.id };
+      const other: Record<string, string> = { family_id: b.id };
+      if (t === "push_devices") {
+        keys.kind = "child";
+        other.kind = "child";
+      }
       if (!(await plant(t, cols, keys, "a"))) continue;
       if (await plant(t, cols, other, "b")) used.push(t);
     }
