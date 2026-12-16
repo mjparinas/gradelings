@@ -217,11 +217,17 @@ describe("alerts", () => {
     process.env.CRON_SECRET = "cron-secret";
     const fam = await account("digest-family@example.com", { createdAgo: 5 * DAY });
     await addChild(fam.familyId, "Zelda");
+    await dbm.run(
+      "INSERT INTO payments (id, family_id, amount, refunded, currency, paid_at) VALUES ('digest_ca', ?, 1000, 100, 'CAD', ?), ('digest_us', ?, 500, 50, 'usd', ?)",
+      [fam.familyId, Date.now(), fam.familyId, Date.now()],
+    );
     const res = await cron.GET(req("/api/cron/weekly/", "GET", undefined, undefined, { authorization: "Bearer cron-secret" }));
     expect(res.status).toBe(200);
     expect((await res.json()).digest).toBe(1);
     const mail = sentTo(ADMIN_EMAIL).find((m) => m.subject.startsWith("Today: "))!;
     expect(mail.text).toContain("Last 24 hours:");
+    // CAD and USD stay apart — never one mixed "$" total when both currencies paid today.
+    expect(mail.text).toMatch(/payments \(\$[\d.]+, US\$[\d.]+\)/);
     expect(mail.text).toContain("Signed up, never practised");
     expect(mail.text).not.toContain("Zelda");
   });
@@ -442,11 +448,13 @@ describe("CSV downloads", () => {
   it("download accounts, payments and the email log, without children's names, and log each download", async () => {
     const fam = await account("=cmd@example.com");
     await addChild(fam.familyId, "Quentin");
+    await dbm.run("INSERT INTO payments (id, family_id, amount, refunded, currency, paid_at) VALUES ('export_ca', ?, 1000, 100, 'CAD', 1), ('export_us', ?, 500, 50, 'usd', 2)", [fam.familyId, fam.familyId]);
     const res = await get(exportRoute, "/api/admin/export/?type=users");
     expect(res.headers.get("content-type")).toBe("text/csv; charset=utf-8");
     expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="users-\d{4}-\d{2}-\d{2}\.csv"$/);
     const text = await res.text();
-    expect(text.split("\r\n")[0]).toBe("family_id,email,signed_up,email_confirmed,plan,subscription_status,interval,trial_ends,access_until,last_sign_in,last_practice,children,paid_total,news_and_tips");
+    expect(text.split("\r\n")[0]).toBe("family_id,email,signed_up,email_confirmed,plan,subscription_status,interval,trial_ends,access_until,last_sign_in,last_practice,children,paid_total_cad,paid_total_usd,news_and_tips");
+    expect(text.split("\r\n").find((line) => line.includes("=cmd@example.com"))).toContain(",9.00,4.50,");
     expect(text).toContain("'=cmd@example.com");
     expect(text).not.toContain("Quentin");
     expect(await (await get(exportRoute, "/api/admin/export/?type=payments")).text()).toContain("in_bill");

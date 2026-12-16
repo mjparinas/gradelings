@@ -98,6 +98,28 @@ describe("trophy progress", () => {
     expect(champion.progress(d, ctx).value).toBe(0);
   });
 
+  it("needs the four core subjects for Explorer, not French or Spanish in place of social studies", () => {
+    const explorer = getTrophy("explorer")!;
+    const ctx: TrophyContext = { grade: "4", framework: "ca-bc" };
+    const withFrench = derive([]);
+    withFrench.subjects = {
+      math: { answers: 1, correct: 1 },
+      language: { answers: 1, correct: 1 },
+      science: { answers: 1, correct: 1 },
+      immersion: { answers: 1, correct: 1 },
+    };
+    expect(explorer.progress(withFrench, ctx)).toEqual({ value: 3, target: 4 });
+    const withSocial = derive([]);
+    withSocial.subjects = {
+      math: { answers: 1, correct: 1 },
+      language: { answers: 1, correct: 1 },
+      science: { answers: 1, correct: 1 },
+      social: { answers: 1, correct: 1 },
+      immersion: { answers: 1, correct: 1 },
+    };
+    expect(explorer.progress(withSocial, ctx)).toEqual({ value: 4, target: 4 });
+  });
+
   it("sets each counting trophy's goal to the number in its id", () => {
     const empty = derive([]);
     const ctx: TrophyContext = { grade: "4", framework: "ca-bc" };

@@ -388,6 +388,29 @@ describe("SubscriptionPage billing actions", () => {
     expect(screen.queryByText(/Renews/)).not.toBeInTheDocument();
   });
 
+  it("names no charge, renew or payment wording for a paid plan inside the store apps", () => {
+    state.android = true;
+    state.family = {
+      plan: "premium",
+      trialEndsAt: 0,
+      updatedAt: 1,
+      account,
+      subscription: { status: "active", interval: "month", currentPeriodEnd: Date.UTC(2027, 2, 3, 12) },
+    };
+    const { unmount } = render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    expect(screen.getByText("Membership through March 3, 2027")).toBeInTheDocument();
+    expect(screen.queryByText(/Renews/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/won't be charged|first payment|money off when you subscribe/i)).not.toBeInTheDocument();
+    unmount();
+    state.family = {
+      ...state.family,
+      subscription: { status: "trialing", interval: "month", currentPeriodEnd: Date.UTC(2026, 10, 9, 12), cancelAt: Date.UTC(2026, 10, 9, 12) },
+    };
+    render(<SubscriptionPage billing={billing} onBilling={() => {}} />);
+    expect(screen.getByText("Cancelled. Your free trial runs until November 9, 2026, then the plan ends.")).toBeInTheDocument();
+    expect(screen.queryByText(/won't be charged|first payment/i)).not.toBeInTheDocument();
+  });
+
   it("checks the plan again a few seconds after the parent comes back from the billing portal", async () => {
     vi.useFakeTimers();
     try {

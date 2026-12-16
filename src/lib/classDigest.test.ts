@@ -57,6 +57,7 @@ describe("the Monday class email", () => {
   });
 
   it("has nothing to say for a class with no students or nothing assigned", () => {
+    expect(classDigestLines(cls({ assignments: ["3/math/fractions"], startsAt: { "3/math/fractions": NOW + DAY } }), name, NOW)).toEqual([]);
     expect(classDigestLines(cls({ students: [] }), name, NOW)).toEqual([]);
     expect(classDigestLines(cls({ assignments: [] }), name, NOW)).toEqual([]);
   });

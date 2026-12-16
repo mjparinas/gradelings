@@ -59,6 +59,7 @@ export function InputQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
     setEntry((e) => {
       if (e.length >= 9) return e;
       if (k === "−") return e.startsWith("-") ? e.slice(1) : `-${e}`;
+      if (k === "." && !e) return "0.";
       if ((k === "." || k === "/") && (e.includes(k) || !e || e === "-")) return e;
       return e + k;
     });

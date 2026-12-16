@@ -18,12 +18,13 @@ async function build(kind: Kind): Promise<{ header: string[]; rows: Cell[][] }> 
       `SELECT f.id, p.email, f.created_at, p.email_verified_at, f.plan, f.subscription_status, f.subscription_interval, f.trial_ends_at, f.access_until, p.last_login_at, p.admin_mail,
          (SELECT MAX(e.t) FROM events e WHERE e.family_id = f.id) AS last_practice,
          (SELECT COUNT(*) FROM profiles pr WHERE pr.family_id = f.id AND COALESCE(json_extract(pr.data, '$.deleted'), 0) = 0) AS children,
-         (SELECT COALESCE(SUM(amount - refunded), 0) FROM payments pay WHERE pay.family_id = f.id) AS paid
+         (SELECT COALESCE(SUM(amount - refunded), 0) FROM payments pay WHERE pay.family_id = f.id AND LOWER(currency) = 'cad') AS paid_cad,
+         (SELECT COALESCE(SUM(amount - refunded), 0) FROM payments pay WHERE pay.family_id = f.id AND LOWER(currency) = 'usd') AS paid_usd
        FROM families f JOIN parents p ON p.id = (SELECT p2.id FROM parents p2 WHERE p2.family_id = f.id ORDER BY p2.created_at LIMIT 1)
        WHERE ${REAL} ORDER BY f.created_at`,
     );
     return {
-      header: ["family_id", "email", "signed_up", "email_confirmed", "plan", "subscription_status", "interval", "trial_ends", "access_until", "last_sign_in", "last_practice", "children", "paid_total", "news_and_tips"],
+      header: ["family_id", "email", "signed_up", "email_confirmed", "plan", "subscription_status", "interval", "trial_ends", "access_until", "last_sign_in", "last_practice", "children", "paid_total_cad", "paid_total_usd", "news_and_tips"],
       rows: rows.map((r) => [
         String(r.id),
         String(r.email),
@@ -37,7 +38,8 @@ async function build(kind: Kind): Promise<{ header: string[]; rows: Cell[][] }> 
         isoTime(n(r.last_login_at)),
         isoTime(n(r.last_practice)),
         Number(r.children ?? 0),
-        (Number(r.paid ?? 0) / 100).toFixed(2),
+        (Number(r.paid_cad ?? 0) / 100).toFixed(2),
+        (Number(r.paid_usd ?? 0) / 100).toFixed(2),
         Number(r.admin_mail) ? "yes" : "no",
       ]),
     };
