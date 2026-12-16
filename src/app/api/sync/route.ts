@@ -156,6 +156,7 @@ export async function POST(req: Request) {
         writes.push({ sql: "DELETE FROM class_assignment_students WHERE profile_id = ?", args: [p.id] });
         writes.push({ sql: "DELETE FROM class_members WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
         writes.push({ sql: "DELETE FROM report_shares WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
+        writes.push({ sql: "DELETE FROM push_devices WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
       }
       else if (p.resetAt) {
         eventsRemoved = true;

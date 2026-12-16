@@ -149,14 +149,22 @@ describe("child records", () => {
     expect(live).toEqual(["m2", "m3", "m4", "n1", "n2"]);
   });
 
-  it("deleting a child removes their events, class links and report shares", async () => {
-    const { cookie, familyId } = await account();
+  it("deleting a child removes their events, class links, report shares and push target", async () => {
+    const { cookie, familyId, parentId } = await account();
     await go(cookie, { profiles: [profile("d1"), profile("d2")], events: [event("de1", "d1"), event("de2", "d2")] });
     await dbm.run("INSERT INTO class_members (class_id, profile_id, family_id, joined_at) VALUES ('c', 'd1', ?, 1)", [familyId]);
     await dbm.run("INSERT INTO class_members (class_id, profile_id, family_id, joined_at) VALUES ('c', 'd2', ?, 1)", [familyId]);
     await dbm.run("INSERT INTO class_assignment_students (class_id, unit_key, profile_id) VALUES ('c', 'u', 'd1')");
     await dbm.run("INSERT INTO report_shares (token_hash, family_id, profile_id, days, created_at, expires_at) VALUES ('t1', ?, 'd1', 7, 1, 2)", [familyId]);
     await dbm.run("INSERT INTO report_shares (token_hash, family_id, profile_id, days, created_at, expires_at) VALUES ('t2', ?, 'd2', 7, 1, 2)", [familyId]);
+    await dbm.run(
+      "INSERT INTO push_devices (endpoint_hash, family_id, parent_id, kind, profile_id, endpoint, p256dh, auth, created_at) VALUES ('h1', ?, ?, 'child', 'd1', 'https://push.example/d1', 'k', 'a', 1)",
+      [familyId, parentId],
+    );
+    await dbm.run(
+      "INSERT INTO push_devices (endpoint_hash, family_id, parent_id, kind, profile_id, endpoint, p256dh, auth, created_at) VALUES ('h2', ?, ?, 'child', 'd2', 'https://push.example/d2', 'k', 'a', 1)",
+      [familyId, parentId],
+    );
     await go(cookie, { profiles: [{ id: "d1", deleted: true, updatedAt: 9000 }] });
     expect(await rowCount("SELECT COUNT(*) AS n FROM events WHERE profile_id = 'd1'")).toBe(0);
     expect(await rowCount("SELECT COUNT(*) AS n FROM events WHERE profile_id = 'd2'")).toBe(1);
@@ -165,6 +173,8 @@ describe("child records", () => {
     expect(await rowCount("SELECT COUNT(*) AS n FROM class_assignment_students WHERE profile_id = 'd1'")).toBe(0);
     expect(await rowCount("SELECT COUNT(*) AS n FROM report_shares WHERE profile_id = 'd1'")).toBe(0);
     expect(await rowCount("SELECT COUNT(*) AS n FROM report_shares WHERE profile_id = 'd2'")).toBe(1);
+    expect(await rowCount("SELECT COUNT(*) AS n FROM push_devices WHERE profile_id = 'd1'")).toBe(0);
+    expect(await rowCount("SELECT COUNT(*) AS n FROM push_devices WHERE profile_id = 'd2'")).toBe(1);
   });
 
   it("a reset removes older events but keeps newer ones", async () => {

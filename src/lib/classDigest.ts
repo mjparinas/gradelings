@@ -26,12 +26,13 @@ const names = (list: string[]) => (list.length < 2 ? list.join("") : `${list.sli
 
 /** The lines for one class, or none when the class has no students or nothing assigned. */
 export function classDigestLines(c: DigestClass, unitName: (key: string) => string, now: number): string[] {
-  if (!c.students.length || !c.assignments.length) return [];
+  const started = c.assignments.filter((k) => (c.startsAt?.[k] ?? 0) <= now);
+  if (!c.students.length || !started.length) return [];
   const practised = c.students.filter((s) => s.lastActive !== null && now - s.lastActive <= 7 * DAY).length;
   const lines = [`${c.name}: ${practised} of ${c.students.length} ${c.students.length === 1 ? "student" : "students"} practised in the last week.`];
 
   // A unit scheduled ahead is current from its start date, and not at all before it.
-  const current = c.assignments.filter((k) => !((c.startsAt?.[k] ?? 0) > now) && isCurrentHomework(c.due[k], Math.max(c.assignedAt[k] ?? 0, c.startsAt?.[k] ?? 0), now));
+  const current = started.filter((k) => isCurrentHomework(c.due[k], Math.max(c.assignedAt[k] ?? 0, c.startsAt?.[k] ?? 0), now));
   const homework = homeworkOverview(c.students, current, c.due, c.goal, now).filter((h) => h.assigned > 0);
   for (const h of homework.slice(0, MAX_HOMEWORK)) {
     const when = h.overdue ? ", past due" : c.due[h.key] !== undefined && c.due[h.key] - now <= 7 * DAY && c.due[h.key] >= now ? ", due this week" : "";
@@ -39,7 +40,7 @@ export function classDigestLines(c: DigestClass, unitName: (key: string) => stri
   }
   if (homework.length > MAX_HOMEWORK) lines.push(`  …and ${homework.length - MAX_HOMEWORK} more homework units on the class page.`);
 
-  const insights = classInsights(c.students, c.assignments, unitName, now);
+  const insights = classInsights(c.students, started, unitName, now);
   const reteach = insights.focusUnits.slice(0, MAX_RETEACH).map((u) => unitName(u.key));
   if (reteach.length) lines.push(`  Worth reteaching: ${names(reteach)}.`);
   const checkIn = insights.checkIn.slice(0, MAX_CHECK_IN).map((s) => `${s.name} (${lowerFirst(s.reasons[0])})`);

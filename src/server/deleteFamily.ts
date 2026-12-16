@@ -19,6 +19,8 @@ export function childDataStatements(f: string): { sql: string; args: string[] }[
     { sql: "DELETE FROM events WHERE family_id = ?", args: [f] },
     { sql: "DELETE FROM family_event_counts WHERE family_id = ?", args: [f] },
     { sql: "DELETE FROM child_settings WHERE family_id = ?", args: [f] },
+    // Child-targeted push rows (endpoint + keys + profile_id); a parent's own subscription stays.
+    { sql: "DELETE FROM push_devices WHERE family_id = ? AND kind = 'child'", args: [f] },
     { sql: "DELETE FROM profiles WHERE family_id = ?", args: [f] },
   ];
 }

@@ -177,23 +177,29 @@ export async function digestLines(now = Date.now()): Promise<{ subject: string; 
   const [items, report, counts] = await Promise.all([
     queueItems(now),
     systemReport({ refresh: true, now }).catch(() => null),
-    query<{ signups: number; paid: number; revenue: number | null; cancelled: number }>(
+    query<{ signups: number; paid: number; revenue_cad: number | null; revenue_usd: number | null; cancelled: number }>(
       `SELECT
          (SELECT COUNT(*) FROM families f WHERE f.created_at > ? AND NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')) AS signups,
          (SELECT COUNT(DISTINCT family_id) FROM payments WHERE paid_at > ?) AS paid,
-         (SELECT SUM(amount - refunded) FROM payments WHERE paid_at > ?) AS revenue,
+         (SELECT SUM(amount - refunded) FROM payments WHERE paid_at > ? AND LOWER(currency) = 'cad') AS revenue_cad,
+         (SELECT SUM(amount - refunded) FROM payments WHERE paid_at > ? AND LOWER(currency) = 'usd') AS revenue_usd,
          (SELECT COUNT(*) FROM families WHERE ((subscription_status = 'canceled' AND plan != 'premium') OR (plan = 'premium' AND cancel_at IS NOT NULL))
             AND COALESCE(cancelled_at, billing_event_at) > ?) AS cancelled`,
-      [since, since, since, since],
+      [since, since, since, since, since],
     ),
   ]);
   const c = counts[0];
   const byKind = new Map<QueueKind, number>();
   for (const i of items) byKind.set(i.kind, (byKind.get(i.kind) ?? 0) + 1);
   const problems = report?.checks.filter((x) => x.state === "down" || x.state === "warn") ?? [];
-  const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+  // Never add USD into CAD: the digest lists each currency on its own, like the admin dashboard.
+  const paidBits = [
+    Number(c?.revenue_cad ?? 0) ? money(Number(c?.revenue_cad ?? 0) / 100, "CAD") : null,
+    Number(c?.revenue_usd ?? 0) ? money(Number(c?.revenue_usd ?? 0) / 100, "USD") : null,
+  ].filter(Boolean);
+  const paidLine = paidBits.length ? paidBits.join(", ") : money(0, "CAD");
   const lines = [
-    `Last 24 hours: ${Number(c?.signups ?? 0)} sign-ups, ${Number(c?.paid ?? 0)} payments (${money(Number(c?.revenue ?? 0))}), ${Number(c?.cancelled ?? 0)} cancellations.`,
+    `Last 24 hours: ${Number(c?.signups ?? 0)} sign-ups, ${Number(c?.paid ?? 0)} payments (${paidLine}), ${Number(c?.cancelled ?? 0)} cancellations.`,
     items.length ? `To do: ${items.length} item${items.length === 1 ? "" : "s"}.` : "To do: nothing waiting.",
     ...[...byKind].map(([k, n]) => `• ${QUEUE_KINDS[k]}: ${n}`),
     problems.length ? `System: ${problems.map((p) => `${p.title} (${p.state === "down" ? "down" : "needs a look"})`).join(", ")}.` : report ? "System: everything is working." : "System: couldn't be checked.",

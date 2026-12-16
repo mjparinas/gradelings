@@ -11,6 +11,8 @@ vi.mock("./localdb", () => ({
 }));
 
 import { DEFAULT_FRAMEWORK } from "@/content/frameworks";
+import { clearUnfinished } from "./resume";
+vi.mock("./resume", () => ({ clearUnfinished: vi.fn() }));
 import * as localdb from "./localdb";
 import { dayKey, type AppEvent, type ChildSettings, type FamilyInfo, type Profile } from "./model";
 import { MAX_CHILDREN, TRIAL_DAYS } from "./plan";
@@ -152,6 +154,27 @@ describe("changing a child", () => {
     expect(st().activeId).toBeNull();
   });
 
+  it("removing a child clears a notifications target aimed at them", () => {
+    const mem = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => void mem.set(k, String(v)),
+      removeItem: (k: string) => void mem.delete(k),
+    });
+    try {
+      const gone = st().addProfile({ ...child, name: "Gone" });
+      const keep = st().addProfile({ ...child, name: "Keep" });
+      localStorage.setItem("gradelings.push", gone);
+      st().removeProfile(gone);
+      expect(localStorage.getItem("gradelings.push")).toBeNull();
+      localStorage.setItem("gradelings.push", keep);
+      st().removeProfile(gone);
+      expect(localStorage.getItem("gradelings.push")).toBe(keep);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("removing another child keeps the active one", () => {
     const a = st().addProfile(child);
     const b = st().addProfile(child);
@@ -217,6 +240,55 @@ describe("logging practice", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("credits queued answers before adding another player", () => {
+    const first = st().addProfile(child);
+    st().logSoon([answer()]);
+    st().addProfile({ ...child, name: "B" });
+    st().log([]);
+    expect(st().events.find((e) => e.type === "answer")?.profileId).toBe(first);
+  });
+
+  it.each(["removeProfile", "resetProgress"] as const)("drops queued answers and saved lessons on %s", (action) => {
+    const id = st().addProfile(child);
+    st().logSoon([answer()]);
+    st()[action](id);
+    st().log([]);
+    expect(st().events).toEqual([]);
+    expect(clearUnfinished).toHaveBeenCalledWith(id);
+  });
+
+  it("forgets saved lessons for every player on device wipe", async () => {
+    const ids = [st().addProfile(child), st().addProfile(child)];
+    await st().wipeDevice();
+    for (const id of ids) expect(clearUnfinished).toHaveBeenCalledWith(id);
+  });
+
+  it("discards a lesson on a newly synced reset but keeps a later lesson on repeat sync", () => {
+    const id = st().addProfile(child);
+    const updatedAt = st().profiles[0].updatedAt + 1;
+    const p = { ...st().profiles[0], updatedAt, resetAt: updatedAt };
+    st().logSoon([answer()]);
+    st().mergeRemote({ profiles: [p], events: [], settings: [] });
+    st().log([]);
+    expect(st().events).toEqual([]);
+    expect(clearUnfinished).toHaveBeenCalledWith(id);
+    vi.mocked(clearUnfinished).mockClear();
+    st().mergeRemote({ profiles: [{ ...p, updatedAt: updatedAt + 1 }], events: [], settings: [] });
+    expect(clearUnfinished).not.toHaveBeenCalled();
+  });
+
+  it("removes local history and ignores late answers for a remotely deleted child", () => {
+    const id = st().addProfile(child);
+    st().log([answer()]);
+    const p = st().profiles[0];
+    st().mergeRemote({ profiles: [{ ...p, deleted: true, updatedAt: p.updatedAt + 1 }], events: [coins(id, 5)], settings: [] });
+    st().log([answer()]);
+    expect(st().activeId).toBeNull();
+    expect(st().events).toEqual([]);
+    expect(localdb.deleteProfileEvents).toHaveBeenCalledWith(id);
+    expect(clearUnfinished).toHaveBeenCalledWith(id);
   });
 
   it("logs queued answers for the child who gave them before switching players", () => {

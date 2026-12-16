@@ -1,4 +1,5 @@
 import { cancelReason } from "@/lib/cancelReasons";
+import { firstChargeAt, hadPaidSubscription } from "@/lib/plan";
 import { appOrigin, readText } from "@/server/auth";
 import { query, run } from "@/server/db";
 import { recordConsent } from "@/server/consent";
@@ -65,9 +66,22 @@ async function checkoutSessionPaid(req: Request, event: StripeEvent, obj: Record
   // where a buyer can set client_reference_id themselves) must never unlock the plan.
   const subscription = obj.mode === "subscription" && !!obj.subscription;
   if (familyId && paid && subscription && !(await isStale(event, familyId, undefined))) {
+    // Match checkout's trial carry (`firstChargeAt`): Stripe's sub is `trialing` until the first charge.
+    // Never force `active` — that overwrites a prior `customer.subscription.created` with the same timestamp.
+    const prior = (
+      await query<{ trial_ends_at: number; subscription_status: string | null }>("SELECT trial_ends_at, subscription_status FROM families WHERE id = ?", [familyId])
+    )[0];
+    const priorStatus = prior?.subscription_status ?? null;
+    // Keep a status subscription events already set; otherwise mirror whether checkout carried the free trial.
+    const status = ["trialing", "active", "past_due", "paused"].includes(priorStatus ?? "")
+      ? priorStatus!
+      : firstChargeAt(Number(prior?.trial_ends_at ?? 0), hadPaidSubscription(priorStatus), now)
+        ? "trialing"
+        : "active";
     // A discount code is used up by the checkout it was applied to.
-    await run("UPDATE families SET stripe_customer = ?, subscription_status = 'active', plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ? WHERE id = ?", [
+    await run("UPDATE families SET stripe_customer = ?, subscription_status = ?, plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ? WHERE id = ?", [
       obj.customer as string,
+      status,
       now,
       at,
       familyId,

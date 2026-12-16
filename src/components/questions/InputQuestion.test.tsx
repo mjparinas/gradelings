@@ -77,6 +77,12 @@ describe("InputQuestion", () => {
     expect(screen.getByLabelText("Your answer: 111111111")).toBeInTheDocument();
   });
 
+  it("keeps the decimal point when a child enters .5", async () => {
+    const attempt = setup({ ...base, keypad: "decimal", answer: "0.5" });
+    await userEvent.keyboard(".5{Enter}");
+    expect(attempt.mock.calls[0][0]).toBe(true);
+  });
+
   it("works with a hardware keyboard", async () => {
     const onAttempt = setup();
     await userEvent.keyboard("12{Enter}");

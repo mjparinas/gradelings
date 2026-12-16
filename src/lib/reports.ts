@@ -9,7 +9,6 @@ import { recentAccuracy, unitLevel } from "./proficiency";
 
 // Numbers for the parent reports, computed from a child's event log.
 
-const DAY = 86_400_000;
 
 export interface DayPoint {
   day: string;
@@ -56,10 +55,10 @@ export interface Report {
   trophies: { id: string; t: number }[];
 }
 
-function startOfDay(t: number): number {
+// Local calendar days can be 23 or 25 hours long.
+function startOfDay(t: number, offset = 0): number {
   const d = new Date(t);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset).getTime();
 }
 
 const shortDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { month: "short", day: "numeric" });
@@ -67,12 +66,12 @@ const shortDate = (t: number) => new Date(t).toLocaleDateString("en-CA", { month
 /** `subjectGrades`: subjects the child practises at another grade (`subjectGrades.ts`); their rows come from that grade. */
 export function buildReport(events: AppEvent[], derived: Derived, grade: GradeId, framework: FrameworkId, periodDays: number, now?: number, subjectGrades: SubjectGrades = {}): Report {
   now ??= Date.now();
-  const end = startOfDay(now) + DAY;
-  const start = end - periodDays * DAY;
-  const prevStart = start - periodDays * DAY;
+  const end = startOfDay(now, 1);
+  const start = startOfDay(end, -periodDays);
+  const prevStart = startOfDay(start, -periodDays);
 
   const days: DayPoint[] = Array.from({ length: periodDays }, (_, i) => {
-    const t = start + i * DAY;
+    const t = startOfDay(start, i);
     return { day: dayKey(t), label: shortDate(t), minutes: 0, answers: 0, correct: 0 };
   });
   const byDay = new Map(days.map((d) => [d.day, d]));
@@ -119,11 +118,11 @@ export function buildReport(events: AppEvent[], derived: Derived, grade: GradeId
   const monday = (() => {
     const d = new Date(startOfDay(now));
     const dow = (d.getDay() + 6) % 7;
-    return d.getTime() - dow * DAY;
+    return startOfDay(d.getTime(), -dow);
   })();
   for (let w = 11; w >= 0; w--) {
-    const ws = monday - w * 7 * DAY;
-    const we = ws + 7 * DAY;
+    const ws = startOfDay(monday, -w * 7);
+    const we = startOfDay(ws, 7);
     let answers = 0;
     let correct = 0;
     for (const e of events) {

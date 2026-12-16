@@ -27,6 +27,11 @@ function remember(v: string) {
   }
 }
 
+/** Clears the local choice when it was that child (e.g. the child was deleted). Sync drops the server row. */
+export function forgetPushTarget(profileId: string): void {
+  if (savedTarget() === profileId) remember("");
+}
+
 export function urlBase64ToBytes(b64: string): Uint8Array {
   const pad = "=".repeat((4 - (b64.length % 4)) % 4);
   const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
@@ -62,12 +67,27 @@ export async function enablePush(target: PushTarget): Promise<string> {
   return "";
 }
 
-export async function disablePush(): Promise<void> {
-  remember("");
-  if (!pushSupported()) return;
+/** Turns notifications off. Returns an error string when the server couldn't be told (e.g. offline). */
+export async function disablePush(): Promise<string> {
+  if (!pushSupported()) {
+    remember("");
+    return "";
+  }
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription();
-  if (!sub) return;
-  await fetch("/api/push/", { method: "DELETE", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => null);
+  if (!sub) {
+    remember("");
+    return "";
+  }
+  // Only clear the local choice after the server forgets the device, so an offline "Nobody" can't leave pushes on.
+  const res = await fetch("/api/push/", {
+    method: "DELETE",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ endpoint: sub.endpoint }),
+  }).catch(() => null);
+  if (!res?.ok) return "You're offline. Try again when connected.";
   await sub.unsubscribe().catch(() => false);
+  remember("");
+  return "";
 }
