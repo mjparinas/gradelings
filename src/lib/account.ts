@@ -161,7 +161,7 @@ export async function startCheckout(interval: "month" | "year") {
 
 /** Leaves for a Stripe page; the way back skips the PIN gate once (src/lib/billingReturn.ts). */
 export function goToStripe(url: string) {
-  grantBillingPass();
+  grantBillingPass(Date.now(), useStore.getState().pin?.hash ?? null);
   window.location.href = url;
 }
 

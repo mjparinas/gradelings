@@ -23,6 +23,10 @@ export interface Unfinished {
   ms: number;
   /** When it was last saved. */
   at: number;
+  /** Question pick seed so a resumed practice or challenge lesson asks the same questions. */
+  seed?: number;
+  /** Recent unit or fact keys for adaptive modes (review, facts, speed). */
+  recent?: string[];
 }
 
 const key = (profileId: string) => `gradelings.resume.${profileId}`;

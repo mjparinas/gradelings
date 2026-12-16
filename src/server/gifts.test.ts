@@ -40,8 +40,8 @@ let ip = 0;
 const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
   new Request(`http://localhost${path}`, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `10.2.0.${++ip}`, ...headers }, body: JSON.stringify(body) });
 
-function event(id: string, session: Record<string, unknown>): Request {
-  const payload = JSON.stringify({ id, created: Math.floor(Date.now() / 1000), type: "checkout.session.completed", data: { object: session } });
+function event(id: string, session: Record<string, unknown>, type = "checkout.session.completed"): Request {
+  const payload = JSON.stringify({ id, created: Math.floor(Date.now() / 1000), type, data: { object: session } });
   const t = Math.floor(Date.now() / 1000);
   const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
   return new Request("http://localhost/api/billing/webhook/", { method: "POST", headers: { "stripe-signature": sig }, body: payload });
@@ -112,6 +112,14 @@ describe("a paid gift checkout", () => {
     await webhook.POST(event("evt_x4", paidGift("cs_x4", { mode: "subscription" })));
     await webhook.POST(event("evt_x5", paidGift("cs_x5", { currency: "eur" })));
     expect(await giftCodes()).toHaveLength(before);
+  });
+
+  it("fulfils a gift when async payment succeeds after checkout completed unpaid", async () => {
+    const session = paidGift("cs_async", { payment_status: "unpaid" });
+    await webhook.POST(event("evt_async_done", session));
+    expect((await giftCodes()).filter((c) => c.note === "Gift cs_async")).toHaveLength(0);
+    await webhook.POST(event("evt_async_pay", { ...session, payment_status: "paid" }, "checkout.session.async_payment_succeeded"));
+    expect((await giftCodes()).filter((c) => c.note === "Gift cs_async")).toHaveLength(1);
   });
 
   it("still makes the code when the buyer's email is missing, but sends nothing", async () => {

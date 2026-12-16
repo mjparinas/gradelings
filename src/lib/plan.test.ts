@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canUse, currencyFor, CURRENCY_NAME, firstChargeAt, pricesFor, PRICES_BY_CURRENCY, MIN_TRIAL_CARRY_MS, FREE_UNITS_PER_COURSE, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, PRICES, trialDaysLeft, unitOpen, upgradeOffer } from "./plan";
+import { canUse, currencyFor, CURRENCY_NAME, featureForMode, firstChargeAt, hadPaidSubscription, pricesFor, PRICES_BY_CURRENCY, MIN_TRIAL_CARRY_MS, FREE_UNITS_PER_COURSE, hasCodeAccess, hasOpenSubscription, hasPaidPlan, isLifetime, isPaused, isPremium, LIFETIME_ACCESS, MAX_CHILDREN, PRICES, trialDaysLeft, unitOpen, upgradeOffer } from "./plan";
 import type { FamilyInfo } from "./model";
 
 const family = (overrides: Partial<FamilyInfo> = {}) => ({
@@ -72,7 +72,18 @@ describe("family plan access", () => {
     expect(isPremium(expired, 100)).toBe(false);
     expect(trialDaysLeft(expired, 100)).toBe(0);
     expect(canUse(expired, "fullReports", 100)).toBe(false);
+    expect(unitOpen(expired, -1, 100)).toBe(false);
     expect([0, 1, 2, FREE_UNITS_PER_COURSE].map((index) => unitOpen(expired, index, 100))).toEqual([true, true, false, false]);
+  });
+
+  it("maps session modes to premium features", () => {
+    expect(featureForMode("adventure")).toBe("adventure");
+    expect(featureForMode("review")).toBe("review");
+    expect(featureForMode("speed")).toBe("speed");
+    expect(featureForMode("facts")).toBe("facts");
+    expect(featureForMode("challenge")).toBe("challenge");
+    expect(featureForMode("practice")).toBeNull();
+    expect(featureForMode("daily")).toBeNull();
   });
 
   it("covers five children on one family plan", () => {
@@ -100,6 +111,21 @@ describe("first charge when subscribing during the trial", () => {
   });
   it("never gives a second trial to a family that had a paid plan", () => {
     expect(firstChargeAt(now + 10 * 86_400_000, true, now)).toBeNull();
+  });
+});
+
+describe("hadPaidSubscription", () => {
+  it("treats abandoned Checkout statuses as not subscribed before", () => {
+    expect(hadPaidSubscription(null)).toBe(false);
+    expect(hadPaidSubscription("incomplete")).toBe(false);
+    expect(hadPaidSubscription("incomplete_expired")).toBe(false);
+    expect(hadPaidSubscription("active")).toBe(true);
+    expect(hadPaidSubscription("canceled")).toBe(true);
+  });
+
+  it("still carries trial days when checkout never finished", () => {
+    const now = 1_000_000_000_000;
+    expect(firstChargeAt(now + 10 * 86_400_000, hadPaidSubscription("incomplete"), now)).toBe(now + 10 * 86_400_000);
   });
 });
 

@@ -3,7 +3,22 @@ import { createHash, randomBytes } from "node:crypto";
 import { batch, query, run } from "./db";
 import { hashPassword, newId } from "./auth";
 import { releaseTeacherAccounts } from "./classroom";
+import { liveClassStatements } from "./live";
 import { removeStudentsOfOwner } from "./students";
+
+function deleteClassesOwnedBy(parentId: string): { sql: string; args: (string | number)[] }[] {
+  const owned = "SELECT id FROM classes WHERE owner_parent_id = ?";
+  const args: (string | number)[] = [parentId];
+  return [
+    { sql: `DELETE FROM class_members WHERE class_id IN (${owned})`, args },
+    { sql: `DELETE FROM class_teachers WHERE class_id IN (${owned})`, args },
+    { sql: `DELETE FROM class_invites WHERE class_id IN (${owned})`, args },
+    { sql: `DELETE FROM class_assignments WHERE class_id IN (${owned})`, args },
+    { sql: `DELETE FROM class_assignment_students WHERE class_id IN (${owned})`, args },
+    ...liveClassStatements(owned, args),
+    { sql: "DELETE FROM classes WHERE owner_parent_id = ?", args },
+  ];
+}
 
 // A second adult on a family: another sign-in (same email-and-password rules as any parent) that shares the family's
 // children, reports and settings. The owner (the account that made the family and pays) invites by email, can see and
@@ -100,6 +115,7 @@ export async function removeAdult(familyId: string, parentId: string): Promise<b
   await releaseTeacherAccounts([parentId]);
   await removeStudentsOfOwner([parentId]);
   await batch([
+    ...deleteClassesOwnedBy(parentId),
     { sql: "DELETE FROM sessions WHERE parent_id = ?", args: [parentId] },
     { sql: "DELETE FROM auth_tokens WHERE parent_id = ?", args: [parentId] },
     { sql: "DELETE FROM unsub_tokens WHERE parent_id = ?", args: [parentId] },

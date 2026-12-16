@@ -9,6 +9,9 @@ import { MAINTENANCE_HEADER, MAINTENANCE_SYNC_MESSAGE } from "./maintenance";
 import type { AppEvent, ChildSettings, FamilyInfo, Profile } from "./model";
 import { reportHandled } from "./reportError";
 import { useStore } from "./store";
+import { syncGeneration } from "./syncGen";
+
+export { bumpSyncGeneration } from "./syncGen";
 
 // Offline-first sync. Everything is saved on the device first; whenever the
 // device is online and a parent has signed in, unsent events go up and new
@@ -44,6 +47,7 @@ export function syncNow(): Promise<void> {
 }
 
 async function doSync(): Promise<void> {
+  const gen = syncGeneration();
   const store = useStore.getState();
   if (!store.ready) return;
   if (!store.family.account) {
@@ -88,7 +92,9 @@ async function doSync(): Promise<void> {
       const known = state.sync.epoch;
       const replaced = Boolean(data.epoch && known && data.epoch !== known);
       if (replaced) await localdb.markAllUnsynced();
+      if (syncGeneration() !== gen) return;
       useStore.getState().mergeRemote(data);
+      if (syncGeneration() !== gen) return;
       useStore.getState().setSync({
         cursor: replaced ? 0 : data.cursor,
         epoch: data.epoch ?? known,
@@ -98,6 +104,7 @@ async function doSync(): Promise<void> {
       });
       if (!replaced && !data.more && events.length < BATCH) break;
     }
+    if (syncGeneration() !== gen) return;
     useStore.getState().setSync({ status: "idle" });
   } catch (e) {
     useStore.getState().setSync({ status: navigator.onLine ? "error" : "offline", error: syncErrorMessage(e) });

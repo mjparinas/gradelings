@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgeBand } from "@/content/types";
 import { PROBLEM_COUNT, storySet } from "@/content/storyProblems";
+import { dayKey } from "@/lib/model";
 import { BandProvider } from "../band";
 
 const h = vi.hoisted(() => ({ go: vi.fn(), log: vi.fn() }));
@@ -20,7 +21,7 @@ vi.mock("./Treasures", () => ({ TreasureBack: () => <button type="button">Back t
 import { StoryProblems } from "./StoryProblems";
 
 const show = (band: AgeBand = "middle") => render(<BandProvider value={band}>{<StoryProblems />}</BandProvider>);
-const set = (band: AgeBand = "middle") => storySet(band, `p1:${new Date().toISOString().slice(0, 10)}:0`);
+const set = (band: AgeBand = "middle") => storySet(band, `p1:${dayKey(Date.now())}:0`);
 
 beforeEach(() => {
   h.go.mockClear();
@@ -72,7 +73,7 @@ describe("StoryProblems", () => {
       fireEvent.click(screen.getByRole("button", { name: /Next|Finish/ }));
     }
     fireEvent.click(screen.getByRole("button", { name: "More story problems" }));
-    const second = storySet("middle", `p1:${new Date().toISOString().slice(0, 10)}:1`);
+    const second = storySet("middle", `p1:${dayKey(Date.now())}:1`);
     expect(screen.getByText(second[0].prompt)).toBeInTheDocument();
   });
 

@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgeBand } from "@/content/types";
 import { RHYMES, rhymeQuiz } from "@/content/rhymes";
+import { dayKey } from "@/lib/model";
 import { BandProvider } from "../band";
 
 const h = vi.hoisted(() => ({ go: vi.fn(), log: vi.fn(), speak: vi.fn(), autoRead: false }));
@@ -21,7 +22,7 @@ import { RhymeLibrary, RhymeReader } from "./Rhymes";
 
 const show = (ui: React.ReactElement, band: AgeBand = "little") => render(<BandProvider value={band}>{ui}</BandProvider>);
 const rhyme = RHYMES[0];
-const quiz = () => rhymeQuiz(rhyme, `p1:${new Date().toISOString().slice(0, 10)}:0`);
+const quiz = () => rhymeQuiz(rhyme, `p1:${dayKey(Date.now())}:0`);
 
 beforeEach(() => {
   h.go.mockClear();

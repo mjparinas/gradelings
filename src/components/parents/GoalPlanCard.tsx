@@ -43,7 +43,7 @@ function dayLabel(day: string, locale: string): string {
 export function GoalPlanCard({ p }: { p: Profile }) {
   const on = useFlag("goal-plans");
   const family = useStore((s) => s.family);
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const say = useSay();
   if (!on) return null;
   if (!canUse(family, "goalPlan")) {

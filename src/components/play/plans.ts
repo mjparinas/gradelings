@@ -97,6 +97,8 @@ export interface PlanInput {
   goalUnits?: readonly string[];
   /** Open non-timed sessions with up to two gentler or familiar confidence-building questions. */
   warmStart?: boolean;
+  /** Fixes question picks for practice and challenge (and resume). */
+  seed?: number;
 }
 
 /** How many questions "Just 5" asks. */
@@ -120,56 +122,61 @@ export function makePlan(input: PlanInput): Plan | null {
 
   if (mode === "practice" || mode === "challenge") {
     const ref = getUnitRef(scope, framework);
-    if (!ref) return null;
-    const challenge = mode === "challenge";
-    const skill = mode === "practice" && input.skill ? ref.unit.skills?.find((s) => s.id === input.skill) : undefined;
-    const difficulty = challenge ? 3 : difficultyFromMastery(derived.units[ref.key]?.mastery);
-    let qs = challenge ? ref.unit.generate({ difficulty }) : skill ? skill.generate({ difficulty }) : generateFor(ref, difficulty, input.readingLevel);
-    if (challenge) {
-      while (qs.length < 10) qs = [...qs, ...ref.unit.generate({ difficulty })];
-      qs = qs.slice(0, 10);
-    }
-    const items = qs.map((question) => ({ question, diff: difficulty }));
-    if (!challenge && !skill && input.warmStart && difficulty > 1 && items.length > WARM_START_QUESTIONS) {
-      // Gentler openers, then the usual difficulty — every prompt unique so a warm-up never
-      // repeats a question the child will see again in the same lesson (generators can collide).
-      const warmDiff = (difficulty - 1) as 1 | 2;
-      const total = items.length;
-      const used = new Set<string>();
-      const take = (diff: 1 | 2 | 3, n: number, prefer: Question[] = []) => {
-        const out: { question: Question; diff: 1 | 2 | 3 }[] = [];
-        const absorb = (pool: Question[]) => {
-          for (const q of pool) {
-            if (used.has(q.prompt)) continue;
-            used.add(q.prompt);
-            out.push({ question: q, diff });
-            if (out.length >= n) return;
+    if (!ref || !allowed(ref)) return null;
+    return withSeed(
+      input.seed ?? hashSeed(`${input.profileId}:${mode}:${scope}:${input.skill ?? ""}`),
+      () => {
+        const challenge = mode === "challenge";
+        const skill = mode === "practice" && input.skill ? ref.unit.skills?.find((s) => s.id === input.skill) : undefined;
+        const difficulty = challenge ? 3 : difficultyFromMastery(derived.units[ref.key]?.mastery);
+        let qs = challenge ? ref.unit.generate({ difficulty }) : skill ? skill.generate({ difficulty }) : generateFor(ref, difficulty, input.readingLevel);
+        if (challenge) {
+          while (qs.length < 10) qs = [...qs, ...ref.unit.generate({ difficulty })];
+          qs = qs.slice(0, 10);
+        }
+        const items = qs.map((question) => ({ question, diff: difficulty }));
+        if (!challenge && !skill && input.warmStart && difficulty > 1 && items.length > WARM_START_QUESTIONS) {
+          // Gentler openers, then the usual difficulty — every prompt unique so a warm-up never
+          // repeats a question the child will see again in the same lesson (generators can collide).
+          const warmDiff = (difficulty - 1) as 1 | 2;
+          const total = items.length;
+          const used = new Set<string>();
+          const take = (diff: 1 | 2 | 3, n: number, prefer: Question[] = []) => {
+            const out: { question: Question; diff: 1 | 2 | 3 }[] = [];
+            const absorb = (pool: Question[]) => {
+              for (const q of pool) {
+                if (used.has(q.prompt)) continue;
+                used.add(q.prompt);
+                out.push({ question: q, diff });
+                if (out.length >= n) return;
+              }
+            };
+            absorb(prefer);
+            for (let tries = 0; out.length < n && tries < 8; tries++) absorb(generateFor(ref, diff, input.readingLevel));
+            return out;
+          };
+          const warm = take(warmDiff, WARM_START_QUESTIONS);
+          const later = take(difficulty, total - WARM_START_QUESTIONS, items.slice(WARM_START_QUESTIONS).map((it) => it.question));
+          if (warm.length === WARM_START_QUESTIONS && later.length === total - WARM_START_QUESTIONS) {
+            items.splice(0, total, ...warm, ...later);
           }
+        }
+        return {
+          mode,
+          scope,
+          title: challenge ? `${ref.unit.title} Challenge` : skill ? skill.title : ref.unit.title,
+          icon: challenge ? "🛡️" : ref.unit.emoji,
+          total: items.length,
+          // Pre-K Challenges have no clock: four-year-olds can't read one, and racing it isn't the point.
+          timeLimit: challenge && grade !== "pk" ? (band === "little" ? 420 : 300) : undefined,
+          retries: !challenge,
+          feedback: "bar" as const,
+          skill: skill?.id,
+          next: ({ index }) =>
+            items[index] ? { question: items[index].question, unitKey: ref.key, difficulty: items[index].diff, ...(skill ? { skill: skill.id } : {}) } : undefined,
         };
-        absorb(prefer);
-        for (let tries = 0; out.length < n && tries < 8; tries++) absorb(generateFor(ref, diff, input.readingLevel));
-        return out;
-      };
-      const warm = take(warmDiff, WARM_START_QUESTIONS);
-      const later = take(difficulty, total - WARM_START_QUESTIONS, items.slice(WARM_START_QUESTIONS).map((it) => it.question));
-      if (warm.length === WARM_START_QUESTIONS && later.length === total - WARM_START_QUESTIONS) {
-        items.splice(0, total, ...warm, ...later);
-      }
-    }
-    return {
-      mode,
-      scope,
-      title: challenge ? `${ref.unit.title} Challenge` : skill ? skill.title : ref.unit.title,
-      icon: challenge ? "🛡️" : ref.unit.emoji,
-      total: items.length,
-      // Pre-K Challenges have no clock: four-year-olds can't read one, and racing it isn't the point.
-      timeLimit: challenge && grade !== "pk" ? (band === "little" ? 420 : 300) : undefined,
-      retries: !challenge,
-      feedback: "bar",
-      skill: skill?.id,
-      next: ({ index }) =>
-        items[index] ? { question: items[index].question, unitKey: ref.key, difficulty: items[index].diff, ...(skill ? { skill: skill.id } : {}) } : undefined,
-    };
+      },
+    );
   }
 
   if (mode === "daily") {

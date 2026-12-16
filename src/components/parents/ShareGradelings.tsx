@@ -20,7 +20,7 @@ const noSubscribe = () => () => {};
  */
 export function ShareGradelings() {
   const on = useFlag("share-good-week");
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const student = useStore((s) => Boolean(s.family.account?.student));
   const events = useStore((s) => s.events);
   const profiles = useStore((s) => s.profiles);

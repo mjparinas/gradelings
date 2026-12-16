@@ -30,7 +30,7 @@ export function PracticeSheetPage({ childId }: { childId?: string }) {
   const [round, setRound] = useState(0);
   const say = useSay();
   const locale = useLocale();
-  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => false);
+  const inStoreApp = useSyncExternalStore(noSubscribe, isStoreApp, () => true);
   const open = canUse(family, "practiceSheets", now);
   const subjects = settings?.enabledSubjects;
   const sheet = useMemo(() => {

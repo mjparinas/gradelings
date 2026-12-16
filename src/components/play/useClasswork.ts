@@ -25,7 +25,7 @@ export function useClasswork(): Assigned[] {
   return useMemo(() => {
     const seen = new Set<string>();
     const out: Assigned[] = [];
-    for (const c of classwork) {
+    for (const c of classwork ?? []) {
       if (c.profileId !== profile?.id) continue;
       for (const key of c.unitKeys) {
         const ref = getUnitRef(key, profile?.framework);

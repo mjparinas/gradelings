@@ -130,7 +130,7 @@ describe("rewardReferrer", () => {
     expect(Number((await row(b)).trial_ends_at)).toBe(now + plan.REFERRAL_BONUS_DAYS * DAY);
   });
 
-  it.each(["active", "trialing", "past_due"])("moves a %s simulated subscriber's renewal date, not their trial", async (status) => {
+  it.each(["active", "trialing", "past_due", "paused"])("moves a %s simulated subscriber's renewal date, not their trial", async (status) => {
     const now = Date.now();
     const trial = now + 2 * DAY;
     const end = now + 10 * DAY;
