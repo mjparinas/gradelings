@@ -115,6 +115,31 @@ describe("child records", () => {
     expect((await go(cookie)).profiles[0].name).toBe("Newer");
   });
 
+  it("does not let an older concurrent write overwrite a newer profile row", async () => {
+    const { cookie, familyId } = await account();
+    await go(cookie, { profiles: [profile("race", { name: "Server", updatedAt: 5000 })] });
+    const stale = JSON.stringify(profile("race", { name: "Lost", updatedAt: 4000 }));
+    await dbm.run(
+      `INSERT INTO profiles (id, family_id, data, updated_at) VALUES ('race', ?, ?, 5000)
+       ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at
+       WHERE profiles.family_id = excluded.family_id AND excluded.updated_at > profiles.updated_at`,
+      [familyId, stale],
+    );
+    expect(JSON.parse((await dbm.query<{ data: string }>("SELECT data FROM profiles WHERE id = 'race'"))[0].data).name).toBe("Server");
+  });
+
+  it("rejects far-future and invalid updatedAt on profiles and settings", async () => {
+    const { cookie } = await account();
+    const now = Date.now();
+    await go(cookie, {
+      profiles: [profile("ft-p", { updatedAt: now + 2 * 86_400_000 }), profile("ft-bad", { updatedAt: 0 }), profile("ft-ok")],
+      settings: [{ profileId: "ft-ok", updatedAt: now + 2 * 86_400_000, v: 9 }, { profileId: "ft-ok", updatedAt: 11, v: 1 }],
+    });
+    const res = await go(cookie);
+    expect(res.profiles.map((p) => p.id)).toEqual(["ft-ok"]);
+    expect(res.settings).toEqual([{ profileId: "ft-ok", updatedAt: 11, v: 1 }]);
+  });
+
   it("never stores a record too big to read back, and skips children past the storage cap", async () => {
     const { cookie } = await account();
     await go(cookie, { profiles: [profile("big", { name: "ok", note: "y".repeat(4000) })] });

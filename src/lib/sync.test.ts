@@ -10,6 +10,18 @@ vi.mock("./localdb", () => ({
   deleteProfileEvents: vi.fn(),
   clearAll: vi.fn(),
   unsyncedEvents: vi.fn(async (limit: number) => db.unsynced.filter((e) => !db.synced.has(e.id)).slice(0, limit)),
+  supplementUnsynced: vi.fn(async (fromDb: AppEvent[], candidates: AppEvent[], limit: number) => {
+    const have = new Set(fromDb.map((e) => e.id));
+    const out = [...fromDb];
+    for (const e of candidates) {
+      if (out.length >= limit) break;
+      if (!have.has(e.id) && !db.synced.has(e.id)) {
+        out.push(e);
+        have.add(e.id);
+      }
+    }
+    return out;
+  }),
   markSynced: vi.fn(async (ids: string[]) => ids.forEach((id) => db.synced.add(id))),
   markAllUnsynced: vi.fn(async () => db.synced.clear()),
 }));

@@ -7,7 +7,7 @@ import { LinkCard } from "../AccountLinkPage";
 export function ResetForm() {
   const [token, setToken] = useState<string | null>(null);
   const [password, setPassword] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "done" | "mfa">("idle");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -29,15 +29,25 @@ export function ResetForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ token, password }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; mfaRequired?: boolean };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.");
-      setState("done");
+      setState(data.mfaRequired ? "mfa" : "done");
     } catch (err) {
       setError((err as Error).message);
       setState("idle");
     }
   }
 
+  if (state === "mfa") {
+    return (
+      <LinkCard title="Password changed">
+        <p className="font-read text-lg">Your password is updated. Sign in with it and your two-step code — any other devices were signed out.</p>
+        <Link href="/account/sign-in/" className="btn btn-good min-h-14 text-xl">
+          Sign in
+        </Link>
+      </LinkCard>
+    );
+  }
   if (state === "done") {
     return (
       <LinkCard title="Password changed">

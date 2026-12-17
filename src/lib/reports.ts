@@ -113,26 +113,27 @@ export function buildReport(events: AppEvent[], derived: Derived, grade: GradeId
   totals.activeDays = days.filter((d) => d.answers > 0).length;
   totals.avgSeconds = totals.answers ? ms / totals.answers / 1000 : 0;
 
-  // Weekly accuracy for the last 12 weeks (Monday to Sunday).
-  const weeks: WeekPoint[] = [];
+  // Weekly accuracy for the last 12 weeks (Monday to Sunday) — one pass over events, not 12.
+  // Week edges use local calendar days (startOfDay) so DST weeks stay correct.
   const monday = (() => {
     const d = new Date(startOfDay(now));
     const dow = (d.getDay() + 6) % 7;
     return startOfDay(d.getTime(), -dow);
   })();
-  for (let w = 11; w >= 0; w--) {
-    const ws = startOfDay(monday, -w * 7);
-    const we = startOfDay(ws, 7);
-    let answers = 0;
-    let correct = 0;
-    for (const e of events) {
-      if (e.type === "answer" && e.t >= ws && e.t < we) {
-        answers++;
-        if (e.correct) correct++;
-      }
-    }
-    weeks.push({ start: dayKey(ws), label: shortDate(ws), answers, accuracy: answers >= 5 ? correct / answers : null });
+  const weekStarts = Array.from({ length: 12 }, (_, i) => startOfDay(monday, (i - 11) * 7));
+  const weekEndMs = startOfDay(monday, 7);
+  const weekBuckets = Array.from({ length: 12 }, () => ({ answers: 0, correct: 0 }));
+  for (const e of events) {
+    if (e.type !== "answer" || e.t < weekStarts[0] || e.t >= weekEndMs) continue;
+    let w = 11;
+    while (w > 0 && e.t < weekStarts[w]) w--;
+    weekBuckets[w].answers++;
+    if (e.correct) weekBuckets[w].correct++;
   }
+  const weeks: WeekPoint[] = weekBuckets.map((b, i) => {
+    const ws = weekStarts[i];
+    return { start: dayKey(ws), label: shortDate(ws), answers: b.answers, accuracy: b.answers >= 5 ? b.correct / b.answers : null };
+  });
 
   // French is opt-in, so its units only appear once the child has started them.
   // A subject set to another grade lists that grade's units, plus any of the child's own grade's units already started.

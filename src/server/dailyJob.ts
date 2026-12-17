@@ -1,6 +1,8 @@
 import "server-only";
 import { teacherOnly } from "@/server/audience";
 import { loadChildData, loadChildReport, familyProfileIds } from "@/server/reportData";
+import { buildReport } from "@/lib/reports";
+import { subjectGradesFor } from "@/lib/subjectGrades";
 import { getUnitRef, loadGrade } from "@/content";
 import { assignedAt, assignmentDue, familyClasswork, assignmentGoals, assignmentKeys, assignmentStarts, classGrades, classProgressAndMisses, type ClassRow } from "@/server/classroom";
 import { classDigestLines } from "@/lib/classDigest";
@@ -572,16 +574,22 @@ async function weeklyReports(ctx: Ctx): Promise<boolean> {
       const profiles: Profile[] = [];
       const showHomework = await isFlagOn("parent-homework", p.family_id);
       const showExtras = await isFlagOn("weekly-email-extras", p.family_id);
+      const subjectLevels = await isFlagOn("subject-levels", p.family_id);
       const classwork = showHomework ? await familyClasswork(p.family_id, now) : [];
       const familyRow = (await isFlagOn("goal-plans", p.family_id)) ? await getFamilyRow(p.family_id) : undefined;
       const showGoals = Boolean(familyRow && canUse(toFamilyInfo(familyRow, p.email), "goalPlan", now));
       for (const id of await familyProfileIds(p.family_id)) {
-        const r = await loadChildData(p.family_id, id, 7, now);
+        // One history load: on the first Sunday build both the week and month reports from it.
+        const r = await loadChildData(p.family_id, id, firstSunday ? 30 : 7, now);
         if (!r) continue;
         profiles.push(r.profile);
-        const t = r.report.totals;
-        const month = firstSunday ? (await loadChildReport(p.family_id, id, 30, now))?.report : undefined;
-        const next = r.report.needs[0]?.ref;
+        const subjectGrades = r.settings && subjectLevels ? subjectGradesFor(r.profile, r.settings) : {};
+        const weekReport = firstSunday
+          ? buildReport(r.events, r.derived, r.profile.grade, r.profile.framework, 7, now, subjectGrades)
+          : r.report;
+        const t = weekReport.totals;
+        const month = firstSunday ? r.report : undefined;
+        const next = weekReport.needs[0]?.ref;
         const homework = await weeklyHomework(r, classwork, now);
         children.push({
           name: r.profile.name,
@@ -590,7 +598,7 @@ async function weeklyReports(ctx: Ctx): Promise<boolean> {
           answers: t.answers,
           days: t.activeDays,
           accuracy: t.answers ? Math.round((t.correct / t.answers) * 100) : null,
-          strength: r.report.strengths[0]?.ref.unit.title,
+          strength: weekReport.strengths[0]?.ref.unit.title,
           next: next?.unit.title,
           homework: homework.lines,
           goal: showGoals ? await weeklyGoal(r, toCountryCode(p.country), now) : [],

@@ -14,8 +14,12 @@ export async function POST(req: Request) {
   const row = await getFamilyRow(session.familyId);
   if (!row || !countryOf(toCountryCode(row.country)).parentalConsent) return error(400, "Only families in the United States are asked for this permission.");
   const body = (await readJson(req)) as { agree?: unknown; withdraw?: unknown } | null;
-  if (body?.withdraw === true) await revokeConsent(session.familyId);
-  else if (body?.agree === true) await recordConsent(session.familyId, "email-plus", session.email, appOrigin(req));
+  // Withdrawing deletes every child's server data — only the family owner may do that here.
+  // The email-token path (`/api/account/consent/withdraw/`) stays available for COPPA.
+  if (body?.withdraw === true) {
+    if (!session.owner) return error(403, "Only the person who made the family account can withdraw this permission.");
+    await revokeConsent(session.familyId);
+  } else if (body?.agree === true) await recordConsent(session.familyId, "email-plus", session.email, appOrigin(req));
   else return error(400, "Please tick the box to agree.");
   const fresh = await getFamilyRow(session.familyId);
   return json({ family: toFamilyInfo(fresh!, session.email, session.verified, false, !session.owner) });
