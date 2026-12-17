@@ -145,6 +145,8 @@ function SessionClock({
   onTimeUp: () => void;
 }) {
   const [now, setNow] = useState(() => Date.now());
+  // Mirror of heldFor for display — reading a ref during render trips react-hooks/refs.
+  const [heldMs, setHeldMs] = useState(0);
   const lastTick = useRef(0);
   const hideTimers = timers === "hidden";
 
@@ -153,14 +155,17 @@ function SessionClock({
     let last = Date.now();
     const t = setInterval(() => {
       const tick = Date.now();
-      if (isLivePaused()) heldFor.current += tick - last;
+      if (isLivePaused()) {
+        heldFor.current += tick - last;
+        setHeldMs(heldFor.current);
+      }
       last = tick;
       setNow(tick);
     }, 250);
     return () => clearInterval(t);
   }, [running, heldFor]);
 
-  const elapsed = (now - started - heldFor.current) / 1000;
+  const elapsed = (now - started - heldMs) / 1000;
   const remaining = timeLimit ? timeLimit - elapsed : undefined;
 
   useEffect(() => {
@@ -321,10 +326,12 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
 
   // A lesson picked up again carries on its clock from where it stopped.
   const [started] = useState(() => Date.now() - (resume?.ms ?? 0));
-  const recent = useRef<string[]>(resume?.recent ?? []);
+  const recentStart = resume?.recent ?? [];
+  const recent = useRef<string[]>(recentStart);
   const startAt = resume?.results.length ?? 0;
   const [index, setIndex] = useState(startAt);
-  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: recent.current, derived: startDerived }));
+  // Use the resume list (not recent.current) so the lazy init does not read a ref during render.
+  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: recentStart, derived: startDerived }));
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [status, setStatus] = useState<Status>("answering");
   const [misses, setMisses] = useState(0);
@@ -342,14 +349,16 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
   const [showSteps, setShowSteps] = useState(false);
   // A unit's help video is also offered once, before its first question, the first time a child starts that unit.
   const videoIntroOn = videosOn && !!family && canUse(family, "videoHelp") && plan.retries && !resume;
-  const introduced = useRef(new Set<string>());
+  const firstNeedsIntro =
+    videoIntroOn && item && !item.fact && !!helpVideoFor(item.unitKey) && !startDerived.units[item.unitKey]?.attempts;
+  const introduced = useRef(new Set<string>(firstNeedsIntro && item ? [item.unitKey] : []));
   const needsIntro = (it: Item | undefined) => {
     if (!videoIntroOn || !it || it.fact || introduced.current.has(it.unitKey)) return false;
     introduced.current.add(it.unitKey);
     return !!helpVideoFor(it.unitKey) && !startDerived.units[it.unitKey]?.attempts;
   };
-  const [showVideo, setShowVideo] = useState(() => needsIntro(item));
-  const [videoIntro, setVideoIntro] = useState(showVideo);
+  const [showVideo, setShowVideo] = useState(Boolean(firstNeedsIntro));
+  const [videoIntro, setVideoIntro] = useState(Boolean(firstNeedsIntro));
   const [flash, setFlash] = useState<"good" | "bad" | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const loggedUpTo = useRef(0);
