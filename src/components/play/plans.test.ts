@@ -103,6 +103,17 @@ describe("makePlan", () => {
     expect(makePlan(input({ mode: "practice", scope: "2/math/not-a-unit" }))).toBeNull();
   });
 
+  it("opens a teacher-assigned unit even when the free plan would lock it", () => {
+    expect(makePlan(input({ mode: "practice", scope: UNIT, allowed: () => false }))).toBeNull();
+    expect(makePlan(input({ mode: "practice", scope: UNIT, allowed: () => false, assigned: new Set([UNIT]) }))).toMatchObject({
+      mode: "practice",
+      scope: UNIT,
+    });
+    expect(makePlan(input({ mode: "challenge", scope: UNIT, allowed: () => false, assigned: new Set([UNIT]) }))).toMatchObject({
+      mode: "challenge",
+    });
+  });
+
   it("runs Speed Run as a short flash round with no retries, and only quick questions", () => {
     const run = makePlan(input({ mode: "speed", scope: "math" }));
     expect(run).toMatchObject({ title: "Math Speed Run", timeLimit: 60, retries: false, feedback: "flash" });

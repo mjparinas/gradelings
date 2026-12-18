@@ -7,7 +7,7 @@ import { alertNewCustomer, familyPath, sendAlert } from "@/server/alerts";
 import { recordWebhook } from "@/server/monitor";
 import { recordInvoice, recordRefund } from "@/server/payments";
 import { fulfilGift, isPaidGift } from "@/server/gifts";
-import { verifyWebhook } from "@/server/stripe";
+import { checkoutUsesOurPrice, fetchCheckoutLineItems, verifyWebhook } from "@/server/stripe";
 
 // Stripe tells us when a subscription starts, renews, pauses, resumes, changes or ends.
 // Configure the endpoint in Stripe for: checkout.session.completed,
@@ -65,41 +65,48 @@ async function checkoutSessionPaid(req: Request, event: StripeEvent, obj: Record
   // Only our own subscription checkout. A one-off payment on the same Stripe account (a Payment Link,
   // where a buyer can set client_reference_id themselves) must never unlock the plan.
   const subscription = obj.mode === "subscription" && !!obj.subscription;
-  if (familyId && paid && subscription && !(await isStale(event, familyId, undefined))) {
-    // Match checkout's trial carry (`firstChargeAt`): Stripe's sub is `trialing` until the first charge.
-    // Never force `active` — that overwrites a prior `customer.subscription.created` with the same timestamp.
-    const prior = (
-      await query<{ trial_ends_at: number; subscription_status: string | null }>("SELECT trial_ends_at, subscription_status FROM families WHERE id = ?", [familyId])
-    )[0];
-    const priorStatus = prior?.subscription_status ?? null;
-    // Keep a status subscription events already set; otherwise mirror whether checkout carried the free trial.
-    const status = ["trialing", "active", "past_due", "paused"].includes(priorStatus ?? "")
-      ? priorStatus!
-      : firstChargeAt(Number(prior?.trial_ends_at ?? 0), hadPaidSubscription(priorStatus), now)
-        ? "trialing"
-        : "active";
-    // A discount code is used up by the checkout it was applied to.
-    await run("UPDATE families SET stripe_customer = ?, subscription_status = ?, plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ? WHERE id = ?", [
-      obj.customer as string,
-      status,
-      now,
-      at,
-      familyId,
-    ]);
-    // For a US family, a paid checkout also counts as parental consent under COPPA. Recorded when there is none
-    // yet, but the app never depends on it: the Parent area asks any US family without consent directly.
-    const email = (obj.customer_details as { email?: unknown } | undefined)?.email ?? obj.customer_email;
-    await recordConsent(familyId, "payment", typeof email === "string" ? email : null, appOrigin(req), now);
+  if (!familyId || !paid || !subscription) return;
+  let session = obj;
+  if (!checkoutUsesOurPrice(session) && typeof obj.id === "string" && process.env.STRIPE_SECRET_KEY) {
+    try {
+      const line_items = await fetchCheckoutLineItems(obj.id);
+      session = { ...obj, line_items };
+    } catch {
+      return;
+    }
   }
-}
-
-/** Events can arrive out of order. An older one never overwrites what a newer one already set. */
-async function isStale(event: StripeEvent, familyId: string | undefined, customer: string | undefined): Promise<boolean> {
-  const at = (event.created ?? 0) * 1000;
-  const rows = familyId
-    ? await query<{ billing_event_at: number }>("SELECT billing_event_at FROM families WHERE id = ?", [familyId])
-    : await query<{ billing_event_at: number }>("SELECT billing_event_at FROM families WHERE stripe_customer = ?", [customer ?? ""]);
-  return !!rows[0] && at < Number(rows[0].billing_event_at);
+  if (!checkoutUsesOurPrice(session)) return;
+  const customer = typeof obj.customer === "string" ? obj.customer : "";
+  if (!customer) return;
+  // Match checkout's trial carry (`firstChargeAt`): Stripe's sub is `trialing` until the first charge.
+  // Never force `active` — that overwrites a prior `customer.subscription.created` with the same timestamp.
+  const prior = (
+    await query<{ trial_ends_at: number; subscription_status: string | null; stripe_customer: string | null }>(
+      "SELECT trial_ends_at, subscription_status, stripe_customer FROM families WHERE id = ?",
+      [familyId],
+    )
+  )[0];
+  const bound = prior?.stripe_customer;
+  if (bound && bound !== customer) return;
+  const priorStatus = prior?.subscription_status ?? null;
+  // Keep a status subscription events already set (not paused — checkout ends a pause). Otherwise mirror trial carry.
+  const status = ["trialing", "active", "past_due"].includes(priorStatus ?? "")
+    ? priorStatus!
+    : firstChargeAt(Number(prior?.trial_ends_at ?? 0), hadPaidSubscription(priorStatus), now)
+      ? "trialing"
+      : "active";
+  // A discount code is used up by the checkout it was applied to.
+  const upgraded = await run(
+    `UPDATE families SET stripe_customer = CASE WHEN stripe_customer IS NULL OR stripe_customer = '' THEN ? ELSE stripe_customer END,
+     subscription_status = ?, plan = 'premium', discount_code = NULL, updated_at = ?, billing_event_at = ?
+     WHERE id = ? AND COALESCE(billing_event_at, 0) <= ?`,
+    [customer, status, now, at, familyId, at],
+  );
+  if (!upgraded) return;
+  // For a US family, a paid checkout also counts as parental consent under COPPA. Recorded when there is none
+  // yet, but the app never depends on it: the Parent area asks any US family without consent directly.
+  const email = (obj.customer_details as { email?: unknown } | undefined)?.email ?? obj.customer_email;
+  await recordConsent(familyId, "payment", typeof email === "string" ? email : null, appOrigin(req), now);
 }
 
 async function apply(req: Request, event: StripeEvent, obj: Record<string, unknown>, now: number) {
@@ -135,20 +142,20 @@ async function apply(req: Request, event: StripeEvent, obj: Record<string, unkno
         [obj.id, familyId ?? null, obj.customer as string, reason, now],
       );
     }
-    if (await isStale(event, familyId, obj.customer as string)) return;
     const args = [status, interval, periodEnd, cancelAt, cancelledAt, premium ? "premium" : "free", now, at];
     // A new subscription has used up any discount code, even when its checkout paid later (delayed payment methods).
     const discount = event.type === "customer.subscription.created" ? ", discount_code = NULL" : "";
+    const customer = obj.customer as string;
     if (familyId) {
-      await run(
-        `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?, stripe_customer = COALESCE(stripe_customer, ?)${discount} WHERE id = ?`,
-        [...args, obj.customer as string, familyId],
+      const updated = await run(
+        `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?, stripe_customer = COALESCE(stripe_customer, ?)${discount} WHERE id = ? AND COALESCE(billing_event_at, 0) <= ?`,
+        [...args, customer, familyId, at],
       );
-      if (premium) await run("UPDATE parents SET cancel_comeback_at = NULL WHERE family_id = ? AND family_role = 'owner'", [familyId]);
-    } else {
+      if (updated && premium) await run("UPDATE parents SET cancel_comeback_at = NULL WHERE family_id = ? AND family_role = 'owner'", [familyId]);
+    } else if (customer) {
       await run(
-        `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?${discount} WHERE stripe_customer = ?`,
-        [...args, obj.customer as string],
+        `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?${discount} WHERE stripe_customer = ? AND COALESCE(billing_event_at, 0) <= ?`,
+        [...args, customer, at],
       );
     }
   }

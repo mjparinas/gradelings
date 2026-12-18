@@ -432,6 +432,58 @@ describe("localdb on IndexedDB", () => {
     }
   });
 
+  it("reconnects when the database opens after the timeout and flushes memory", async () => {
+    vi.useFakeTimers();
+    try {
+      const inner = fakeIndexedDB();
+      let finishLateOpen: (() => void) | undefined;
+      vi.stubGlobal("indexedDB", {
+        ...inner,
+        databases: inner.databases.bind(inner),
+        deleteDatabase: inner.deleteDatabase.bind(inner),
+        open(name: string, version?: number) {
+          if (name !== "gradelings") return inner.open(name, version);
+          const late = new FakeRequest<FakeDb>();
+          finishLateOpen = () => {
+            const ver = version ?? inner.dbs.get(name)?.version ?? 1;
+            let entry = inner.dbs.get(name);
+            const upgrade = !entry || entry.version < ver;
+            entry ??= { db: new FakeDb(), version: ver };
+            inner.dbs.set(name, entry);
+            late.result = entry.db;
+            if (upgrade) late.onupgradeneeded?.();
+            late.onsuccess?.();
+          };
+          return late;
+        },
+      });
+      const mod = await load();
+      const saved = mod.setKV("mem", 1);
+      await vi.advanceTimersByTimeAsync(mod.OPEN_TIMEOUT_MS + 1);
+      await saved;
+      await mod.putEvents([ev("late")]);
+      expect(await mod.getKV("mem")).toBe(1);
+      finishLateOpen!();
+      for (let i = 0; i < 20; i++) await vi.advanceTimersByTimeAsync(0);
+      expect(inner.dbs.get("gradelings")!.db.stores.get("kv")!.rows.get("mem")).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("adds store-only events when supplementing unsynced", async () => {
+    const db = await load();
+    await db.putEvents([ev("on-disk")]);
+    await db.markSynced(["on-disk"]);
+    const onDisk = await db.unsyncedEvents();
+    expect(onDisk).toEqual([]);
+    const onlyInApp = [ev("in-memory")];
+    const merged = await db.supplementUnsynced(onDisk, onlyInApp);
+    expect(merged.map((e) => e.id)).toEqual(["in-memory"]);
+    await db.putEvents(onlyInApp);
+    expect((await db.unsyncedEvents()).map((e) => e.id)).toEqual(["in-memory"]);
+  });
+
   it("works from memory when opening is blocked or throws", async () => {
     vi.stubGlobal("indexedDB", {
       open() {

@@ -282,7 +282,7 @@ describe("admin access with two-step sign-in required", () => {
 });
 
 describe("a password reset can't skip the second step", () => {
-  it("leaves the new session short of admin access", async () => {
+  it("changes the password without signing in, so parent APIs stay behind the code too", async () => {
     const address = "reset-admin@example.com";
     const cookie = await newAdmin(address);
     const started = await (await post(cookie, { action: "start" })).json();
@@ -291,12 +291,12 @@ describe("a password reset can't skip the second step", () => {
     const token = await auth.createAuthToken(parent.id, "reset", 60_000);
     const res = await reset.POST(req("/api/auth/reset/", "POST", { token, password: "a brand new password" }));
     expect(res.status).toBe(200);
-    const after = cookieOf(res);
-    await new Promise((r) => setTimeout(r, 5));
-    expect(await (await me(after)).json()).toMatchObject({ ready: false });
-    expect((await stats.GET(req("/api/admin/stats/", "GET", undefined, after))).status).toBe(404);
+    expect(await res.json()).toMatchObject({ ok: true, mfaRequired: true });
+    // No session cookie: the parent must sign in with the new password plus a code.
+    expect(cookieOf(res)).toBe("");
     // The old session was signed out by the reset.
     expect((await me(cookie)).status).toBe(404);
+    expect((await stats.GET(req("/api/admin/stats/", "GET", undefined, cookie))).status).toBe(404);
   });
 });
 

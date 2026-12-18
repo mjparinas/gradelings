@@ -40,6 +40,22 @@ describe("ResetForm", () => {
     expect(screen.getByRole("link", { name: "Go to the Parent area" })).toHaveAttribute("href", "/parents/");
   });
 
+  it("sends a two-step account to sign in instead of opening the Parent area", async () => {
+    openAt("/account/reset/?token=mfa-token");
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: true, mfaRequired: true }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ResetForm />);
+    const save = screen.getByRole("button", { name: "Change password" });
+    await waitFor(() => expect(save).toBeEnabled());
+    await userEvent.type(screen.getByLabelText(/^New password/), "a-new-password");
+    await userEvent.click(save);
+    expect(await screen.findByRole("heading", { name: "Password changed" })).toBeInTheDocument();
+    // The card CTA (btn-good), not the site header's Sign in.
+    const cta = screen.getAllByRole("link", { name: "Sign in" }).find((a) => a.className.includes("btn-good"));
+    expect(cta).toHaveAttribute("href", "/account/sign-in/");
+    expect(screen.queryByRole("link", { name: "Go to the Parent area" })).not.toBeInTheDocument();
+  });
+
   it("says the link isn't valid when there is no token", async () => {
     openAt("/account/reset/");
     render(<ResetForm />);

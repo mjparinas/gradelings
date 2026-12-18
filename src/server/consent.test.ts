@@ -163,6 +163,25 @@ describe("a US family", () => {
     expect(await stored(familyId)).toEqual({ profiles: 0, events: 0, settings: 0 });
   });
 
+  it("refuses a second adult withdrawing consent from the Parent area", async () => {
+    const { cookie, familyId } = await newAccount("us-adult-withdraw@example.com");
+    await sync.POST(post("/api/sync/", { profiles: [child("ua-1", "us-wa")] }, cookie));
+    await consentRoute.POST(post("/api/account/consent/", { agree: true }, cookie));
+    await sync.POST(post("/api/sync/", { profiles: [child("ua-1", "us-wa")], events: [event("ua-e1", "ua-1")] }, cookie));
+    const auth = await import("@/server/auth");
+    const adultId = "adult-ua-1";
+    await dbm.run(
+      "INSERT INTO parents (id, family_id, email, password_hash, created_at, email_verified_at, family_role, role) VALUES (?, ?, ?, '!', ?, ?, 'adult', 'parent')",
+      [adultId, familyId, "adult-ua@example.com", Date.now(), Date.now()],
+    );
+    const { token, maxAge } = await auth.createSession(adultId, familyId);
+    const adultCookie = auth.sessionCookie(token, maxAge).split(";")[0];
+    expect((await consentRoute.POST(post("/api/account/consent/", { withdraw: true }, adultCookie))).status).toBe(403);
+    expect(await stored(familyId)).toMatchObject({ profiles: 1, events: 1 });
+    // The owner can still withdraw.
+    expect((await consentRoute.POST(post("/api/account/consent/", { withdraw: true }, cookie))).status).toBe(200);
+  });
+
   it("tries the delayed confirmation again the next day when it couldn't be sent", async () => {
     const { cookie, familyId } = await newAccount("us-retry@example.com");
     await sync.POST(post("/api/sync/", { profiles: [child("ur-1", "us-wa")] }, cookie));
@@ -181,13 +200,25 @@ describe("a US family", () => {
   });
 
   it("counts a paid checkout as consent, recorded from the webhook", async () => {
+    process.env.STRIPE_PRICE_MONTHLY ??= "price_m";
+    process.env.STRIPE_PRICE_YEARLY ??= "price_y";
     const { cookie, familyId } = await newAccount("us-paid@example.com");
     await sync.POST(post("/api/sync/", { profiles: [child("up-1", "us-wa")] }, cookie));
     const payload = JSON.stringify({
       id: "evt_us_paid",
       created: Math.floor(Date.now() / 1000),
       type: "checkout.session.completed",
-      data: { object: { client_reference_id: familyId, customer: "cus_us", payment_status: "paid", mode: "subscription", subscription: "sub_us", customer_details: { email: "us-paid@example.com" } } },
+      data: {
+        object: {
+          client_reference_id: familyId,
+          customer: "cus_us",
+          payment_status: "paid",
+          mode: "subscription",
+          subscription: "sub_us",
+          customer_details: { email: "us-paid@example.com" },
+          line_items: { data: [{ price: process.env.STRIPE_PRICE_MONTHLY }] },
+        },
+      },
     });
     const t = Math.floor(Date.now() / 1000);
     const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;

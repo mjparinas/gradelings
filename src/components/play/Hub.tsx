@@ -3,7 +3,7 @@
 import { welcomeBack } from "@/lib/streakMoments";
 import { onColour } from "@/lib/contrast";
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { getUnitRef, practiceUnitRefs } from "@/content";
 import { getSubjectMeta } from "@/content/subjects";
 import { refresherUnit, weakest, winUnits } from "@/lib/adaptive";
@@ -108,7 +108,17 @@ export function Hub() {
   const refresher = refresherUnit({ grade: profile.grade, framework: profile.framework, subjectGrades, derived: d, subjects, allowed, now });
   const warmUp = isOn("win-replay") && !little && !isStudent && !d.streak.activeToday && winUnits({ grade: profile.grade, framework: profile.framework, subjectGrades, derived: d, subjects, allowed, now }).length > 0;
   const classwork = useClasswork();
+  // Homework counts from this child's events only (memoized so sibling sync doesn't re-scan).
   const allEvents = useStore((s) => s.events);
+  const homeworkProgress = useMemo(() => {
+    const mine = eventsFor(allEvents, profile);
+    const map = new Map<string, number>();
+    for (const { ref, goal: questions, since } of classwork) {
+      if (!questions) continue;
+      map.set(ref.key, Math.min(questions, homeworkDone(mine, ref.key, since ?? 0)));
+    }
+    return map;
+  }, [classwork, allEvents, profile]);
   // Little kids see one quest at a time, the first not yet done, and no weekly goals.
   const littleQuest = quests.find((q) => !claimed.includes(q.id));
   const unfinished = useUnfinished(dailyDone);
@@ -339,11 +349,11 @@ export function Hub() {
             <span className="text-sm font-semibold text-ink-soft">{classwork[0].className}</span>
           </h2>
           <ul className="flex flex-col gap-2.5">
-            {classwork.map(({ ref, dueAt, goal: questions, since }) => {
+            {classwork.map(({ ref, dueAt, goal: questions }) => {
               const meta = getSubjectMeta(ref.course.subject);
               // Homework with a question count is done once that many are answered (counted on this
               // device, so offline too); otherwise when the unit reaches Proficient.
-              const answered = questions ? Math.min(questions, homeworkDone(eventsFor(allEvents, profile), ref.key, since ?? 0)) : 0;
+              const answered = questions ? (homeworkProgress.get(ref.key) ?? 0) : 0;
               const done = questions ? answered >= questions : unitLevel(d.units[ref.key]) >= 2;
               return (
                 <li key={ref.key}>
