@@ -10,13 +10,21 @@ export async function POST(req: Request) {
   if (password.length < 8 || password.length > 200) return error(400, "Use a password of at least 8 characters.");
   const parentId = await consumeAuthToken(body?.token ?? "", "reset");
   if (!parentId) return error(400, "This link has expired or was already used. Please ask for a new one.");
-  const rows = await query<{ family_id: string; email: string; family_role: string | null }>("SELECT family_id, email, family_role FROM parents WHERE id = ?", [parentId]);
+  const rows = await query<{ family_id: string; email: string; family_role: string | null; totp_enabled_at: number | null }>(
+    "SELECT family_id, email, family_role, totp_enabled_at FROM parents WHERE id = ?",
+    [parentId],
+  );
   const parent = rows[0];
   if (!parent) return error(400, "This link has expired or was already used. Please ask for a new one.");
   await run("UPDATE parents SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?", [await hashPassword(password), Date.now(), parentId]);
   // Anyone signed in with the old password is signed out everywhere; sign-in and magic links stop working too.
   await run("DELETE FROM sessions WHERE parent_id = ?", [parentId]);
   await run("DELETE FROM auth_tokens WHERE parent_id = ?", [parentId]);
+  // Two-step accounts must sign in with the new password plus a code — same rule as magic links.
+  // Auto-login here would open parent APIs (sync, billing, delete) without the second step.
+  if (parent.totp_enabled_at != null) {
+    return json({ ok: true, mfaRequired: true });
+  }
   const { token, maxAge } = await createSession(parentId, parent.family_id, req);
   const family = toFamilyInfo((await getFamilyRow(parent.family_id))!, parent.email, true, false, parent.family_role === "adult");
   return json({ family }, { cookie: sessionCookie(token, maxAge) });

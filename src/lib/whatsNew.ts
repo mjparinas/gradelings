@@ -24,6 +24,32 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-17",
+    headline: "Progress is safer, and assigned units open for everyone",
+    items: [
+      {
+        kind: "fixed",
+        title: "Progress is better protected on every device",
+        body: "We tightened how practice is saved and shared between devices, so a child's progress is kept even when storage is tight or the connection drops partway through.",
+      },
+      {
+        kind: "fixed",
+        title: "Homework units open on the free plan",
+        body: "A unit your child's teacher assigned now opens for them even past the free first units.",
+      },
+      {
+        kind: "fixed",
+        title: "Safer sign-in and consent",
+        body: "Resetting a password on an account with two-step sign-in now asks you to sign in, and only the family owner can withdraw a US child's data consent from the Parent area.",
+      },
+      {
+        kind: "fixed",
+        title: "Smoother lessons and reports",
+        body: "Lessons, the home screen and reports do less work in the background, so they feel quicker on older tablets and phones.",
+      },
+    ],
+  },
+  {
     day: "2026-12-15",
     headline: "Members-only modes stay members-only, and a round of smaller fixes",
     items: [

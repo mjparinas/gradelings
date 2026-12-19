@@ -10,6 +10,7 @@ import type { Classwork } from "./classroom";
 import { derive, type Derived } from "./derive";
 import { clearUnfinished } from "./resume";
 import * as localdb from "./localdb";
+import { isStorageFull } from "./storageFull";
 import {
   dayKey,
   defaultChildSettings,
@@ -112,6 +113,20 @@ interface State {
 
 const save = (key: string, value: unknown) => void localdb.setKV(key, value);
 
+function persistEvents(events: AppEvent[], synced: 0 | 1 = 0) {
+  if (!events.length) return;
+  const attempt = async (retry: boolean) => {
+    try {
+      await localdb.putEvents(events, synced);
+    } catch (err) {
+      if (isStorageFull(err) || !retry) return;
+      await new Promise((r) => setTimeout(r, 500));
+      await attempt(false);
+    }
+  };
+  void attempt(true);
+}
+
 async function sha256(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -178,18 +193,16 @@ export const useStore = create<State>()((set, get) => ({
 
   init: async () => {
     if (get().ready) return;
-    // A failed read (storage blocked or broken) must not leave the app on "Getting ready…" for good: start empty instead.
-    const [deviceId, profiles, activeId, settings, family, pin, sync, classwork, events] = await Promise.all([
-      localdb.getKV<string>("deviceId"),
-      localdb.getKV<Profile[]>("profiles"),
-      localdb.getKV<string | null>("activeId"),
-      localdb.getKV<Record<string, ChildSettings>>("settings"),
-      localdb.getKV<FamilyInfo>("family"),
-      localdb.getKV<State["pin"]>("pin"),
-      localdb.getKV<SyncState>("sync"),
-      localdb.getKV<Classwork[]>("classwork"),
-      localdb.allEvents(),
-    ]).catch(() => [undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, [] as AppEvent[]] as const);
+    // A failed read must not leave the app on "Getting ready…" forever, but one bad key must not wipe the rest.
+    const deviceId = await localdb.getKV<string>("deviceId").catch(() => undefined);
+    const profiles = await localdb.getKV<Profile[]>("profiles").catch(() => undefined);
+    const activeId = await localdb.getKV<string | null>("activeId").catch(() => undefined);
+    const settings = await localdb.getKV<Record<string, ChildSettings>>("settings").catch(() => undefined);
+    const family = await localdb.getKV<FamilyInfo>("family").catch(() => undefined);
+    const pin = await localdb.getKV<State["pin"]>("pin").catch(() => undefined);
+    const sync = await localdb.getKV<SyncState>("sync").catch(() => undefined);
+    const classwork = await localdb.getKV<Classwork[]>("classwork").catch(() => undefined);
+    const events = await localdb.allEvents().catch(() => [] as AppEvent[]);
     const id = deviceId ?? newId();
     if (!deviceId) save("deviceId", id);
     const fam = family ?? newFamily();
@@ -399,7 +412,7 @@ export const useStore = create<State>()((set, get) => ({
     if (fresh.some((e) => e.type === "trophy" && e.trophy === "make-a-wish")) celebrate(["⭐", "🌟", "✨"]);
 
     set({ events });
-    void localdb.putEvents(fresh);
+    persistEvents(fresh);
     toasts.forEach((t) => get().pushToast(t));
   },
 
@@ -508,7 +521,7 @@ export const useStore = create<State>()((set, get) => ({
       family: family ? { ...state.family, ...family, account: state.family.account } : state.family,
     });
     if (state.activeId && removed.has(state.activeId)) get().setActive(null);
-    if (newEvents.length) void localdb.putEvents(newEvents, 1);
+    if (newEvents.length) persistEvents(newEvents, 1);
     if (profilesChanged) save("profiles", mergedProfiles);
     if (settingsChanged) save("settings", mergedSettings);
     if (family) save("family", get().family);

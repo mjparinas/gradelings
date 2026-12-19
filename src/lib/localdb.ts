@@ -45,6 +45,14 @@ function open(): Promise<IDBDatabase | null> {
       timedOut = true;
       resolve(null);
     }, OPEN_TIMEOUT_MS);
+    const attach = (db: IDBDatabase) => {
+      db.onclose = () => forget(db);
+      db.onversionchange = () => {
+        db.close();
+        forget(db);
+      };
+      current = db;
+    };
     try {
       const req = indexedDB.open(DB_NAME, VERSION);
       req.onupgradeneeded = () => {
@@ -59,18 +67,14 @@ function open(): Promise<IDBDatabase | null> {
       req.onsuccess = () => {
         const db = req.result;
         if (timedOut) {
-          db.close();
+          // Open finished after we gave up: wire the real database back in and flush anything written to memory.
+          attach(db);
+          dbPromise = Promise.resolve(db);
+          void withTimeout(copyLegacyDatabase(db), LEGACY_COPY_TIMEOUT_MS).then(() => flushMemoryToDb(db));
           return;
         }
         clearTimeout(timer);
-        // The browser can close the connection under us (storage cleared, the tab frozen, another
-        // tab upgrading the database). Open a fresh one next time rather than keep a dead handle.
-        db.onclose = () => forget(db);
-        db.onversionchange = () => {
-          db.close();
-          forget(db);
-        };
-        current = db;
+        attach(db);
         // What was saved before the rename must be in place before anything reads, or a child would look new.
         void withTimeout(copyLegacyDatabase(db), LEGACY_COPY_TIMEOUT_MS).then(() => resolve(db));
       };
@@ -152,8 +156,11 @@ async function copyLegacyDatabase(db: IDBDatabase): Promise<void> {
   if (typeof indexedDB === "undefined") return;
   const old = await openLegacyDatabase();
   if (!old) return;
+  let readyToDrop = false;
   try {
-    if (!(await getFlag(db))) {
+    if (await getFlag(db)) {
+      readyToDrop = true;
+    } else {
       let keys!: IDBRequest<IDBValidKey[]>;
       let values!: IDBRequest<unknown[]>;
       let rows!: IDBRequest<StoredEvent[]>;
@@ -179,11 +186,47 @@ async function copyLegacyDatabase(db: IDBDatabase): Promise<void> {
         }
       });
       await run(db, ["kv"], "readwrite", (t) => void t.objectStore("kv").put(1, LEGACY_FLAG));
+      readyToDrop = true;
     }
+  } catch {
+    return;
   } finally {
     old.close();
   }
-  indexedDB.deleteDatabase(LEGACY_DB_NAME);
+  if (readyToDrop) indexedDB.deleteDatabase(LEGACY_DB_NAME);
+}
+
+/** Best-effort copy of in-memory fallbacks into IndexedDB after a late open succeeds. */
+async function flushMemoryToDb(db: IDBDatabase): Promise<void> {
+  if (!memory.kv.size && !memory.events.size) return;
+  const kv = [...memory.kv.entries()];
+  const events = [...memory.events.values()];
+  try {
+    if (kv.length) {
+      await run(db, ["kv"], "readwrite", (t) => {
+        const store = t.objectStore("kv");
+        for (const [key, value] of kv) store.put(value, key);
+      });
+    }
+    if (events.length) {
+      await run(db, ["events"], "readwrite", (t) => {
+        const store = t.objectStore("events");
+        for (const row of events) {
+          const get = store.get(row.id);
+          get.onsuccess = () => {
+            const existing = get.result as StoredEvent | undefined;
+            if (!existing) store.put(row);
+            else if (!existing.synced && row.synced) store.put(row);
+          };
+        }
+      });
+    }
+    memory.kv.clear();
+    memory.events.clear();
+  } catch (err) {
+    if (!isStorageFull(err)) throw err;
+    reportStorageFull();
+  }
 }
 
 async function getFlag(db: IDBDatabase): Promise<boolean> {
@@ -292,6 +335,32 @@ export async function unsyncedEvents(limit = 500): Promise<AppEvent[]> {
   const rows =
     (await tx<StoredEvent[]>("events", "readonly", (s) => s.index("synced").getAll(0, limit) as IDBRequest<StoredEvent[]>)) ?? [];
   return rows.map((r) => r.event);
+}
+
+/**
+ * Events waiting to upload that live only in the app store because a save to IndexedDB failed. Merges with
+ * {@link unsyncedEvents} without duplicating ids.
+ */
+export async function supplementUnsynced(fromDb: AppEvent[], candidates: AppEvent[], limit = 500): Promise<AppEvent[]> {
+  if (fromDb.length >= limit || !candidates.length) return fromDb;
+  const db = await open();
+  const have = new Set(fromDb.map((e) => e.id));
+  const out = [...fromDb];
+  for (const e of candidates) {
+    if (out.length >= limit) break;
+    if (have.has(e.id)) continue;
+    if (!db) {
+      out.push(e);
+      have.add(e.id);
+      continue;
+    }
+    const row = await tx<StoredEvent>("events", "readonly", (s) => s.get(e.id) as IDBRequest<StoredEvent>);
+    if (!row || row.synced === 0) {
+      out.push(e);
+      have.add(e.id);
+    }
+  }
+  return out;
 }
 
 export async function markSynced(ids: string[]): Promise<void> {

@@ -24,7 +24,12 @@ let hook: (req: Request) => Promise<Response>;
 let signup: (req: Request) => Promise<Response>;
 let dbm: typeof import("@/server/db");
 
+const TEST_PRICE_MONTHLY = process.env.STRIPE_PRICE_MONTHLY || "price_m";
+const TEST_PRICE_YEARLY = process.env.STRIPE_PRICE_YEARLY || "price_y";
+
 beforeAll(async () => {
+  process.env.STRIPE_PRICE_MONTHLY ??= TEST_PRICE_MONTHLY;
+  process.env.STRIPE_PRICE_YEARLY ??= TEST_PRICE_YEARLY;
   hook = (await import("@/app/api/billing/webhook/route")).POST;
   signup = (await import("@/server/testing/signupWithSession")).POST;
   dbm = await import("@/server/db");
@@ -130,7 +135,15 @@ describe("alerts", () => {
 });
 
 describe("checkout", () => {
-  const paid = (fid: string, over: Record<string, unknown> = {}) => ({ client_reference_id: fid, customer: "cus_co", payment_status: "paid", mode: "subscription", subscription: "sub_co", ...over });
+  const paid = (fid: string, over: Record<string, unknown> = {}) => ({
+    client_reference_id: fid,
+    customer: "cus_co",
+    payment_status: "paid",
+    mode: "subscription",
+    subscription: "sub_co",
+    line_items: { data: [{ price: TEST_PRICE_MONTHLY }] },
+    ...over,
+  });
 
   it("upgrades only for a paid subscription checkout", async () => {
     for (const over of [{ payment_status: "unpaid" }, { mode: "payment" }, { subscription: undefined }]) {
@@ -183,6 +196,19 @@ describe("checkout", () => {
     const now = Math.floor(Date.now() / 1000);
     await send(event("checkout.session.completed", paid(f.id), now));
     await send(event("customer.subscription.deleted", { customer: "cus_co", metadata: { family_id: f.id } }, now - 3600));
+    expect(await row(f.id)).toMatchObject({ plan: "premium", subscription_status: "active" });
+  });
+
+  it("does not upgrade for a subscription checkout with a foreign price", async () => {
+    const f = await family();
+    await send(event("checkout.session.completed", paid(f.id, { line_items: { data: [{ price: "price_foreign" }] } })));
+    expect((await row(f.id)).plan).not.toBe("premium");
+  });
+
+  it("ends a pause when checkout completes", async () => {
+    const f = await family("cus_paused");
+    await dbm.run("UPDATE families SET plan = 'free', subscription_status = 'paused', trial_ends_at = ? WHERE id = ?", [Date.now() - 86_400_000, f.id]);
+    await send(event("checkout.session.completed", paid(f.id, { customer: "cus_paused" })));
     expect(await row(f.id)).toMatchObject({ plan: "premium", subscription_status: "active" });
   });
 });

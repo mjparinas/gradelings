@@ -67,6 +67,12 @@ describe("family plan access", () => {
     expect(unitOpen(paused, FREE_UNITS_PER_COURSE, 1)).toBe(false);
   });
 
+  it("does not treat stale premium plan rows as paid while billing is paused", () => {
+    const stale = family({ plan: "premium", trialEndsAt: 0, subscription: { status: "paused" } as never });
+    expect(isPremium(stale, 1)).toBe(false);
+    expect(hasPaidPlan(stale)).toBe(false);
+  });
+
   it("limits expired free plans to the first units in each course", () => {
     const expired = family({ trialEndsAt: 100 });
     expect(isPremium(expired, 100)).toBe(false);

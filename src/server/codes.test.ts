@@ -213,20 +213,39 @@ describe("redeeming codes", () => {
       expect((await codes.getCode(deal.code))!.stripe_coupon).toBe("coupon_25");
     } finally {
       fetchMock.mockRestore();
-      for (const k of Object.keys(env)) delete process.env[k];
     }
 
-    const payload = JSON.stringify({ id: "evt_deal", created: Math.floor(Date.now() / 1000), type: "checkout.session.completed", data: { object: { client_reference_id: familyId, customer: "cus_d", payment_status: "paid", mode: "subscription", subscription: "sub_d" } } });
-    const t = Math.floor(Date.now() / 1000);
-    const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
-    await webhook.POST(new Request("http://localhost/api/billing/webhook/", { method: "POST", headers: { "stripe-signature": sig }, body: payload }));
-    const f = await family(cookie);
-    expect(f.plan).toBe("premium");
-    expect(f.discount).toBeNull();
+    // Price ids must still be set so the webhook accepts this as our checkout.
+    Object.assign(process.env, env);
+    try {
+      const payload = JSON.stringify({
+        id: "evt_deal",
+        created: Math.floor(Date.now() / 1000),
+        type: "checkout.session.completed",
+        data: {
+          object: {
+            client_reference_id: familyId,
+            customer: "cus_d",
+            payment_status: "paid",
+            mode: "subscription",
+            subscription: "sub_d",
+            line_items: { data: [{ price: env.STRIPE_PRICE_MONTHLY }] },
+          },
+        },
+      });
+      const t = Math.floor(Date.now() / 1000);
+      const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${payload}`).digest("hex")}`;
+      await webhook.POST(new Request("http://localhost/api/billing/webhook/", { method: "POST", headers: { "stripe-signature": sig }, body: payload }));
+      const f = await family(cookie);
+      expect(f.plan).toBe("premium");
+      expect(f.discount).toBeNull();
 
-    // A subscribed family has nothing to discount.
-    const later = await makeCode({ kind: "discount", percentOff: 10 });
-    expect((await redeem.POST(req("/api/codes/redeem/", { code: later.code }, { cookie }))).status).toBe(409);
+      // A subscribed family has nothing to discount.
+      const later = await makeCode({ kind: "discount", percentOff: 10 });
+      expect((await redeem.POST(req("/api/codes/redeem/", { code: later.code }, { cookie }))).status).toBe(409);
+    } finally {
+      for (const k of Object.keys(env)) delete process.env[k];
+    }
   });
 
   it("clears a discount when the subscription starts, even if its checkout paid later", async () => {

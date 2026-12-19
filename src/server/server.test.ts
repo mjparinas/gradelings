@@ -429,7 +429,16 @@ describe("Stripe webhook", () => {
       const payload = JSON.stringify({ id, created, type, data: { object } });
       expect((await hook(payload, sign(payload))).status).toBe(200);
     };
-    await send("checkout.session.completed", { client_reference_id: familyId, customer: "cus_1", payment_status: "paid", mode: "subscription", subscription: "sub_1" });
+    process.env.STRIPE_PRICE_MONTHLY ??= "price_m";
+    process.env.STRIPE_PRICE_YEARLY ??= "price_y";
+    await send("checkout.session.completed", {
+      client_reference_id: familyId,
+      customer: "cus_1",
+      payment_status: "paid",
+      mode: "subscription",
+      subscription: "sub_1",
+      line_items: { data: [{ price: process.env.STRIPE_PRICE_MONTHLY }] },
+    });
     await send("customer.subscription.updated", { status: "active", customer: "cus_1", current_period_end: 2_000_000_000, items: { data: [{ price: { recurring: { interval: "year" } } }] } });
     let info = await (await me.GET(new Request("http://localhost/api/auth/me/", { headers: { cookie } }))).json();
     expect(info.family.plan).toBe("premium");
@@ -478,10 +487,19 @@ describe("Stripe webhook", () => {
   });
 
   it("grants premium for a subscription checkout once it is paid, or when a code makes it free, and never before", async () => {
+    process.env.STRIPE_PRICE_MONTHLY ??= "price_m";
+    process.env.STRIPE_PRICE_YEARLY ??= "price_y";
     const checkout = async (address: string, payment_status: string) => {
       const { cookie } = await newAccount(address);
       const familyId = (await dbm.query<{ family_id: string }>("SELECT family_id FROM parents WHERE email = ?", [address]))[0].family_id;
-      const object = { client_reference_id: familyId, customer: `cus_${payment_status}`, payment_status, mode: "subscription", subscription: `sub_${payment_status}` };
+      const object = {
+        client_reference_id: familyId,
+        customer: `cus_${payment_status}`,
+        payment_status,
+        mode: "subscription",
+        subscription: `sub_${payment_status}`,
+        line_items: { data: [{ price: process.env.STRIPE_PRICE_MONTHLY }] },
+      };
       const payload = JSON.stringify({ id: `evt_${address}`, created: Math.floor(Date.now() / 1000), type: "checkout.session.completed", data: { object } });
       expect((await hook(payload, sign(payload))).status).toBe(200);
       return (await (await me.GET(new Request("http://localhost/api/auth/me/", { headers: { cookie } }))).json()).family.plan;

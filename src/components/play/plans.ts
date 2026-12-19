@@ -99,6 +99,8 @@ export interface PlanInput {
   warmStart?: boolean;
   /** Fixes question picks for practice and challenge (and resume). */
   seed?: number;
+  /** Unit keys assigned by a teacher; practice/challenge stay open even on the free plan. */
+  assigned?: ReadonlySet<string>;
 }
 
 /** How many questions "Just 5" asks. */
@@ -122,7 +124,8 @@ export function makePlan(input: PlanInput): Plan | null {
 
   if (mode === "practice" || mode === "challenge") {
     const ref = getUnitRef(scope, framework);
-    if (!ref || !allowed(ref)) return null;
+    // Match Session/Practice: teacher-assigned units stay open past the free first-two.
+    if (!ref || (!allowed(ref) && !input.assigned?.has(ref.key))) return null;
     return withSeed(
       input.seed ?? hashSeed(`${input.profileId}:${mode}:${scope}:${input.skill ?? ""}`),
       () => {

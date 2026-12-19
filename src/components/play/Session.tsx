@@ -8,7 +8,7 @@ import { reportDetails, type ReportDetails } from "@/lib/questionReport";
 import { SaveProgress } from "./SaveProgress";
 import { MysteryBox } from "./MysteryBox";
 import { LessonBody } from "./LessonScreen";
-import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { HelpVideoPlayer } from "./lazyScreens";
 import { helpVideoFor } from "@/lib/videoHelp";
 import { answerText, workedSolution } from "@/lib/workedSolution";
@@ -123,6 +123,88 @@ function formatTime(seconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
+/**
+ * Owns the 250ms lesson clock so ticking does not re-render the question tree.
+ * Pause accounting stays in `heldFor` (shared with the parent for resume saves).
+ */
+function SessionClock({
+  started,
+  heldFor,
+  timeLimit,
+  timers,
+  run,
+  running,
+  onTimeUp,
+}: {
+  started: number;
+  heldFor: MutableRefObject<number>;
+  timeLimit?: number;
+  timers: ReturnType<typeof timerChoice>;
+  run: number;
+  running: boolean;
+  onTimeUp: () => void;
+}) {
+  const [now, setNow] = useState(() => Date.now());
+  // Mirror of heldFor for display — reading a ref during render trips react-hooks/refs.
+  const [heldMs, setHeldMs] = useState(0);
+  const lastTick = useRef(0);
+  const hideTimers = timers === "hidden";
+
+  useEffect(() => {
+    if (!running) return;
+    let last = Date.now();
+    const t = setInterval(() => {
+      const tick = Date.now();
+      if (isLivePaused()) {
+        heldFor.current += tick - last;
+        setHeldMs(heldFor.current);
+      }
+      last = tick;
+      setNow(tick);
+    }, 250);
+    return () => clearInterval(t);
+  }, [running, heldFor]);
+
+  const elapsed = (now - started - heldMs) / 1000;
+  const remaining = timeLimit ? timeLimit - elapsed : undefined;
+
+  useEffect(() => {
+    if (remaining === undefined || !running) return;
+    const whole = Math.ceil(remaining);
+    if (whole <= 5 && whole > 0 && whole !== lastTick.current && !hideTimers) {
+      lastTick.current = whole;
+      sounds.tick();
+    }
+    if (remaining <= 0) onTimeUp();
+  });
+
+  const timerText = hideTimers ? null : remaining !== undefined ? formatTime(remaining) : timers === "clock" ? formatTime(elapsed) : null;
+  const urgent = !hideTimers && remaining !== undefined && remaining <= 10;
+
+  return (
+    <>
+      {hideTimers && timeLimit && remaining !== undefined && (
+        <ProgressBar value={Math.max(0, remaining)} max={timeLimit} className="w-16 shrink-0 sm:w-28" label="Time left" />
+      )}
+      {run >= 2 && !hideTimers && (
+        <span className="flex h-14 min-w-14 items-center justify-center rounded-2xl bg-nudge-soft px-2 text-xl font-bold text-nudge-dark" role="img" aria-label={`${run} in a row`}>
+          🔥{run}
+        </span>
+      )}
+      {timerText && (
+        <span
+          className={`flex h-14 min-w-20 items-center justify-center rounded-2xl px-3 text-xl font-bold tabular-nums ${
+            urgent ? "animate-pulse-soft bg-nudge text-[#0f172a]" : "bg-white text-ink shadow-[0_4px_0_var(--color-line)]"
+          }`}
+          aria-label={remaining !== undefined ? `${Math.ceil(remaining)} seconds left` : "time"}
+        >
+          ⏱ {timerText}
+        </span>
+      )}
+    </>
+  );
+}
+
 interface Result {
   correct: boolean;
   unitKey?: string;
@@ -165,7 +247,6 @@ function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mo
   const settings = useChildSettings();
   const band = useBand();
   const allowed = useAllowed();
-  const derivedNow = useDerived();
   const matchReading = useFlag("reading-level-match");
   const subjectGrades = useSubjectGrades();
   const resumeOn = useFlag("resume-lesson");
@@ -173,11 +254,15 @@ function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mo
   const quickOn = useFlag("quick-five");
   const warmStartOn = useFlag("warm-start");
   const family = useStore((s) => s.family);
+  const classwork = useClasswork();
   // Seed, focus and goal timing are fixed when the session opens (Date.now only inside this initializer).
+  // Read derived once here — a live useDerived() subscription would re-render the whole tree on every answer.
   const [{ plan, seed, saved }] = useState(() => {
     const now = Date.now();
+    const derivedNow = derivedFor(useStore.getState(), profile.id);
     const saved = resume && resumeOn ? unfinishedFor(profile.id, mode, scope) : undefined;
     const seed = saved?.seed ?? hashSeed(`${profile.id}:${mode}:${scope}:${skill ?? ""}:${now}`);
+    const assigned = new Set(classwork.map((a) => a.ref.key));
     const plan = makePlan({
       mode,
       scope,
@@ -191,6 +276,7 @@ function SessionBody({ mode, scope, skill, resume = false, quick = false }: { mo
       subjects: settings?.enabledSubjects ?? ["math", "language", "science", "social"],
       derived: derivedNow,
       allowed,
+      assigned,
       short: settings?.shortSessions,
       quick: quick && quickOn,
       readingLevel: matchReading ? estimateReadingLevel(derivedNow.reading ?? [], profile.grade) : undefined,
@@ -240,11 +326,12 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
 
   // A lesson picked up again carries on its clock from where it stopped.
   const [started] = useState(() => Date.now() - (resume?.ms ?? 0));
-  const [now, setNow] = useState(() => Date.now());
-  const recent = useRef<string[]>(resume?.recent ?? []);
+  const recentStart = resume?.recent ?? [];
+  const recent = useRef<string[]>(recentStart);
   const startAt = resume?.results.length ?? 0;
   const [index, setIndex] = useState(startAt);
-  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: recent.current, derived: startDerived }));
+  // Use the resume list (not recent.current) so the lazy init does not read a ref during render.
+  const [item, setItem] = useState<Item | undefined>(() => plan.next({ index: startAt, recent: recentStart, derived: startDerived }));
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [status, setStatus] = useState<Status>("answering");
   const [misses, setMisses] = useState(0);
@@ -262,14 +349,16 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
   const [showSteps, setShowSteps] = useState(false);
   // A unit's help video is also offered once, before its first question, the first time a child starts that unit.
   const videoIntroOn = videosOn && !!family && canUse(family, "videoHelp") && plan.retries && !resume;
-  const introduced = useRef(new Set<string>());
+  const firstNeedsIntro =
+    videoIntroOn && item && !item.fact && !!helpVideoFor(item.unitKey) && !startDerived.units[item.unitKey]?.attempts;
+  const introduced = useRef(new Set<string>(firstNeedsIntro && item ? [item.unitKey] : []));
   const needsIntro = (it: Item | undefined) => {
     if (!videoIntroOn || !it || it.fact || introduced.current.has(it.unitKey)) return false;
     introduced.current.add(it.unitKey);
     return !!helpVideoFor(it.unitKey) && !startDerived.units[it.unitKey]?.attempts;
   };
-  const [showVideo, setShowVideo] = useState(() => needsIntro(item));
-  const [videoIntro, setVideoIntro] = useState(showVideo);
+  const [showVideo, setShowVideo] = useState(Boolean(firstNeedsIntro));
+  const [videoIntro, setVideoIntro] = useState(Boolean(firstNeedsIntro));
   const [flash, setFlash] = useState<"good" | "bad" | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const loggedUpTo = useRef(0);
@@ -285,10 +374,8 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
   );
 
   const q = item?.question;
-  // Time the teacher's live question held the clock still.
+  // Time the teacher's live question held the clock still. Owned here so SessionClock can tick without re-rendering Runner.
   const heldFor = useRef(0);
-  const elapsed = (now - started - heldFor.current) / 1000;
-  const remaining = plan.timeLimit ? plan.timeLimit - elapsed : undefined;
   const answered = status === "correct" || status === "revealed";
   const firstTry = results.filter((r) => r.correct).length;
   const unitRef = getUnitRef(item?.unitKey ?? "", profile.framework);
@@ -300,19 +387,6 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
   const worked = useMemo(() => (workedOn && q && !item?.fact && plan.retries ? workedSolution(q) : null), [workedOn, q, item?.fact, plan.retries]);
   const lessonTitle = unitRef ? `${unitRef.unit.emoji} How ${unitRef.unit.title} works` : `${plan.icon} ${plan.title}: how it works`;
   const companion = profile.companion ?? "ollie";
-
-  // Clock.
-  useEffect(() => {
-    if (done || checkpoint) return;
-    let last = Date.now();
-    const t = setInterval(() => {
-      const tick = Date.now();
-      if (isLivePaused()) heldFor.current += tick - last;
-      last = tick;
-      setNow(tick);
-    }, 250);
-    return () => clearInterval(t);
-  }, [done, checkpoint]);
 
   // Keep this lesson's place on the device after each answer, so it can be finished later if the app closes.
   const keepPlace = resumeOn && isResumable(plan.mode) && plan.total !== undefined && !plan.skill;
@@ -332,18 +406,6 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
       recent: recent.current,
     });
   }, [keepPlace, done, results, plan, profile.id, started, seed]);
-
-  // Countdown tick in the last 5 seconds, and time's up.
-  const lastTick = useRef(0);
-  useEffect(() => {
-    if (remaining === undefined || done) return;
-    const whole = Math.ceil(remaining);
-    if (whole <= 5 && whole > 0 && whole !== lastTick.current && timerChoice(settings) !== "hidden") {
-      lastTick.current = whole;
-      sounds.tick();
-    }
-    if (remaining <= 0) finish();
-  });
 
   // Read each question aloud when the setting is on.
   useEffect(() => {
@@ -577,10 +639,6 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
 
   const progressValue = plan.total ? index + (answered ? 1 : 0) : plan.checkpoint ? (index % plan.checkpoint) + (answered ? 1 : 0) : 0;
   const progressMax = plan.total ?? plan.checkpoint ?? 1;
-  const timers = timerChoice(settings);
-  const hideTimers = timers === "hidden";
-  const timerText = hideTimers ? null : remaining !== undefined ? formatTime(remaining) : timers === "clock" ? formatTime(elapsed) : null;
-  const urgent = !hideTimers && remaining !== undefined && remaining <= 10;
 
   return (
     <Page className={flash === "good" ? "animate-flash-good" : flash === "bad" ? "animate-flash-bad" : ""}>
@@ -595,24 +653,15 @@ function Runner({ plan, resume, resumeOn = true, seed }: { plan: Plan; resume?: 
         ) : (
           <ProgressBar value={progressValue} max={progressMax} className="flex-1" label="Questions answered" />
         )}
-        {hideTimers && plan.timeLimit && remaining !== undefined && (
-          <ProgressBar value={Math.max(0, remaining)} max={plan.timeLimit} className="w-16 shrink-0 sm:w-28" label="Time left" />
-        )}
-        {run >= 2 && !hideTimers && (
-          <span className="flex h-14 min-w-14 items-center justify-center rounded-2xl bg-nudge-soft px-2 text-xl font-bold text-nudge-dark" role="img" aria-label={`${run} in a row`}>
-            🔥{run}
-          </span>
-        )}
-        {timerText && (
-          <span
-            className={`flex h-14 min-w-20 items-center justify-center rounded-2xl px-3 text-xl font-bold tabular-nums ${
-              urgent ? "animate-pulse-soft bg-nudge text-[#0f172a]" : "bg-white text-ink shadow-[0_4px_0_var(--color-line)]"
-            }`}
-            aria-label={remaining !== undefined ? `${Math.ceil(remaining)} seconds left` : "time"}
-          >
-            ⏱ {timerText}
-          </span>
-        )}
+        <SessionClock
+          started={started}
+          heldFor={heldFor}
+          timeLimit={plan.timeLimit}
+          timers={timerChoice(settings)}
+          run={run}
+          running={!done && !checkpoint}
+          onTimeUp={finish}
+        />
         <button type="button" className="btn btn-soft h-14 w-14 shrink-0 text-2xl" aria-label="Read it to me" onClick={() => speakQuestion(q)}>
           🔊
         </button>

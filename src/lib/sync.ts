@@ -65,7 +65,9 @@ async function doSync(): Promise<void> {
       const state = useStore.getState();
       // A US family's progress stays on the device until a parent gives consent (the server would refuse it anyway).
       // Profiles still go up, unstored, so the server can tell which country the family is in.
-      const events = consentNeeded(state.family) ? [] : await localdb.unsyncedEvents(BATCH);
+      const events = consentNeeded(state.family)
+        ? []
+        : await localdb.supplementUnsynced(await localdb.unsyncedEvents(BATCH), useStore.getState().events, BATCH);
       const res = await fetch("/api/sync/", {
         method: "POST",
         credentials: "same-origin",

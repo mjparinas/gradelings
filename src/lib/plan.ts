@@ -132,6 +132,10 @@ export function isPaused(family: FamilyInfo): boolean {
 }
 
 export function isPremium(family: FamilyInfo, now = Date.now()): boolean {
+  if (isPaused(family)) {
+    if (hasCodeAccess(family, now)) return true;
+    return now < family.trialEndsAt;
+  }
   if (family.plan === "premium") return true;
   if (hasCodeAccess(family, now)) return true;
   if (family.subscription && ACTIVE.has(family.subscription.status)) return true;
@@ -140,6 +144,7 @@ export function isPremium(family: FamilyInfo, now = Date.now()): boolean {
 
 /** A membership (paid, or granted by a code), as opposed to the free trial or the free plan. */
 export function hasPaidPlan(family: FamilyInfo, now = Date.now()): boolean {
+  if (isPaused(family)) return hasCodeAccess(family, now);
   if (family.plan === "premium") return true;
   if (hasCodeAccess(family, now)) return true;
   return Boolean(family.subscription && ACTIVE.has(family.subscription.status));

@@ -260,6 +260,36 @@ async function stripeGet<T>(path: string): Promise<T> {
   return data;
 }
 
+/** Recurring Price ids for our family plan, every currency we sell in. */
+export function ourStripePriceIds(): Set<string> {
+  const env = process.env;
+  return new Set(
+    [env.STRIPE_PRICE_MONTHLY, env.STRIPE_PRICE_YEARLY, env.STRIPE_PRICE_MONTHLY_USD, env.STRIPE_PRICE_YEARLY_USD].filter((id): id is string => Boolean(id)),
+  );
+}
+
+function priceIdFromLineItem(item: unknown): string | null {
+  const price = (item as { price?: string | { id?: string } } | null)?.price;
+  const id = typeof price === "string" ? price : price?.id;
+  return typeof id === "string" && id ? id : null;
+}
+
+/** True when a Checkout Session's line items include one of our subscription prices. */
+export function checkoutUsesOurPrice(obj: Record<string, unknown>): boolean {
+  const ours = ourStripePriceIds();
+  if (!ours.size) return false;
+  const items = (obj.line_items as { data?: unknown[] } | undefined)?.data ?? [];
+  return items.some((item) => {
+    const id = priceIdFromLineItem(item);
+    return id !== null && ours.has(id);
+  });
+}
+
+/** Line items on a session (webhooks often omit them). */
+export async function fetchCheckoutLineItems(sessionId: string): Promise<{ data?: unknown[] }> {
+  return stripeGet(`checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`);
+}
+
 export interface SubscriptionInfo {
   id: string;
   status: string;

@@ -34,6 +34,11 @@ interface SyncBody {
 
 const isId = (v: unknown): v is string => typeof v === "string" && v.length > 0 && v.length <= 64;
 
+/** Rejects missing, non-finite, non-positive and far-future timestamps (same window as events). */
+function freshTime(t: unknown, now: number): t is number {
+  return typeof t === "number" && Number.isFinite(t) && t > 0 && t <= now + 86_400_000;
+}
+
 /**
  * A child record the rest of the app can rely on: a real grade and province (teacher views and reports
  * load content by them) and a short first name with no control characters (it appears in emails).
@@ -110,9 +115,10 @@ export async function POST(req: Request) {
   }
   let activeChildren = existing.filter((r) => r.family_id === family && !gone.get(r.id)?.deleted).length;
   let storedProfiles = mine.size;
+  const now = Date.now();
 
   for (const incoming of incomingProfiles) {
-    if (!incoming || !isId(incoming.id) || typeof incoming.updatedAt !== "number") continue;
+    if (!incoming || !isId(incoming.id) || !freshTime(incoming.updatedAt, now)) continue;
     const row = owner.get(incoming.id);
     if (row && row.family_id !== family) continue;
     let p = incoming;
@@ -146,7 +152,7 @@ export async function POST(req: Request) {
       writes.push({
         sql: `INSERT INTO profiles (id, family_id, data, updated_at) VALUES (?, ?, ?, ?)
               ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at
-              WHERE profiles.family_id = excluded.family_id`,
+              WHERE profiles.family_id = excluded.family_id AND excluded.updated_at > profiles.updated_at`,
         args: [p.id, family, data, p.updatedAt],
       });
       // Deleting a child removes their history from the server too.
@@ -166,7 +172,7 @@ export async function POST(req: Request) {
   }
 
   for (const s of incomingSettings) {
-    if (!isId(s?.profileId) || !mine.has(s.profileId) || typeof s.updatedAt !== "number") continue;
+    if (!isId(s?.profileId) || !mine.has(s.profileId) || !freshTime(s.updatedAt, now)) continue;
     const settingsJson = JSON.stringify(s);
     if (settingsJson.length > MAX_JSON) continue;
     writes.push({
@@ -181,7 +187,6 @@ export async function POST(req: Request) {
   // A family at its storage cap can still read and sync its profiles, just not add more events.
   // The family's event count is kept in a small row (one read) instead of counting the whole table on every
   // push, which Turso bills by the row. It is trusted for a day and while far from the cap; otherwise recounted.
-  const now = Date.now();
   let used = 0;
   let countTrusted = false;
   if (incomingEvents.length) {
