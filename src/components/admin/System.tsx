@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { call } from "@/lib/classroom";
 import { CHECKS, STATE_LABEL, STATUS_PAGES, worst, type CheckResult, type CheckState, type HealthCheck, type StatusPage } from "@/lib/systemHealth";
 import { titleCase } from "@/lib/titleCase";
+import { McpConnect } from "@/components/McpConnect";
 
 // The admin panel's System page: one card per part of the stack, then the providers' status pages.
 // Every card is drawn at once as a placeholder and asks the server for its own result, so a slow service
@@ -343,6 +344,7 @@ export function System() {
           })}
         </ul>
       </section>
+      <McpConnect audience="admin" compact probe />
     </section>
   );
 }

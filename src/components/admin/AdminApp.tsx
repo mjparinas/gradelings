@@ -9,6 +9,7 @@ import { DateField } from "@/components/DateField";
 import { SelectMenu } from "@/components/SelectMenu";
 import { APP_NAME, WORDMARK_COLOURS } from "@/lib/brand";
 import { call } from "@/lib/classroom";
+import { McpConnect } from "@/components/McpConnect";
 import { Dashboard } from "./Dashboard";
 import { Emails, FamilyEmail, formatAgo, Inbox, Queue, type EmailRow } from "./Engage";
 import { Automations } from "./Automations";
@@ -362,6 +363,7 @@ function Users({ flags, role, email, initialOpen = null }: { flags: FlagRow[]; r
           </table>
         </div>
       )}
+      {role === "support" && <McpConnect audience="admin" compact probe />}
     </section>
   );
 }

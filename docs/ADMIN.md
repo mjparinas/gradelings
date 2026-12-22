@@ -17,6 +17,8 @@ The list lives in the environment, never the database, so nothing a request writ
 
 **Support role.** List an address in `SUPPORT_EMAILS` (comma-separated, same sign-in rules and two-step as an admin; an address on both lists is an admin) for a person who answers families but must not refund, delete or mass-email. Support staff see only the **Users** tab: search, a family's page (plan, children's grades, emails sent, **What This Family Sees**) and **Private Notes** (up to 1,000 characters; never shown to the family, no children's details; support removes their own, admins any). Every other admin route answers 404 and every other user action 403. Each family page a support account opens is written to the log as `user.view`; notes log only that one was added. Support accounts can't use Google sign-in, and notes are deleted with the family.
 
+**MCP (read-only).** While flag `mcp-admin` is on, System (admins) or Users (support) can make a token for an assistant. The token is shown once, hashed in the database, and lasts 90 days. Admin tokens can read the to-do list, funnel, insights, question reports, codes, system health and family lookups. Support tokens can only look families up. None of them return children's answers, units or results, and none of them write (no refunds, deletes, flags or email). `ADMIN_TOKEN` is not accepted. Class student accounts stay out, as in the panel.
+
 ## Two-step sign-in
 
 The panel can refund payments, delete families and email everyone, so a password isn't enough. Admin accounts must set up an **authenticator app** (Google Authenticator, Microsoft Authenticator, 1Password, Authy; any app that does time-based codes). Code is in `src/server/totp.ts` and `src/server/twoFactor.ts`.

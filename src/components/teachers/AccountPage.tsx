@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { call } from "@/lib/classroom";
 import { go } from "@/lib/router";
 import { TeacherDialog } from "./Dialog";
+import { McpConnect } from "../McpConnect";
 
 // A teacher's own account, kept apart from classes: change the password, sign out of other devices, delete the account.
 // Teacher accounts are ordinary accounts, so these use the same routes as the parent area.
@@ -163,6 +164,7 @@ export function AccountPage({ email, onSignedOut }: { email?: string; onSignedOu
       </p>
       <ChangePassword />
       <SignOutEverywhere />
+      <McpConnect audience="teacher" />
       <DeleteAccount
         onDeleted={() => {
           onSignedOut();
