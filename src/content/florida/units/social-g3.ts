@@ -49,7 +49,7 @@ const CIVICS: Q[] = [
   ["Veterans Day honors…", "people who served in the military", ["people who play sports", "people who vote", "inventors"], "It is on November 11."],
   ["Independence Day celebrates the…", "birthday of the United States", ["end of summer", "first day of school", "first moon landing"], "July 4, 1776."],
   ["Labor Day honors…", "workers", ["soldiers", "presidents", "teachers only"], "It is in September."],
-  ["Constitution Day is on…", "September 17", ["July 4", "December 25", "November 11"], "It marks the signing of the Constitution in 1787."],
+  ["On what date is Constitution Day each year?", "September 17", ["July 4", "December 25", "November 11"], "It marks the signing of the Constitution in 1787."],
   ["Flag Day is celebrated on…", "June 14", ["March 1", "October 31", "December 1"], "A day to honor the flag."],
   ["The song \"The Star-Spangled Banner\" was written by…", "Francis Scott Key", ["George Washington", "Abraham Lincoln", "Betsy Ross"], "He wrote it in 1814."],
   ["The Pledge of Allegiance is a promise to be loyal to…", "the flag and the country", ["a team", "a friend", "a teacher"], "We say it at school."],

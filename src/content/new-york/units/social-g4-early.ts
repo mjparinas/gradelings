@@ -59,7 +59,7 @@ export const NATIONS: Q[] = [
   ["Why did many villages grow near rivers and lakes?", "for water, fish, travel and good soil", ["because there were no animals there", "to stay far from food", "because rivers kept people inside"], "Water meets many basic needs."],
   ["The Haudenosaunee Confederacy united its nations under an agreement called the…", "Great Law of Peace", ["Bill of Rights", "Declaration of Independence", "Erie Canal Act"], "It set out how the nations would make decisions together."],
   ["In a Haudenosaunee family, clan membership passes down through the…", "mother", ["father", "oldest brother", "chief"], "This is called a matrilineal clan system."],
-  ["Among the Haudenosaunee, Clan Mothers have the important role of…", "choosing the chiefs", ["building canoes alone", "making all the laws alone", "trading with Europe"], "Women hold an important voice in leadership."],
+  ["Among the Haudenosaunee, what important job do Clan Mothers have?", "choosing the chiefs", ["building canoes alone", "making all the laws alone", "trading with Europe"], "Women hold an important voice in leadership."],
   ["Which game, played around the world today, began with Native nations including the Haudenosaunee?", "lacrosse", ["baseball", "soccer", "basketball"], "It is played with a stick that has a net on one end."],
   ["Native American trails in New York later became…", "many roads and highways", ["oceans", "mountains", "lakes"], "Settlers followed the paths that already crossed the land."],
   ["Which statement about Native nations in New York today is true?", "Many nations have their own governments and lands.", ["They no longer exist.", "They all speak one language.", "They all live in one city."], "They are living nations today."],

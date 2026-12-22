@@ -276,7 +276,7 @@
       "multiplication text=7016aa3933 std=ceb4221f3f q=249bc57054",
       "division text=bbe2ad47e7 std=c053d93d64 q=aa74a94c19",
       "fractions text=f6af4c5918 std=d9ceb70eb9 q=06970f9aa3",
-      "patterns-and-equations text=38e948b1ed std=6859f34634 q=32db6b6541",
+      "patterns-and-equations text=38e948b1ed std=6859f34634 q=70cfdbcf78",
       "measuring text=46348de0e3 std=68ea0530e0 q=0982f99a7e",
       "time text=b4e7404035 std=d67b21d7be q=150c2972a2",
       "round-and-count text=25b93a377a std=cae8158300 q=41a9e3cb30",
@@ -490,7 +490,7 @@
     "overview": "eb3d3246ff",
     "units": [
       "point-of-view text=181ec2a506 std=6cc2caee25 q=e32473aa03",
-      "connotation-tone text=9c068d912c std=626565da9e q=220849e9fa",
+      "connotation-tone text=9c068d912c std=626565da9e q=289e9331db",
       "persuasive-writing text=143cf3561b std=9363475fe6 q=247878bf5e",
       "agreement text=5714f96d51 std=092667d650 q=031995e7f5",
       "sentence-repair text=404e6c9477 std=26306f7a2a q=2784e88c73",
@@ -509,10 +509,10 @@
     "overview": "9045ce6537",
     "units": [
       "facts-and-factors text=8f9365a330 std=ca095d9ac7 q=ceb9f65a75",
-      "mixed-numbers-and-ratios text=9a52ba7712 std=cef7d4d604 q=74038d96a2",
+      "mixed-numbers-and-ratios text=9a52ba7712 std=cef7d4d604 q=a4d9419b4b",
       "decimal-multiply-divide text=fc458a18fb std=708cf9ad9e q=bd81c6eb6d",
       "percents-and-budgets text=136c6c6ae5 std=51c51eba8b q=75b08d5346",
-      "patterns-and-graphs text=dab33ccdd4 std=523d41a26a q=dfa60e317e",
+      "patterns-and-graphs text=dab33ccdd4 std=523d41a26a q=f47b66c979",
       "equations text=5c61d003c6 std=ee97501924 q=16e4656f8c",
       "perimeter-and-area text=44afdbe788 std=4c66dad6cc q=a0bb87355d",
       "volume-and-capacity text=5ad359431d std=cd35aea885 q=278593f280",
@@ -522,12 +522,12 @@
       "exponents-ab text=27e31918da std=62014f7986 q=61c7c82586",
       "wa-g6-fraction-division text=000030a9c8 std=4d297c2fd2 q=f29cd90cb8",
       "wa-g6-statistics text=cd7b87a122 std=658fb25ab6 q=f4a73c2198",
-      "wa-g6-coordinate-plane text=6658bd067b std=d2e247147f q=05cf05b0ca",
+      "wa-g6-coordinate-plane text=6658bd067b std=d2e247147f q=59454eb5f8",
       "wa-g6-unit-rates text=eea140f4d3 std=560ada7abb q=29c0e209cc",
       "wa-g6-nets text=5dc42bacee std=1f143e615b q=39682e1764",
       "ca-g6-long-division text=ce2af148ff std=76f44bf044 q=259ad25314",
       "ca-g6-expressions text=9aa4712eea std=2691606b93 q=55d1babe21",
-      "ca-g6-data-shape text=1bf43753c7 std=55ac40b965 q=995adaac68"
+      "ca-g6-data-shape text=1bf43753c7 std=55ac40b965 q=a035d425ad"
     ]
   },
   "6/science": {

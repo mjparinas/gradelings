@@ -248,7 +248,7 @@ const SHAPE_WORDS: Record<Shape, string> = {
 function dotPlot(counts: number[]) {
   const t = pick(DOT_TOPICS);
   const values = counts.map((_, i) => t.start + i);
-  const visual: Visual = { type: "table", title: `Dot plot: ${t.title}`, headers: ["Value", "Dots"], rows: values.map((v, i) => [v, "●".repeat(counts[i]) || "—"]) };
+  const visual: Visual = { type: "linePlot", mark: "dot", title: `Dot plot: ${t.title}`, labels: values.map(String), counts };
   return { t, values, visual };
 }
 
@@ -292,7 +292,7 @@ const rangeOf: Maker = () => {
   const counts = pick([...SHAPES.symmetric, ...SHAPES.right]);
   const { values, visual } = dotPlot(counts);
   return num(
-    "What is the range of the data, a simple measure of its spread?",
+    "What is the range: how far apart are the smallest and largest values?",
     values[values.length - 1] - values[0],
     "Range = greatest value − least value.",
     { min: 0, visual },

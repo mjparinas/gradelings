@@ -149,9 +149,13 @@ const signedDistance: Maker = (d) => {
   const across = chance(0.5);
   const A = across ? `(${fmt(x1)}, ${fmt(y)})` : `(${fmt(y)}, ${fmt(x1)})`;
   const B = across ? `(${fmt(x2)}, ${fmt(y)})` : `(${fmt(y)}, ${fmt(x2)})`;
-  const q = `How far apart are ${A} and ${B}?`;
+  const q = `How many units apart are the points ${A} and ${B}?`.replace(/-/g, "−");
+  const at = (a: number) => (across ? { x: a, y } : { x: y, y: a });
+  // One spare line round the outside, so a label on the furthest point is not cut off.
+  const size = Math.max(5, -x1, x2, Math.abs(y)) + 1;
+  const visual: Visual = { type: "grid", size, min: -size, points: [{ ...at(x1), label: "A" }, { ...at(x2), label: "B" }] };
   const hint = `The points are on opposite sides of an axis, so add the distances: ${Math.abs(x1)} + ${x2}.`;
-  return d === 3 ? typed(q, x2 - x1, hint, { suffix: "units" }) : num(q, x2 - x1, hint, { extra: [x2 + x1, Math.abs(x2 + x1)], count: 4, min: 1 });
+  return d === 3 ? typed(q, x2 - x1, hint, { suffix: "units", visual }) : num(q, x2 - x1, hint, { extra: [x2 + x1, Math.abs(x2 + x1)], count: 4, min: 1, visual });
 };
 
 const rectangleSide: Maker = () => {

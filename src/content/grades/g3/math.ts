@@ -1665,7 +1665,7 @@ function tableRule(d: Level): Question {
     {
       type: "table",
       headers: [ctx.x, ctx.y],
-      rows: [...range(1, shown).map((x) => [x, value(x)]), [askAt, "?"]],
+      rows: [...range(1, shown).map((x) => [x, value(x)]), ...(askAt > shown + 1 ? [["⋮", "⋮"]] : []), [askAt, "?"]],
     },
   );
 }

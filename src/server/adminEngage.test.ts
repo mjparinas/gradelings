@@ -293,6 +293,17 @@ describe("the to-do list", () => {
     expect((await post(queue, "/api/admin/queue/", { key: "", days: 1 })).status).toBe(400);
   });
 
+  it("shows question reports again when a new one arrives after they were dismissed", async () => {
+    const report = (id: string, at: number) => dbm.run("INSERT INTO question_reports (id, family_id, unit_key, prompt, reason, created_at) VALUES (?, NULL, 'u', 'p', 'wrong', ?)", [id, at]);
+    const reports = async () => (await items()).find((i) => i.kind === "reports");
+    await report("again-1", Date.now());
+    const first = (await reports())!;
+    expect((await post(queue, "/api/admin/queue/", { key: first.key, days: null })).status).toBe(200);
+    expect(await reports()).toBeUndefined();
+    await report("again-2", Date.now() + 1000);
+    expect(await reports()).toBeTruthy();
+  });
+
   it("leaves out families that turned off news and tips from email nudges", async () => {
     const off = await account("todo-unsub@example.com", { createdAgo: 5 * DAY });
     expect((await items()).some((i) => i.familyId === off.familyId && i.kind === "never-practised")).toBe(true);
