@@ -689,11 +689,3 @@ Details are in the sections above; this list only names features that aren't des
 - **CSP on a real host:** production has no `'unsafe-inline'`; each prerendered page carries its policy in a `<meta>` tag. The first Vercel deploys had none, because Vercel's adapter copied the pages before `csp-postbuild.mjs` ran; the adapter wrapper fixes that. After a change to the build or a Vercel upgrade, check that a prerendered page (e.g. `/play/`) on the live site still has the tag and loads with no console errors.
 
 - **The app must never crash** (Melvin, November 27, 2026; after a sync failure that threw inside its own error handler): swallow errors if you have to, but never let one reach the family as a crash, and still report what was swallowed to Sentry. Code that fires and forgets (`void syncNow()`) must not reject; a catch block must never throw (don't read `.message` from an unknown value; use `syncErrorMessage`); a database or storage failure is turned into a real error and a kind message (`STORAGE_SYNC_MESSAGE`: progress is safe, free up space, leave private browsing, reopen the app). `src/app/error.tsx` and `src/app/global-error.tsx` are the safety net for any uncaught page error, and `reportHandled` (`src/lib/reportError.ts`) sends handled errors to the same lazy Sentry loader as uncaught ones (`instrumentation-client.ts`, which still drops rejections with no error object).
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
