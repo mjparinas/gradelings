@@ -72,9 +72,9 @@ export async function queueItems(now = Date.now()): Promise<QueueItem[]> {
       "f.created_at",
     ),
     fam("EXISTS (SELECT 1 FROM parents p WHERE p.family_id = f.id AND p.email_bounced_at > ?)", [now - 30 * DAY], "f.created_at DESC", ", (SELECT MAX(p.email_bounced_at) FROM parents p WHERE p.family_id = f.id) AS bounced_at"),
-    query<{ n: number; first: number | null }>("SELECT COUNT(*) AS n, MIN(created_at) AS first FROM question_reports"),
+    query<{ n: number; first: number | null; latest: number | null }>("SELECT COUNT(*) AS n, MIN(created_at) AS first, MAX(created_at) AS latest FROM question_reports"),
     // A low rating, or any written comment, that nobody has dealt with yet.
-    query<{ n: number; first: number | null }>("SELECT COUNT(*) AS n, MIN(created_at) AS first FROM app_feedback WHERE handled_at IS NULL AND (rating <= 2 OR comment != '')"),
+    query<{ n: number; first: number | null; latest: number | null }>("SELECT COUNT(*) AS n, MIN(created_at) AS first, MAX(created_at) AS latest FROM app_feedback WHERE handled_at IS NULL AND (rating <= 2 OR comment != '')"),
   ]);
   const item = (kind: QueueKind, r: Row, at: number, detail: string, action: QueueAction): QueueItem => ({
     key: `${kind}:${r.id}`,
@@ -102,10 +102,11 @@ export async function queueItems(now = Date.now()): Promise<QueueItem[]> {
     ...unconfirmed.map((r) => item("unconfirmed", r, Number(r.created_at), `Signed up ${plural(days(now - Number(r.created_at)), "day")} ago and hasn't confirmed the email.`, { type: "verify" })),
     ...bounced.map((r) => item("bounced", r, Number(r.bounced_at), "Email to this address bounced or was marked as spam. The panel won't email it.", { type: "open" })),
   ];
+  // The key carries the newest one's time, so snoozing or dismissing hides what is there now, never what arrives later.
   const fb = Number(feedback[0]?.n ?? 0);
-  if (fb) items.push({ key: "feedback", kind: "feedback", title: QUEUE_KINDS.feedback, detail: `${plural(fb, "message")} from customers waiting to be read.`, at: Number(feedback[0]?.first ?? now), action: { type: "feedback" } });
+  if (fb) items.push({ key: `feedback:${feedback[0]?.latest}`, kind: "feedback", title: QUEUE_KINDS.feedback, detail: `${plural(fb, "message")} from customers waiting to be read.`, at: Number(feedback[0]?.first ?? now), action: { type: "feedback" } });
   const n = Number(reports[0]?.n ?? 0);
-  if (n) items.push({ key: "reports", kind: "reports", title: QUEUE_KINDS.reports, detail: `${plural(n, "question report")} waiting to be looked at.`, at: Number(reports[0]?.first ?? now), action: { type: "reports" } });
+  if (n) items.push({ key: `reports:${reports[0]?.latest}`, kind: "reports", title: QUEUE_KINDS.reports, detail: `${plural(n, "question report")} waiting to be looked at.`, at: Number(reports[0]?.first ?? now), action: { type: "reports" } });
 
   // Owner tasks that live in code, not the data. The social accounts item stays until every chosen platform's URL is
   // in SOCIAL_PROFILES (src/lib/brand.ts).

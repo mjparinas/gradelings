@@ -270,7 +270,7 @@
       "multiplication text=7016aa3933 std=63b80f500e q=249bc57054",
       "division text=bbe2ad47e7 std=b6db054998 q=aa74a94c19",
       "fractions text=f6af4c5918 std=812fd388f0 q=06970f9aa3",
-      "patterns-and-equations text=38e948b1ed std=8401da24b1 q=32db6b6541",
+      "patterns-and-equations text=38e948b1ed std=8401da24b1 q=70cfdbcf78",
       "measuring text=46348de0e3 std=2d2c073103 q=0982f99a7e",
       "time text=b4e7404035 std=27ffcae0d3 q=150c2972a2",
       "round-and-count text=25b93a377a std=f75f310fc2 q=41a9e3cb30",
@@ -477,7 +477,7 @@
   "6/language": {
     "overview": "5bb0883f39",
     "units": [
-      "connotation-tone text=9c068d912c std=f6165bc006 q=220849e9fa",
+      "connotation-tone text=9c068d912c std=f6165bc006 q=289e9331db",
       "persuasive-writing text=143cf3561b std=930f221ac5 q=247878bf5e",
       "agreement text=5714f96d51 std=f38e333147 q=031995e7f5",
       "sentence-repair text=404e6c9477 std=f07483a5d5 q=2784e88c73",
@@ -497,7 +497,7 @@
     "units": [
       "facts-and-factors text=8f9365a330 std=6e4df87414 q=ceb9f65a75",
       "percents-and-budgets text=136c6c6ae5 std=571d14b6a1 q=75b08d5346",
-      "patterns-and-graphs text=dab33ccdd4 std=e09d1ae989 q=dfa60e317e",
+      "patterns-and-graphs text=dab33ccdd4 std=e09d1ae989 q=f47b66c979",
       "equations text=5c61d003c6 std=4ed590668b q=16e4656f8c",
       "perimeter-and-area text=44afdbe788 std=043dd140b7 q=a0bb87355d",
       "volume-and-capacity text=5ad359431d std=a539870789 q=278593f280",
@@ -506,7 +506,7 @@
       "data-6 text=169dca7ba6 std=1d56644564 q=a070ba02d3",
       "exponents-ab text=27e31918da std=95249d6bd6 q=61c7c82586",
       "wa-g6-statistics text=cd7b87a122 std=46a13457fe q=f4a73c2198",
-      "wa-g6-coordinate-plane text=6658bd067b std=089d0ffe1e q=05cf05b0ca",
+      "wa-g6-coordinate-plane text=6658bd067b std=089d0ffe1e q=e16113b7c1",
       "wa-g6-unit-rates text=eea140f4d3 std=0ffbd89b2e q=29c0e209cc",
       "ca-g6-expressions text=9aa4712eea std=763767158a q=55d1babe21"
     ]

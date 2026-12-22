@@ -290,7 +290,7 @@
       "multiplication text=7016aa3933 std=62733b5dc1 q=249bc57054",
       "division text=bbe2ad47e7 std=8b163dec7b q=aa74a94c19",
       "fractions text=f6af4c5918 std=f7136c40a3 q=06970f9aa3",
-      "patterns-and-equations text=38e948b1ed std=e7007d3e90 q=32db6b6541",
+      "patterns-and-equations text=38e948b1ed std=e7007d3e90 q=70cfdbcf78",
       "measuring text=46348de0e3 std=59f6e7f716 q=0982f99a7e",
       "time text=b4e7404035 std=aa84102056 q=150c2972a2",
       "round-and-count text=25b93a377a std=779d0c7c8e q=41a9e3cb30",
@@ -510,7 +510,7 @@
     "overview": "3f5896a6b3",
     "units": [
       "point-of-view text=181ec2a506 std=dbe0cb48a0 q=e32473aa03",
-      "connotation-tone text=9c068d912c std=e999f9d971 q=220849e9fa",
+      "connotation-tone text=9c068d912c std=e999f9d971 q=289e9331db",
       "persuasive-writing text=143cf3561b std=617806634d q=247878bf5e",
       "agreement text=5714f96d51 std=a62b4377a2 q=031995e7f5",
       "sentence-repair text=404e6c9477 std=dff767811e q=2784e88c73",
@@ -527,10 +527,10 @@
     "overview": "2253d527c3",
     "units": [
       "facts-and-factors text=8f9365a330 std=4228e130ca q=ceb9f65a75",
-      "mixed-numbers-and-ratios text=9a52ba7712 std=778c7bbfcd q=74038d96a2",
+      "mixed-numbers-and-ratios text=9a52ba7712 std=778c7bbfcd q=a4d9419b4b",
       "decimal-multiply-divide text=fc458a18fb std=802d43faa3 q=bd81c6eb6d",
       "percents-and-budgets text=136c6c6ae5 std=aaaf92db4a q=75b08d5346",
-      "patterns-and-graphs text=dab33ccdd4 std=81d48d0d6c q=dfa60e317e",
+      "patterns-and-graphs text=dab33ccdd4 std=81d48d0d6c q=f47b66c979",
       "equations text=5c61d003c6 std=037b37bc82 q=16e4656f8c",
       "perimeter-and-area text=44afdbe788 std=8e38f23375 q=a0bb87355d",
       "volume-and-capacity text=5ad359431d std=a55733fb44 q=278593f280",
@@ -540,7 +540,7 @@
       "exponents-ab text=27e31918da std=22dc8d41e7 q=61c7c82586",
       "wa-g6-fraction-division text=000030a9c8 std=544a44ca18 q=f29cd90cb8",
       "wa-g6-statistics text=cd7b87a122 std=ce4f173862 q=f4a73c2198",
-      "wa-g6-coordinate-plane text=6658bd067b std=3f62c3253c q=05cf05b0ca",
+      "wa-g6-coordinate-plane text=6658bd067b std=3f62c3253c q=e16113b7c1",
       "wa-g6-unit-rates text=eea140f4d3 std=58655f0c48 q=29c0e209cc",
       "wa-g6-nets text=5dc42bacee std=209aab1874 q=39682e1764"
     ]

@@ -108,8 +108,8 @@ export type Visual =
   | { type: "diagram"; diagram: Diagram; label: string }
   /** A circle graph; each sector's size follows its `value`, and `show` (default: nothing) is a second line written on it. */
   | { type: "circleGraph"; title?: string; sectors: { label: string; value: number; show?: string }[] }
-  /** A line plot: a stack of X's above each label on a number line. */
-  | { type: "linePlot"; title?: string; labels: string[]; counts: number[]; caption?: string }
+  /** A line plot: a stack of X's (or dots, for a dot plot) above each label on a number line. */
+  | { type: "linePlot"; title?: string; labels: string[]; counts: number[]; caption?: string; mark?: "dot" }
   /** Lines or points on a labelled grid (line graphs, a plotted line, a curve). `marks` are open circles for points to find. */
   | {
       type: "plot";

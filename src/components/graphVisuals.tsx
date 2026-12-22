@@ -57,7 +57,7 @@ export function CircleGraph({ title, sectors }: Pick<Of<"circleGraph">, "title" 
 }
 
 /** A line plot: a number line with a stack of X's above each value. */
-export function LinePlot({ title, labels, counts, caption }: Pick<Of<"linePlot">, "title" | "labels" | "counts" | "caption">) {
+export function LinePlot({ title, labels, counts, caption, mark }: Pick<Of<"linePlot">, "title" | "labels" | "counts" | "caption" | "mark">) {
   const n = labels.length;
   const slot = Math.min(56, Math.max(34, 320 / n));
   const W = n * slot + 20;
@@ -75,9 +75,13 @@ export function LinePlot({ title, labels, counts, caption }: Pick<Of<"linePlot">
             <g key={i}>
               <line x1={cx} y1={H} x2={cx} y2={H + 9} stroke={INK} strokeWidth="2" />
               <text x={cx} y={H + 24} textAnchor="middle" fontSize="12" fontWeight="600" fill={INK}>{l}</text>
-              {Array.from({ length: counts[i] }, (_, k) => (
-                <text key={k} x={cx} y={H - 3 - k * rowH} textAnchor="middle" fontSize="16" fontWeight="800" fill="#2a78d6">✕</text>
-              ))}
+              {Array.from({ length: counts[i] }, (_, k) =>
+                mark === "dot" ? (
+                  <circle key={k} cx={cx} cy={H - 8 - k * rowH} r="6.5" fill="#2a78d6" />
+                ) : (
+                  <text key={k} x={cx} y={H - 3 - k * rowH} textAnchor="middle" fontSize="16" fontWeight="800" fill="#2a78d6">✕</text>
+                ),
+              )}
             </g>
           );
         })}

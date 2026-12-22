@@ -599,7 +599,7 @@ function mixedRatios(opts?: GenerateOptions): Question[] {
     const n = whole * den + rem;
     out.push(
       ask(
-        `Each whole is cut into ${den} equal parts. Write the shaded amount as an improper fraction.`,
+        `Each whole shape is cut into ${den} equal parts. Write the shaded amount as an improper fraction.`,
         `${n}/${den}`,
         `Count every shaded part: ${plural(whole, "full whole")} ${whole > 1 ? "are" : "is"} ${whole * den} parts, plus ${rem} more. Put the total over ${den}.`,
         {
@@ -1293,7 +1293,8 @@ function patternsGraphs(opts?: GenerateOptions): Question[] {
     const b = randInt(0, d === 1 ? 3 : 9);
     const N = d === 1 ? 6 : d === 2 ? randInt(10, 15) : randInt(20, 50);
     const rows: (string | number)[][] = [1, 2, 3, 4].map((n) => [n, m * n + b]);
-    rows.push([N, "?"]);
+    // Show that inputs are skipped, so the next row down isn't read as input 5.
+    rows.push(["⋮", "⋮"], [N, "?"]);
     out.push(
       ask(
         `Find the pattern rule. What is the output when the input is ${N}?`,

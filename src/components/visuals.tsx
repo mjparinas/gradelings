@@ -982,7 +982,7 @@ export function QuestionVisual({ visual }: { visual: Visual }) {
     case "circleGraph":
       return <CircleGraph title={visual.title} sectors={visual.sectors} />;
     case "linePlot":
-      return <LinePlot title={visual.title} labels={visual.labels} counts={visual.counts} caption={visual.caption} />;
+      return <LinePlot title={visual.title} labels={visual.labels} counts={visual.counts} caption={visual.caption} mark={visual.mark} />;
     case "plot":
       return <PlotGraph {...visual} />;
     case "tree":

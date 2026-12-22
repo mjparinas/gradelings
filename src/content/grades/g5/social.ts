@@ -268,16 +268,16 @@ function billOrder(d: Level): OrderQuestion {
     d === 1
       ? [
           { id: "intro", label: "A bill is introduced in the House of Commons", emoji: "📄" },
-          { id: "house", label: "MPs vote to pass the bill", emoji: "✋" },
+          { id: "house", label: "The House of Commons votes to pass the bill", emoji: "✋" },
           { id: "senate", label: "The Senate reviews it and votes", emoji: "🏛️" },
-          { id: "assent", label: "The Governor General gives Royal Assent", emoji: "✍️" },
+          { id: "assent", label: "The Governor General gives final approval (Royal Assent)", emoji: "✍️" },
         ]
       : [
           { id: "intro", label: "A bill is introduced in the House of Commons", emoji: "📄" },
           { id: "debate", label: "MPs debate it and a committee studies it", emoji: "💬" },
-          { id: "house", label: "MPs vote to pass the bill", emoji: "✋" },
+          { id: "house", label: "The House of Commons votes to pass the bill", emoji: "✋" },
           { id: "senate", label: "The Senate reviews it and votes", emoji: "🏛️" },
-          { id: "assent", label: "The Governor General gives Royal Assent", emoji: "✍️" },
+          { id: "assent", label: "The Governor General gives final approval (Royal Assent)", emoji: "✍️" },
         ];
   return {
     kind: "order",
