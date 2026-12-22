@@ -16,6 +16,8 @@ describe("privacy page", () => {
     // Cloudflare only answers DNS for the domain (proxy off since October 2026), so it counts no visits.
     expect(page).not.toHaveTextContent("Cloudflare");
     expect(page).toHaveTextContent("It also records when an email is opened and which links are clicked");
+    expect(page).toHaveTextContent("assistant token");
+    expect(page).toHaveTextContent("We do not send that information to Anthropic");
     expect(page).not.toHaveTextContent(/don’t track|no tracking|tracking pixels/i);
   });
 });

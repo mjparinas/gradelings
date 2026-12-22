@@ -90,6 +90,9 @@ export const FLAGS: readonly FlagDef[] = [
   { key: "peak-moment-banner", label: "Peak-moment subscribe banner", description: "When a child on a trial or free plan reached Proficient in a unit or practised on 3+ days in the last week, lead the parent subscribe banner with that real win instead of a generic heading. Never shown in store apps. Off: the usual heading.", scope: "app", defaultOn: false },
   { key: "trial-ended-email", label: "Trial-ended follow-up email", description: "Sends one calm email after a free trial ends (within 7 days of expiry, to confirmed family owners whose children practised during the trial) letting them know progress is safe, the first units stay free, and started units reopen anytime. Off: no post-trial email is sent.", scope: "server", defaultOn: false },
   { key: "cancel-comeback-email", label: "Cancel comeback email", description: "Sends one warm email within 7 days after a cancelled family plan ends (confirmed owner, had Stripe billing, no code access) with a soft apology, the COMEBACK redeem code when redeem-codes is on, and a reminder that progress is safe. Off: no post-cancel comeback email is sent.", scope: "server", defaultOn: false },
+  { key: "mcp-public", label: "Public MCP", description: "Lets anyone call read-only curriculum, report-card and help-at-home tools at /api/mcp/ with no sign-in and no child data.", scope: "server", defaultOn: true },
+  { key: "mcp-family", label: "Parent and teacher MCP", description: "Lets a signed-in parent or teacher make a read-only token so an assistant they choose can read what they already see. Off until turned on. Never for class students.", scope: "server", defaultOn: false },
+  { key: "mcp-admin", label: "Admin MCP", description: "Lets staff who have passed two-step sign-in make a read-only admin token. Never children's answers or writes. Off until turned on.", scope: "server", defaultOn: false },
 ];
 
 export type FlagKey = (typeof FLAGS)[number]["key"];

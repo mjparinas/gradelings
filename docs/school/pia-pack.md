@@ -28,6 +28,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 | Live class questions (the question shown) and each student's answer to it (which choice, right or not, time) | Student | Questions the teacher asks the class in real time; never counted as practice | Database | A day after the question, or student removed, class closed or account deleted |
 | Co-teacher links (teacher account id, date joined) and open invitations (the invited email address, who invited, date) | Teacher | Sharing a class with colleagues | Database | Left, removed, class closed or deleted, invitation accepted, declined, cancelled or 14 days old, or either account deleted |
 | Sign-in sessions (hashed token, browser type, time) | Both | Staying signed in, 90 days | Database | Expiry, sign-out or deletion |
+| MCP assistant token (hashed; audience, created, last used, expiry). Students cannot make one. | Teacher | Lets an assistant the teacher chooses read the same class results | Database | Stopped, 90 days, consent withdraw, or account deleted |
 | Request logs (IP address, browser type, time) | Both | Security and operation | Host logs (Vercel) | 1 day on Vercel Pro by default (up to 30 days with Observability Plus; no external log drain configured) |
 | Attempt counters per IP address and class code, and a site-wide count of wrong codes | Both | Blocking code guessing | Database | Minutes to an hour |
 
@@ -44,6 +45,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 - **Other teachers:** nothing.
 - **Gradelings staff:** operational access for support and security only, restricted to named staff accounts listed in `ADMIN_EMAILS` with confirmed email and required two-step sign-in (`ADMIN_2FA`). The admin panel (`/admin/`) shows parent account emails and billing state but never children's names or results, and leaves class student accounts out entirely. Every change made there is logged.
 - **Parents** (for linked children): the full family view at home, as for any family.
+- **Teacher assistant token** (only if the teacher makes one, and only while flag `mcp-family` is on): the assistant the teacher connects can read the same class view (first names, assigned-unit results). Join codes, login codes and invitations are left out. Tokens are hashed, expire after 90 days, and a student cannot make one. Gradelings does not send class data to an assistant on its own.
 
 ## 5. Data flow
 

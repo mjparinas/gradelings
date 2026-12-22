@@ -61,6 +61,10 @@ export const HELP: HelpSection[] = [
         q: "Can I delete everything?",
         a: "Yes, any time. In Parent area → Privacy you can download all of your family’s data, erase this device, or permanently delete your account and everything stored on our servers.",
       },
+      {
+        q: "Can I connect an assistant to my account?",
+        a: "When assistant access is switched on, Parent area → Account can make a token. An assistant you choose can then read the same practice reports you already see. It cannot change settings or billing, class students cannot make a token, and the numbers are practice, not a report-card mark. Copy the token when it appears; it is shown once. Stop it on the same page when you are done.",
+      },
     ],
   },
   {
