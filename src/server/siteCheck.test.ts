@@ -1,7 +1,7 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pageAssets, pagePolicyProblems, SITE_FILES, SITE_PAGES } from "@/lib/systemHealth";
+import { pageAssets, pagePolicyProblems, SITE_CHECK_HEADER, SITE_FILES, SITE_PAGES } from "@/lib/systemHealth";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The System page's Live site card: a stubbed site stands in for gradelings.com.
@@ -47,6 +47,7 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   delete process.env.NEXT_PUBLIC_SITE_URL;
+  delete process.env.SYSTEM_CHECK_TOKEN;
   health.clearSystemCache();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -165,6 +166,46 @@ describe("the Live site card", () => {
     const c = await health.siteCheck();
     expect(c.state).toBe("warn");
     expect(c.summary).toMatch(/^Maintenance mode is on/);
+  });
+
+  const challenge = () => new Response("Vercel Security Checkpoint", { status: 429, headers: { "x-vercel-mitigated": "challenge" } });
+
+  it("warns, not fails, when Vercel's firewall challenges the check", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => challenge()));
+    const c = await health.siteCheck();
+    expect(c.state).toBe("warn");
+    expect(c.summary).toBe(`Vercel's Bot Protection challenged ${SITE_PAGES.length + SITE_FILES.length} requests from this check, so the live site wasn't fully checked. A browser can pass the challenge.`);
+    expect(c.rows.find((r) => r.label === "/play/")).toMatchObject({ state: "warn", value: "Challenged by Vercel's Bot Protection, so not checked" });
+    expect(c.rows.find((r) => r.label === "Scripts and styles")?.value).toBe("Not checked: no page got through");
+    expect(c.setup).toMatch(/SYSTEM_CHECK_TOKEN/);
+  });
+
+  it("still reports a real failure beside a challenge", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (u: string | URL | Request) => (String(u).endsWith("/sw.js") ? new Response("nope", { status: 500 }) : challenge())));
+    const c = await health.siteCheck();
+    expect(c.state).toBe("down");
+    expect(c.summary).toBe("/sw.js answered 500.");
+  });
+
+  it("is still down for a 429 that isn't a firewall challenge", async () => {
+    serve({ status: { "/pricing/": 429 } });
+    expect((await health.siteCheck()).state).toBe("down");
+  });
+
+  it("sends the firewall's bypass header only when a token is set", async () => {
+    const sent: (string | null)[] = [];
+    const record = () =>
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (_u: string | URL | Request, init?: RequestInit) => (sent.push(new Headers(init?.headers).get(SITE_CHECK_HEADER)), new Response(page(), { headers: { "content-security-policy": "frame-ancestors 'none'" } }))),
+      );
+    record();
+    await health.siteCheck();
+    expect(new Set(sent)).toEqual(new Set([null]));
+    sent.length = 0;
+    process.env.SYSTEM_CHECK_TOKEN = "test-token";
+    await health.siteCheck();
+    expect(new Set(sent)).toEqual(new Set(["test-token"]));
   });
 
   it("is off when the site address points at this computer", async () => {
