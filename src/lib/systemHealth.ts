@@ -159,6 +159,11 @@ export const SITE_PAGES = ["/", "/play/", "/parents/", "/pricing/"] as const;
 export const SITE_FILES = ["/sw.js", "/sitemap.xml", "/api/health/"] as const;
 /** A page that takes longer than this to answer is worth a look. */
 export const SITE_SLOW_MS = 3000;
+/**
+ * The header the live site check sends, holding SYSTEM_CHECK_TOKEN. Vercel's Bot Protection challenges anything that
+ * isn't a browser, the check included, so a firewall rule on the project lets this header through (docs/DEPLOY.md).
+ */
+export const SITE_CHECK_HEADER = "x-gradelings-check";
 /** Build files (scripts and styles) fetched from each page, to catch a deploy whose files are missing. */
 export const SITE_ASSETS_PER_PAGE = 4;
 
@@ -229,6 +234,7 @@ export const SETTINGS: { names: string[]; label: string; need: "required" | "rec
   { names: ["DATABASE_SIZE_LIMIT_MB"], label: "Database size limit", need: "optional", what: "Your Turso plan's storage, in megabytes, for the Capacity card's warning." },
   { names: ["GITHUB_TOKEN"], label: "GitHub read token", need: "optional", what: "Builds on this page." },
   { names: ["UPTIMEROBOT_API_KEY"], label: "UptimeRobot read-only key", need: "optional", what: "Uptime on this page." },
+  { names: ["SYSTEM_CHECK_TOKEN"], label: "Live site check token", need: "optional", what: "Lets the Live site card through Vercel's Bot Protection (with the matching firewall rule)." },
 ];
 
 /** Settings that must never be on in production. */

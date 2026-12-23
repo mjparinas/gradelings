@@ -1,6 +1,6 @@
 # MCP access
 
-`/api/mcp/` speaks the Model Context Protocol over Streamable HTTP (JSON-RPC on POST). GET answers 405: this server does not open an event stream. Maintenance mode closes it.
+`/api/mcp/` speaks the Model Context Protocol over Streamable HTTP (JSON-RPC on POST). GET answers 405: this server does not open an event stream. Maintenance mode closes it. On production a firewall rule lets this path past Vercel's Bot Protection, which would otherwise challenge every assistant (`docs/DEPLOY.md`, Uptime monitoring).
 
 ## Who can call it
 

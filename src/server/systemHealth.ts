@@ -16,6 +16,7 @@ import {
   restoreDrillState,
   RESTORE_DRILL_DAYS,
   SETTINGS,
+  SITE_CHECK_HEADER,
   SITE_FILES,
   SITE_PAGES,
   SITE_SLOW_MS,
@@ -218,8 +219,10 @@ interface Probe {
 /** Loads one address the way a visitor's browser would, or says why it couldn't. */
 async function probe(url: string, text = false): Promise<Probe | { error: string }> {
   const started = Date.now();
+  const token = env("SYSTEM_CHECK_TOKEN");
+  const headers = { "user-agent": "Gradelings-System-Check", ...(token ? { [SITE_CHECK_HEADER]: token } : {}) };
   try {
-    const res = await fetch(url, { cache: "no-store", redirect: "follow", headers: { "user-agent": "Gradelings-System-Check" }, signal: AbortSignal.timeout(TIMEOUT) });
+    const res = await fetch(url, { cache: "no-store", redirect: "follow", headers, signal: AbortSignal.timeout(TIMEOUT) });
     const body = text ? await res.text() : "";
     if (!text) await res.body?.cancel();
     return { status: res.status, ms: Date.now() - started, headers: res.headers, body };
@@ -229,6 +232,10 @@ async function probe(url: string, text = false): Promise<Probe | { error: string
 }
 
 const isProbe = (p: Probe | { error: string }): p is Probe => !("error" in p);
+
+/** Vercel's firewall asked for a browser challenge, which only a browser can pass: the address wasn't seen at all. */
+const isChallenged = (p: Probe | { error: string }) => isProbe(p) && p.headers.get("x-vercel-mitigated") === "challenge";
+const CHALLENGED = "Challenged by Vercel's Bot Protection, so not checked";
 
 /**
  * Loads the public pages, the app and the parent area from the site's own address and checks what a browser needs:
@@ -258,11 +265,16 @@ export async function siteCheck(): Promise<HealthCheck> {
   const assetPages = new Map<string, string>();
   for (const { path, got } of pages) if (isProbe(got) && got.status === 200) for (const a of pageAssets(got.body)) if (!assetPages.has(a)) assetPages.set(a, path);
   const assets = await Promise.all([...assetPages].map(async ([a, path]) => ({ a, path, got: await probe(origin + a) })));
-  const missing = assets.filter((x) => !isProbe(x.got) || x.got.status !== 200);
+  const missing = assets.filter((x) => !isChallenged(x.got) && (!isProbe(x.got) || x.got.status !== 200));
+  const challenged = [...pages, ...files, ...assets].filter((x) => isChallenged(x.got)).length;
 
   const rows: CheckRow[] = [];
   const problems: string[] = [];
   for (const { path, got } of pages) {
+    if (isChallenged(got)) {
+      rows.push({ label: path, value: CHALLENGED, state: "warn" });
+      continue;
+    }
     if (!isProbe(got)) {
       rows.push({ label: path, value: `Page ${got.error}`, state: "down" });
       problems.push(`${path} ${got.error}`);
@@ -274,6 +286,10 @@ export async function siteCheck(): Promise<HealthCheck> {
     if (wrong.length) problems.push(got.status !== 200 ? `${path} ${wrong[0]}` : `${path} has ${wrong.join(" and ")}`);
   }
   for (const { path, got } of files) {
+    if (isChallenged(got)) {
+      rows.push({ label: path, value: CHALLENGED, state: "warn" });
+      continue;
+    }
     const bad = !isProbe(got) ? got.error : got.status !== 200 ? `answered ${got.status}` : "";
     rows.push({ label: path, value: bad || `Loaded in ${(got as Probe).ms} ms`, state: bad ? "down" : "ok" });
     if (bad) problems.push(`${path} ${bad}`);
@@ -281,7 +297,7 @@ export async function siteCheck(): Promise<HealthCheck> {
   const checked = assets.length;
   rows.push({
     label: "Scripts and styles",
-    value: missing.length ? `${checked - missing.length} of ${checked} loaded; missing: ${missing.slice(0, 3).map((x) => x.a.split("?")[0].split("/").pop()).join(", ")}` : checked ? `All ${checked} loaded` : "None found on the pages",
+    value: missing.length ? `${checked - missing.length} of ${checked} loaded; missing: ${missing.slice(0, 3).map((x) => x.a.split("?")[0].split("/").pop()).join(", ")}` : checked ? `All ${checked} loaded` : challenged ? "Not checked: no page got through" : "None found on the pages",
     state: missing.length ? "down" : checked ? "ok" : "warn",
   });
   if (missing.length) problems.push(`${plural(missing.length, "build file")} named by ${[...new Set(missing.map((x) => x.path))].join(", ")} didn't load`);
@@ -290,10 +306,13 @@ export async function siteCheck(): Promise<HealthCheck> {
   const state: CheckState = problems.length ? "down" : slow.length || !checked ? "warn" : "ok";
   const summary = problems.length
     ? `${problems[0].charAt(0).toUpperCase()}${problems[0].slice(1)}.${problems.length > 1 ? ` ${problems.length - 1} more problem${problems.length > 2 ? "s" : ""}.` : ""}`
-    : state === "warn"
-      ? "Everything answers, but something is slow or the pages named no build files."
+    : challenged
+      ? `Vercel's Bot Protection challenged ${plural(challenged, "request")} from this check, so the live site wasn't fully checked. A browser can pass the challenge.`
+      : state === "warn"
+        ? "Everything answers, but something is slow or the pages named no build files."
       : `All ${SITE_PAGES.length} pages and ${SITE_FILES.length} files load, each page with its security policy.`;
-  return { id: "site", title, state, summary, rows, link: { label: "Open the site", href: origin } };
+  const setup = challenged ? "Set SYSTEM_CHECK_TOKEN and add the Vercel firewall rule that lets its header through (docs/DEPLOY.md)." : undefined;
+  return { id: "site", title, state, summary, rows, setup, link: { label: "Open the site", href: origin } };
 }
 
 export async function buildsCheck(): Promise<HealthCheck> {
