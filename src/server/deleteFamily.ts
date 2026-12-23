@@ -22,6 +22,8 @@ export function childDataStatements(f: string): { sql: string; args: string[] }[
     // Child-targeted push rows (endpoint + keys + profile_id); a parent's own subscription stays.
     { sql: "DELETE FROM push_devices WHERE family_id = ? AND kind = 'child'", args: [f] },
     { sql: "DELETE FROM profiles WHERE family_id = ?", args: [f] },
+    // MCP tokens can read children's or a class's results, so they go when children's server data does.
+    { sql: "DELETE FROM mcp_tokens WHERE family_id = ?", args: [f] },
   ];
 }
 
@@ -62,6 +64,7 @@ export async function deleteFamilyData(f: string): Promise<void> {
     { sql: "DELETE FROM family_invites WHERE family_id = ?", args: [f] },
     { sql: "DELETE FROM push_devices WHERE family_id = ?", args: [f] },
     { sql: "DELETE FROM paywall_seen WHERE family_id = ?", args: [f] },
+    { sql: "DELETE FROM mcp_tokens WHERE family_id = ?", args: [f] },
     { sql: "DELETE FROM experiment_assignments WHERE family_id = ?", args: [f] },
     // Payments stay in the revenue totals but no longer point at anyone.
     { sql: "UPDATE payments SET family_id = NULL WHERE family_id = ?", args: [f] },

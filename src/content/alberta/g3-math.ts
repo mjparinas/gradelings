@@ -384,15 +384,13 @@ function graphs(opts?: GenerateOptions): Question[] {
   const dot = (): Question => {
     const counts = sample(range(1, 7), 5);
     const labels = [0, 1, 2, 3, 4];
-    const rows = labels.map((n, i) => [`${n} pets`, "●".repeat(counts[i])]);
     const k = randInt(0, 4);
-    return numQ(`This dot plot shows how many pets each student has. Each dot is one student. How many students have ${labels[k]} pets?`, counts[k], "Count the dots next to the number of pets.", { type: "table", title: "Pets (each ● is one student)", headers: ["Pets", "Students"], rows }, 10, 1);
+    return numQ(`This dot plot shows how many pets each student has. Each dot is one student. How many students have ${labels[k]} pets?`, counts[k], "Count the dots above the number of pets.", { type: "linePlot", mark: "dot", title: "Number of pets", labels: labels.map(String), counts }, 10, 1);
   };
   const dotMost = (): Question => {
     const counts = sample(range(1, 8), 5);
-    const rows = [0, 1, 2, 3, 4].map((n, i) => [`${n} pets`, "●".repeat(counts[i])]);
     const topIdx = counts.indexOf(Math.max(...counts));
-    return textChoice("Each dot is one student. How many pets do the most students have?", `${topIdx} pets`, [0, 1, 2, 3, 4].filter((n) => n !== topIdx).slice(0, 3).map((n) => `${n} pets`), "The longest row of dots is the most common answer.", { type: "table", title: "Pets (each ● is one student)", headers: ["Pets", "Students"], rows });
+    return textChoice("Each dot is one student. How many pets do the most students have?", `${topIdx} pets`, [0, 1, 2, 3, 4].filter((n) => n !== topIdx).slice(0, 3).map((n) => `${n} pets`), "The tallest stack of dots is the most common answer.", { type: "linePlot", mark: "dot", title: "Number of pets", labels: ["0", "1", "2", "3", "4"], counts });
   };
   const bank = (): Question => {
     const b = pick(DATA_BANK);

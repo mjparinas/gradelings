@@ -1034,17 +1034,15 @@ function connotation(opts?: GenerateOptions): Question[] {
   const sort =
     level === 3
       ? sortOf(
-          "Sort each word by its connotation.",
-          "Neutral words just state the meaning. Positive words sound pleasant; negative words sound unpleasant.",
+          "Sort each word by its connotation. Compare the words that mean about the same thing.",
+          "Find the three words with the same meaning. One just states it (neutral), one sounds pleasant and one sounds unpleasant.",
           [
             { id: "pos", label: "Positive", emoji: "😊" },
             { id: "neu", label: "Neutral", emoji: "😐" },
             { id: "neg", label: "Negative", emoji: "😒" },
           ],
-          shuffle(unused).slice(0, 6).map((s, i) => {
-            const bin = (["pos", "neu", "neg"] as const)[i % 3];
-            return { label: s[bin], bin };
-          }),
+          // Two whole families: a word like "house" or "smell" only reads as neutral beside its siblings.
+          shuffle(shuffle(unused).slice(0, 2).flatMap((s) => (["pos", "neu", "neg"] as const).map((bin) => ({ label: s[bin], bin })))),
           "🔤",
         )
       : sortOf(

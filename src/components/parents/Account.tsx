@@ -19,6 +19,7 @@ import { Choice, PageTitle, Panel } from "./common";
 import { FirstChild } from "./FirstChild";
 import { ParentPin } from "./ParentPin";
 import { NotificationsPanel } from "./Notifications";
+import { McpConnect } from "../McpConnect";
 import { PrivacyPanels } from "./Privacy";
 import { VoicePicker } from "./VoicePicker";
 
@@ -395,6 +396,7 @@ export function AccountPage({ onBilling }: { onBilling: (b: BillingInfo | null) 
             </Panel>
           )}
           {account && !account.student && <NotificationsPanel />}
+          {account && !account.student && <McpConnect audience="parent" />}
           {account && <SecurityPanel />}
           {account && !account.student && <AdultsPanel />}
           <ParentPin />
