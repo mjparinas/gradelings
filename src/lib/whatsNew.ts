@@ -24,6 +24,32 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-22",
+    headline: "Clearer dot plots, pattern tables and question wording",
+    items: [
+      {
+        kind: "fixed",
+        title: "Dot plots look like dot plots",
+        body: "Data questions in Grade 6 and Alberta Grade 3 now show dots stacked above a number line instead of rows of dot symbols. The range question is also reworded to be easier to follow.",
+      },
+      {
+        kind: "fixed",
+        title: "Pattern tables show skipped steps",
+        body: "In Grade 3 and Grade 6 pattern tables that skip some inputs, a row of dots now shows where the gap is, so it is clearer that numbers are missing.",
+      },
+      {
+        kind: "fixed",
+        title: "Clearer word sorting and coordinate grid questions",
+        body: "The Grade 6 word-feeling sort now uses two full word families, so words like \"house\" and \"smell\" have something neutral to compare with. The four-quadrant distance question has clearer wording and a grid showing points A and B.",
+      },
+      {
+        kind: "fixed",
+        title: "Clearer wording in a few questions",
+        body: "We made the wording easier to understand in mixed-number questions, and in questions about Clan Mothers, Constitution Day and the steps for a federal bill.",
+      },
+    ],
+  },
+  {
     day: "2026-12-17",
     headline: "Progress is safer, and assigned units open for everyone",
     items: [
