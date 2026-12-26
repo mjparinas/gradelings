@@ -428,7 +428,12 @@ function groupOf(z: number): number {
 
 function groupQ(): Question {
   const e = pick(ELEMENTS.filter((x) => x.z >= 3 && x.z <= 18));
-  return typeIn(`${cap(e.name)} has electrons arranged ${arrangement(e.z)}. Which group (column) number is it in?`, groupOf(e.z), `The outer shell has ${valence(e.z)} valence electrons. For this element that means Group ${groupOf(e.z)} (groups 13 to 18 have 3 to 8 valence electrons).`);
+  const v = valence(e.z);
+  const group = groupOf(e.z);
+  const hint = v <= 2
+    ? `The outer shell has ${v} valence electron${v === 1 ? "" : "s"}. With 1 or 2 valence electrons, the group number is the same, so ${e.name} is in Group ${group}.`
+    : `The outer shell has ${v} valence electrons. With 3 to 8 valence electrons, add 10 to find the group: ${v} + 10 = ${group}, so ${e.name} is in Group ${group}. Some older periodic tables label this group ${v}A.`;
+  return typeIn(`${cap(e.name)} has electrons arranged ${arrangement(e.z)}. In the modern periodic table, groups (columns) are numbered 1 to 18. Which group is ${e.name} in?`, group, hint);
 }
 
 function periodQ(): Question {
