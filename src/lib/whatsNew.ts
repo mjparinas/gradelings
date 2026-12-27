@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-26",
+    headline: "A clearer periodic table question",
+    items: [
+      {
+        kind: "fixed",
+        title: "Periodic table group numbers are explained",
+        body: "A science question about periodic table groups now says it uses the modern 1 to 18 numbering and explains the answer step by step, including how older tables label the same groups.",
+      },
+    ],
+  },
+  {
     day: "2026-12-22",
     headline: "Clearer dot plots, pattern tables and question wording",
     items: [
