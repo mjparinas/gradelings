@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 // Runs public/sw.js against a small in-memory Cache Storage, to check that an HTML page answering
 // a build-file request (a school web filter, a captive portal) is never kept as that file.
@@ -46,9 +46,13 @@ const storage = {
 };
 
 let network: (url: string) => Response = () => new Response("", { status: 404 });
+const fetches: { url: string; cache?: RequestCache }[] = [];
 // Same-origin answers from a real fetch are "basic"; a Response built here would say "default".
-const fakeFetch = async (req: Request | string) =>
-  Object.defineProperty(network(new URL(typeof req === "string" ? req : req.url, ORIGIN).href), "type", { value: "basic" });
+const fakeFetch = async (req: Request | string, init?: RequestInit) => {
+  const url = new URL(typeof req === "string" ? req : req.url, ORIGIN).href;
+  fetches.push({ url, cache: init?.cache });
+  return Object.defineProperty(network(url), "type", { value: "basic" });
+};
 
 const html = () => new Response("<!DOCTYPE html><p>Blocked by your school</p>", { headers: { "content-type": "text/html; charset=utf-8" } });
 const js = (body = "console.log(1)") => new Response(body, { headers: { "content-type": "application/javascript; charset=utf-8" } });
@@ -66,7 +70,7 @@ runInNewContext(source, {
 /** Dispatches a fetch for `path` and returns the worker's answer. */
 async function get(path: string) {
   let answer: Promise<Response> | undefined;
-  listeners.get("fetch")!({ request: new Request(ORIGIN + path), respondWith: (p: Promise<Response>) => (answer = p) });
+  listeners.get("fetch")!({ request: new Request(new URL(path, ORIGIN)), respondWith: (p: Promise<Response>) => (answer = p) });
   const res = await answer!;
   await new Promise((r) => setTimeout(r, 0));
   return res;
@@ -137,5 +141,82 @@ describe("service worker build files", () => {
     const cache = await app();
     expect(await cache.match(`${ORIGIN}/_next/static/immutable/chunks/f.js`)).toBeUndefined();
     expect(await cache.match(`${ORIGIN}/_next/static/immutable/chunks/g.js`)).toBeDefined();
+  });
+});
+
+describe("service worker recovery from unreadable scripts", () => {
+  async function forget(url: string) {
+    let done: Promise<unknown> | undefined;
+    const replies: unknown[] = [];
+    listeners.get("message")!({
+      data: { type: "forget-script", url },
+      ports: [{ postMessage: (m: unknown) => replies.push(m) }],
+      waitUntil: (p: Promise<unknown>) => (done = p),
+    });
+    await done;
+    return replies;
+  }
+
+  it("removes an unreadable script and downloads the next copy past the browser cache", async () => {
+    const url = `${ORIGIN}/_next/static/immutable/chunks/truncated.js`;
+    const other = `${ORIGIN}/_next/static/immutable/chunks/good.js`;
+    const cache = await app();
+    await cache.put(other, js("good"));
+    network = () => js("TURBOPACK.push([");
+    expect(await (await get(url)).text()).toBe("TURBOPACK.push([");
+    await vi.waitFor(async () => expect(await cache.match(url)).toBeDefined());
+
+    expect(await forget(url)).toEqual([{ ok: true }]);
+    expect(await cache.match(url)).toBeUndefined();
+    expect(await (await cache.match(other))!.text()).toBe("good");
+
+    network = () => js("TURBOPACK.push([]);");
+    fetches.length = 0;
+    expect(await (await get(url)).text()).toBe("TURBOPACK.push([]);");
+    expect(fetches).toEqual([{ url, cache: "reload" }]);
+    await vi.waitFor(async () => expect(await (await cache.match(url))?.text()).toBe("TURBOPACK.push([]);"));
+
+    fetches.length = 0;
+    expect(await (await get(url)).text()).toBe("TURBOPACK.push([]);");
+    expect(fetches).toEqual([]);
+  });
+
+  it("removes a download whose cache write was still in progress when the page reported it", async () => {
+    const url = `${ORIGIN}/_next/static/immutable/chunks/racing.js`;
+    const cache = await app();
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const original = cache.put.bind(cache);
+    const put = vi.spyOn(cache, "put").mockImplementation(async (req, res) => {
+      if (new URL(typeof req === "string" ? req : req.url, ORIGIN).href === url) await gate;
+      return original(req, res);
+    });
+    try {
+      network = () => js("/broken");
+      await get(url);
+      const forgotten = forget(url);
+      release();
+      expect(await forgotten).toEqual([{ ok: true }]);
+      expect(await cache.match(url)).toBeUndefined();
+    } finally {
+      release();
+      put.mockRestore();
+    }
+  });
+
+  it("uses the saved marker for background caching and ignores other sites", async () => {
+    const url = `${ORIGIN}/_next/static/immutable/chunks/background.js`;
+    const cache = await app();
+    await cache.put(`${ORIGIN}/__gradelings-broken-script__?url=${encodeURIComponent(url)}`, new Response(""));
+    network = () => js("fresh");
+    fetches.length = 0;
+    let done: Promise<unknown> | undefined;
+    listeners.get("message")!({ data: { type: "cache-urls", urls: [url] }, waitUntil: (p: Promise<unknown>) => (done = p) });
+    await done;
+    expect(fetches).toEqual([{ url, cache: "reload" }]);
+    expect(await (await cache.match(url))!.text()).toBe("fresh");
+
+    expect(await forget("https://elsewhere.example/_next/static/x.js")).toEqual([]);
+    expect(await forget(`${ORIGIN}/play/`)).toEqual([]);
   });
 });

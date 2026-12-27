@@ -12,7 +12,15 @@ describe("Sentry noise", () => {
     expect(groupEvent(event("SyntaxError", "Invalid or unexpected token")).fingerprint).toEqual(["script-served-as-html"]);
   });
 
+  it.each(["Unexpected end of input", "Invalid regular expression: missing /"])("groups a truncated or garbled script with blocked build files: %s", (message) => {
+    expect(groupEvent(event("SyntaxError", message)).fingerprint).toEqual(["script-served-as-html"]);
+    const runtime = event("SyntaxError", message);
+    runtime.exception!.values![0].stacktrace = { frames: [{ filename: "/_next/static/chunks/app.js", function: "run" }] };
+    expect(groupEvent(runtime).fingerprint).toBeUndefined();
+  });
+
   it("leaves other errors to Sentry's own grouping", () => {
+    expect(groupEvent(event("SyntaxError", "Unexpected end of JSON input")).fingerprint).toBeUndefined();
     expect(groupEvent(event("SyntaxError", "Unexpected token '}'")).fingerprint).toBeUndefined();
     expect(groupEvent(event("TypeError", "Unexpected token '<'")).fingerprint).toBeUndefined();
     expect(groupEvent({ type: undefined }).fingerprint).toBeUndefined();

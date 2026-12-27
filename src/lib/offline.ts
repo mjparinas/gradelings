@@ -1,5 +1,7 @@
 "use client";
 
+import { isUnreadableScript } from "./blockedScripts";
+
 /**
  * Asks the service worker to keep every build file this page has loaded, including
  * grade content downloaded on demand before the worker took control of the page
@@ -10,7 +12,7 @@ export function cacheLoadedScripts() {
   const urls = performance
     .getEntriesByType("resource")
     .map((e) => e.name)
-    .filter((u) => u.startsWith(`${location.origin}/_next/static/`));
+    .filter((u) => u.startsWith(`${location.origin}/_next/static/`) && !isUnreadableScript(u));
   if (urls.length) navigator.serviceWorker.controller.postMessage({ type: "cache-urls", urls });
 }
 
