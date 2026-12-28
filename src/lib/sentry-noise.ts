@@ -45,5 +45,14 @@ export function groupEvent(event: ErrorEvent): ErrorEvent {
   if (ex?.type === "SyntaxError" && /Unexpected token '<'|expected expression, got '<'|Invalid or unexpected token/.test(ex.value ?? "")) {
     event.fingerprint = ["script-served-as-html"];
   }
+  // Truncated or garbled scripts can also fail with these messages. A parse error has no stack frames;
+  // the same message thrown while a script runs does, and stays a separate issue.
+  if (
+    ex?.type === "SyntaxError" &&
+    /^(Unexpected end of input|Invalid regular expression: missing \/)$/.test(ex.value ?? "") &&
+    !ex.stacktrace?.frames?.length
+  ) {
+    event.fingerprint = ["script-served-as-html"];
+  }
   return event;
 }

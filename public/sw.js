@@ -35,6 +35,91 @@ function isAsset(res) {
   return res.ok && !/text\/html/i.test(res.headers.get("content-type") || "");
 }
 
+// A proxy can return a truncated or garbled script with a JavaScript content type. The page reports
+// that script here, and it is removed so a reload downloads it again. Markers survive a worker restart.
+const brokenScripts = new Set();
+const invalidations = new Map();
+const assetWrites = new Map();
+
+function assetUrl(req) {
+  return new URL(typeof req === "string" ? req : req.url, self.location.href).href;
+}
+
+function markerUrl(url) {
+  return `${self.location.origin}/__gradelings-broken-script__?url=${encodeURIComponent(url)}`;
+}
+
+/** Runs writes and removals for one file in order, so a removal can't be undone by an earlier write. */
+function queueAssetWrite(req, fn) {
+  const key = assetUrl(req);
+  const previous = assetWrites.get(key) || Promise.resolve();
+  const next = previous.catch(() => undefined).then(fn);
+  assetWrites.set(key, next);
+  const done = () => {
+    if (assetWrites.get(key) === next) assetWrites.delete(key);
+  };
+  next.then(done, done);
+  return next;
+}
+
+async function isBrokenScript(req) {
+  const key = assetUrl(req);
+  if (brokenScripts.has(key)) return true;
+  try {
+    return Boolean(await caches.match(markerUrl(key)));
+  } catch {
+    return false;
+  }
+}
+
+/** Saves a build file unless the page found that download unreadable. */
+function saveAsset(cache, req, res, version, fresh = false) {
+  const key = assetUrl(req);
+  return queueAssetWrite(req, async () => {
+    if ((invalidations.get(key) || 0) !== version) return;
+    if (!fresh && (await isBrokenScript(key))) return;
+    const c = await cache;
+    await c.put(req, res);
+    if (fresh) {
+      // A later error may have arrived while this write was in progress; its removal is queued after this.
+      if ((invalidations.get(key) || 0) === version) {
+        for (const name of await caches.keys()) {
+          if (!isAppCache(name)) continue;
+          await (await caches.open(name)).delete(markerUrl(key));
+        }
+        if ((invalidations.get(key) || 0) === version) brokenScripts.delete(key);
+      }
+    }
+  });
+}
+
+function isAppCache(name) {
+  return name.startsWith("gradelings-") && name !== PIPER_CACHE && name !== WHISPER_CACHE;
+}
+
+async function forgetScript(url) {
+  brokenScripts.add(url);
+  invalidations.set(url, (invalidations.get(url) || 0) + 1);
+  return queueAssetWrite(url, async () => {
+    const current = await caches.open(CACHE);
+    await current.put(markerUrl(url), new Response(""));
+    for (const name of await caches.keys()) {
+      if (!isAppCache(name)) continue;
+      await (await caches.open(name)).delete(url);
+    }
+  });
+}
+
+/** Background download for offline use. A file known to be unreadable is fetched past the browser's HTTP cache. */
+async function cacheBackgroundAsset(cache, url, lookup = caches) {
+  const key = assetUrl(url);
+  if (await lookup.match(url)) return;
+  const version = invalidations.get(key) || 0;
+  const broken = await isBrokenScript(key);
+  const r = await (broken ? fetch(url, { cache: "reload" }) : fetch(url));
+  if (isAsset(r)) await saveAsset(cache, url, r, version, broken);
+}
+
 /** Cache a page and every /_next/static file its HTML references. */
 async function precachePage(cache, path) {
   const res = await fetch(path, { cache: "no-cache" });
@@ -45,7 +130,7 @@ async function precachePage(cache, path) {
   for (const m of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)) assets.add(m[1]);
   await Promise.all(
     [...assets].map((url) =>
-      caches.match(url).then((hit) => hit || fetch(url).then((r) => (isAsset(r) ? cache.put(url, r) : undefined))).catch(() => undefined),
+      cacheBackgroundAsset(cache, url).catch(() => undefined),
     ),
   );
 }
@@ -99,16 +184,28 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   const { data } = event;
+  if (data?.type === "forget-script" && typeof data.url === "string") {
+    let url;
+    try {
+      url = new URL(data.url);
+    } catch {
+      return;
+    }
+    if (url.origin !== self.location.origin || !url.pathname.startsWith("/_next/static/")) return;
+    const port = event.ports && event.ports[0];
+    event.waitUntil(
+      forgetScript(url.href)
+        .then(
+          () => port && port.postMessage({ ok: true }),
+          () => port && port.postMessage({ ok: false }),
+        ),
+    );
+    return;
+  }
   if (data?.type !== "cache-urls" || !Array.isArray(data.urls)) return;
   const urls = data.urls.filter((u) => typeof u === "string" && new URL(u).origin === self.location.origin && new URL(u).pathname.startsWith("/_next/static/"));
   event.waitUntil(
-    caches.open(CACHE).then((cache) =>
-      Promise.all(
-        urls.map((u) =>
-          cache.match(u).then((hit) => hit || fetch(u).then((r) => (isAsset(r) ? cache.put(u, r) : undefined)).catch(() => undefined)),
-        ),
-      ),
-    ),
+    caches.open(CACHE).then((cache) => Promise.all(urls.map((u) => cacheBackgroundAsset(cache, u, cache).catch(() => undefined)))),
   );
 });
 
@@ -174,7 +271,27 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") || /\.(png|svg|ico|webmanifest|woff2?)$/.test(url.pathname)) {
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      caches.match(request).then(async (hit) => {
+        if (hit && isAsset(hit)) return hit;
+        const key = assetUrl(request);
+        const version = invalidations.get(key) || 0;
+        const fresh = request.cache === "reload" || (await isBrokenScript(key));
+        const res = await (fresh ? fetch(request, { cache: "reload" }) : fetch(request));
+        if (isAsset(res) && res.type === "basic" && !/no-store/i.test(res.headers.get("cache-control") || "")) {
+          const copy = res.clone();
+          const saved = saveAsset(caches.open(CACHE), request, copy, version, fresh);
+          // A retry waits until the fresh copy is saved before it reloads the page.
+          if (request.cache === "reload") await saved.catch(() => undefined);
+          else saved.catch(() => undefined);
+        }
+        return notAPage(res);
+      }),
+    );
+    return;
+  }
+  if (/\.(png|svg|ico|webmanifest|woff2?)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then((hit) => (hit && isAsset(hit) ? hit : fetch(request).then((res) => store(request, res, isAsset)).then(notAPage))),
     );
