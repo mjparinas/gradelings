@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-27",
+    headline: "Fewer stuck screens on school networks",
+    items: [
+      {
+        kind: "fixed",
+        title: "The app no longer gets stuck loading behind some school filters",
+        body: "If a school web filter or proxy damages part of the app as it loads, Gradelings now shows the \"This network blocked part of the app\" screen instead of staying stuck on loading. Tapping Try again downloads fresh copies of the app and reloads it.",
+      },
+    ],
+  },
+  {
     day: "2026-12-26",
     headline: "A clearer periodic table question",
     items: [
