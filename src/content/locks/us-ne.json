@@ -208,7 +208,7 @@
       "measuring text=476137f164 std=4eb0f0bcf5 q=8efba71e2d",
       "shapes text=4642065056 std=c1761a20b4 q=147a8385e6",
       "graphs text=6da2cb2f09 std=fed6fd191e q=b0662d01c6",
-      "numbers-to-1000-ab text=de88305a93 std=cdf461193d q=1001d56e75",
+      "numbers-to-1000-ab text=de88305a93 std=cdf461193d q=08e33deceb",
       "unit-fractions-ab text=f7a2ca3467 std=1a7e1b4cfd q=517aa4da4e",
       "mb-skip-counting text=e1c63900ce std=c70299f390 q=968c526019",
       "mb-even-odd text=0bfb513020 std=ee042b5aaf q=2e652d5945",
@@ -216,7 +216,7 @@
       "wa-g2-clock text=bdea641461 std=f99affaf14 q=1d2a0c05f1",
       "wa-g2-inches-feet text=7b4c0db007 std=dac1d1e521 q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=c388cb3d57 q=70d6e124dc",
-      "wa-g2-add-1000 text=842b8739c0 std=a0ba649868 q=629b08d48f",
+      "wa-g2-add-1000 text=842b8739c0 std=a0ba649868 q=cd0b2450b1",
       "wa-g2-data text=b3e74dbcdd std=fa9130078d q=26bb73cac0",
       "ca-g2-add-four text=36fae6be62 std=1650e0d221 q=37ab776500",
       "ca-g2-length-lines text=1fc05e3454 std=77f727ce64 q=fcea2e6d73"
@@ -351,7 +351,7 @@
   "4/math": {
     "overview": "f1e22ea9bc",
     "units": [
-      "numbers-to-10000 text=6b18002946 std=2daae63364 q=0c95306c0b",
+      "numbers-to-10000 text=6b18002946 std=2daae63364 q=fe39d5bb36",
       "add-subtract text=566d0185e9 std=5ac1252671 q=b7a19ef785",
       "multiply-divide text=64281bfafd std=9c113b22af q=3036a902e9",
       "fractions text=35fc876177 std=716b0b15c0 q=0121b47281",
@@ -433,7 +433,7 @@
   "5/math": {
     "overview": "553ede4067",
     "units": [
-      "numbers-to-a-million text=89d19d764c std=bb1b89c6c1 q=0160db959a",
+      "numbers-to-a-million text=89d19d764c std=bb1b89c6c1 q=f108dcbb37",
       "multiply text=5470ec5ee2 std=c4db90e3a0 q=57e21909b3",
       "divide text=8852642ad6 std=73fb9e3aab q=55ed922eee",
       "equivalent-fractions text=cf635b163a std=18cc97ac99 q=937dbe7300",

@@ -1,3 +1,4 @@
+import { stepHint } from "../placeSteps";
 import { pick, randInt, sample, shuffle, textChoice } from "../random";
 import type { GenerateOptions, Question, Unit } from "../types";
 import { bankUnit, hq, q, type Item } from "../ontario/g3-4-kit";
@@ -113,7 +114,7 @@ function numbers100000(opts?: GenerateOptions): Question[] {
     const step = pick([10, 100, 1000, 10000]);
     const more = step === 10000 ? n < 80000 : true;
     const ans = more ? n + step : n - step;
-    return typeIn(`What is ${spaced(step)} ${more ? "more" : "less"} than ${spaced(n)}?`, ans, `Only one digit changes. Add or take away ${spaced(step)}.`);
+    return typeIn(`What is ${spaced(step)} ${more ? "more" : "less"} than ${spaced(n)}?`, ans, stepHint(n, step, more, spaced));
   };
   const blocksWords = (): Question => {
     const n = randInt(2, 9) * 1000 + randInt(1, 9) * 100 + randInt(1, 9) * 10 + randInt(1, 9);

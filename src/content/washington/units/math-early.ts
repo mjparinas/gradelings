@@ -1,3 +1,4 @@
+import { stepHint } from "../../placeSteps";
 import { chance, pick, randInt, sample, shuffle } from "../../random";
 import type { ChoiceQuestion, CoinsQuestion, SortQuestion, Visual } from "../../types";
 import { type D, type Maker, eq, mathUnit, num, pickOne, someone, typed } from "./math-kit";
@@ -525,7 +526,7 @@ const plusTenHundred: Maker = (d) => {
   const [k, sign] = pick([[10, 1], [10, -1], [100, 1], [100, -1]] as const);
   const ans = n + sign * k;
   const word = sign > 0 ? "more" : "less";
-  return num(`What is ${k} ${word} than ${n}?`, ans, `Only the ${k === 10 ? "tens" : "hundreds"} digit changes.`, { extra: [n + sign * (k === 10 ? 100 : 10), n + sign, ans + 1], min: 0, max: 1000, count: d === 1 ? 4 : 5 });
+  return num(`What is ${k} ${word} than ${n}?`, ans, stepHint(n, k, sign > 0), { extra: [n + sign * (k === 10 ? 100 : 10), n + sign, ans + 1], min: 0, max: 1000, count: d === 1 ? 4 : 5 });
 };
 
 function threeDigit(d: D, op: "+" | "−"): [number, number] {

@@ -211,7 +211,7 @@
       "shapes text=4642065056 std=117bfb8372 q=147a8385e6",
       "graphs text=6da2cb2f09 std=036fd73d7a q=b0662d01c6",
       "patterns text=52e71b0b56 std=b024584265 q=c39ccda4ca",
-      "numbers-to-1000-ab text=de88305a93 std=e7adfe1279 q=1001d56e75",
+      "numbers-to-1000-ab text=de88305a93 std=e7adfe1279 q=08e33deceb",
       "unit-fractions-ab text=f7a2ca3467 std=418003fd5b q=517aa4da4e",
       "mb-skip-counting text=e1c63900ce std=c99c701f66 q=968c526019",
       "mb-even-odd text=0bfb513020 std=b27a32ac4c q=2e652d5945",
@@ -219,7 +219,7 @@
       "wa-g2-clock text=bdea641461 std=6f36d4d998 q=1d2a0c05f1",
       "wa-g2-inches-feet text=7b4c0db007 std=ebbef7b0c6 q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=0ab3b3d987 q=70d6e124dc",
-      "wa-g2-add-1000 text=842b8739c0 std=8c62efd2f6 q=629b08d48f",
+      "wa-g2-add-1000 text=842b8739c0 std=8c62efd2f6 q=cd0b2450b1",
       "wa-g2-data text=b3e74dbcdd std=44e7b1d444 q=26bb73cac0",
       "ca-g2-add-four text=36fae6be62 std=f2a58f507b q=37ab776500",
       "ca-g2-length-lines text=1fc05e3454 std=fcf5803b5a q=fcea2e6d73"
@@ -288,7 +288,7 @@
       "wa-g3-two-step text=7b9287746b std=aef563a31b q=2025f14040",
       "wa-g3-inch-ruler text=12e87ec55f std=d2281f0e4b q=7480c4fd90",
       "wa-g3-scaled-graphs text=1d69d1621c std=e0d6ea916b q=01f5ae2e8a",
-      "numbers-to-10000 text=6b18002946 std=988e375730 q=0c95306c0b"
+      "numbers-to-10000 text=6b18002946 std=988e375730 q=fe39d5bb36"
     ]
   },
   "3/science": {
@@ -355,7 +355,7 @@
   "4/math": {
     "overview": "4a2e048d02",
     "units": [
-      "numbers-to-10000 text=6b18002946 std=7db5344a07 q=0c95306c0b",
+      "numbers-to-10000 text=6b18002946 std=7db5344a07 q=fe39d5bb36",
       "add-subtract text=566d0185e9 std=2c3015aa5c q=b7a19ef785",
       "multiply-divide text=64281bfafd std=eaaa773d58 q=3036a902e9",
       "fractions text=35fc876177 std=5d69e860ec q=0121b47281",
@@ -438,7 +438,7 @@
   "5/math": {
     "overview": "7aca33d0ef",
     "units": [
-      "numbers-to-a-million text=89d19d764c std=1f5d22bb31 q=0160db959a",
+      "numbers-to-a-million text=89d19d764c std=1f5d22bb31 q=f108dcbb37",
       "multiply text=5470ec5ee2 std=1b2ec1f6c6 q=57e21909b3",
       "divide text=8852642ad6 std=47b7158b23 q=55ed922eee",
       "equivalent-fractions text=cf635b163a std=844ef4bbf8 q=937dbe7300",
