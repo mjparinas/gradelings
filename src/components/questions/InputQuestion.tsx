@@ -42,13 +42,18 @@ export function isRightAnswer(q: Q, entry: string): boolean {
   return false;
 }
 
+/** A revealed big answer, grouped the way the question writes its own numbers: "290 623" in Canada, "290,623" in the US. */
+function revealedAnswer(q: Q): string {
+  const grouped = formatReportAnswer(q.answer);
+  return /\d\s\d{3}(?!\d)/.test(q.prompt) ? grouped.replace(/,/g, "\u00A0") : grouped;
+}
+
 export function InputQuestion({ q, status, onAttempt }: QuestionProps<Q>) {
   const [entry, setEntry] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const locked = isLocked(status);
   const pad = q.keypad ?? "number";
-  // Revealed big answers use commas so "196361" reads as one number, not a wall of digits.
-  const shown = status === "revealed" ? formatReportAnswer(q.answer) : entry;
+  const shown = status === "revealed" ? revealedAnswer(q) : entry;
 
   const keys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", pad === "integer" ? "−" : pad === "decimal" ? "." : pad === "fraction" ? "/" : "", "0", "⌫"];
 

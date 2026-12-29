@@ -218,7 +218,7 @@
     "units": [
       "tens-and-ones text=a06b4ff229 std=33d7accb4c q=0fd2e9673e",
       "numbers-to-200 text=5c02a93ffc std=575af1f126 q=45bb251792",
-      "numbers-to-1000-ab text=de88305a93 std=e43e823af4 q=1001d56e75",
+      "numbers-to-1000-ab text=de88305a93 std=e43e823af4 q=08e33deceb",
       "bigger-or-smaller text=cf0195a846 std=9383727283 q=c9b0be2184",
       "adding-to-100 text=fcd816add2 std=c393428ede q=1358227643",
       "unit-fractions-ab text=f7a2ca3467 std=fba603399b q=517aa4da4e",
@@ -288,7 +288,7 @@
   "3/math": {
     "overview": "32ea96ca30",
     "units": [
-      "numbers-100000-ab text=0ecccdad5a std=4f2d838724 q=088c3c3a60",
+      "numbers-100000-ab text=0ecccdad5a std=4f2d838724 q=0884c5bdcd",
       "add-subtract-1000 text=abcc5b81ab std=abf6372614 q=ebf0b5c179",
       "multiplication text=7016aa3933 std=adade4fa67 q=249bc57054",
       "division text=bbe2ad47e7 std=5547edd45c q=aa74a94c19",
@@ -394,7 +394,7 @@
   "4/math": {
     "overview": "215a2163ec",
     "units": [
-      "numbers-to-10000 text=4ad943850c std=60d6d46335 q=301886db85",
+      "numbers-to-10000 text=4ad943850c std=60d6d46335 q=559c300176",
       "add-subtract text=69dd4eb751 std=daa314d3a6 q=c26d8c40de",
       "primes-composites-ab text=b4e1b26250 std=d9ffe6cda2 q=e52f588c0f",
       "times-tables text=c3027c0b04 std=4ff0e4f1e2 q=8b6bbaf8b4",
@@ -494,7 +494,7 @@
   "5/math": {
     "overview": "1bc68380fb",
     "units": [
-      "numbers-to-a-million text=a9556c05b9 std=63a066988f q=4faaabfcc1",
+      "numbers-to-a-million text=a9556c05b9 std=63a066988f q=22538c2aca",
       "decimals text=5aeaecae0c std=8682896caf q=5335794b27",
       "add-and-subtract text=91f560bbe1 std=675f6a6cd0 q=51a3f942f4",
       "multiply text=5470ec5ee2 std=af133a5933 q=f6bb06f6ba",
@@ -751,7 +751,7 @@
     "overview": "f69df6b915",
     "units": [
       "passe-present-futur text=59001d8dfa std=9d98c8edd4 q=01558b86d0",
-      "questions text=c22ed39a30 std=823c99f92d q=a58d8811e8",
+      "questions text=c22ed39a30 std=823c99f92d q=df3d3ea1ea",
       "frequence text=55ada4bc61 std=9d98c8edd4 q=eb5ab04a02",
       "opinions-et-raisons text=18d2475ddc std=823c99f92d q=68253644fc",
       "comparer-et-opposer text=cd48bef620 std=9d98c8edd4 q=b619713420",
