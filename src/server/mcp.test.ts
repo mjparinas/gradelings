@@ -184,4 +184,63 @@ describe("admin MCP", () => {
     const denied = await (await rpc({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "todo_list", arguments: {} } }, { bearer: sToken })).json();
     expect(denied.result.isError).toBe(true);
   });
+
+  it("changes things only with a token an admin made for it, and logs each change", async () => {
+    process.env.SUPPORT_EMAILS = "mcp-support@example.com";
+    const admin = await account(ADMIN_EMAIL);
+    await setFlag(admin.cookie, "mcp-admin", true);
+    const mint = async (cookie: string, body: Record<string, unknown>) => tokens.POST(req("/api/mcp/tokens/", "POST", { audience: "admin", ...body }, { cookie }));
+    const listNames = async (bearer: string) =>
+      ((await (await rpc({ jsonrpc: "2.0", id: 1, method: "tools/list" }, { bearer })).json()).result.tools as { name: string }[]).map((t) => t.name);
+    const callAs = async (bearer: string, name: string, args: Record<string, unknown>) =>
+      (await (await rpc({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name, arguments: args } }, { bearer })).json()).result as { isError?: boolean; content: { text: string }[] };
+    const reportsLeft = async (prompt: string) => Number((await dbm.query<{ n: number }>("SELECT COUNT(*) AS n FROM question_reports WHERE prompt = ?", [prompt]))[0].n);
+    const report = (prompt: string) =>
+      dbm.run("INSERT INTO question_reports (unit_key, prompt, reason, created_at) VALUES ('5/math/place-value', ?, 'wrong', ?)", [prompt, Date.now()]);
+    await report("Fixed one");
+    await report("Fixed one");
+    await report("Still open");
+
+    // Support can't make one, and an ordinary admin token stays read-only.
+    const support = await account("mcp-support@example.com");
+    expect((await mint(support.cookie, { canWrite: true })).status).toBe(403);
+    const readOnly = (await (await mint(admin.cookie, {})).json()).token as string;
+    expect(await listNames(readOnly)).not.toContain("clear_question_report");
+    expect((await callAs(readOnly, "clear_question_report", { unitKey: "5/math/place-value", prompt: "Fixed one" })).isError).toBe(true);
+    expect((await callAs(readOnly, "hide_todo_item", { key: "setup:social", days: 1 })).isError).toBe(true);
+    expect(await reportsLeft("Fixed one")).toBe(2);
+
+    const made = await (await mint(admin.cookie, { canWrite: true })).json();
+    const token = made.token as string;
+    expect(await listNames(token)).toEqual(expect.arrayContaining(["todo_list", "clear_question_report", "hide_todo_item"]));
+    const { tokens: rows } = await (await tokens.GET(req("/api/mcp/tokens/?audience=admin", "GET", undefined, { cookie: admin.cookie }))).json();
+    expect((rows as { canWrite: boolean }[]).filter((r) => r.canWrite)).toHaveLength(1);
+
+    // Clearing one question leaves the others.
+    expect((await callAs(token, "clear_question_report", { unitKey: "5/math/place-value" })).isError).toBe(true);
+    expect((await callAs(token, "clear_question_report", { unitKey: "5/math/place-value", prompt: "Never reported" })).isError).toBe(true);
+    expect(JSON.parse((await callAs(token, "clear_question_report", { unitKey: "5/math/place-value", prompt: "Fixed one" })).content[0].text)).toEqual({ removed: 2 });
+    expect(await reportsLeft("Fixed one")).toBe(0);
+    expect(await reportsLeft("Still open")).toBe(1);
+
+    // Hiding a to-do item takes a real key and a sensible number of days.
+    const keys = async () => (JSON.parse((await callAs(token, "todo_list", {})).content[0].text).items as { key: string }[]).map((i) => i.key);
+    const key = (await keys()).find((k) => k.startsWith("reports:"))!;
+    expect(key).toBeDefined();
+    for (const days of [0, 366, 1.5, "7", undefined]) expect((await callAs(token, "hide_todo_item", { key, days })).isError).toBe(true);
+    expect((await callAs(token, "hide_todo_item", { key: "reports:made-up", days: 7 })).isError).toBe(true);
+    expect((await callAs(token, "hide_todo_item", { key, days: 7 })).isError).toBeUndefined();
+    expect(await keys()).not.toContain(key);
+
+    const log = await dbm.query<{ admin: string; action: string; target: string | null; detail: string | null }>("SELECT admin, action, target, detail FROM admin_audit WHERE action IN ('mcp.write-token', 'reports.clear', 'queue.snooze') ORDER BY id");
+    expect(log.map((l) => [l.admin, l.action, l.target, l.detail ? JSON.parse(l.detail) : null])).toEqual([
+      [ADMIN_EMAIL, "mcp.write-token", null, null],
+      [ADMIN_EMAIL, "reports.clear", "5/math/place-value", { prompt: "Fixed one", removed: 2, via: "mcp" }],
+      [ADMIN_EMAIL, "queue.snooze", key, { days: 7, via: "mcp" }],
+    ]);
+
+    // Taken off the admin list, the token stops working at once.
+    process.env.ADMIN_EMAILS = "someone-else@example.com";
+    expect((await rpc({ jsonrpc: "2.0", id: 9, method: "tools/list" }, { bearer: token })).status).toBe(401);
+  });
 });

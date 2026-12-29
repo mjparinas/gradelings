@@ -1,5 +1,5 @@
 import { error, getSession, json, rateLimited, readJson, sameOrigin } from "@/server/auth";
-import { getStaff } from "@/server/admin";
+import { audit, getStaff } from "@/server/admin";
 import { query } from "@/server/db";
 import { isFlagOn } from "@/server/flags";
 import { listMcpTokens, mintMcpToken, revokeMcpToken, type McpAudience } from "@/server/mcpTokens";
@@ -40,15 +40,18 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return error(403, "Bad origin");
-  const body = ((await readJson(req)) ?? {}) as { audience?: unknown };
+  const body = ((await readJson(req)) ?? {}) as { audience?: unknown; canWrite?: unknown };
   const audience = audienceOf(body.audience);
   if (!audience) return error(400, "Say which audience: parent, teacher or admin.");
   const g = await gate(req, audience);
   if (g instanceof Response) return g;
+  const canWrite = body.canWrite === true;
+  if (canWrite && g.staffRole !== "admin") return error(403, "Only an admin can make a token that changes things.");
   if (await rateLimited(`mcp:mint:${g.parentId}`, 10, 60 * 60_000)) return error(429, "Too many tokens made. Try again later.");
-  const minted = await mintMcpToken({ parentId: g.parentId, familyId: g.familyId, audience, staffRole: g.staffRole });
+  const minted = await mintMcpToken({ parentId: g.parentId, familyId: g.familyId, audience, staffRole: g.staffRole, canWrite });
   if ("error" in minted) return error(400, minted.error);
-  return json({ token: minted.token, expiresAt: minted.expiresAt, audience });
+  if (canWrite) await audit(g.email, "mcp.write-token", null);
+  return json({ token: minted.token, expiresAt: minted.expiresAt, audience, canWrite });
 }
 
 export async function DELETE(req: Request) {

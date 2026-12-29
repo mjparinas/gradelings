@@ -344,7 +344,7 @@ export function System() {
           })}
         </ul>
       </section>
-      <McpConnect audience="admin" compact probe />
+      <McpConnect audience="admin" compact probe writes />
     </section>
   );
 }
