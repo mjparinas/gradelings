@@ -222,7 +222,7 @@
       "measuring text=476137f164 std=002e78fdf5 q=8efba71e2d",
       "shapes text=4642065056 std=4283965e25 q=147a8385e6",
       "graphs text=6da2cb2f09 std=73e2ecb852 q=b0662d01c6",
-      "numbers-to-1000-ab text=de88305a93 std=c3ffc775d4 q=1001d56e75",
+      "numbers-to-1000-ab text=de88305a93 std=c3ffc775d4 q=08e33deceb",
       "unit-fractions-ab text=f7a2ca3467 std=ba46c7dc60 q=517aa4da4e",
       "mb-skip-counting text=e1c63900ce std=8ce6893ac3 q=968c526019",
       "mb-even-odd text=0bfb513020 std=4a58f0d697 q=2e652d5945",
@@ -230,7 +230,7 @@
       "wa-g2-clock text=bdea641461 std=398eac826e q=1d2a0c05f1",
       "wa-g2-inches-feet text=7b4c0db007 std=abbd0e1b30 q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=ce3f19c5fc q=70d6e124dc",
-      "wa-g2-add-1000 text=842b8739c0 std=e2867d24d4 q=629b08d48f",
+      "wa-g2-add-1000 text=842b8739c0 std=e2867d24d4 q=cd0b2450b1",
       "wa-g2-data text=b3e74dbcdd std=3e5705a36b q=26bb73cac0",
       "ny-g2-add-four text=b7756028a0 std=01fcd86ead q=8ce44557de",
       "ny-g2-lengths text=9db02f7d19 std=b45fd70641 q=f88ef72206"
@@ -305,7 +305,7 @@
       "patterns-and-equations text=38e948b1ed std=42031baafb q=70cfdbcf78",
       "measuring text=46348de0e3 std=2fd60a2b6f q=0982f99a7e",
       "time text=b4e7404035 std=7a5000e901 q=150c2972a2",
-      "numbers-to-10000 text=6b18002946 std=11c439abe7 q=0c95306c0b",
+      "numbers-to-10000 text=6b18002946 std=11c439abe7 q=fe39d5bb36",
       "round-and-count text=25b93a377a std=78d9717add q=41a9e3cb30",
       "area-and-perimeter-3 text=582456883a std=5fbccca0fd q=7795bd1723",
       "mb-polygons text=7e887af0b4 std=a344013a5c q=678e5f603a",
@@ -381,7 +381,7 @@
   "4/math": {
     "overview": "74e6f8ad4e",
     "units": [
-      "numbers-to-10000 text=6b18002946 std=1743ec4653 q=0c95306c0b",
+      "numbers-to-10000 text=6b18002946 std=1743ec4653 q=fe39d5bb36",
       "add-subtract text=566d0185e9 std=054999d211 q=b7a19ef785",
       "multiply-divide text=64281bfafd std=8759f21afe q=3036a902e9",
       "fractions text=35fc876177 std=383b475ea0 q=0121b47281",
@@ -466,7 +466,7 @@
   "5/math": {
     "overview": "41273bd05d",
     "units": [
-      "numbers-to-a-million text=89d19d764c std=1061538b97 q=0160db959a",
+      "numbers-to-a-million text=89d19d764c std=1061538b97 q=f108dcbb37",
       "multiply text=5470ec5ee2 std=812724b6dc q=57e21909b3",
       "divide text=8852642ad6 std=5c7b98601c q=55ed922eee",
       "equivalent-fractions text=cf635b163a std=ccc3ce0356 q=937dbe7300",

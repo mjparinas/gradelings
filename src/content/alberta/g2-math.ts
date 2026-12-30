@@ -1,3 +1,4 @@
+import { stepHint } from "../placeSteps";
 import { chance, pick, randInt, sample, shuffle, textChoice } from "../random";
 import type { BuildQuestion, GenerateOptions, Question, Unit, Visual } from "../types";
 import { ab, buildSet, eq, levelOf, numQ } from "./kit";
@@ -51,7 +52,7 @@ function numbersTo1000(opts?: GenerateOptions): Question[] {
     const more = chance(0.5);
     const n = randInt(120, 880);
     const answer = more ? n + by : n - by;
-    return numQ(`What is ${by} ${more ? "more" : "less"} than ${n}?`, answer, by === 10 ? "The tens digit changes by one." : "The hundreds digit changes by one.", undefined, 1000, 0);
+    return numQ(`What is ${by} ${more ? "more" : "less"} than ${n}?`, answer, stepHint(n, by, more), undefined, 1000, 0);
   };
   const evenOdd = (): Question => {
     const n = randInt(101, 999);

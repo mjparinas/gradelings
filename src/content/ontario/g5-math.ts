@@ -1,3 +1,4 @@
+import { stepHint } from "../placeSteps";
 import { pick, randInt, sample, shuffle, textChoice } from "../random";
 import type { GenerateOptions, Question, Unit, Visual } from "../types";
 import { buildSet, levelOf, on, others, numQ, range, spaced, typeIn } from "./kit";
@@ -41,7 +42,7 @@ function numbers100k(opts?: GenerateOptions): Question[] {
     const up = pick([true, false]);
     const prompt = `What number is ${spaced(step)} ${up ? "more" : "less"} than ${spaced(n)}?`;
     const ans = up ? n + step : n - step;
-    return say(typeIn(prompt, ans, `${up ? "Add" : "Take away"} ${spaced(step)}. Only one digit changes.`));
+    return say(typeIn(prompt, ans, stepHint(n, step, up, spaced)));
   };
   const place = (): Question => {
     const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5);

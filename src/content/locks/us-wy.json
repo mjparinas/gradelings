@@ -197,13 +197,13 @@
       "facts-to-20 text=af85ace8fc std=216cfe849e q=99f8dd1343",
       "adding-to-100 text=fcd816add2 std=50bff37ac4 q=1358227643",
       "measuring text=476137f164 std=14e49d5a73 q=8efba71e2d",
-      "numbers-to-1000-ab text=de88305a93 std=9a038d93a9 q=1001d56e75",
+      "numbers-to-1000-ab text=de88305a93 std=9a038d93a9 q=08e33deceb",
       "unit-fractions-ab text=f7a2ca3467 std=cc89014261 q=517aa4da4e",
       "wa-g2-money text=330f9311bb std=5e5f9be396 q=e4d5e40c47",
       "wa-g2-clock text=bdea641461 std=d85593ae59 q=1d2a0c05f1",
       "wa-g2-inches-feet text=7b4c0db007 std=a2902cbf29 q=e245e533df",
       "wa-g2-arrays text=b868f221c0 std=455de63edf q=70d6e124dc",
-      "wa-g2-add-1000 text=842b8739c0 std=be73169e17 q=629b08d48f"
+      "wa-g2-add-1000 text=842b8739c0 std=be73169e17 q=cd0b2450b1"
     ]
   },
   "2/science": {
@@ -324,7 +324,7 @@
   "4/math": {
     "overview": "77c2951959",
     "units": [
-      "numbers-to-10000 text=6b18002946 std=bc98a53000 q=0c95306c0b",
+      "numbers-to-10000 text=6b18002946 std=bc98a53000 q=fe39d5bb36",
       "multiply-divide text=64281bfafd std=8615819348 q=3036a902e9",
       "fractions text=35fc876177 std=76aec356d5 q=0121b47281",
       "decimals text=ccaab39e33 std=301feaed7b q=039b7ff1c4",
@@ -392,7 +392,7 @@
   "5/math": {
     "overview": "f636e9099f",
     "units": [
-      "numbers-to-a-million text=89d19d764c std=4ab5138bc5 q=0160db959a",
+      "numbers-to-a-million text=89d19d764c std=4ab5138bc5 q=f108dcbb37",
       "equivalent-fractions text=cf635b163a std=6e3431c4dd q=937dbe7300",
       "decimals text=5aeaecae0c std=5caf7a2aeb q=5335794b27",
       "mb-mental-math-5 text=d109457dda std=a5863e8ba4 q=ca9e0eeb41",

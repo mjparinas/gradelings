@@ -24,6 +24,38 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-29",
+    headline: "Clearer place-value hints and a harder Grade 8 French unit",
+    items: [
+      {
+        kind: "fixed",
+        title: "Place-value hints are now accurate",
+        body: "Hints for questions like \"10 000 less than 300 623\" no longer say only one digit changes when more than one does. When several digits change, the hint now helps children count the place instead, for example how many ten thousands are in the number. This applies in the Grade 2 to 5 place-value units in BC, Alberta, Ontario and Washington.",
+      },
+      {
+        kind: "fixed",
+        title: "Big answers match the way the question is written",
+        body: "When an answer is revealed, large numbers now use the same grouping as the question. Canadian questions show 290 623, and US questions show 290,623.",
+      },
+      {
+        kind: "fixed",
+        title: "Grade 8 Core French, Asking questions, is less of a guessing game",
+        body: "The easiest level now shows at least three choices instead of two, and the hardest level shows four. The wrong answers are better too, including a \"librairie\" trap in the library question.",
+      },
+    ],
+  },
+  {
+    day: "2026-12-27",
+    headline: "Fewer stuck screens on school networks",
+    items: [
+      {
+        kind: "fixed",
+        title: "The app no longer gets stuck loading behind some school filters",
+        body: "If a school web filter or proxy damages part of the app as it loads, Gradelings now shows the \"This network blocked part of the app\" screen instead of staying stuck on loading. Tapping Try again downloads fresh copies of the app and reloads it.",
+      },
+    ],
+  },
+  {
     day: "2026-12-26",
     headline: "A clearer periodic table question",
     items: [

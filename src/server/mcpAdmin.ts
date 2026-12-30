@@ -8,14 +8,18 @@ import { hasPaidPlan, isPremium, trialDaysLeft } from "@/lib/plan";
 import { audit, type StaffRole } from "./admin";
 import { funnel, funnelByPath } from "./adminFunnel";
 import { insight, INSIGHT_PARTS, isInsightPart } from "./adminInsights";
-import { queueItems } from "./adminQueue";
+import { hideQueueItem, queueItems } from "./adminQueue";
 import { listCodes } from "./codes";
 import { query } from "./db";
 import { flagsFor } from "./flags";
+import { clearQuestionReports } from "./questionReports";
 import { systemReport } from "./systemHealth";
 import { cleanReportDetails } from "@/lib/questionReport";
 
-// Admin MCP is read-only. It never returns children's answers, units or results. Support tokens see only family lookups.
+// Admin MCP reads, and never returns children's answers, units or results. Support tokens see only family lookups.
+// A token an admin made for it can also make the few small changes in ADMIN_WRITE_TOOLS, each written to the change log.
+// Never add money, deletes, access, email, flags, codes or maintenance here: those need the panel's typed confirmations,
+// and an assistant reads text strangers wrote (email subjects, reports) that could try to talk it into one.
 
 const DAY = 86_400_000;
 
@@ -34,8 +38,39 @@ export const ADMIN_TOOLS: McpTool[] = [
   { name: "system_health", description: "System checks: database, deploys, email and the rest. No secrets.", inputSchema: { type: "object", properties: {}, additionalProperties: false } },
 ];
 
-export function toolsForStaff(role: StaffRole): McpTool[] {
-  return role === "support" ? SUPPORT_TOOLS : ADMIN_TOOLS;
+export const ADMIN_WRITE_TOOLS: McpTool[] = [
+  {
+    name: "clear_question_report",
+    description: "Clears every report about one question once it is fixed or checked. Can't be undone. Pass unitKey and prompt exactly as question_reports gives them.",
+    inputSchema: { type: "object", properties: { unitKey: { type: "string" }, prompt: { type: "string" } }, required: ["unitKey", "prompt"], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+  },
+  {
+    name: "hide_todo_item",
+    description: "Snoozes one to-do item for 1 to 365 days, or dismisses it with days null. Pass the key todo_list gives.",
+    inputSchema: { type: "object", properties: { key: { type: "string" }, days: { type: ["integer", "null"], minimum: 1, maximum: 365 } }, required: ["key", "days"], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  },
+];
+
+export function toolsForStaff(role: StaffRole, canWrite = false): McpTool[] {
+  if (role === "support") return SUPPORT_TOOLS;
+  return canWrite ? [...ADMIN_TOOLS, ...ADMIN_WRITE_TOOLS] : ADMIN_TOOLS;
+}
+
+async function callWriteTool(email: string, name: string, args: Record<string, unknown>): Promise<McpCallResult> {
+  if (name === "clear_question_report") {
+    if (typeof args.unitKey !== "string" || typeof args.prompt !== "string" || !args.unitKey || !args.prompt) return toolText("Say which question: unitKey and prompt.", true);
+    const [found] = await query<{ n: number }>("SELECT COUNT(*) AS n FROM question_reports WHERE unit_key = ? AND prompt = ?", [args.unitKey, args.prompt]);
+    if (!Number(found?.n)) return toolText("No report matches that unitKey and prompt.", true);
+    return toolText({ removed: await clearQuestionReports(email, args.unitKey, args.prompt, "mcp") });
+  }
+  const { key, days } = args;
+  if (typeof key !== "string" || !(days === null || (typeof days === "number" && Number.isInteger(days) && days >= 1 && days <= 365))) return toolText("Need a key, and days from 1 to 365 or null.", true);
+  if (!(await queueItems()).some((i) => i.key === key)) return toolText("No to-do item has that key.", true);
+  await hideQueueItem(key, days);
+  await audit(email, days === null ? "queue.dismiss" : "queue.snooze", key, { ...(days === null ? {} : { days }), via: "mcp" });
+  return toolText({ ok: true });
 }
 
 async function listFamilies(qRaw: unknown, typeRaw: unknown) {
@@ -118,7 +153,7 @@ async function familySnapshot(id: string) {
   };
 }
 
-export async function callAdminTool(role: StaffRole, staffEmail: string, name: string, args: Record<string, unknown>): Promise<McpCallResult> {
+export async function callAdminTool(role: StaffRole, staffEmail: string, name: string, args: Record<string, unknown>, canWrite = false): Promise<McpCallResult> {
   if (name === "list_families") return toolText({ users: await listFamilies(args.q, args.type) });
   if (name === "get_family") {
     const id = typeof args.familyId === "string" ? args.familyId : "";
@@ -128,6 +163,7 @@ export async function callAdminTool(role: StaffRole, staffEmail: string, name: s
     return toolText(detail);
   }
   if (role !== "admin") return toolText("Support tokens can only look families up.", true);
+  if (ADMIN_WRITE_TOOLS.some((t) => t.name === name)) return canWrite ? callWriteTool(staffEmail, name, args) : toolText("This token is read-only.", true);
   if (name === "todo_list") return toolText({ items: await queueItems() });
   if (name === "sign_up_funnel") {
     const days = Number(args.days ?? 90);

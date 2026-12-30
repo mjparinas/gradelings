@@ -92,7 +92,7 @@ export const FLAGS: readonly FlagDef[] = [
   { key: "cancel-comeback-email", label: "Cancel comeback email", description: "Sends one warm email within 7 days after a cancelled family plan ends (confirmed owner, had Stripe billing, no code access) with a soft apology, the COMEBACK redeem code when redeem-codes is on, and a reminder that progress is safe. Off: no post-cancel comeback email is sent.", scope: "server", defaultOn: false },
   { key: "mcp-public", label: "Public MCP", description: "Lets anyone call read-only curriculum, report-card and help-at-home tools at /api/mcp/ with no sign-in and no child data.", scope: "server", defaultOn: true },
   { key: "mcp-family", label: "Parent and teacher MCP", description: "Lets a signed-in parent or teacher make a read-only token so an assistant they choose can read what they already see. Off until turned on. Never for class students.", scope: "server", defaultOn: false },
-  { key: "mcp-admin", label: "Admin MCP", description: "Lets staff who have passed two-step sign-in make a read-only admin token. Never children's answers or writes. Off until turned on.", scope: "server", defaultOn: false },
+  { key: "mcp-admin", label: "Admin MCP", description: "Lets staff who have passed two-step sign-in make an admin token: read-only, or (admins only) one that can also clear question reports and hide to-do items. Never children's answers. Off until turned on.", scope: "server", defaultOn: false },
 ];
 
 export type FlagKey = (typeof FLAGS)[number]["key"];

@@ -8,7 +8,7 @@ One endpoint, `/api/mcp/`. Public curriculum tools need no sign-in. Parents, tea
 
 - Public tools stay unauthenticated and carry no child data (`mcp-public`, on).
 - Parent and teacher tools are read-only, scoped to what those adults already see, and labelled as practice (`mcp-family`, off until turned on).
-- Admin tools are read-only, never children's results, and never writes (`mcp-admin`, off until turned on). Support tokens only look families up.
+- Admin tools are read-only, never children's results, and never writes (`mcp-admin`, off until turned on). Changed December 29, 2026: an admin can make a token with two small writes (`2026-12-29-admin-mcp-writes.md`). Support tokens only look families up.
 - `ADMIN_TOKEN` is not reused: it would skip two-step sign-in.
 
 ## Why students are out

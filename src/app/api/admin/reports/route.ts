@@ -1,6 +1,7 @@
 import { ADMIN_BODY_LIMIT, error, json, readJson } from "@/server/auth";
-import { audit, requireAdmin } from "@/server/admin";
-import { query, run } from "@/server/db";
+import { requireAdmin } from "@/server/admin";
+import { query } from "@/server/db";
+import { clearQuestionReports } from "@/server/questionReports";
 import { cleanReportDetails } from "@/lib/questionReport";
 
 /**
@@ -34,7 +35,6 @@ export async function DELETE(req: Request) {
   if ("response" in gate) return gate.response;
   const body = (await readJson(req, ADMIN_BODY_LIMIT)) as { unitKey?: unknown; prompt?: unknown } | null;
   if (typeof body?.unitKey !== "string" || typeof body.prompt !== "string") return error(400, "Say which question.");
-  const removed = await run("DELETE FROM question_reports WHERE unit_key = ? AND prompt = ?", [body.unitKey, body.prompt]);
-  await audit(gate.admin.email, "reports.clear", body.unitKey, { prompt: body.prompt.slice(0, 120), removed });
+  const removed = await clearQuestionReports(gate.admin.email, body.unitKey, body.prompt);
   return json({ ok: true, removed });
 }
