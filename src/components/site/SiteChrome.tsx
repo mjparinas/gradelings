@@ -13,6 +13,14 @@ import { countryBrief } from "./provinces";
 import { AppLink } from "./AppLink";
 import { AppBadges } from "./AppBadges";
 
+const OTHER_SITES = [
+  { href: "https://everydaypane.com/", label: "Everydaypane" },
+  { href: "https://www.getliftsmith.com/", label: "Liftsmith" },
+  { href: "https://jetsiege.com/", label: "Jet Siege" },
+  { href: "https://todaywecould.com/", label: "Today We Could" },
+  { href: "https://www.tunedplayer.com/", label: "Tuned" },
+] as const;
+
 /**
  * `play` is the "Try it free" link for this page (`playHref`), so the app opens on what the visitor was reading.
  * `lead`: which button comes first (see `Lead`). A page that leads with the trial has no full-width Subscribe bar on phones.
@@ -197,6 +205,14 @@ export function SiteFooter({ build }: { /** A build line such as "Build 3f9a1c2"
           ]}
         />
       </div>
+      <nav aria-label="Other sites" className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-2 px-4 pb-4 text-sm text-ink-soft">
+        <span className="font-bold text-ink">Other sites</span>
+        {OTHER_SITES.map((site) => (
+          <a key={site.href} className="hover:underline" href={site.href}>
+            {site.label}
+          </a>
+        ))}
+      </nav>
       <p className="pb-8 text-center text-xs text-ink-soft">
         © {new Date().getFullYear()} {LEGAL_NAME}. Not affiliated with any ministry of education.
       </p>
