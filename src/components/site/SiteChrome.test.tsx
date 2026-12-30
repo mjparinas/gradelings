@@ -145,8 +145,10 @@ describe("SiteFooter", () => {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
     }
     const footer = screen.getByRole("contentinfo");
-    expect(footer.querySelectorAll("a").length).toBeLessThan(26);
+    expect(footer.querySelectorAll("a").length).toBeLessThan(32);
     expect(footer.querySelector('a[href^="/curriculum/bc"]')).toBeNull();
+    expect(screen.getByRole("link", { name: "Liftsmith" })).toHaveAttribute("href", "https://www.getliftsmith.com/");
+    expect(screen.getByRole("link", { name: "Jet Siege" })).toHaveAttribute("href", "https://jetsiege.com/");
   });
 
   it("links each social profile that exists, opening in a new tab", () => {
