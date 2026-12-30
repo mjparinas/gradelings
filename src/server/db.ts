@@ -524,7 +524,8 @@ const SCHEMA = [
     created_at INTEGER NOT NULL,
     last_used_at INTEGER,
     expires_at INTEGER NOT NULL,
-    revoked_at INTEGER
+    revoked_at INTEGER,
+    can_write INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE INDEX IF NOT EXISTS mcp_tokens_family ON mcp_tokens (family_id)`,
   `CREATE INDEX IF NOT EXISTS mcp_tokens_parent ON mcp_tokens (parent_id)`,
@@ -654,6 +655,8 @@ const LIVE_COLUMNS: [string, string][] = [["next_swaps", "INTEGER DEFAULT 0"], [
 
 const STRIPE_EVENT_COLUMNS: [string, string][] = [["done", "INTEGER NOT NULL DEFAULT 0"]];
 const PUSH_DEVICE_COLUMNS: [string, string][] = [["last_cheer_day", "TEXT"]];
+// An admin token made to change things; every older token stays read-only.
+const MCP_TOKEN_COLUMNS: [string, string][] = [["can_write", "INTEGER NOT NULL DEFAULT 0"]];
 
 /** Every table that gains columns after its first release, with the columns to add. */
 const COLUMNS: [string, [string, string][]][] = [
@@ -669,6 +672,7 @@ const COLUMNS: [string, [string, string][]][] = [
   ["parents", PARENT_COLUMNS],
   ["stripe_events", STRIPE_EVENT_COLUMNS],
   ["push_devices", PUSH_DEVICE_COLUMNS],
+  ["mcp_tokens", MCP_TOKEN_COLUMNS],
 ];
 
 /**

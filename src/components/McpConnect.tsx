@@ -10,6 +10,7 @@ interface TokenRow {
   createdAt: number;
   lastUsedAt: number | null;
   expiresAt: number;
+  canWrite?: boolean;
 }
 
 const COPY: Record<Audience, { title: string; help: string; flag: "mcp-family" | "mcp-admin" }> = {
@@ -25,13 +26,13 @@ const COPY: Record<Audience, { title: string; help: string; flag: "mcp-family" |
   },
   admin: {
     title: "Assistant Access",
-    help: "Make a read-only token for an assistant. Admin tokens never see children's answers or units, and they cannot refund, delete or send email. Copy the token now; it is shown once.",
+    help: "Make a token for an assistant. Admin tokens never see children's answers or units, and they cannot refund, delete accounts or send email. Copy the token now; it is shown once.",
     flag: "mcp-admin",
   },
 };
 
-/** Connect an assistant with a hashed MCP token. Hidden while the matching flag is off. */
-export function McpConnect({ audience, compact, probe }: { audience: Audience; compact?: boolean; probe?: boolean }) {
+/** Connect an assistant with a hashed MCP token. Hidden while the matching flag is off. `writes` also offers a token that can make changes (admins only). */
+export function McpConnect({ audience, compact, probe, writes }: { audience: Audience; compact?: boolean; probe?: boolean; writes?: boolean }) {
   const flagged = useFlag(COPY[audience].flag);
   const on = probe || flagged;
   const [ready, setReady] = useState(false);
@@ -77,11 +78,11 @@ export function McpConnect({ audience, compact, probe }: { audience: Audience; c
   if (!on || !ready) return null;
   const copy = COPY[audience];
 
-  async function mint() {
+  async function mint(canWrite = false) {
     setErr("");
     setBusy(true);
     try {
-      const res = await fetch("/api/mcp/tokens/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ audience }) });
+      const res = await fetch("/api/mcp/tokens/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(canWrite ? { audience, canWrite } : { audience }) });
       const data = (await res.json()) as { token?: string; error?: string };
       if (!res.ok || !data.token) setErr(data.error ?? "Could not make a token.");
       else {
@@ -129,14 +130,28 @@ export function McpConnect({ audience, compact, probe }: { audience: Audience; c
           {err}
         </p>
       )}
-      <button type="button" className="min-h-11 rounded-xl bg-ink px-4 font-bold text-white" disabled={busy} onClick={() => void mint()}>
-        Make a token
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="min-h-11 rounded-xl bg-ink px-4 font-bold text-white" disabled={busy} onClick={() => void mint()}>
+          {writes ? "Make a Read-Only Token" : "Make a token"}
+        </button>
+        {writes && (
+          <button type="button" className="min-h-11 rounded-xl border border-line px-4 font-bold" disabled={busy} onClick={() => void mint(true)}>
+            Make a Token That Can Make Changes
+          </button>
+        )}
+      </div>
+      {writes && (
+        <p className="mt-2 text-sm text-ink-soft">
+          A token that can make changes can also clear question reports and snooze or dismiss to-do items. Each change is in the Log under your email.
+        </p>
+      )}
       {tokens.length > 0 && (
         <ul className="mt-3 flex flex-col gap-2">
           {tokens.map((t) => (
             <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2">
-              <span className="text-sm">Token ending {t.id.slice(-4)}, expires {new Date(t.expiresAt).toLocaleDateString()}</span>
+              <span className="text-sm">
+                {`Token ending ${t.id.slice(-4)}${writes ? (t.canWrite ? ", can make changes" : ", read-only") : ""}, expires ${new Date(t.expiresAt).toLocaleDateString()}`}
+              </span>
               <button type="button" className="min-h-11 rounded-xl px-3 font-semibold underline" disabled={busy} onClick={() => void stop(t.id)}>
                 Stop
               </button>

@@ -1,3 +1,4 @@
+import { stepHint } from "../../placeSteps";
 import { chance, pick, randInt, sample, shuffle, textChoice } from "../../random";
 import { formatMoney } from "../../money";
 import type {
@@ -463,13 +464,10 @@ function moreOrLess(d: Level): Question {
     }
   }
   const ans = more ? n + change : n - change;
-  const place = PLACE[Math.log10(change)];
   return typeIn(
     `What is ${change} ${more ? "more" : "less"} than ${fmt(n)}?`,
     ans,
-    d === 3
-      ? `${change} ${more ? "more" : "less"} changes the ${place} digit by 1. The ${place} digit is ${digitAt(n, change)}, so you need to regroup with the next place.`
-      : `${change} ${more ? "more" : "less"} changes only the ${place} digit, by 1.`,
+    stepHint(n, change, more, fmt),
     eq(`${fmt(n)} ${more ? "+" : "−"} ${change} = ?`),
   );
 }

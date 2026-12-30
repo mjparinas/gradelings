@@ -21,6 +21,8 @@ export interface FrOptions {
   lang?: "fr";
   /** Read-aloud text, when it differs from the prompt. */
   speak?: boolean;
+  /** At least this many wrong answers, even at the easiest level (for older grades, where one is a coin flip). */
+  minWrong?: number;
 }
 
 const visualOf = (v: FrItem[4]): Visual | undefined => (typeof v === "string" ? { type: "emoji", emoji: v } : v);
@@ -30,7 +32,7 @@ const visualOf = (v: FrItem[4]): Visual | undefined => (typeof v === "string" ? 
  * struggling child isn't faced with a wall of choices.
  */
 export function frQuestions(items: FrItem[], opts: GenerateOptions | undefined, count = 8, fr: FrOptions = {}): Question[] {
-  const wrongCount = opts?.difficulty === 1 ? 1 : opts?.difficulty === 3 ? 3 : 2;
+  const wrongCount = Math.max(fr.minWrong ?? 1, opts?.difficulty === 1 ? 1 : opts?.difficulty === 3 ? 3 : 2);
   return sample(items, count).map(([prompt, right, wrong, hint, visual]) => {
     const q = textChoice(prompt, right as Omit<Choice, "id"> | string, shuffle(wrong).slice(0, wrongCount) as (Omit<Choice, "id"> | string)[], hint, visualOf(visual));
     if (fr.lang) q.lang = fr.lang;
@@ -131,6 +133,6 @@ export function tagCoreFrench(q: Question): Question {
 }
 
 /** Like frQuestions, for Core French banks. */
-export function coreQuestions(items: FrItem[], opts: GenerateOptions | undefined, count = 8): Question[] {
-  return frQuestions(items, opts, count).map(tagCoreFrench);
+export function coreQuestions(items: FrItem[], opts: GenerateOptions | undefined, count = 8, fr: FrOptions = {}): Question[] {
+  return frQuestions(items, opts, count, fr).map(tagCoreFrench);
 }

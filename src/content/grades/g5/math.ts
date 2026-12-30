@@ -1,3 +1,4 @@
+import { stepHint } from "../../placeSteps";
 import { chance, pick, randInt, sample, shuffle, textChoice } from "../../random";
 import type {
   Choice,
@@ -286,11 +287,10 @@ function moreLess(d: Level): Question {
       n += ((more ? 9 : 0) - digit) * step;
     }
   } while (more ? n + step > 1000000 : n - step < lo);
-  const place = step === 1000 ? "thousands" : step === 10000 ? "ten thousands" : "hundred thousands";
   return ask(
     `What number is ${fmt(step)} ${more ? "more" : "less"} than ${fmt(n)}?`,
     more ? n + step : n - step,
-    `Only the ${place} digit should change by 1. If that digit is ${more ? "9" : "0"}, regroup with the place to its left.`,
+    stepHint(n, step, more, fmt),
   );
 }
 

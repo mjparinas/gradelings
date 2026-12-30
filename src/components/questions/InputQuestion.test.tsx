@@ -111,15 +111,12 @@ describe("InputQuestion", () => {
     expect(screen.getByLabelText("Your answer: -3")).toBeInTheDocument();
   });
 
-  it("reveals a big answer with commas so it reads as one number", () => {
-    render(
-      <InputQuestion
-        q={{ ...base, answer: "196361", prompt: "What number is 10 000 less than 206 361?" }}
-        status="revealed"
-        onAttempt={vi.fn()}
-        onSlip={vi.fn()}
-      />,
-    );
-    expect(screen.getByLabelText("Your answer: 196,361")).toBeInTheDocument();
+  it.each([
+    ["spaces, as a Canadian question does", "What number is 10\u00A0000 less than 300\u00A0623?", "290 623"],
+    ["commas, as a US question does", "What number is 10,000 less than 300,623?", "290,623"],
+    ["commas when the question has no big number", "Write this number using digits: two hundred ninety thousand six hundred twenty-three.", "290,623"],
+  ])("reveals a big answer grouped with %s", (_name, prompt, shown) => {
+    render(<InputQuestion q={{ ...base, answer: "290623", prompt }} status="revealed" onAttempt={vi.fn()} onSlip={vi.fn()} />);
+    expect(screen.getByLabelText(`Your answer: ${shown}`)).toBeInTheDocument();
   });
 });

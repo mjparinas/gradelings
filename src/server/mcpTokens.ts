@@ -25,6 +25,7 @@ export interface McpTokenRow {
   last_used_at: number | null;
   expires_at: number;
   revoked_at: number | null;
+  can_write: number;
 }
 
 export interface McpTokenInfo {
@@ -34,6 +35,8 @@ export interface McpTokenInfo {
   createdAt: number;
   lastUsedAt: number | null;
   expiresAt: number;
+  /** An admin token that can make the few changes in `ADMIN_WRITE_TOOLS`. */
+  canWrite: boolean;
 }
 
 function liveSql(): string {
@@ -51,10 +54,11 @@ export async function listMcpTokens(parentId: string, audience?: McpAudience, no
     createdAt: Number(r.created_at),
     lastUsedAt: r.last_used_at == null ? null : Number(r.last_used_at),
     expiresAt: Number(r.expires_at),
+    canWrite: Number(r.can_write) === 1,
   }));
 }
 
-export async function mintMcpToken(opts: { parentId: string; familyId: string; audience: McpAudience; staffRole?: StaffRole | null; now?: number }): Promise<{ token: string; expiresAt: number } | { error: string }> {
+export async function mintMcpToken(opts: { parentId: string; familyId: string; audience: McpAudience; staffRole?: StaffRole | null; canWrite?: boolean; now?: number }): Promise<{ token: string; expiresAt: number } | { error: string }> {
   const now = opts.now ?? Date.now();
   await run("DELETE FROM mcp_tokens WHERE parent_id = ? AND (expires_at <= ? OR revoked_at IS NOT NULL)", [opts.parentId, now]);
   const n = Number((await query<{ n: number }>(`SELECT COUNT(*) AS n FROM mcp_tokens WHERE parent_id = ? AND audience = ? AND ${liveSql()}`, [opts.parentId, opts.audience, now]))[0]?.n ?? 0);
@@ -62,8 +66,8 @@ export async function mintMcpToken(opts: { parentId: string; familyId: string; a
   const token = `${MCP_TOKEN_PREFIX}${randomBytes(32).toString("base64url")}`;
   const expiresAt = now + MCP_TOKEN_DAYS * 86_400_000;
   await run(
-    "INSERT INTO mcp_tokens (token_hash, parent_id, family_id, audience, staff_role, created_at, last_used_at, expires_at, revoked_at) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, NULL)",
-    [sha(token), opts.parentId, opts.familyId, opts.audience, opts.staffRole ?? null, now, expiresAt],
+    "INSERT INTO mcp_tokens (token_hash, parent_id, family_id, audience, staff_role, created_at, last_used_at, expires_at, revoked_at, can_write) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, NULL, ?)",
+    [sha(token), opts.parentId, opts.familyId, opts.audience, opts.staffRole ?? null, now, expiresAt, opts.canWrite ? 1 : 0],
   );
   return { token, expiresAt };
 }
