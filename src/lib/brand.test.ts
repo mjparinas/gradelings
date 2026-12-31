@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { missingSocialPlatforms, SOCIAL_PLATFORMS, SOCIAL_PROFILES, socialLinks } from "./brand";
+import { isOwnDomainEmail, missingSocialPlatforms, SOCIAL_PLATFORMS, SOCIAL_PROFILES, socialLinks } from "./brand";
+
+describe("own-domain mail", () => {
+  it("recognises addresses on the contact domain, ignoring case and spaces", () => {
+    expect(isOwnDomainEmail("playreview@gradelings.com")).toBe(true);
+    expect(isOwnDomainEmail(" PlayReview@Gradelings.COM ")).toBe(true);
+    expect(isOwnDomainEmail("parent@example.com")).toBe(false);
+    expect(isOwnDomainEmail("gradelings.com@example.com")).toBe(false);
+    expect(isOwnDomainEmail("notgradelings.com")).toBe(false);
+  });
+});
 
 describe("social accounts", () => {
   it("are Instagram, YouTube, Pinterest and Facebook (owner, October 2026)", () => {

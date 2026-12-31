@@ -307,6 +307,26 @@ describe("automatic nudges", () => {
     expect(ids).toContain(a.familyId);
     expect(ids).not.toContain(b.familyId);
   });
+
+  it("leave out addresses on our own mail domain, which would land in the admin Inbox", async () => {
+    const t = Date.now();
+    const family = await account("quiet-family@example.com", { createdAgo: 30 * DAY });
+    const review = await account("playreview@gradelings.com", { createdAgo: 30 * DAY });
+    await practise(family.familyId, t - 10 * DAY);
+    await practise(review.familyId, t - 10 * DAY);
+    const def = (await import("@/lib/automations")).automationDef("quiet-7")!;
+    const ids = (await auto.automationAudience(def, t)).map((r) => r.familyId);
+    expect(ids).toContain(family.familyId);
+    expect(ids).not.toContain(review.familyId);
+
+    expect((await post(automations, "/api/admin/automations/", { id: "quiet-7", action: "switch", on: true, confirm: "TURN ON" })).status).toBe(200);
+    const before = email.outbox().length;
+    const sent = await auto.runAutomations("http://localhost", t);
+    expect(sent["quiet-7"]?.sent).toBeGreaterThanOrEqual(1);
+    expect(email.outbox().slice(before).map((m) => m.to)).toContain("quiet-family@example.com");
+    expect(email.outbox().slice(before).map((m) => m.to)).not.toContain("playreview@gradelings.com");
+    expect((await post(automations, "/api/admin/automations/", { id: "quiet-7", action: "switch", on: false })).status).toBe(200);
+  });
 });
 
 describe("billing", () => {
