@@ -24,6 +24,17 @@ export const NEWS_KIND_LABEL: Record<NewsItem["kind"], string> = {
 
 export const WHATS_NEW: NewsDay[] = [
   {
+    day: "2026-12-30",
+    headline: "Links to our other sites in the footer",
+    items: [
+      {
+        kind: "new",
+        title: "Other sites in the footer",
+        body: "The footer on the Gradelings website now has an \"Other sites\" row. It links to Everydaypane, Liftsmith, Jet Siege, Today We Could and Tuned.",
+      },
+    ],
+  },
+  {
     day: "2026-12-29",
     headline: "Clearer place-value hints and a harder Grade 8 French unit",
     items: [
