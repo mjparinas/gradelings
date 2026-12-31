@@ -11,6 +11,14 @@ export const LEGAL_NAME = "Gradelings";
 export const TEST_ACCOUNT_EMAILS: readonly string[] = ["mjparinas@gmail.com"];
 export const CONTACT_EMAIL = "hello@gradelings.com";
 /**
+ * True for an address on our own mail domain. Resend receives that mail, so it lands in the admin Inbox;
+ * family nudges skip these accounts (the Play review login is one of them).
+ */
+export function isOwnDomainEmail(email: string): boolean {
+  const domain = CONTACT_EMAIL.slice(CONTACT_EMAIL.lastIndexOf("@") + 1).toLowerCase();
+  return email.trim().toLowerCase().endsWith(`@${domain}`);
+}
+/**
  * The brand's own social profiles (full https URLs), listed as `sameAs` in the site's Organization structured data so
  * search engines tie them to the site. Add each one once the account exists; never list a profile we don't own.
  */

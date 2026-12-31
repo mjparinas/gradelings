@@ -1,4 +1,5 @@
 import "server-only";
+import { isOwnDomainEmail } from "@/lib/brand";
 import { AUTOMATION_REPEAT_DAYS, AUTOMATIONS, parseConfig, type AutomationConfig, type AutomationDef } from "@/lib/automations";
 import { segmentMembers, sendMessage, type Recipient } from "./adminEmail";
 import { query } from "./db";
@@ -6,7 +7,8 @@ import { getSetting, setSetting } from "./payments";
 
 // Automatic nudges, run by the daily job. Each is off until the owner switches it on, sends at most its daily
 // cap, and follows the same rules as any panel email (confirmed, news and tips on, not bouncing, not emailed
-// from the panel in the last few days). Emails it sends are logged with `sent_by` = `auto:<id>`.
+// from the panel in the last few days). Addresses on our own mail domain are left out: that mail is received
+// into the admin Inbox. Emails it sends are logged with `sent_by` = `auto:<id>`.
 
 const DAY = 86_400_000;
 const key = (id: string) => `automation:${id}`;
@@ -35,7 +37,7 @@ export async function automationAudience(def: AutomationDef, now = Date.now()): 
   // Parents who asked for practice reminders already hear from the daily job when a child goes quiet.
   const reminded =
     def.id === "quiet-7" ? new Set((await query<{ family_id: string }>("SELECT DISTINCT family_id FROM parents WHERE practice_reminders = 1")).map((r) => String(r.family_id))) : new Set<string>();
-  return ready.filter((r) => !recent.has(r.familyId) && !reminded.has(r.familyId));
+  return ready.filter((r) => !recent.has(r.familyId) && !reminded.has(r.familyId) && !isOwnDomainEmail(r.email));
 }
 
 export interface AutomationStatus {

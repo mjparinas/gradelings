@@ -124,7 +124,7 @@ Each tab has its own address (`/admin/?tab=Funnel`; a family's page is `/admin/?
 
 - **Every nudge is off** until an admin turns it on and types `TURN ON`. Who switched it on and when is shown and logged (`automation.on`, `automation.off`).
 - Each has a **daily limit** (20 by default, at most 50) and an editable message with a preview. The card shows how many families are waiting and how many the next run would email.
-- They follow the panel's email rules (confirmed, news and tips on, not bounced, not emailed from the panel in the last 3 days), and a family gets the same nudge at most once in 30 days. Sends show in the email log with `auto:<id>` as the sender.
+- They follow the panel's email rules (confirmed, news and tips on, not bounced, not emailed from the panel in the last 3 days), and a family gets the same nudge at most once in 30 days. Addresses on our own mail domain (`@gradelings.com`, including the Play review login) are left out, because that mail is received into the admin Inbox. Sends show in the email log with `auto:<id>` as the sender.
 
 ## Feature flags
 
