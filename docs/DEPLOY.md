@@ -108,7 +108,7 @@ Production's database was created through the Vercel Marketplace in AWS us-east-
 
 Production is live at `https://www.gradelings.com` (reconciled 2026-12-02). Checked items below are verified live or in CI; unchecked items still need an owner check, a recorded drill or an external review.
 
-- [x] `NEXT_PUBLIC_SITE_URL` is the real domain (`https://www.gradelings.com`); `/sitemap.xml` and `/robots.txt` show it (verified live).
+- [x] `NEXT_PUBLIC_SITE_URL` is the real domain (`https://www.gradelings.com`); `/sitemap.xml` and `/robots.txt` show it (verified live). `/llms.txt` is a markdown overview of the public site for agents (`src/components/site/llmsTxt.ts`).
 - [x] `/api/health/` returns `200 OK` against the production database, and UptimeRobot monitors it (verified live).
 - [x] `/play/`, `/parents/`, `/api/`, `/account/`, `/shared/`, `/teachers/` and `/admin/` stay disallowed in `/robots.txt` and `/play/` serves `noindex, nofollow`; public pages are indexable (verified live).
 - [x] Check the service worker and CSP after a deploy: `/play/` on production serves the strict `<meta http-equiv="Content-Security-Policy">` tag with script hashes and no `'unsafe-inline'` (verified live).
