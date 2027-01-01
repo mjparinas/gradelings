@@ -155,8 +155,8 @@ export function speedState(p95Ms: number | null, failureRate: number | null, fet
 
 /** Pages the Live site card loads from outside. The first group is prerendered, so each carries its own security policy tag. */
 export const SITE_PAGES = ["/", "/play/", "/parents/", "/pricing/"] as const;
-/** Other addresses it checks: the service worker, the sitemap and the health answer. */
-export const SITE_FILES = ["/sw.js", "/sitemap.xml", "/api/health/"] as const;
+/** Other addresses it checks: the service worker, the sitemap, llms.txt and the health answer. */
+export const SITE_FILES = ["/sw.js", "/sitemap.xml", "/llms.txt", "/api/health/"] as const;
 /** A page that takes longer than this to answer is worth a look. */
 export const SITE_SLOW_MS = 3000;
 /**
