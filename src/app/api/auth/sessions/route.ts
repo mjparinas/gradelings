@@ -1,3 +1,4 @@
+import { recordActivity } from "@/server/activity";
 import { error, getSession, hasPassword, json, listSessions, revokeSessions, sameOrigin } from "@/server/auth";
 
 /** The devices signed in to this account, and whether it has a password (a Google-only account has none). */
@@ -13,5 +14,7 @@ export async function DELETE(req: Request) {
   const session = await getSession(req);
   if (!session) return error(401, "Not signed in");
   const id = new URL(req.url).searchParams.get("id") ?? undefined;
-  return json({ removed: await revokeSessions(req, session.parentId, id) });
+  const removed = await revokeSessions(req, session.parentId, id);
+  if (removed) await recordActivity(req, session, "signed-out-others");
+  return json({ removed });
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/PublicLink";
 import { LegalPage, Section } from "@/components/site/Legal";
+import { DELETE_GRACE_DAYS } from "@/lib/accountDeletion";
 import { APP_NAME, CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "@/lib/brand";
 import { CURRENCY_NAME, FREE_UNITS_PER_COURSE, MAX_CHILDREN, PRICES, PRICES_BY_CURRENCY, REFUND_DAYS, TAX_NOTE, TRIAL_DAYS } from "@/lib/plan";
 import { pageMeta } from "@/lib/pageMeta";
@@ -49,7 +50,7 @@ export default function TermsPage() {
           <li>Payments are processed by Stripe. Your subscription renews automatically each month or year at the price shown when you subscribe, and your card is charged at the start of each period, until you cancel.</li>
           <li>You can cancel at any time in the Parent area under Subscription. You keep access until the end of the period you’ve paid for, and you won’t be charged again. Cancelling is as easy as subscribing: no call or email is needed.</li>
           <li>You can pause instead of cancelling: billing stops for one or three months after the period you’ve paid for, your family stays on the free plan, and you can resume from Subscription (or Stripe resumes at the end of the pause when payment succeeds). Progress is kept either way.</li>
-          <li>Deleting your account does not cancel a paid subscription, so cancel under Subscription first.</li>
+          <li>Deleting your account also stops a paid subscription from renewing, so you won’t be charged again.</li>
           <li>If you ask within {REFUND_DAYS} days of any payment, including a renewal, we refund that payment in full. Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use the <Link href="/contact/">contact form</Link>; you don’t need to give a reason. The plan then ends and your family goes back to the free plan, with all progress kept. After {REFUND_DAYS} days, payments aren’t refunded, except where the law says otherwise, but if something went wrong with a charge, tell us and we’ll make it right where we reasonably can. Consumer protection laws, including British Columbia’s Business Practices and Consumer Protection Act, may give you cancellation or refund rights that these terms don’t take away.</li>
           <li>Children can’t buy anything. Coins and rewards are earned only by learning and have no cash value.</li>
         </ul>
@@ -62,7 +63,7 @@ export default function TermsPage() {
           <li>Keep student login cards private, and ask for a new code if one is shared by mistake.</li>
           <li>An owner can invite other teachers to co-teach a class. The owner is responsible for inviting only colleagues who are allowed to see the class’s students, and for removing them when that stops being true.</li>
           <li>Classes are free for now. If that changes we will tell teachers well before it does.</li>
-          <li>Removing a student, closing a class or deleting your account deletes the students’ accounts and practice history. This can’t be undone.</li>
+          <li>Removing a student or closing a class deletes the students’ accounts and practice history straight away, and this can’t be undone. Deleting your account does the same {DELETE_GRACE_DAYS} days later.</li>
           <li>What we do with students’ information is described in the privacy policy under “Schools and classes”.</li>
         </ul>
       </Section>
@@ -103,7 +104,7 @@ export default function TermsPage() {
 
       <Section title="Ending your account">
         <p>
-          You can stop using {APP_NAME} and delete your account at any time from the Parent area. We may suspend or end the service or your account if you break these terms or if we have to by law, and we’ll refund any unused prepaid time if we end your account for reasons other than your breach.
+          You can stop using {APP_NAME} and delete your account at any time from the Parent area. A deleted account is locked straight away and erased {DELETE_GRACE_DAYS} days later; until then you can ask us to bring it back. We may suspend or end the service or your account if you break these terms or if we have to by law, and we’ll refund any unused prepaid time if we end your account for reasons other than your breach.
         </p>
       </Section>
 

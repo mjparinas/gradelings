@@ -38,9 +38,13 @@ export function outbox(): SentEmail[] {
   return (g.__gmOutbox ??= []);
 }
 
+/** Mail we send by ourselves. None of it goes to an account waiting to be erased; replies, alerts and account notices still do. */
+const AUTOMATED: ReadonlySet<EmailKind> = new Set<EmailKind>(["trial-recap", "trial-ending", "trial-ended", "cancel-comeback", "weekly", "reminder", "year-review", "class-digest", "class-inactive", "consent", "feature-tip", "admin"]);
+
 export async function sendEmail(email: Email): Promise<{ ok: boolean; skipped?: boolean }> {
   // A subject is one line: names, class names and inbound subjects end up in it.
   email = { ...email, subject: email.subject.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim() };
+  if (email.kind && AUTOMATED.has(email.kind) && (await import("./deletionQueue").then((m) => m.deletionDateFor(email.to.toLowerCase())))) return { ok: false, skipped: true };
   const result = await deliver(email);
   if (email.kind) {
     // The log never stops an email: it is written after sending, and a failure only shows in the server log.

@@ -29,7 +29,7 @@ beforeAll(async () => {
     import("@/app/api/auth/resend-verification/route"),
     import("@/app/api/auth/me/route"),
     import("@/app/api/sync/route"),
-    import("@/app/api/account/route"),
+    import("@/server/testing/deleteForGood"),
     import("@/app/api/billing/webhook/route"),
     import("@/app/api/billing/checkout/route"),
     import("@/app/api/auth/sessions/route"),
@@ -252,7 +252,7 @@ describe("sync", () => {
     expect(res.events).toEqual([]);
   });
 
-  it("does not bring back events for a deleted or reset child", async () => {
+  it("does not bring back events for a deleted child", async () => {
     const { cookie } = await newAccount("deleted-child@example.com");
     const t0 = Date.now() - 5000;
     await sync.POST(post("/api/sync/", { profiles: [{ ...profile("pd"), updatedAt: t0 }], events: [event("d1", "pd")] }, cookie));
@@ -261,10 +261,6 @@ describe("sync", () => {
     expect(gone.accepted).toContain("d2");
     const later = await (await sync.POST(post("/api/sync/", { cursor: 0, events: [event("d3", "pd")] }, cookie))).json();
     expect(later.events).toEqual([]);
-
-    await sync.POST(post("/api/sync/", { profiles: [{ ...profile("pr"), updatedAt: t0 }] }, cookie));
-    const reset = await (await sync.POST(post("/api/sync/", { cursor: 0, profiles: [{ ...profile("pr"), resetAt: Date.now(), updatedAt: t0 + 10 }], events: [event("r1", "pr")] }, cookie))).json();
-    expect(reset.events).toEqual([]);
   });
 
   it("survives malformed bodies", async () => {
@@ -344,7 +340,7 @@ describe("sync", () => {
     expect((await sync.POST(req)).status).toBe(403);
   });
 
-  it("keeps a child's practice when the child is renamed, and removes it when they're reset or deleted", async () => {
+  it("keeps a child's practice when the child is renamed or an old app resets them, and removes it when they're deleted", async () => {
     const { cookie, body } = await newAccount("history@example.com");
     const familyId = body.family.account.familyId as string;
     const t0 = Date.now() - 60_000;
@@ -354,12 +350,15 @@ describe("sync", () => {
     await sync.POST(post("/api/sync/", { profiles: [{ ...profile("hist"), name: "Mia", updatedAt: t0 + 10 }] }, cookie));
     expect(await ids("hist")).toEqual(["h1", "h2"]);
 
-    // A reset drops what came before it and keeps what came after.
-    await sync.POST(post("/api/sync/", { profiles: [{ ...profile("hist"), resetAt: t0 + 2, updatedAt: t0 + 20 }] }, cookie));
-    expect(await ids("hist")).toEqual(["h2"]);
+    // Only an admin can reset (admin.test.ts). A saved older app that still can changes nothing here, and is sent the child back as stored.
+    const back = await (await sync.POST(post("/api/sync/", { cursor: 0, profiles: [{ ...profile("hist"), resetAt: t0 + 2, updatedAt: t0 + 20 }] }, cookie))).json();
+    expect(await ids("hist")).toEqual(["h1", "h2"]);
+    const stored = back.profiles.find((p: { id: string }) => p.id === "hist");
+    expect(stored.resetAt).toBeUndefined();
+    expect(stored.updatedAt).toBeGreaterThan(t0 + 20);
 
     await dbm.run("INSERT INTO class_members (class_id, profile_id, family_id, joined_at) VALUES ('cls-hist', 'hist', ?, 1)", [familyId]);
-    await sync.POST(post("/api/sync/", { profiles: [{ ...profile("hist"), deleted: true, updatedAt: t0 + 30 }] }, cookie));
+    await sync.POST(post("/api/sync/", { profiles: [{ ...profile("hist"), deleted: true, updatedAt: t0 + 40 }] }, cookie));
     expect(await ids("hist")).toEqual([]);
     expect(await dbm.query("SELECT 1 FROM class_members WHERE profile_id = 'hist'")).toHaveLength(0);
   });
@@ -653,7 +652,7 @@ describe("subscriptions", () => {
     }
   });
 
-  it("cancels the Stripe subscription before deleting the account, and keeps the account if Stripe fails", async () => {
+  it("cancels the Stripe subscription before erasing the account, and keeps the account if Stripe fails", async () => {
     Object.assign(process.env, stripeEnv);
     try {
       const cookie = await subscribed("cancel@example.com");
@@ -696,7 +695,8 @@ describe("subscriptions", () => {
 
       const response = await account.DELETE(post("/api/account/", { password: "correct horse" }, cookie, "DELETE"));
       expect(response.status).toBe(200);
-      expect(calls.filter((call) => call.startsWith("GET"))).toHaveLength(2);
+      // Both pages are read when the account is deleted (renewals stop) and again when it is erased (cancelled for good).
+      expect(calls.filter((call) => call.startsWith("GET"))).toHaveLength(4);
       expect(calls.some((call) => call.includes("starting_after=sub_1"))).toBe(true);
       expect(calls.filter((call) => call.startsWith("DELETE"))).toHaveLength(2);
     } finally {

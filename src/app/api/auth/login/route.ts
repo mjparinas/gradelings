@@ -1,5 +1,7 @@
 import { appOrigin, burnPasswordCheck, clientIp, createSession, deviceLabel, error, json, rateLimited, readJson, sameOrigin, sessionCookie, verifyPassword } from "@/server/auth";
 import { query } from "@/server/db";
+import { lockedMessage } from "@/lib/accountDeletion";
+import { deletionDate } from "@/server/deletionQueue";
 import { reportStaffFailure } from "@/server/alerts";
 import { sendEmail } from "@/server/email";
 import { newSignInEmail } from "@/server/emailTemplates";
@@ -43,7 +45,10 @@ export async function POST(req: Request) {
     if (step === "limited") return error(429, TOO_MANY);
     if (step === "bad") return json({ error: "That code didn't work. Check the code in your authenticator app, or use a recovery code.", mfaRequired: true }, { status: 401 });
   }
-  const { token, maxAge } = await createSession(parent.id, parent.family_id, req, { mfa: twoStep });
+  // Said only after the right password, so it tells a stranger nothing.
+  const eraseAt = await deletionDate(parent.family_id);
+  if (eraseAt) return error(403, lockedMessage(eraseAt));
+  const { token, maxAge } = await createSession(parent.id, parent.family_id, req, { mfa: twoStep, how: "a password" });
   const family = toFamilyInfo((await getFamilyRow(parent.family_id))!, email, Boolean(parent.email_verified_at), false, parent.family_role === "adult");
   // A heads-up for the parent; a failed email never blocks signing in.
   if (parent.email_verified_at) await sendEmail(newSignInEmail(email, appOrigin(req), deviceLabel(req.headers.get("user-agent") ?? "")));

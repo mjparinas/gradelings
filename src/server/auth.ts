@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
+import { activityStatement } from "./activity";
 import { query, run } from "./db";
 
 const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
@@ -27,6 +28,8 @@ export interface SessionInfo {
   mfaAt: number | null;
   /** Whether the account has two-step sign-in turned on. */
   twoFactor: boolean;
+  /** The admin viewing as this family, on a session that can only read (src/server/viewAs.ts); null for everyone else. */
+  viewer: string | null;
   /** True for the account that made the family. A second adult (false) can't touch billing, codes, other adults or deleting the family. */
   owner: boolean;
 }
@@ -53,8 +56,11 @@ export async function hasPassword(parentId: string): Promise<boolean> {
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
-/** `mfa`: the sign-in passed the second step (an authenticator or backup code), which the admin panel requires. */
-export async function createSession(parentId: string, familyId: string, req?: Request, opts: { mfa?: boolean } = {}): Promise<{ token: string; maxAge: number }> {
+/**
+ * `mfa`: the sign-in passed the second step (an authenticator or backup code), which the admin panel requires.
+ * `how`: in words, for the account's activity ("password", "Google"); left out for a class student, who is never recorded.
+ */
+export async function createSession(parentId: string, familyId: string, req?: Request, opts: { mfa?: boolean; how?: string } = {}): Promise<{ token: string; maxAge: number }> {
   const token = randomBytes(32).toString("base64url");
   const now = Date.now();
   const maxAge = SESSION_DAYS * 86_400;
@@ -67,6 +73,10 @@ export async function createSession(parentId: string, familyId: string, req?: Re
     (req?.headers.get("user-agent") ?? "").slice(0, 200),
     opts.mfa ? now : null,
   ]);
+  if (req && opts.how) {
+    const s = activityStatement(req, { familyId, parentId }, "signed-in", { how: opts.how }, now, sha(token));
+    await run(s.sql, s.args).catch((e) => console.error("[activity] could not record a sign-in", (e as Error).message));
+  }
   // Sessions are removed at sign-out, so the last sign-in is kept on the account for the admin panel.
   await run("UPDATE parents SET last_login_at = ? WHERE id = ?", [now, parentId]);
   // A class stays active while its owner, a co-teacher or a linked family signs in. Student sign-ins are
@@ -104,11 +114,11 @@ const sessionId = (tokenHash: string) => tokenHash.slice(0, 16);
 export async function listSessions(req: Request, parentId: string): Promise<SessionSummary[]> {
   const token = readCookie(req, COOKIE);
   const mine = token ? sha(token) : "";
-  const rows = await query<{ token_hash: string; created_at: number; user_agent: string | null }>(
-    "SELECT token_hash, created_at, user_agent FROM sessions WHERE parent_id = ? AND expires_at > ? ORDER BY created_at DESC LIMIT 50",
+  const rows = await query<{ token_hash: string; created_at: number; user_agent: string | null; viewer: string | null }>(
+    "SELECT token_hash, created_at, user_agent, viewer FROM sessions WHERE parent_id = ? AND expires_at > ? ORDER BY created_at DESC LIMIT 50",
     [parentId, Date.now()],
   );
-  return rows.map((r) => ({ id: sessionId(r.token_hash), createdAt: Number(r.created_at), device: deviceLabel(r.user_agent ?? ""), current: r.token_hash === mine }));
+  return rows.map((r) => ({ id: sessionId(r.token_hash), createdAt: Number(r.created_at), device: r.viewer ? "Our support team (view only)" : deviceLabel(r.user_agent ?? ""), current: r.token_hash === mine }));
 }
 
 /** Signs out one session by its short id, or every session except this one when no id is given. */
@@ -138,20 +148,25 @@ export function readCookieToken(req: Request): string {
  * The signed-in account for this request. A student session is only returned when the route says it
  * accepts one (`{ student: true }`: syncing and checking who is signed in), so a child's login can
  * never reach billing, classes, sharing or any parent or teacher action.
+ * An admin's view-only session can only read: any other request is treated as signed out unless the route says
+ * it copes (`{ viewer: true }`: syncing, which then stores nothing).
  */
-export async function getSession(req: Request, opts: { student?: boolean } = {}): Promise<SessionInfo | null> {
+export async function getSession(req: Request, opts: { student?: boolean; viewer?: boolean } = {}): Promise<SessionInfo | null> {
   const token = readCookie(req, COOKIE);
   if (!token) return null;
-  const rows = await query<{ parent_id: string; family_id: string; expires_at: number; created_at: number; mfa_at: number | null; email: string; email_verified_at: number | null; role: string; totp_enabled_at: number | null; family_role: string | null }>(
-    `SELECT s.parent_id, s.family_id, s.expires_at, s.created_at, s.mfa_at, p.email, p.email_verified_at, p.role, p.totp_enabled_at, p.family_role FROM sessions s JOIN parents p ON p.id = s.parent_id WHERE s.token_hash = ?`,
+  const rows = await query<{ parent_id: string; family_id: string; expires_at: number; created_at: number; mfa_at: number | null; email: string; email_verified_at: number | null; role: string; totp_enabled_at: number | null; family_role: string | null; delete_at: number | null; viewer: string | null }>(
+    `SELECT s.parent_id, s.family_id, s.expires_at, s.created_at, s.mfa_at, s.viewer, p.email, p.email_verified_at, p.role, p.totp_enabled_at, p.family_role, f.delete_at FROM sessions s JOIN parents p ON p.id = s.parent_id LEFT JOIN families f ON f.id = p.family_id WHERE s.token_hash = ?`,
     [sha(token)],
   );
   const row = rows[0];
   if (!row || Number(row.expires_at) < Date.now()) return null;
+  // An account waiting to be erased is locked. Its sessions are ended when it is deleted; this covers one made at that very moment.
+  if (row.delete_at != null) return null;
+  if (row.viewer && req.method !== "GET" && !opts.viewer) return null;
   const student = row.role === "student";
   if (student && !opts.student) return null;
   const verifiedAt = row.email_verified_at == null ? null : Number(row.email_verified_at);
-  return { parentId: row.parent_id, familyId: row.family_id, email: row.email, verified: verifiedAt != null, student, createdAt: Number(row.created_at), verifiedAt, mfaAt: row.mfa_at == null ? null : Number(row.mfa_at), twoFactor: row.totp_enabled_at != null, owner: row.family_role !== "adult" };
+  return { parentId: row.parent_id, familyId: row.family_id, email: row.email, verified: verifiedAt != null, student, createdAt: Number(row.created_at), verifiedAt, mfaAt: row.mfa_at == null ? null : Number(row.mfa_at), twoFactor: row.totp_enabled_at != null, viewer: row.viewer ?? null, owner: row.family_role !== "adult" };
 }
 
 export async function endSession(req: Request): Promise<void> {

@@ -113,11 +113,20 @@ describe("deleteFamilyData", () => {
         keys.kind = "child";
         other.kind = "child";
       }
+      // Only entries about a child go; the grown-ups' own entries stay until the family is deleted.
+      if (t === "account_activity") {
+        keys.action = "child-added";
+        other.action = "child-added";
+      }
       if (!(await plant(t, cols, keys, "a"))) continue;
       if (await plant(t, cols, other, "b")) used.push(t);
     }
     expect(used.length).toBeGreaterThan(3);
     expect(used).toContain("push_devices");
+    await dbm.run("DELETE FROM account_activity WHERE action NOT LIKE 'child-%'");
+    await dbm.run("INSERT INTO account_activity (family_id, parent_id, at, action) VALUES ('keeps-own', 'p', 1, 'signed-in')");
+    await del.deleteChildData("keeps-own");
+    expect(await count("account_activity", "family_id", "keeps-own")).toBe(1);
     await del.deleteChildData(a.id);
     for (const t of used) {
       expect(await count(t, "family_id", a.id), t).toBe(0);

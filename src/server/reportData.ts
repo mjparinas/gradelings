@@ -60,7 +60,7 @@ export async function familyProfileIds(familyId: string): Promise<string[]> {
 /** Finds the report behind a shared link, or null if it is unknown, expired or stopped. */
 export async function loadSharedReport(token: string, now = Date.now()): Promise<(ChildReport & { days: number }) | null> {
   const hash = createHash("sha256").update(token).digest("hex");
-  const share = (await query<{ family_id: string; profile_id: string; days: number; expires_at: number }>("SELECT family_id, profile_id, days, expires_at FROM report_shares WHERE token_hash = ?", [hash]))[0];
+  const share = (await query<{ family_id: string; profile_id: string; days: number; expires_at: number }>("SELECT s.family_id, s.profile_id, s.days, s.expires_at FROM report_shares s JOIN families f ON f.id = s.family_id WHERE s.token_hash = ? AND f.delete_at IS NULL", [hash]))[0];
   if (!share || Number(share.expires_at) <= now) return null;
   const data = await loadChildReport(share.family_id, share.profile_id, Number(share.days), now);
   return data && { ...data, days: Number(share.days) };

@@ -1,5 +1,7 @@
 import { clientIp, consumeAuthToken, createSession, error, json, rateLimited, readJson, sameOrigin, sessionCookie } from "@/server/auth";
 import { query, run } from "@/server/db";
+import { lockedMessage } from "@/lib/accountDeletion";
+import { deletionDate } from "@/server/deletionQueue";
 import { getFamilyRow, toFamilyInfo } from "@/server/family";
 import { magicAccountId } from "@/server/magic";
 
@@ -16,6 +18,8 @@ export async function POST(req: Request) {
   const parent = rows[0];
   // The account may have turned on two-step sign-in or become staff since the link was sent.
   if (!parent || (await magicAccountId(parent.email.toLowerCase())) !== parentId) return error(400, BAD);
+  const eraseAt = await deletionDate(parent.family_id);
+  if (eraseAt) return error(403, lockedMessage(eraseAt));
   if (parent.email_verified_at == null) {
     // Nobody had proved this inbox before, so whoever made the account may not be its owner: someone can sign up
     // with another person's address and wait. The owner's first link takes the account over, as joining with
@@ -23,7 +27,7 @@ export async function POST(req: Request) {
     await run("UPDATE parents SET email_verified_at = ?, password_hash = '!' WHERE id = ? AND email_verified_at IS NULL", [Date.now(), parentId]);
     await run("DELETE FROM sessions WHERE parent_id = ?", [parentId]);
   }
-  const { token, maxAge } = await createSession(parentId, parent.family_id, req);
+  const { token, maxAge } = await createSession(parentId, parent.family_id, req, { how: "an emailed sign-in link" });
   const family = toFamilyInfo((await getFamilyRow(parent.family_id))!, parent.email, true, false, parent.family_role === "adult");
   return json({ family }, { cookie: sessionCookie(token, maxAge) });
 }

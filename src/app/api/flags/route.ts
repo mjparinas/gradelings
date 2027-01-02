@@ -19,8 +19,8 @@ export async function GET(req: Request) {
   const device = DEVICE.test(d) ? d : null;
   const familyId = session?.familyId ?? null;
   // A device that has signed in to an account is no longer a guest player (see /api/guests/seen/).
-  if (device && session) await forgetGuest(device);
-  const [flags, variants] = await Promise.all([flagsFor(familyId, device), variantsFor(familyId, device)]);
+  if (device && session && !session.viewer) await forgetGuest(device);
+  const [flags, variants] = await Promise.all([flagsFor(familyId, device), variantsFor(familyId, device, Date.now(), !session?.viewer)]);
   const testCoins = Boolean(session?.verified && adminEmails().has(session.email.toLowerCase()));
   return json({ flags, variants, ...(testCoins ? { testCoins } : {}) });
 }

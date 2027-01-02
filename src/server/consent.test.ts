@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { CONSENT_NOTICE_VERSION } from "@/lib/coppa";
 
 // US families: country from the first child, the COPPA consent gate in sync, consent and withdraw routes,
 // the confirmation emails and the USD checkout. Real route handlers against a throwaway SQLite file.
@@ -113,7 +114,7 @@ describe("a US family", () => {
     const agreed = await (await consentRoute.POST(post("/api/account/consent/", { agree: true }, cookie))).json();
     expect(agreed.family.consentAt).toEqual(expect.any(Number));
     const row = await family(familyId);
-    expect(row).toMatchObject({ consent_version: "2026-10", consent_method: "email-plus", consent_followup_at: null });
+    expect(row).toMatchObject({ consent_version: CONSENT_NOTICE_VERSION, consent_method: "email-plus", consent_followup_at: null });
     const confirmation = email.outbox().slice(before).find((m) => m.to === "us-consent@example.com")!;
     expect(confirmation.kind).toBe("consent");
     expect(confirmation.subject).toMatch(/gave .+ permission/);

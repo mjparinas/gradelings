@@ -26,6 +26,7 @@ export const TRUST_GROUPS: { title: string; controls: Control[] }[] = [
     title: "Accounts",
     controls: [
       { title: "Hashed passwords", note: "Salted scrypt, never stored readable." },
+      { title: "Deleted by mistake? We can undo it", note: "A deleted account is locked, then erased after 10 days." },
       { title: "Secure sessions", note: "Random tokens, hashed, in HTTPS-only cookies." },
       { title: "Sign-in rate limits", note: "Repeated wrong passwords are slowed down." },
       { title: "Parent PIN", note: "Keeps children out of the Parent area." },

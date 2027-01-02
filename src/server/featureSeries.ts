@@ -68,7 +68,7 @@ export async function candidates(config: SeriesConfig, now: number): Promise<Can
   const rows = await query<{ family_id: string; parent_id: string; email: string; created_at: number }>(
     `SELECT f.id AS family_id, p.id AS parent_id, p.email, f.created_at
      FROM families f JOIN parents p ON p.id = (SELECT p2.id FROM parents p2 WHERE p2.family_id = f.id ORDER BY p2.created_at LIMIT 1)
-     WHERE f.created_at > ? AND f.created_at <= ?
+     WHERE f.created_at > ? AND f.created_at <= ? AND f.delete_at IS NULL
        AND NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')
        AND p.email_verified_at IS NOT NULL AND p.admin_mail = 1 AND p.email_bounced_at IS NULL
        AND NOT ${teacherOnly("p")}

@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AppEvent, Profile } from "@/lib/model";
 
-const h = vi.hoisted(() => ({ push: vi.fn(), clearAll: vi.fn() }));
+const h = vi.hoisted(() => ({ push: vi.fn(), clearAll: vi.fn(), unsynced: vi.fn(), syncNow: vi.fn() }));
 vi.mock("@/lib/localdb", () => ({
   getKV: vi.fn().mockResolvedValue(undefined),
   setKV: vi.fn().mockResolvedValue(undefined),
@@ -12,7 +12,9 @@ vi.mock("@/lib/localdb", () => ({
   allEvents: vi.fn().mockResolvedValue([]),
   deleteProfileEvents: vi.fn().mockResolvedValue(undefined),
   clearAll: h.clearAll,
+  unsyncedEvents: h.unsynced,
 }));
+vi.mock("@/lib/sync", () => ({ syncNow: h.syncNow, startBackgroundSync: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: h.push }) }));
 const acct = vi.hoisted(() => ({ withdrawConsent: vi.fn(async () => {}) }));
 vi.mock("@/lib/account", () => acct);
@@ -27,6 +29,8 @@ const event = { id: "e1", profileId: "a", t: 5, type: "answer", unit: "3/math/x"
 beforeEach(() => {
   h.push.mockReset();
   h.clearAll.mockReset().mockResolvedValue(undefined);
+  h.unsynced.mockReset().mockResolvedValue([]);
+  h.syncNow.mockReset().mockResolvedValue(undefined);
   useStore.setState({ profiles: [ava], events: [event], settings: {}, activeId: "a", pin: { hash: "h", salt: "s" }, family: { plan: "trial", trialEndsAt: 0, updatedAt: 1 } });
 });
 afterEach(() => vi.restoreAllMocks());
@@ -80,7 +84,7 @@ describe("PrivacyPanels", () => {
   it("erases this device only after confirming, then goes back to the kids' area", async () => {
     render(<PrivacyPanels />);
     await userEvent.click(screen.getByRole("button", { name: "Erase everything on this device" }));
-    expect(screen.getByRole("dialog", { name: "Erase this device?" })).toHaveTextContent("If you're signed in, your account keeps a copy.");
+    expect(screen.getByRole("dialog", { name: "Erase this device?" })).toHaveTextContent("There is no account on this device, so there is no other copy. This can't be undone.");
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(h.clearAll).not.toHaveBeenCalled();
@@ -90,5 +94,36 @@ describe("PrivacyPanels", () => {
     await waitFor(() => expect(h.push).toHaveBeenCalledWith("/play/"));
     expect(h.clearAll).toHaveBeenCalled();
     expect(useStore.getState()).toMatchObject({ profiles: [], events: [], pin: null, activeId: null });
+  });
+
+  const account = { email: "p@example.com", familyId: "f" };
+  const openErase = async () => {
+    render(<PrivacyPanels />);
+    await userEvent.click(screen.getByRole("button", { name: "Erase everything on this device" }));
+    return screen.getByRole("dialog", { name: "Erase this device?" });
+  };
+
+  it("says an account keeps its copy only when it has one", async () => {
+    useStore.setState({ family: { plan: "trial", trialEndsAt: 0, updatedAt: 1, country: "CA", account } });
+    expect(await openErase()).toHaveTextContent("Your account keeps its copy");
+  });
+
+  it("warns a US parent who hasn't given permission that there is no other copy", async () => {
+    useStore.setState({ family: { plan: "trial", trialEndsAt: 0, updatedAt: 1, country: "US", account } });
+    const dialog = await openErase();
+    expect(dialog).toHaveTextContent("Your account has no copy, because you haven't given permission");
+    expect(dialog).not.toHaveTextContent("keeps its copy");
+  });
+
+  it("uploads first, and asks again when some practice never reached the account", async () => {
+    useStore.setState({ family: { plan: "trial", trialEndsAt: 0, updatedAt: 1, country: "CA", account } });
+    h.unsynced.mockResolvedValue([event, { ...event, id: "e2" }]);
+    await openErase();
+    await userEvent.click(screen.getByRole("button", { name: "Yes, erase" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("2 pieces of practice haven't reached your account yet.");
+    expect(h.syncNow).toHaveBeenCalledTimes(1);
+    expect(h.clearAll).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Erase anyway" }));
+    await waitFor(() => expect(h.clearAll).toHaveBeenCalled());
   });
 });

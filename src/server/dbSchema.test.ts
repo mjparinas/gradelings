@@ -27,6 +27,10 @@ const INDEXES = [
   "email_log_sent_by",
   "students_prev_code",
   "parents_unsub_legacy",
+  "families_delete_at",
+  "account_activity_family",
+  "account_activity_at",
+  "admin_audit_target",
 ];
 
 describe("schema setup", () => {
@@ -52,6 +56,17 @@ describe("schema setup", () => {
     expect(await plan("DELETE FROM sessions WHERE family_id = ?")).toContain("sessions_family");
     // "Teachers: students haven't started" looks up each student's events by profile.
     expect(await plan("SELECT 1 FROM students s JOIN events e ON e.profile_id = s.profile_id WHERE s.class_id = ?")).toContain("events_profile");
+  });
+
+  it("uses them for the delete queue and an account's activity", async () => {
+    vi.resetModules();
+    const { query } = await import("./db");
+    const plan = async (sql: string) => (await query<{ detail: string }>(`EXPLAIN QUERY PLAN ${sql}`, ["x"])).map((r) => r.detail).join(" | ");
+    expect(await plan("SELECT id FROM families WHERE delete_at IS NOT NULL AND delete_at <= ? ORDER BY delete_at LIMIT 20")).toContain("families_delete_at");
+    expect(await plan("SELECT profile_id FROM class_members WHERE class_id = ? AND family_id NOT IN (SELECT id FROM families WHERE delete_at IS NOT NULL)")).toContain("families_delete_at");
+    expect(await plan("SELECT a.at, p.email FROM account_activity a LEFT JOIN parents p ON p.id = a.parent_id WHERE a.family_id = ? ORDER BY a.at DESC LIMIT 50")).toContain("account_activity_family");
+    expect(await plan("DELETE FROM account_activity WHERE at < ?")).toContain("account_activity_at");
+    expect(await plan("SELECT at FROM admin_audit WHERE target = ? AND action != 'user.view' ORDER BY id DESC LIMIT 50")).toContain("admin_audit_target");
   });
 
   it("does one read, and no writes, when the database is already current", async () => {

@@ -20,6 +20,7 @@ vi.mock("@/lib/localdb", () => ({
   setKV: vi.fn().mockResolvedValue(undefined),
   putEvents: vi.fn().mockResolvedValue(undefined),
   allEvents: vi.fn().mockResolvedValue([]),
+  onLateOpen: vi.fn(),
   unsyncedEvents: vi.fn().mockResolvedValue([]),
   deleteProfileEvents: vi.fn().mockResolvedValue(undefined),
   clearAll: vi.fn().mockResolvedValue(undefined),

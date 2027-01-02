@@ -1,24 +1,30 @@
-import { appOrigin, clearCookie, clientIp, error, getSession, json, rateLimited, readJson, sameOrigin, verifyPassword } from "@/server/auth";
+import { appOrigin, clearCookie, clientIp, deviceLabel, error, getSession, json, rateLimited, readJson, sameOrigin, verifyPassword } from "@/server/auth";
+import { recordActivity } from "@/server/activity";
 import { query } from "@/server/db";
-import { deleteFamilyData } from "@/server/deleteFamily";
+import { audit } from "@/server/admin";
+import { queueDeletion, SELF } from "@/server/deletionQueue";
 import { sendEmail } from "@/server/email";
-import { accountDeletedEmail } from "@/server/emailTemplates";
-import { getFamilyRow } from "@/server/family";
+import { leftFamilyEmail } from "@/server/emailTemplates";
 import { removeAdult } from "@/server/familyAdults";
-import { cancelSubscriptions, stripeCancellationConfigured } from "@/server/stripe";
+import { DELETE_PHRASE, isDeletePhrase } from "@/lib/accountDeletion";
 
 /** How recent a sign-in must be to delete an account that has no password. */
 const FRESH_SIGN_IN_MS = 30 * 60_000;
 
-/** Deletes the family's account and every piece of data stored on the server. */
+/**
+ * Deletes the family's account: it locks at once and everything the server holds is erased after
+ * DELETE_GRACE_DAYS (src/server/deletionQueue.ts). Asks for a typed phrase and the password.
+ */
 export async function DELETE(req: Request) {
   if (!sameOrigin(req)) return error(403, "Bad origin");
   const session = await getSession(req);
   if (!session) return error(401, "Not signed in");
   const f = session.familyId;
-  // Deleting is permanent, so it asks for the password again.
+  // Deleting is serious, so it asks for the phrase and for the password again.
   if (await rateLimited(`delete:${session.parentId}:${clientIp(req)}`, 5, 60 * 60_000)) return error(429, "Too many attempts. Try again later.");
-  const body = (await readJson(req)) as { password?: unknown; email?: unknown } | null;
+  const body = (await readJson(req)) as { password?: unknown; email?: unknown; phrase?: unknown } | null;
+  // An app saved on a device before the phrase was asked for doesn't send one, so the message says what to do.
+  if (!isDeletePhrase(body?.phrase)) return error(400, `Type "${DELETE_PHRASE}" to confirm. If there is no box for it, reload this page.`);
   const stored = await query<{ password_hash: string }>("SELECT password_hash FROM parents WHERE id = ?", [session.parentId]);
   if (stored[0] && !stored[0].password_hash.startsWith("scrypt$")) {
     // A Google-only account has no password to type, so it confirms with its email and a recent sign-in instead.
@@ -32,19 +38,17 @@ export async function DELETE(req: Request) {
   // A second adult deleting their account leaves the family: only their own sign-in goes, and the children stay.
   if (!session.owner) {
     await removeAdult(f, session.parentId);
-    if (session.verified) await sendEmail(accountDeletedEmail(session.email, appOrigin(req)));
+    await audit(SELF, "account.adult-left", f);
+    if (session.verified) await sendEmail(leftFamilyEmail(session.email, appOrigin(req)));
     return json({ ok: true, left: true }, { cookie: clearCookie() });
   }
-  // Stop billing first. If Stripe can't be reached, keep the account so the parent can try again.
-  const family = await getFamilyRow(f);
-  if (family?.stripe_customer && stripeCancellationConfigured()) {
-    try {
-      await cancelSubscriptions(family.stripe_customer);
-    } catch {
-      return error(502, "We couldn't cancel your subscription just now, so your account was not deleted. Please try again in a moment.");
-    }
+  let eraseAt: number;
+  try {
+    eraseAt = await queueDeletion(f, SELF, appOrigin(req), Date.now(), deviceLabel(req.headers.get("user-agent") ?? ""));
+  } catch (e) {
+    console.error("[delete account] could not stop the subscription", (e as Error).message);
+    return error(502, "We couldn't stop your subscription just now, so your account was not deleted. Please try again in a moment.");
   }
-  await deleteFamilyData(f);
-  if (session.verified) await sendEmail(accountDeletedEmail(session.email, appOrigin(req)));
-  return json({ ok: true }, { cookie: clearCookie() });
+  await recordActivity(req, session, "account-deleted");
+  return json({ ok: true, eraseAt }, { cookie: clearCookie() });
 }

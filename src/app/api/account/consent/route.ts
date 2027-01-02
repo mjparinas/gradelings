@@ -1,4 +1,5 @@
 import { countryOf, toCountryCode } from "@/lib/country";
+import { recordActivity } from "@/server/activity";
 import { appOrigin, error, getSession, json, readJson, sameOrigin } from "@/server/auth";
 import { recordConsent, revokeConsent } from "@/server/consent";
 import { getFamilyRow, toFamilyInfo } from "@/server/family";
@@ -18,9 +19,10 @@ export async function POST(req: Request) {
   // The email-token path (`/api/account/consent/withdraw/`) stays available for COPPA.
   if (body?.withdraw === true) {
     if (!session.owner) return error(403, "Only the person who made the family account can withdraw this permission.");
-    await revokeConsent(session.familyId);
-  } else if (body?.agree === true) await recordConsent(session.familyId, "email-plus", session.email, appOrigin(req));
-  else return error(400, "Please tick the box to agree.");
+    if (await revokeConsent(session.familyId)) await recordActivity(req, session, "consent-withdrawn");
+  } else if (body?.agree === true) {
+    if (await recordConsent(session.familyId, "email-plus", session.email, appOrigin(req))) await recordActivity(req, session, "consent-given");
+  } else return error(400, "Please tick the box to agree.");
   const fresh = await getFamilyRow(session.familyId);
   return json({ family: toFamilyInfo(fresh!, session.email, session.verified, false, !session.owner) });
 }

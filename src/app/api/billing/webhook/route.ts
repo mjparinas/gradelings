@@ -146,6 +146,7 @@ async function apply(req: Request, event: StripeEvent, obj: Record<string, unkno
     // A new subscription has used up any discount code, even when its checkout paid later (delayed payment methods).
     const discount = event.type === "customer.subscription.created" ? ", discount_code = NULL" : "";
     const customer = obj.customer as string;
+    if (event.type === "customer.subscription.created") await alertIfDeleting(familyId, customer, now, appOrigin(req));
     if (familyId) {
       const updated = await run(
         `UPDATE families SET subscription_status = ?, subscription_interval = ?, current_period_end = ?, cancel_at = ?, cancelled_at = ?, plan = ?, updated_at = ?, billing_event_at = ?, stripe_customer = COALESCE(stripe_customer, ?)${discount} WHERE id = ? AND COALESCE(billing_event_at, 0) <= ?`,
@@ -159,6 +160,12 @@ async function apply(req: Request, event: StripeEvent, obj: Record<string, unkno
       );
     }
   }
+}
+
+/** A checkout left open can still be paid after the account was deleted. The admins hear about it, so the family isn't charged for a locked account. */
+async function alertIfDeleting(familyId: string | undefined, customer: string, now: number, origin: string) {
+  const fam = (await query<{ id: string }>(familyId ? "SELECT id FROM families WHERE id = ? AND delete_at IS NOT NULL" : "SELECT id FROM families WHERE stripe_customer = ? AND delete_at IS NOT NULL", [familyId ?? customer]))[0];
+  if (fam) await sendAlert(`deleted-subscribed:${fam.id}`, { subject: "A deleted account just started a subscription", lines: ["This account is waiting to be erased, and a new subscription was started for it. Restore the account, or cancel and refund the subscription."], path: familyPath(fam.id) }, now, origin);
 }
 
 /** Tells the admins about a failed payment or a dispute, with a link to the family. */

@@ -28,7 +28,7 @@ async function poll(req: Request) {
   if (!profileId) return json({ live: null, timer: null, goal: null });
   const [liveOn, timerOn, goalOn, awayOn] = await Promise.all([timerOnly ? false : isFlagOn("live-questions", session.familyId), isFlagOn("class-timer", session.familyId), timerOnly ? false : isFlagOn("class-goal", session.familyId), timerOnly ? false : isFlagOn("live-away", session.familyId)]);
   // A visible device just asked: the teacher's desks can show this student as here (recorded before a held request waits).
-  if (awayOn) await recordPresence(session.familyId, profileId, false);
+  if (awayOn && !session.viewer) await recordPresence(session.familyId, profileId, false);
   // The signature is read before the answer is, so a change in between makes the next request return at once.
   const watching = Boolean(params.get("watch")) && !timerOnly;
   const watch = !watching ? null : params.has("v") ? await waitForChange(session.familyId, profileId, params.get("v") ?? "") : await childWatch(session.familyId, profileId);

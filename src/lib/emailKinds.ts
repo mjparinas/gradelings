@@ -24,6 +24,7 @@ export const EMAIL_KINDS = {
   billing: "Payment problem notice",
   gift: "Gift code",
   alert: "Alert or digest to an admin",
+  account: "Account deleted or restored",
   reply: "Your reply to their email",
 } as const;
 export type EmailKind = keyof typeof EMAIL_KINDS;

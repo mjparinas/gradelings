@@ -5,7 +5,7 @@ import { referralSummary } from "@/server/referral";
 export async function GET(req: Request) {
   const session = await getSession(req);
   if (!session) return error(401, "Please sign in first.");
-  const summary = await referralSummary(session.familyId);
+  const summary = await referralSummary(session.familyId, !session.viewer);
   if (!summary) return error(404, "No referral code for this account.");
   return json(summary);
 }

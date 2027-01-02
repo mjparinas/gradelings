@@ -24,7 +24,7 @@ beforeAll(async () => {
     import("@/app/api/auth/me/route"),
     import("@/app/api/billing/checkout/route"),
     import("@/app/api/codes/redeem/route"),
-    import("@/app/api/account/route"),
+    import("@/server/testing/deleteForGood"),
     import("@/app/api/auth/login/route"),
   ])) as unknown as Mod[];
   dbm = await import("@/server/db");

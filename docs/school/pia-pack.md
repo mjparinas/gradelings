@@ -28,6 +28,7 @@ Gradelings is a web app (installable, with an Android wrapper) for practice and 
 | Live class questions (the question shown) and each student's answer to it (which choice, right or not, time) | Student | Questions the teacher asks the class in real time; never counted as practice | Database | A day after the question, or student removed, class closed or account deleted |
 | Co-teacher links (teacher account id, date joined) and open invitations (the invited email address, who invited, date) | Teacher | Sharing a class with colleagues | Database | Left, removed, class closed or deleted, invitation accepted, declined, cancelled or 14 days old, or either account deleted |
 | Sign-in sessions (hashed token, browser type, time) | Both | Staying signed in, 90 days | Database | Expiry, sign-out or deletion |
+| Account activity: sign-ins, password, child, adult and deletion changes, with the adult, kind of device and time (no location). Never recorded for students. | Teacher or parent | Answering "who changed this?" | Database | 365 days, or account erased |
 | MCP assistant token (hashed; audience, created, last used, expiry). Students cannot make one. | Teacher | Lets an assistant the teacher chooses read the same class results | Database | Stopped, 90 days, consent withdraw, or account deleted |
 | Request logs (IP address, browser type, time) | Both | Security and operation | Host logs (Vercel) | 1 day on Vercel Pro by default (up to 30 days with Observability Plus; no external log drain configured) |
 | Attempt counters per IP address and class code, and a site-wide count of wrong codes | Both | Blocking code guessing | Database | Minutes to an hour |
@@ -68,6 +69,8 @@ Students' devices also keep a copy of progress in the browser (IndexedDB and loc
 | --- | --- | --- | --- |
 | Vercel | App hosting, functions in Washington, D.C. (`iad1`, beside the database) | Requests, logs | Functions pinned to Washington, D.C., United States (`iad1`); static assets served via Vercel's global Edge Network, with request logs and primary operations processed in the United States under Vercel's DPA |
 | Turso (on AWS) | Database | All account data above | Virginia, United States (`aws-us-east-1`). Encrypted in transit (TLS) and encrypted at rest by default at the AWS storage/infrastructure layer (Turso SOC 2; page-level BYOK encryption with AES-256-GCM is available on Pro/Enterprise) |
+| GitHub Actions | Nightly backup | Account and practice rows processed in memory on a temporary runner | The runner writes only encrypted backup files. The job publishes no database contents or account counts. |
+| Cloudflare Workers and R2 | Backup upload and private storage | Encrypted backups | Eastern North America. The storage provider has no recovery key. Objects are locked for 30 days and expire after 89 days. |
 | Resend | Teacher emails | Teacher email address and message; whether each email was opened and which links were clicked (open and click tracking is on) | United States |
 | Sentry | Crash reports and request timing | Scrubbed errors; route names and durations | United States or EU |
 | Stripe | Parent payments | Parent email and payment | United States. Not used for schools while classes are free. |
@@ -82,12 +85,12 @@ If a district requires all providers to be in Canada, the app functions (Vercel,
 | --- | --- |
 | Teacher removes a student | The student's account, profile, settings, practice history and sessions, at once |
 | Teacher closes a class | Every student account in it, at once, and the assignments |
-| Teacher deletes their account | A class with no co-teacher: the class and every student account in it, at once. A class with a co-teacher passes to the one who has taught it longest (who could already see all of it), and its students stay. The deleted teacher's own co-teacher links and invitations are removed |
+| Teacher deletes their account | The account locks at once. A class with no co-teacher: its students can't sign in from then on, and the class and every student account in it are erased 10 days later (the wait lets an account deleted by mistake be brought back; write to us to have it erased sooner). A class with a co-teacher passes to the one who has taught it longest (who could already see all of it), and its students stay. The deleted teacher's own co-teacher links and invitations are removed |
 | Co-teacher leaves, is removed, or deletes their account | Their link to the class, at once. The students and the class stay |
 | Teacher gets a new code for a student | The old code stops working and the student is signed out everywhere |
 | Parent unlinks a child | The teacher stops seeing the child at once; the family keeps its data |
 
-Classes with no owner, co-teacher, parent or student sign-in for 11 months trigger a warning email to the owner and co-teachers. At 12 months, the class, its assignments and class-account student data (and the co-teacher links and invitations) are deleted automatically. Children linked by a parent are unlinked, but their family data is kept. Backups roll off automatically on Turso's point-in-time recovery window (by plan: Free 24 hours, Developer 10 days, Scaler 30 days, Pro 90 days; deleted databases remain recoverable for up to 5 days on paid plans).
+Classes with no owner, co-teacher, parent or student sign-in for 11 months trigger a warning email to the owner and co-teachers. At 12 months, the class, its assignments and class-account student data (and the co-teacher links and invitations) are deleted automatically. Children linked by a parent are unlinked, but their family data is kept. Backup copies are gone within 90 days. They roll off automatically on Turso's point-in-time recovery window (by plan: Free 24 hours, Developer 10 days, Scaler 30 days, Pro 90 days; deleted databases remain recoverable for up to 5 days on paid plans).
 
 ## 8. Security controls
 

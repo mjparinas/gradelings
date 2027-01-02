@@ -127,8 +127,8 @@ describe("Google sign-in", () => {
   it("confirms deleting a Google-only account with the email address instead of a password", async () => {
     useStore.setState({ family: signedIn, profiles: [kid("a")] });
     routes["DELETE /api/account/"] = () => json({ ok: true });
-    await account.deleteAccount("p@example.com", true);
-    expect(calls[0]).toEqual({ url: "/api/account/", method: "DELETE", body: { email: "p@example.com" } });
+    await account.deleteAccount("delete my account", "p@example.com", true);
+    expect(calls[0]).toEqual({ url: "/api/account/", method: "DELETE", body: { phrase: "delete my account", email: "p@example.com" } });
   });
 
   it("says whether the account has a password, treating an older server's answer as yes", async () => {
@@ -287,8 +287,10 @@ describe("account management", () => {
   it("deletes the account with the password, then wipes the device", async () => {
     useStore.setState({ family: signedIn, profiles: [kid("a")] });
     routes["DELETE /api/account/"] = () => json({ ok: true });
-    await account.deleteAccount("pw");
-    expect(calls[0]).toEqual({ url: "/api/account/", method: "DELETE", body: { password: "pw" } });
+    await account.deleteAccount("delete my account", "pw");
+    // What is only on this device goes up first, so a restored account has it.
+    expect(syncNow).toHaveBeenCalled();
+    expect(calls[0]).toEqual({ url: "/api/account/", method: "DELETE", body: { phrase: "delete my account", password: "pw" } });
     expect(local.cleared).toBe(1);
     expect(useStore.getState().profiles).toEqual([]);
   });
@@ -296,7 +298,7 @@ describe("account management", () => {
   it("keeps everything when the password is wrong", async () => {
     useStore.setState({ family: signedIn, profiles: [kid("a")] });
     routes["DELETE /api/account/"] = () => json({ error: "Wrong password." }, 403);
-    await expect(account.deleteAccount("nope")).rejects.toThrow("Wrong password.");
+    await expect(account.deleteAccount("delete my account", "nope")).rejects.toThrow("Wrong password.");
     expect(local.cleared).toBe(0);
     expect(useStore.getState().profiles).toHaveLength(1);
   });

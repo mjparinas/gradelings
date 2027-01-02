@@ -1,5 +1,6 @@
 import "server-only";
 import { APP_NAME, CONTACT_EMAIL, PLAY_STORE_URL } from "@/lib/brand";
+import { deletionDay } from "@/lib/accountDeletion";
 import { EMAIL_SHOTS } from "@/lib/emailImages";
 import { layout, type Spotlight } from "./emailLayout";
 import { CONSENT_NOTICE } from "@/lib/coppa";
@@ -482,13 +483,79 @@ export function passwordChangedEmail(to: string, origin: string): Email {
   });
 }
 
+/** Sent when an account is deleted: it is locked now and erased later, and how to get it back. No child's name. */
+export function accountQueuedEmail(to: string, origin: string, deleteAt: number, planStopped: boolean, device?: string): Email {
+  return layout({
+    kind: "account",
+    to,
+    origin,
+    subject: `Your ${APP_NAME} account will be erased on ${deletionDay(deleteAt)}`,
+    heading: "Your account was deleted",
+    body: [
+      ...(device ? [`It was deleted from ${device}, by someone signed in to your family's account.`] : []),
+      `Your account is locked now: nobody can sign in, and it is no longer synced, shared or emailed. Everything in it, including your children's progress, will be erased for good on ${deletionDay(deleteAt)}.`,
+      `If this was a mistake, or you didn't do this, write to ${CONTACT_EMAIL} before then and we'll bring it all back. We can't after that date.`,
+      ...(planStopped ? ["Your subscription won't renew, so you won't be charged again."] : []),
+    ],
+  });
+}
+
+/** For someone trying to get into an account that is waiting to be erased (a sign-in link, a password reset or a new sign-up). */
+export function accountLockedEmail(to: string, origin: string, deleteAt: number): Email {
+  return layout({
+    kind: "account",
+    to,
+    origin,
+    subject: `About your ${APP_NAME} account`,
+    heading: "This account was deleted",
+    body: [
+      `Someone, maybe you, just tried to get into the ${APP_NAME} account with this email address. It was deleted, so it is locked, and it will be erased for good on ${deletionDay(deleteAt)}.`,
+      `To get it back with everything in it, write to ${CONTACT_EMAIL} before then. To start again with a new account instead, tell us and we'll erase the old one now.`,
+    ],
+    footnote: "If this wasn't you, you can ignore this email. Nothing has changed.",
+  });
+}
+
+/** Sent when an admin brings a deleted account back. `renewsAt`: when a subscription that was turned back on is next charged. */
+export function accountRestoredEmail(to: string, origin: string, renewsAt: number | null, planEnded: boolean): Email {
+  return layout({
+    kind: "account",
+    to,
+    origin,
+    subject: `Your ${APP_NAME} account is back`,
+    heading: "Your account is back",
+    body: [
+      "Your account has been restored with your children and all the progress that was in it. Sign in as you did before, and each device will catch up once it is online.",
+      ...(renewsAt ? [`Your subscription is on again too, and renews on ${deletionDay(renewsAt)}. You can change or cancel it in the Parent area, under Subscription.`] : []),
+      ...(planEnded ? ["Your subscription ended while the account was deleted, and you haven't been charged since. You can start a plan again in the Parent area, under Subscription."] : []),
+      `If you didn't ask for this, write to ${CONTACT_EMAIL}.`,
+    ],
+    button: { label: "Sign in", url: `${origin}/account/sign-in/` },
+  });
+}
+
+/** Sent once the data is gone for good. */
 export function accountDeletedEmail(to: string, origin: string): Email {
   return layout({
     to,
     origin,
-    subject: `Your ${APP_NAME} account was deleted`,
-    heading: "Your account was deleted",
-    body: ["Your account, your children's progress on our servers and any shared report links have been deleted, and any subscription was cancelled.", `If you didn't do this, write to ${CONTACT_EMAIL} straight away.`],
+    subject: `Your ${APP_NAME} account has been erased`,
+    heading: "Your account has been erased",
+    body: ["Your account, your children's progress on our servers and any shared report links have been deleted for good, and any subscription was cancelled.", `If you have a question, write to ${CONTACT_EMAIL}.`],
+  });
+}
+
+/** Sent to a second adult who deletes their own sign-in: the family and the children stay. */
+export function leftFamilyEmail(to: string, origin: string): Email {
+  return layout({
+    to,
+    origin,
+    subject: `Your ${APP_NAME} sign-in was deleted`,
+    heading: "You left the family account",
+    body: [
+      "Your own sign-in was deleted, and you can no longer see the family's children. Nothing of theirs was deleted: the children and all their progress stay with the person who made the account.",
+      `If you didn't do this, write to ${CONTACT_EMAIL} straight away.`,
+    ],
   });
 }
 

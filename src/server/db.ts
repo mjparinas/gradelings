@@ -353,6 +353,18 @@ const SCHEMA = [
     target TEXT,
     detail TEXT
   )`,
+  // Who did what on a family's account: the signed-in adult, the kind of device and when (src/server/activity.ts). Never
+  // where they were, and never a child's answers. Deleted with the family, and after a year.
+  `CREATE TABLE IF NOT EXISTS account_activity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    family_id TEXT NOT NULL,
+    parent_id TEXT,
+    at INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    device TEXT,
+    session TEXT,
+    detail TEXT
+  )`,
   // Private notes admins and support staff keep on a family ("asked about a refund by email"). Never shown to the
   // family, never about a child; deleted with the family.
   `CREATE TABLE IF NOT EXISTS family_notes (
@@ -602,7 +614,9 @@ const STUDENT_COLUMNS: [string, string][] = [
   ["external_id", "TEXT"],
 ];
 // `mfa_at`: when this sign-in passed the second step. Admin access needs it.
-const SESSION_COLUMNS: [string, string][] = [["user_agent", "TEXT"], ["mfa_at", "INTEGER"]];
+// `viewer`: the admin viewing as this family (src/server/viewAs.ts); such a session can only read.
+const SESSION_COLUMNS: [string, string][] = [["user_agent", "TEXT"], ["mfa_at", "INTEGER"], ["viewer", "TEXT"]];
+const AUTH_TOKEN_COLUMNS: [string, string][] = [["viewer", "TEXT"]];
 // Mail the admin archived: hidden from the Inbox list (shown under Archived) until moved back.
 const INBOX_COLUMNS: [string, string][] = [["archived_at", "INTEGER"]];
 // The curriculum the child follows and what was on screen (choices, answer, picture as JSON), so a report can be judged.
@@ -647,6 +661,11 @@ const FAMILY_COLUMNS: [string, string][] = [
   // When that subscription was cancelled (ms), from Stripe's canceled_at. Null while it renews. The dashboard counts
   // a cancellation from this day, not from when the paid period runs out.
   ["cancelled_at", "INTEGER"],
+  // The delete queue (src/server/deletionQueue.ts): when the account was deleted, when its data is erased for good, and
+  // the subscriptions that deleting it stopped (a JSON list of ids), so restoring the account can turn them back on.
+  ["deleted_at", "INTEGER"],
+  ["delete_at", "INTEGER"],
+  ["deleted_subs", "TEXT"],
 ];
 
 // How many times the teacher swapped the previewed next live question (the seed variant it was drawn from), and the
@@ -661,6 +680,7 @@ const MCP_TOKEN_COLUMNS: [string, string][] = [["can_write", "INTEGER NOT NULL D
 /** Every table that gains columns after its first release, with the columns to add. */
 const COLUMNS: [string, [string, string][]][] = [
   ["sessions", SESSION_COLUMNS],
+  ["auth_tokens", AUTH_TOKEN_COLUMNS],
   ["inbox_state", INBOX_COLUMNS],
   ["question_reports", REPORT_COLUMNS],
   ["families", FAMILY_COLUMNS],
@@ -680,12 +700,18 @@ const COLUMNS: [string, [string, string][]][] = [
  * `IF NOT EXISTS`, so a live database gets only the ones it lacks, and none of them changes a query's answer.
  */
 const INDEXES = [
+  // The daily job looks for accounts whose time in the delete queue is up; almost no family is in it.
+  `CREATE INDEX IF NOT EXISTS families_delete_at ON families (delete_at) WHERE delete_at IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS families_referral_code ON families (referral_code)`,
   `CREATE INDEX IF NOT EXISTS families_referred_by ON families (referred_by)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS students_external ON students (class_id, external_id) WHERE external_id IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS parents_google_sub ON parents (google_sub) WHERE google_sub IS NOT NULL`,
   // Every sync reads a family's settings by family_id; the table's key is profile_id, so this was a full scan.
   `CREATE INDEX IF NOT EXISTS child_settings_family ON child_settings (family_id)`,
+  // A family's page in the admin panel reads its own activity and what staff did to it; the daily job forgets old entries.
+  `CREATE INDEX IF NOT EXISTS account_activity_family ON account_activity (family_id, at)`,
+  `CREATE INDEX IF NOT EXISTS account_activity_at ON account_activity (at)`,
+  `CREATE INDEX IF NOT EXISTS admin_audit_target ON admin_audit (target, id)`,
   // A family's accounts (deleting a family, the family page, emails to its parents).
   `CREATE INDEX IF NOT EXISTS parents_family ON parents (family_id, created_at)`,
   // The admin dashboard's activity, active-family and cohort figures look at events by time.

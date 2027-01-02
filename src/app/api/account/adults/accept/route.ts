@@ -1,3 +1,4 @@
+import { recordActivity } from "@/server/activity";
 import { clientIp, createSession, error, json, rateLimited, readJson, sameOrigin, sessionCookie } from "@/server/auth";
 import { acceptAdultInvite, inviteDetails } from "@/server/familyAdults";
 
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   if (password.length < 8 || password.length > 200) return error(400, "Use a password of at least 8 characters.");
   const made = await acceptAdultInvite(token, password);
   if ("error" in made) return error(made.status, made.error);
-  const session = await createSession(made.parentId, made.familyId, req);
+  await recordActivity(req, made, "adult-joined");
+  const session = await createSession(made.parentId, made.familyId, req, { how: "an invitation" });
   return json({ ok: true }, { cookie: sessionCookie(session.token, session.maxAge) });
 }

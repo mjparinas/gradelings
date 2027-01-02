@@ -7,11 +7,15 @@ import { GRADE_LABEL } from "@/content/subjects";
 import type { GradeId } from "@/content/types";
 import { DateField } from "@/components/DateField";
 import { SelectMenu } from "@/components/SelectMenu";
+import type { ActivityEntry } from "@/lib/accountActivity";
+import { DELETE_GRACE_DAYS } from "@/lib/accountDeletion";
 import { APP_NAME, WORDMARK_COLOURS } from "@/lib/brand";
 import { call } from "@/lib/classroom";
 import { McpConnect } from "@/components/McpConnect";
 import { Dashboard } from "./Dashboard";
 import { Emails, FamilyEmail, formatAgo, Inbox, Queue, type EmailRow } from "./Engage";
+import { AccountActivity } from "./AccountActivity";
+import { ViewAs } from "./ViewAs";
 import { Automations } from "./Automations";
 import { FamilyBilling } from "./Billing";
 import { Funnel } from "./Funnel";
@@ -206,6 +210,8 @@ interface UserRow {
   trialEndsAt: number;
   accessUntil: number | null;
   subscriptionStatus: string | null;
+  /** Set while the account waits in the delete queue. */
+  deleteAt?: number | null;
   lastLogin: number | null;
   lastPractice: number | null;
 }
@@ -225,6 +231,9 @@ interface FamilyDetail {
     subscriptionStatus: string | null;
     subscriptionInterval: string | null;
     currentPeriodEnd: number | null;
+    deletedAt?: number | null;
+    /** When a deleted account's data is erased for good. */
+    deleteAt?: number | null;
   };
   parents: {
     id: string;
@@ -240,6 +249,7 @@ interface FamilyDetail {
   }[];
   emails: EmailRow[];
   children: { label?: string; id?: string; grade: string; framework: string; addedAt?: number | null; events?: number; lastActive?: number | null; answers7?: number; daysPractised30?: number }[];
+  accountActivity?: ActivityEntry[];
   activity: { events: number; lastActive: number | null };
   sessions: { active: number; lastSignIn: number | null };
   classes: number;
@@ -318,6 +328,7 @@ function Users({ flags, role, email, initialOpen = null }: { flags: FlagRow[]; r
             <option value="">All accounts</option>
             <option value="parent">Parents</option>
             <option value="teacher">Teachers</option>
+            <option value="deleted">Waiting to be erased</option>
           </select>
         </label>
         <button className={primary}>Search</button>
@@ -353,7 +364,7 @@ function Users({ flags, role, email, initialOpen = null }: { flags: FlagRow[]; r
                   </th>
                   <td className="p-3">{u.accountType === "teacher" ? "Teacher" : "Parent"}</td>
                   <td className="p-3">{day(u.createdAt)}</td>
-                  <td className="p-3">{planText(u)}</td>
+                  <td className="p-3">{u.deleteAt ? `Deleted, erased ${day(u.deleteAt)}` : planText(u)}</td>
                   <td className="p-3">{accessText(u.accessUntil)}</td>
                   <td className="p-3">{u.lastLogin ? formatAgo(u.lastLogin) : "—"}</td>
                   <td className="p-3">{u.lastPractice ? formatAgo(u.lastPractice) : "Never"}</td>
@@ -377,6 +388,8 @@ function UserDetail({ id, flags, role, email, onBack }: { id: string; flags: Fla
   const [trialDays, setTrialDays] = useState("14");
   const [accessDays, setAccessDays] = useState("365");
   const [confirm, setConfirm] = useState("");
+  const [resetChild, setResetChild] = useState("");
+  const [resetWord, setResetWord] = useState("");
   const [deleted, setDeleted] = useState(false);
   const [detailTab, setDetailTab] = useState<DetailTab>("Summary");
   const load = useCallback(() => {
@@ -400,7 +413,7 @@ function UserDetail({ id, flags, role, email, onBack }: { id: string; flags: Fla
   if (deleted)
     return (
       <section className={card}>
-        <p role="status">The account and all its data were deleted.</p>
+        <p role="status">The account and all its data were erased.</p>
         <button type="button" className={`${quiet} mt-3`} onClick={onBack}>Back to Users</button>
       </section>
     );
@@ -429,6 +442,12 @@ function UserDetail({ id, flags, role, email, onBack }: { id: string; flags: Fla
           {f.subscriptionStatus ? ` · ${f.subscriptionStatus}` : ""}
           {` · ${d.parents[0]?.accountType === "teacher" ? "Teacher" : "Parent"}`}
         </p>
+        {f.deleteAt ? (
+          <p className="mt-2 rounded-xl border-2 border-nudge-dark p-3 font-semibold">
+            Deleted{f.deletedAt ? ` on ${day(f.deletedAt)}` : ""}. Nobody can sign in, and everything is erased on {day(f.deleteAt)}.
+            {role === "admin" ? " To put it back, open Danger." : " An admin can put it back before then."}
+          </p>
+        ) : null}
         {role === "admin" && (
           <nav aria-label="Family sections" className="mt-3 flex flex-wrap gap-2">
             {DETAIL_TABS.map((t) => (
@@ -515,6 +534,10 @@ function UserDetail({ id, flags, role, email, onBack }: { id: string; flags: Fla
           </>
         )}
       </div>
+
+      {role === "admin" && !f.deleteAt && <ViewAs familyId={id} />}
+
+      <AccountActivity entries={d.accountActivity ?? []} />
 
       <FamilySees d={d} flags={flags} />
 
@@ -653,26 +676,86 @@ function UserDetail({ id, flags, role, email, onBack }: { id: string; flags: Fla
       )}
 
       {role === "admin" && show("Danger") && (
-      <div className={card}>
-        <h3 className="text-xl font-bold">Delete This Account</h3>
-        <p className="mt-1 font-read text-ink-soft">Cancels any subscription, then deletes the family, its children and all practice data. This can&apos;t be undone.</p>
-        <div className="mt-2 flex flex-wrap items-end gap-2">
-          <label className="flex min-w-60 flex-1 flex-col text-sm font-semibold">
-            Type the account&apos;s email to confirm
-            <input className={field} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
-          </label>
-          <button
-            type="button"
-            disabled={busy || !confirm}
-            className={danger}
-            onClick={async () => {
-              if (await act("/api/admin/users/", "POST", { familyId: id, action: "delete", confirm }, "Deleted.")) setDeleted(true);
-            }}
-          >
-            Delete Account
-          </button>
-        </div>
-      </div>
+        <>
+          {f.deleteAt && (
+            <div className={card}>
+              <h3 className="text-xl font-bold">Restore This Account</h3>
+              <p className="mt-1 font-read text-ink-soft">
+                Everyone can sign in again and everything is as it was. A subscription that deleting it stopped renews again, unless its paid time has run out. The family is emailed. Check that the person asking owns the account&apos;s email first.
+              </p>
+              <button type="button" disabled={busy} className={`${primary} mt-3`} onClick={() => void run("restore", {}, "Restored. They can sign in again.")}>
+                Restore Account
+              </button>
+            </div>
+          )}
+          <div className={card}>
+            <h3 className="text-xl font-bold">{f.deleteAt ? "Erase It Now" : "Delete This Account"}</h3>
+            <p className="mt-1 font-read text-ink-soft">
+              {f.deleteAt
+                ? "Cancels any subscription and erases the family, its children and all practice data now, without waiting. This can't be undone."
+                : `Signs everyone out, stops any subscription from renewing and locks the account. Its children and practice are kept for ${DELETE_GRACE_DAYS} days, when you can still restore it, and then erased for good. The family is emailed.`}
+            </p>
+            <div className="mt-2 flex flex-wrap items-end gap-2">
+              <label className="flex min-w-60 flex-1 flex-col text-sm font-semibold">
+                Type the account&apos;s email to confirm
+                <input className={field} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
+              </label>
+              <button
+                type="button"
+                disabled={busy || !confirm}
+                className={danger}
+                onClick={async () => {
+                  const erasing = Boolean(f.deleteAt);
+                  if (!(await run(erasing ? "erase" : "delete", { confirm }, erasing ? "Erased." : "Deleted. You can restore it until it is erased."))) return;
+                  setConfirm("");
+                  if (erasing) setDeleted(true);
+                }}
+              >
+                {f.deleteAt ? "Erase Now" : "Delete Account"}
+              </button>
+            </div>
+          </div>
+          {d.children.length > 0 && (
+            <div className={card}>
+              <h3 className="text-xl font-bold">Reset a Child&apos;s Progress</h3>
+              <p className="mt-1 font-read text-ink-soft">
+                Erases every answer, level, coin and trophy so the child starts over. Their name and settings stay. Parents can&apos;t do this themselves. This can&apos;t be undone.
+              </p>
+              <div className="mt-2 flex flex-wrap items-end gap-2">
+                <label className="flex min-w-40 flex-1 flex-col text-sm font-semibold">
+                  Child
+                  <select className={field} value={resetChild} onChange={(e) => setResetChild(e.target.value)}>
+                    <option value="">Choose a child</option>
+                    {d.children.map((c, i) =>
+                      c.id ? (
+                        <option key={c.id} value={c.id}>
+                          {c.label ?? `Child ${i + 1}`}
+                        </option>
+                      ) : null,
+                    )}
+                  </select>
+                </label>
+                <label className="flex min-w-40 flex-1 flex-col text-sm font-semibold">
+                  Type RESET to confirm
+                  <input className={field} value={resetWord} onChange={(e) => setResetWord(e.target.value)} autoComplete="off" />
+                </label>
+                <button
+                  type="button"
+                  disabled={busy || !resetChild || resetWord !== "RESET"}
+                  className={danger}
+                  onClick={async () => {
+                    if (await run("reset-progress", { profileId: resetChild, confirm: resetWord }, "Progress reset. Their devices start over when they next sync.")) {
+                      setResetChild("");
+                      setResetWord("");
+                    }
+                  }}
+                >
+                  Reset Progress
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
       {(err || ok) && (
         <div className={`sticky bottom-4 ${statusBar}`}>

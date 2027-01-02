@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   if (!isRosterProvider(provider)) return back("failed");
   const session = await getSession(req);
   // Only a signed-in teacher with a confirmed email: the page they land on after the provider reads their classes.
-  if (!session || !session.verified) return back("failed");
+  if (!session || !session.verified || session.viewer) return back("failed");
   if (await rateLimited(`roster:${clientIp(req)}`, 20)) return back("slow");
   const access = await rosterAccessFor(session.familyId);
   if (access === "plan") return back("plan");

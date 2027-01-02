@@ -13,7 +13,7 @@ import { adminMessageEmail } from "./emailTemplates";
 // with the rest instead of emailing anyone twice.
 
 const DAY = 86_400_000;
-const REAL = "NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')";
+const REAL = "f.delete_at IS NULL AND NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')";
 const LAST_PRACTICE = "(SELECT MAX(e.t) FROM events e WHERE e.family_id = f.id)";
 /** Days (UTC) with any practice. */
 export const PRACTICE_DAYS = "(SELECT COUNT(DISTINCT e.t / 86400000) FROM events e WHERE e.family_id = f.id)";

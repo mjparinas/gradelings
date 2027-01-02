@@ -87,7 +87,6 @@ interface State {
   addProfile: (p: { name: string; avatar: string; colour: string; grade: GradeId; framework?: FrameworkId; birthYear?: number }) => string;
   updateProfile: (id: string, patch: Partial<Profile>) => void;
   removeProfile: (id: string) => void;
-  resetProgress: (id: string) => void;
   setActive: (id: string | null) => void;
   updateSettings: (profileId: string, patch: Partial<ChildSettings>) => void;
   /** Record events for the active child; awards trophies and quests. */
@@ -135,6 +134,35 @@ async function sha256(text: string): Promise<string> {
 function newFamily(): FamilyInfo {
   const now = Date.now();
   return { plan: "trial", trialEndsAt: now + TRIAL_DAYS * 86_400_000, updatedAt: now };
+}
+
+/** Everything saved on this device, with blanks for a first visit. */
+async function readDevice(): Promise<Pick<State, "deviceId" | "profiles" | "activeId" | "settings" | "family" | "pin" | "sync" | "classwork" | "events">> {
+  // A failed read must not leave the app on "Getting ready…" forever, but one bad key must not wipe the rest.
+  const deviceId = await localdb.getKV<string>("deviceId").catch(() => undefined);
+  const profiles = await localdb.getKV<Profile[]>("profiles").catch(() => undefined);
+  const activeId = await localdb.getKV<string | null>("activeId").catch(() => undefined);
+  const settings = await localdb.getKV<Record<string, ChildSettings>>("settings").catch(() => undefined);
+  const family = await localdb.getKV<FamilyInfo>("family").catch(() => undefined);
+  const pin = await localdb.getKV<State["pin"]>("pin").catch(() => undefined);
+  const sync = await localdb.getKV<SyncState>("sync").catch(() => undefined);
+  const classwork = await localdb.getKV<Classwork[]>("classwork").catch(() => undefined);
+  const events = await localdb.allEvents().catch(() => [] as AppEvent[]);
+  const id = deviceId ?? newId();
+  if (!deviceId) save("deviceId", id);
+  const fam = family ?? newFamily();
+  if (!family) save("family", fam);
+  return {
+    deviceId: id,
+    profiles: (profiles ?? []).map(withFramework),
+    activeId: activeId ?? null,
+    settings: settings ?? {},
+    family: fam,
+    pin: pin ?? null,
+    sync: { cursor: 0, dirtyProfiles: [], dirtyFamily: false, ...(sync ?? {}), status: fam.account ? "idle" : "signed-out" },
+    classwork: classwork ?? [],
+    events,
+  };
 }
 
 // Events waiting for `logSoon` to log them after the next paint.
@@ -193,32 +221,11 @@ export const useStore = create<State>()((set, get) => ({
 
   init: async () => {
     if (get().ready) return;
-    // A failed read must not leave the app on "Getting ready…" forever, but one bad key must not wipe the rest.
-    const deviceId = await localdb.getKV<string>("deviceId").catch(() => undefined);
-    const profiles = await localdb.getKV<Profile[]>("profiles").catch(() => undefined);
-    const activeId = await localdb.getKV<string | null>("activeId").catch(() => undefined);
-    const settings = await localdb.getKV<Record<string, ChildSettings>>("settings").catch(() => undefined);
-    const family = await localdb.getKV<FamilyInfo>("family").catch(() => undefined);
-    const pin = await localdb.getKV<State["pin"]>("pin").catch(() => undefined);
-    const sync = await localdb.getKV<SyncState>("sync").catch(() => undefined);
-    const classwork = await localdb.getKV<Classwork[]>("classwork").catch(() => undefined);
-    const events = await localdb.allEvents().catch(() => [] as AppEvent[]);
-    const id = deviceId ?? newId();
-    if (!deviceId) save("deviceId", id);
-    const fam = family ?? newFamily();
-    if (!family) save("family", fam);
-    set({
-      ready: true,
-      deviceId: id,
-      profiles: (profiles ?? []).map(withFramework),
-      activeId: activeId ?? null,
-      settings: settings ?? {},
-      family: fam,
-      pin: pin ?? null,
-      sync: { ...get().sync, ...(sync ?? {}), status: fam.account ? "idle" : "signed-out" },
-      classwork: classwork ?? [],
-      events,
-    });
+    // A browser can open the database after we gave up waiting and started empty. Read it all again then, or the next
+    // save would write this empty start over the family's real data.
+    localdb.onLateOpen(() => void readDevice().then((saved) => get().ready && set({ ...saved, activeId: get().activeId ?? saved.activeId, sync: { ...get().sync, ...saved.sync } })).catch(() => {}));
+    const saved = await readDevice();
+    set({ ready: true, ...saved, sync: { ...get().sync, ...saved.sync } });
   },
 
   addProfile: ({ name, avatar, colour, grade, framework = DEFAULT_FRAMEWORK, birthYear }) => {
@@ -283,11 +290,6 @@ export const useStore = create<State>()((set, get) => ({
     deriveCache.delete(id);
     if (get().activeId === id) get().setActive(null);
     forgetPushTarget(id);
-  },
-
-  resetProgress: (id) => {
-    discardLesson(id, get().activeId);
-    get().updateProfile(id, { resetAt: Date.now() });
   },
 
   setActive: (id) => {

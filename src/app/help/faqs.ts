@@ -1,5 +1,6 @@
 import { FRAMEWORKS } from "@/content/frameworks";
 import { listRegions } from "@/content/regions";
+import { DELETE_GRACE_DAYS } from "@/lib/accountDeletion";
 import { APP_NAME } from "@/lib/brand";
 import { FREE_UNITS_PER_COURSE, MAX_CHILDREN, PRICES, PRICES_BY_CURRENCY, REFUND_DAYS, TAX_NOTE, TRIAL_DAYS } from "@/lib/plan";
 
@@ -59,7 +60,7 @@ export const HELP: HelpSection[] = [
       },
       {
         q: "Can I delete everything?",
-        a: "Yes, any time. In Parent area → Privacy you can download all of your family’s data, erase this device, or permanently delete your account and everything stored on our servers.",
+        a: `Yes, any time. In Parent area → Account you can download all of your family’s data, erase this device, or delete your account. A deleted account is locked straight away and everything on our servers is erased ${DELETE_GRACE_DAYS} days later. If it was a mistake, write to us before then and we’ll bring it back.`,
       },
       {
         q: "Can I connect an assistant to my account?",
