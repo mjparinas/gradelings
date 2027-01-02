@@ -11,8 +11,10 @@ beforeAll(async () => {
   dbm = await import("@/server/db");
   auth = await import("@/server/auth");
   await dbm.db();
+}, 30_000);
+afterAll(async () => {
+  if (dbm) (await dbm.db()).close();
 });
-afterAll(async () => (await dbm.db()).close());
 
 let n = 0;
 async function account(role = "parent") {

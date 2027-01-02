@@ -2,7 +2,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { Buffer } from "node:buffer";
 
-export default {
+const worker = {
   async fetch(request, env) {
     const auth = Buffer.from(request.headers.get("Authorization") ?? "");
     const expected = Buffer.from(`Bearer ${env.UPLOAD_TOKEN}`);
@@ -23,3 +23,5 @@ export default {
     return Response.json({ key, size }, { status: 201 });
   },
 };
+
+export default worker;
