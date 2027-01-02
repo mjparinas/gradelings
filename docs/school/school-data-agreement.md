@@ -25,7 +25,7 @@ For each student: a first name or nickname, the class grade and curriculum, an a
 
 ## 5. Where it is stored
 
-The service's servers and its database are in Virginia, United States. The schedule lists each service provider and where it handles information. The Provider will tell the School before adding a provider or moving storage to another country, and the School may end the agreement if it objects.
+The service's servers and its database are in Virginia, United States. GitHub Actions processes the backup on a temporary runner. Cloudflare R2 stores the encrypted copy in eastern North America. The schedule lists each service provider and where it handles information. The Provider will tell the School before adding a provider or moving storage to another country, and the School may end the agreement if it objects.
 
 ## 6. Security
 
@@ -37,7 +37,7 @@ The Provider will notify the School without undue delay, and within `[__]` hours
 
 ## 8. Access, correction and deletion
 
-The School can see, correct and delete a student's information through the teacher tools, and the Provider will help with any request it cannot complete itself within `[__]` days. A teacher removing a student, closing a class or deleting their account deletes the related student information at once from live systems, except that when the owner of a class deletes their account and the class has a co-teacher, the class passes to that co-teacher and its students stay. After 11 months without a sign-in by the teacher or a co-teacher, a linked family or a class student, the Provider warns the teacher by email. After 12 months without a sign-in, the Provider deletes the class, assignments and class-account student information; a parent-linked child is unlinked while their family information is retained by that family account. Backups are removed on the provider's cycle, within `[__]` days.
+The School can see, correct and delete a student's information through the teacher tools, and the Provider will help with any request it cannot complete itself within `[__]` days. A teacher removing a student or closing a class deletes the related student information at once from live systems. A teacher deleting their account locks the account and its classes at once, and the related student information is erased from live systems 10 days later, except that when the owner of a class deletes their account and the class has a co-teacher, the class passes to that co-teacher and its students stay. After 11 months without a sign-in by the teacher or a co-teacher, a linked family or a class student, the Provider warns the teacher by email. After 12 months without a sign-in, the Provider deletes the class, assignments and class-account student information; a parent-linked child is unlinked while their family information is retained by that family account. Backups are removed on the provider's cycle, within `[__]` days.
 
 ## 9. End of agreement
 

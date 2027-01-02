@@ -1,7 +1,8 @@
 import { appOrigin, clientIp, createAuthToken, error, json, rateLimited, readJson, sameOrigin } from "@/server/auth";
 import { query } from "@/server/db";
 import { sendEmail } from "@/server/email";
-import { resetEmail } from "@/server/emailTemplates";
+import { deletionDateFor } from "@/server/deletionQueue";
+import { accountLockedEmail, resetEmail } from "@/server/emailTemplates";
 
 /** Always answers the same way, so it can't be used to find out which emails have accounts. */
 export async function POST(req: Request) {
@@ -13,6 +14,8 @@ export async function POST(req: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return reply;
   if (await rateLimited(`forgot-email:${email}`, 3, 60 * 60_000)) return reply;
   const rows = await query<{ id: string }>("SELECT id FROM parents WHERE email = ?", [email]);
-  if (rows[0]) await sendEmail(resetEmail(email, appOrigin(req), await createAuthToken(rows[0].id, "reset", 60 * 60_000)));
+  const eraseAt = rows[0] && (await deletionDateFor(email));
+  if (eraseAt) await sendEmail(accountLockedEmail(email, appOrigin(req), eraseAt));
+  else if (rows[0]) await sendEmail(resetEmail(email, appOrigin(req), await createAuthToken(rows[0].id, "reset", 60 * 60_000)));
   return reply;
 }

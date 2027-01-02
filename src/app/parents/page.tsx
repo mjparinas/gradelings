@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewingBanner } from "@/components/ViewingBanner";
 import { ParentApp } from "@/components/parents/ParentApp";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ParentApp />;
+  return (
+    <>
+      <ViewingBanner />
+      <ParentApp />
+    </>
+  );
 }

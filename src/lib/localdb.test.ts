@@ -464,11 +464,84 @@ describe("localdb on IndexedDB", () => {
       await mod.putEvents([ev("late")]);
       expect(await mod.getKV("mem")).toBe(1);
       finishLateOpen!();
-      for (let i = 0; i < 20; i++) await vi.advanceTimersByTimeAsync(0);
+      for (let i = 0; i < 60; i++) await vi.advanceTimersByTimeAsync(1);
       expect(inner.dbs.get("gradelings")!.db.stores.get("kv")!.rows.get("mem")).toBe(1);
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("never replaces what was saved when the database opens late", async () => {
+    vi.useFakeTimers();
+    try {
+      const inner = fakeIndexedDB();
+      // A device with a family on it already.
+      const db = new FakeDb();
+      db.createObjectStore("kv");
+      const events = db.createObjectStore("events", { keyPath: "id" });
+      events.createIndex("profileId", "profileId");
+      events.createIndex("synced", "synced");
+      const kv = db.stores.get("kv")!.rows;
+      const family = { plan: "premium", account: { email: "pat@example.com" }, updatedAt: 5 };
+      kv.set("family", family);
+      kv.set("deviceId", "real-device");
+      kv.set("pin", { hash: "real" });
+      kv.set("profiles", [{ id: "maya", updatedAt: 5 }]);
+      kv.set("settings", { maya: { updatedAt: 5 } });
+      kv.set("sync", { cursor: 70, dirtyProfiles: ["maya"] });
+      inner.dbs.set("gradelings", { db, version: 1 });
+      let finishLateOpen: (() => void) | undefined;
+      vi.stubGlobal("indexedDB", {
+        ...inner,
+        databases: inner.databases.bind(inner),
+        deleteDatabase: inner.deleteDatabase.bind(inner),
+        open(name: string, version?: number) {
+          if (name !== "gradelings") return inner.open(name, version);
+          const late = new FakeRequest<FakeDb>();
+          finishLateOpen = () => {
+            late.result = db;
+            late.onsuccess?.();
+          };
+          return late;
+        },
+      });
+      const mod = await load();
+      const reopened = vi.fn();
+      mod.onLateOpen(reopened);
+      // The app gives up waiting and starts as if the device were new.
+      const first = mod.setKV("family", { plan: "trial", updatedAt: 99 });
+      await vi.advanceTimersByTimeAsync(mod.OPEN_TIMEOUT_MS + 1);
+      await first;
+      await mod.setKV("deviceId", "blank-device");
+      await mod.setKV("pin", null);
+      await mod.setKV("profiles", [{ id: "leo", updatedAt: 99 }]);
+      await mod.setKV("settings", { leo: { updatedAt: 99 } });
+      await mod.setKV("sync", { cursor: 0, dirtyProfiles: ["leo"] });
+      await mod.putEvents([ev("late")]);
+      finishLateOpen!();
+      for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(1);
+
+      expect(kv.get("family")).toEqual(family);
+      expect(kv.get("deviceId")).toBe("real-device");
+      expect(kv.get("pin")).toEqual({ hash: "real" });
+      expect(kv.get("profiles")).toEqual([{ id: "maya", updatedAt: 5 }, { id: "leo", updatedAt: 99 }]);
+      expect(kv.get("settings")).toEqual({ maya: { updatedAt: 5 }, leo: { updatedAt: 99 } });
+      expect(kv.get("sync")).toEqual({ cursor: 70, dirtyProfiles: ["maya", "leo"] });
+      expect(db.stores.get("events")!.rows.has("late")).toBe(true);
+      expect(reopened).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps a sign-in made while the database was still opening, and the newer copy of a child", async () => {
+    const { mergeLateKV } = await load();
+    const saved = new Map<string, unknown>([["family", { plan: "trial" }], ["sync", { cursor: 1 }], ["profiles", [{ id: "a", updatedAt: 9 }, { id: "b", updatedAt: 1 }]]]);
+    const mine = new Map<string, unknown>([["family", { plan: "premium", account: { email: "x" } }], ["sync", { cursor: 40 }], ["profiles", [{ id: "a", updatedAt: 2 }, { id: "b", updatedAt: 7 }]]]);
+    const out = mergeLateKV(saved, mine);
+    expect(out.get("family")).toBe(mine.get("family"));
+    expect(out.get("sync")).toEqual({ cursor: 40, dirtyProfiles: [] });
+    expect(out.get("profiles")).toEqual([{ id: "a", updatedAt: 9 }, { id: "b", updatedAt: 7 }]);
   });
 
   it("adds store-only events when supplementing unsynced", async () => {

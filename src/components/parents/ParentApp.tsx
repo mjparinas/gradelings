@@ -283,6 +283,8 @@ export function ParentApp() {
   const levels = useFlag("subject-levels");
   const hasPin = useStore((s) => Boolean(s.pin));
   const signedIn = useStore((s) => Boolean(s.family.account));
+  // An admin viewing as the family (src/server/viewAs.ts) never sees or needs a PIN: it lives only on the family's own devices.
+  const viewOnly = useStore((s) => Boolean(s.family.account?.viewOnly));
   const isStudent = useStore((s) => Boolean(s.family.account?.student));
 
   // Once the store is ready the PIN hash is loaded; take the Stripe return pass here (not in an effect)
@@ -326,7 +328,7 @@ export function ParentApp() {
     if (!accountTaken) return <LoadingScreen />;
     if (profiles.length === 0 && signedIn) return <FirstChild onSkip={() => setFirstChild(false)} />;
   }
-  if (!unlocked) return <Gate onPass={() => setUnlocked(true)} />;
+  if (!unlocked && !viewOnly) return <Gate onPass={() => setUnlocked(true)} />;
 
   // The tab lights up at once; its page is drawn in the background while the old one stays up (useShownHash).
   const tab = NAV_PARENT[path[0] ?? ""] ?? path[0] ?? "";

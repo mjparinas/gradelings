@@ -193,13 +193,13 @@ export async function deleteExperiment(key: string): Promise<boolean> {
  * The variant of every experiment for one family or device. A signed-in family in a running test is
  * recorded the first time, so the panel can count results; signed-out devices are bucketed but not counted.
  */
-export async function variantsFor(familyId: string | null, deviceId: string | null, now = Date.now()): Promise<Record<string, string>> {
+export async function variantsFor(familyId: string | null, deviceId: string | null, now = Date.now(), record = true): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
   const fresh: { sql: string; args: InValue[] }[] = [];
   for (const e of await cachedExperiments(now)) {
     const variant = pickVariant(e, familyId ?? deviceId);
     out[e.key] = variant;
-    if (familyId && e.status === "running") {
+    if (record && familyId && e.status === "running") {
       const mark = `${e.key}\u0000${familyId}\u0000${variant}`;
       if (recordedAssignments.has(mark)) continue;
       fresh.push({ sql: "INSERT OR IGNORE INTO experiment_assignments (experiment, family_id, variant, assigned_at) VALUES (?, ?, ?, ?)", args: [e.key, familyId, variant, now] });

@@ -19,14 +19,14 @@ function makeCode(): string {
 }
 
 /** The family's code, made the first time it's asked for. Student accounts never have one. */
-export async function ensureReferralCode(familyId: string): Promise<string | null> {
+export async function ensureReferralCode(familyId: string, make = true): Promise<string | null> {
   const rows = await query<{ referral_code: string | null; role: string }>(
     "SELECT f.referral_code, COALESCE((SELECT MAX(p.role) FROM parents p WHERE p.family_id = f.id), 'parent') AS role FROM families f WHERE f.id = ?",
     [familyId],
   );
   const row = rows[0];
   if (!row || row.role === "student") return null;
-  if (row.referral_code) return row.referral_code;
+  if (row.referral_code || !make) return row.referral_code;
   for (let attempt = 0; attempt < 8; attempt++) {
     const code = makeCode();
     // The unique index turns a clash into "0 rows changed" instead of an error.
@@ -63,8 +63,8 @@ export interface ReferralSummary {
   bonusDays: number;
 }
 
-export async function referralSummary(familyId: string): Promise<ReferralSummary | null> {
-  const code = await ensureReferralCode(familyId);
+export async function referralSummary(familyId: string, make = true): Promise<ReferralSummary | null> {
+  const code = await ensureReferralCode(familyId, make);
   if (!code) return null;
   const rows = await query<{ joined: number; rewarded: number }>(
     "SELECT COUNT(*) AS joined, COALESCE(SUM(CASE WHEN referral_rewarded_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS rewarded FROM families WHERE referred_by = ?",

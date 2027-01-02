@@ -1,0 +1,58 @@
+name: Offsite backup
+
+# Every night, a copy of the production database goes to a private bucket outside Turso and Vercel
+# (docs/decisions/2027-01-02-offsite-backups.md). It is encrypted before it is written to this machine's disk, with a
+# public key. The runner processes the source rows in memory and has no key for opening stored copies.
+# Setup and recovery are in docs/RESTORE.md.
+#
+# Everything it needs is in the GitHub environment "offsite-backup", which only the staging branch may use, so no pull
+# request can reach it:
+#   secrets    BACKUP_DATABASE_URL, BACKUP_DATABASE_TOKEN (read-only), BACKUP_UPLOAD_TOKEN
+#   variables  BACKUP_PUBLIC_KEY, BACKUP_UPLOAD_URL
+# A failed run emails the owner, as GitHub does for any scheduled workflow.
+
+on:
+  schedule:
+    - cron: "40 9 * * *" # 1:40 am Pacific in winter, 2:40 in summer: the quietest hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offsite-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up the database
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: offsite-backup
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+      - name: Make the encrypted copy
+        env:
+          SOURCE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          SOURCE_TOKEN: ${{ secrets.BACKUP_DATABASE_TOKEN }}
+          BACKUP_PUBLIC_KEY: ${{ vars.BACKUP_PUBLIC_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Keep production counts out of this public repository's workflow logs.
+          node scripts/offsite-backup.mjs make "$RUNNER_TEMP/backup.glbk" > /dev/null
+      - name: Store the encrypted copy in R2
+        env:
+          BACKUP_UPLOAD_TOKEN: ${{ secrets.BACKUP_UPLOAD_TOKEN }}
+          BACKUP_UPLOAD_URL: ${{ vars.BACKUP_UPLOAD_URL }}
+        run: |
+          set -euo pipefail
+          node scripts/upload-backup.mjs "$RUNNER_TEMP/backup.glbk" >> "$GITHUB_STEP_SUMMARY"

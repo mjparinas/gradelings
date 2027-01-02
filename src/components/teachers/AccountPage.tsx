@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { DELETE_GRACE_DAYS, DELETE_PHRASE, isDeletePhrase } from "@/lib/accountDeletion";
+import { CONTACT_EMAIL } from "@/lib/brand";
 import { call } from "@/lib/classroom";
 import { go } from "@/lib/router";
 import { TeacherDialog } from "./Dialog";
@@ -92,7 +94,13 @@ function SignOutEverywhere() {
 
 function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   const [open, setOpen] = useState(false);
+  const [phrase, setPhrase] = useState("");
   const [password, setPassword] = useState("");
+  // An account made with Google or a sign-in link has no password, so it confirms with its email address instead.
+  const [hasPassword, setHasPassword] = useState(true);
+  useEffect(() => {
+    if (open) void call<{ hasPassword?: boolean }>("/api/auth/sessions/").then((d) => setHasPassword(d?.hasPassword !== false), () => undefined);
+  }, [open]);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
@@ -101,7 +109,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
     setBusy(true);
     setErr("");
     try {
-      await call("/api/account/", "DELETE", { password });
+      await call("/api/account/", "DELETE", { phrase, ...(hasPassword ? { password } : { email: password }) });
       onDeleted();
     } catch (x) {
       setErr((x as Error).message);
@@ -111,13 +119,13 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   return (
     <section className="mt-4 max-w-xl rounded-2xl border border-line bg-white p-5" aria-label="Delete your account">
       <h2 className="text-xl font-bold">Delete your account</h2>
-      <p className="mt-1 font-read text-ink-soft">This can’t be undone. Here is what happens to your classes:</p>
+      <p className="mt-1 font-read text-ink-soft">Your account locks straight away and you’re signed out everywhere. We keep it for {DELETE_GRACE_DAYS} days in case it was a mistake, then erase it for good. To get it back before then, write to {CONTACT_EMAIL}. Here is what happens to your classes after the {DELETE_GRACE_DAYS} days:</p>
       <ul className="mt-2 list-disc pl-6 font-read text-ink-soft">
         <li>A class you own that has a co-teacher passes to the co-teacher who has been there longest. Its students keep their accounts and practice.</li>
-        <li>Any other class you own is deleted, with its students’ login codes, practice and assignments.</li>
+        <li>Any other class you own is deleted, with its students’ login codes, practice and assignments. Its students can’t sign in during the {DELETE_GRACE_DAYS} days either.</li>
         <li>Classes you co-teach just lose you. Their students are not affected.</li>
         <li>Students that families linked from the parent area stay with their families.</li>
-        <li>This is the same account as the parent area. Any children, progress or subscription on it are deleted too.</li>
+        <li>This is the same account as the parent area. Any children and progress on it are deleted too, and any subscription stops renewing.</li>
       </ul>
       <button ref={opener} type="button" className={`${btn} mt-3 border-2 border-nudge-dark text-nudge-dark`} onClick={() => setOpen(true)}>
         Delete my account…
@@ -125,14 +133,18 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
       {open && (
         <TeacherDialog title="Delete your account?" onClose={() => (busy ? undefined : setOpen(false))}>
           <form onSubmit={confirm} className="flex flex-col gap-3">
-            <p className="font-read text-ink-soft">Type your password to confirm. Your classes will be handled as described on the page.</p>
+            <p className="font-read text-ink-soft">Your classes will be handled as described on the page.</p>
             <label className="flex flex-col text-sm font-semibold">
-              Password
-              <input className={field} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              Type “{DELETE_PHRASE}” to confirm
+              <input className={field} autoComplete="off" autoCapitalize="none" value={phrase} onChange={(e) => setPhrase(e.target.value)} required />
+            </label>
+            <label className="flex flex-col text-sm font-semibold">
+              {hasPassword ? "Password" : "Email address"}
+              <input className={field} type={hasPassword ? "password" : "email"} autoComplete={hasPassword ? "current-password" : "email"} value={password} onChange={(e) => setPassword(e.target.value)} required />
             </label>
             <Message text={err} bad />
             <div className="flex flex-wrap gap-3">
-              <button disabled={busy} className={`${btn} bg-nudge-dark text-white disabled:opacity-50`}>
+              <button disabled={busy || !isDeletePhrase(phrase) || !password} className={`${btn} bg-nudge-dark text-white disabled:opacity-50`}>
                 Delete my account
               </button>
               <button type="button" disabled={busy} className={`${btn} border border-line`} onClick={() => setOpen(false)}>

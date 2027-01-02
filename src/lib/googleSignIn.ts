@@ -1,5 +1,7 @@
 // "Continue with Google": what the browser and the server both need to know. No secrets and no server code here.
 
+import { CONTACT_EMAIL } from "./brand";
+
 /** Where a Google sign-in lands. Only these two, so the sign-in link can never send someone to another site. */
 export const GOOGLE_RETURNS = { parents: "/parents/", teachers: "/teachers/" } as const;
 export type GoogleFrom = keyof typeof GOOGLE_RETURNS;
@@ -12,6 +14,7 @@ export const GOOGLE_ERRORS = {
   paused: "New accounts are paused for a little while. Please try again later.",
   other_google: "That email is already linked to a different Google account. Sign in with your email and password instead.",
   off: "Google sign-in isn't available right now. Please use your email and password.",
+  deleted: `This account was deleted. To get it back before it is erased for good, write to ${CONTACT_EMAIL}.`,
   slow: "Too many attempts. Try again in a few minutes.",
 } as const;
 export type GoogleError = keyof typeof GOOGLE_ERRORS;

@@ -1,10 +1,6 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const dir = mkdtempSync(join(tmpdir(), "grademap-sync-rules-"));
-process.env.DATABASE_URL = `file:${join(dir, "test.db")}`;
+process.env.DATABASE_URL = ":memory:";
 
 let sync: { POST: (req: Request) => Promise<Response> };
 let dbm: typeof import("@/server/db");
@@ -15,8 +11,10 @@ beforeAll(async () => {
   dbm = await import("@/server/db");
   auth = await import("@/server/auth");
   await dbm.db();
+}, 30_000);
+afterAll(async () => {
+  if (dbm) (await dbm.db()).close();
 });
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 let n = 0;
 async function account(role = "parent") {
@@ -202,11 +200,27 @@ describe("child records", () => {
     expect(await rowCount("SELECT COUNT(*) AS n FROM push_devices WHERE profile_id = 'd2'")).toBe(1);
   });
 
-  it("a reset removes older events but keeps newer ones", async () => {
+  it("ignores device resets even on the first upload and returns the correction to old apps", async () => {
     const { cookie } = await account();
     const now = Date.now();
-    await go(cookie, { profiles: [profile("r1")], events: [event("re-old", "r1", { t: now - 5000 }), event("re-new", "r1", { t: now - 100 })] });
-    await go(cookie, { profiles: [profile("r1", { updatedAt: 2000, resetAt: now - 2000 })] });
+    const result = await go(cookie, {
+      profiles: [profile("first-reset", { resetAt: now - 100, updatedAt: now })],
+      events: [event("before-reset", "first-reset", { t: now - 500 })],
+    });
+    expect(result.profiles[0]).not.toHaveProperty("resetAt");
+    expect(result.profiles[0]).toMatchObject({ updatedAt: now + 1 });
+    expect(result.events.map((e) => e.id)).toEqual(["before-reset"]);
+  });
+
+  it("an admin's reset keeps older events from coming back, and lets newer ones in", async () => {
+    const { cookie } = await account();
+    const now = Date.now();
+    await go(cookie, { profiles: [profile("r1")], events: [event("re-old", "r1", { t: now - 5000 })] });
+    // What the admin panel's Reset Progress does (src/app/api/admin/users/route.ts).
+    await dbm.run("UPDATE profiles SET data = json_set(data, '$.resetAt', ?, '$.updatedAt', ?), updated_at = ? WHERE id = 'r1'", [now - 2000, now - 2000, now - 2000]);
+    await dbm.run("DELETE FROM events WHERE profile_id = 'r1'");
+    // Another device still holds the old practice and sends it again with something new.
+    await go(cookie, { events: [event("re-old", "r1", { t: now - 5000 }), event("re-new", "r1", { t: now - 100 })] });
     const ids = (await go(cookie)).events.map((e) => e.id);
     expect(ids).toEqual(["re-new"]);
     expect(await rowCount("SELECT COUNT(*) AS n FROM events WHERE id = 're-old'")).toBe(0);
@@ -259,7 +273,8 @@ describe("events", () => {
   it("acknowledges but doesn't store events of a deleted or reset child, up to the reset moment", async () => {
     const { cookie } = await account();
     const now = Date.now();
-    await go(cookie, { profiles: [profile("g1", { resetAt: now - 3000 })] });
+    await go(cookie, { profiles: [profile("g1")] });
+    await dbm.run("UPDATE profiles SET data = json_set(data, '$.resetAt', ?) WHERE id = 'g1'", [now - 3000]);
     const res = await go(cookie, { events: [event("g-before", "g1", { t: now - 3001 }), event("g-at", "g1", { t: now - 3000 }), event("g-after", "g1", { t: now - 2999 })] });
     expect(res.accepted.sort()).toEqual(["g-after", "g-at", "g-before"]);
     expect(res.events.map((e) => e.id)).toEqual(["g-after"]);

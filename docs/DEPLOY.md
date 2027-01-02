@@ -121,8 +121,9 @@ Production is live at `https://www.gradelings.com` (reconciled 2026-12-02). Chec
 - [x] Share a report link, open it in a private window, then stop sharing and check it no longer works. (owner confirmed 2026-12-03)
 - [x] A test "Report a problem" reaches `hello@gradelings.com`. (owner confirmed 2026-12-03)
 - [ ] Turso backups: confirm point-in-time recovery retention on your plan and practise one restore (`docs/RESTORE.md` — drill log is still `_not yet done_`).
+- [ ] Offsite backups: set up the nightly encrypted copy (`docs/RESTORE.md`, "Offsite backups").
 - [x] Stripe live billing (CAD + USD): verify `STRIPE_SECRET_KEY`, CAD prices (`STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`), USD prices (`STRIPE_PRICE_MONTHLY_USD`, `STRIPE_PRICE_YEARLY_USD`), Billing Portal, webhook round-trip, referral credits (`creditCustomer`), and one live checkout + refund. (owner confirmed 2026-12-03)
 - [x] Google Search Console: verify `https://www.gradelings.com/sitemap.xml` is submitted and `GOOGLE_SERVICE_ACCOUNT_KEY` + `SEARCH_CONSOLE_SITE` are configured for the admin Traffic tab (`docs/ADMIN.md`). (owner confirmed 2026-12-03)
 - [x] Privacy: confirm export and delete-account work against the production database. (owner confirmed 2026-12-03)
-- [ ] Legal review & entity name: replace `LEGAL_NAME` (`"Gradelings"`) in `src/lib/brand.ts` if a legal entity is registered, and have a lawyer review `/privacy/` and `/terms/` (governing law: British Columbia). Account deletion cancels Stripe subscriptions before deleting the family; if Stripe refuses, deletion stops so the parent can retry.
+- [ ] Legal review & entity name: replace `LEGAL_NAME` (`"Gradelings"`) in `src/lib/brand.ts` if a legal entity is registered, and have a lawyer review `/privacy/` and `/terms/` (governing law: British Columbia). Deleting an account stops its Stripe subscriptions from renewing before it is locked, and cancels them before it is erased 10 days later; if Stripe refuses, nothing changes so it can be tried again.
 - [ ] BC teacher content review, Big Ideas check and Grade 4–5 history dates (see `AGENTS.md`, Open items).

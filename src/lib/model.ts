@@ -109,6 +109,8 @@ export interface FamilyInfo {
     student?: boolean;
     /** A second adult on someone else's family: no billing, codes, or other adults. */
     adult?: boolean;
+    /** An admin is viewing as this family (src/server/viewAs.ts): the parent PIN isn't asked for, and the server saves nothing. */
+    viewOnly?: boolean;
   };
   plan: "trial" | "free" | "premium";
   trialEndsAt: number;

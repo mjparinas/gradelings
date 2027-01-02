@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewingBanner } from "@/components/ViewingBanner";
 import { TeacherGate } from "@/components/teachers/TeacherGate";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <TeacherGate />;
+  return (
+    <>
+      <ViewingBanner />
+      <TeacherGate />
+    </>
+  );
 }

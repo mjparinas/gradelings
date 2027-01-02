@@ -1,11 +1,12 @@
-import { ADMIN_BODY_LIMIT, error, json, readJson } from "@/server/auth";
+import { ADMIN_BODY_LIMIT, appOrigin, error, json, readJson } from "@/server/auth";
 import { audit, requireStaff } from "@/server/admin";
+import { familyActivity } from "@/server/activity";
 import { extendAccess } from "@/server/codes";
-import { query, run } from "@/server/db";
-import { deleteFamilyData } from "@/server/deleteFamily";
+import { batch, query, run } from "@/server/db";
+import { eraseAccount, queueDeletion, restoreAccount } from "@/server/deletionQueue";
 import { emailLog } from "@/server/emailLog";
 import { familyOverrides, setOverride } from "@/server/flags";
-import { cancelSubscriptions, stripeCancellationConfigured } from "@/server/stripe";
+import { createViewToken } from "@/server/viewAs";
 import { FLAGS, flagDef } from "@/lib/flags";
 import type { FamilyInfo } from "@/lib/model";
 import { hasPaidPlan, isPremium, trialDaysLeft } from "@/lib/plan";
@@ -27,11 +28,12 @@ interface FamilyListRow {
   trial_ends_at: number;
   access_until: number | null;
   subscription_status: string | null;
+  delete_at: number | null;
   last_login_at: number | null;
   last_practice: number | null;
 }
 
-/** `?q=` searches by email (or an exact family id); with no query, the newest 50 accounts. `?id=` gives one family. */
+/** `?q=` searches by email (or an exact family id); with no query, the newest 50 accounts. `?type=` keeps teachers, parents or accounts waiting to be erased (`deleted`). `?id=` gives one family. */
 export async function GET(req: Request) {
   const gate = await requireStaff(req);
   if ("response" in gate) return gate.response;
@@ -48,11 +50,12 @@ export async function GET(req: Request) {
   const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
   const type = url.searchParams.get("type");
   const typeSql = type === "teacher" || type === "parent" ? "AND p.account_type = ?" : "";
+  const queuedSql = type === "deleted" ? "AND f.delete_at IS NOT NULL" : "";
   const rows = await query<FamilyListRow>(
-    `SELECT p.family_id, p.email, p.account_type, p.created_at, f.plan, f.trial_ends_at, f.access_until, f.subscription_status, p.last_login_at,
+    `SELECT p.family_id, p.email, p.account_type, p.created_at, f.plan, f.trial_ends_at, f.access_until, f.subscription_status, f.delete_at, p.last_login_at,
        (SELECT MAX(e.t) FROM events e WHERE e.family_id = p.family_id) AS last_practice
      FROM parents p JOIN families f ON f.id = p.family_id
-     WHERE p.role != 'student' AND (? = '' OR p.email LIKE ? ESCAPE '\\' OR p.family_id = ?) ${typeSql}
+     WHERE p.role != 'student' AND (? = '' OR p.email LIKE ? ESCAPE '\\' OR p.family_id = ?) ${typeSql} ${queuedSql}
      ORDER BY p.created_at DESC LIMIT 50`,
     typeSql ? [q, like, q, type!] : [q, like, q],
   );
@@ -66,6 +69,7 @@ export async function GET(req: Request) {
       trialEndsAt: Number(r.trial_ends_at),
       accessUntil: r.access_until == null ? null : Number(r.access_until),
       subscriptionStatus: r.subscription_status,
+      deleteAt: r.delete_at == null ? null : Number(r.delete_at),
       lastLogin: r.last_login_at == null ? null : Number(r.last_login_at),
       lastPractice: r.last_practice == null ? null : Number(r.last_practice),
     })),
@@ -135,6 +139,16 @@ async function familyDetail(id: string) {
       return [];
     }
   });
+  // Names for the activity list, a removed child's included, so "who removed Maya?" can be answered.
+  const childNames = new Map<string, string>();
+  for (const p of profiles) {
+    try {
+      childNames.set(p.id, String((JSON.parse(p.data) as { name?: string }).name ?? "").slice(0, 60));
+    } catch {
+      /* unreadable record */
+    }
+  }
+  const accountActivity = await familyActivity(id, childNames);
   kids.sort((a, b) => a.createdAt - b.createdAt);
   const children = kids.map((k, i) => {
     const s = statsBy.get(k.id);
@@ -182,6 +196,8 @@ async function familyDetail(id: string) {
       subscriptionStatus: family.subscription_status ?? null,
       subscriptionInterval: family.subscription_interval ?? null,
       currentPeriodEnd: n(family.current_period_end),
+      deletedAt: n(family.deleted_at),
+      deleteAt: n(family.delete_at),
     },
     parents: parents.map((p) => ({
       id: p.id,
@@ -197,6 +213,7 @@ async function familyDetail(id: string) {
     })),
     emails,
     children,
+    accountActivity,
     activity: { events: Number(activity[0]?.n ?? 0), lastActive: n(activity[0]?.last) },
     sessions: { active: Number(sessions[0]?.n ?? 0), lastSignIn: n(sessions[0]?.last) },
     classes: Number(classes[0]?.n ?? 0),
@@ -212,6 +229,8 @@ interface ActionBody {
   action?: unknown;
   days?: unknown;
   parentId?: unknown;
+  profileId?: unknown;
+  reason?: unknown;
   key?: unknown;
   enabled?: unknown;
   confirm?: unknown;
@@ -223,6 +242,9 @@ interface ActionBody {
 const NOTE_MAX = 1000;
 /** What support staff may do besides reading. */
 const SUPPORT_ACTIONS = new Set(["add-note", "delete-note"]);
+
+/** What an admin types to erase a child's practice. */
+const RESET_WORD = "RESET";
 
 const wholeDays = (v: unknown, max: number) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= max;
 
@@ -237,6 +259,10 @@ export async function POST(req: Request) {
   const detail = familyId ? await familyDetail(familyId) : null;
   if (!detail) return error(404, "No such family.");
   const now = Date.now();
+  const typedEmail = () => {
+    const typed = typeof body!.confirm === "string" ? body!.confirm.trim().toLowerCase() : "";
+    return detail.parents.some((p) => p.email.toLowerCase() === typed);
+  };
   const log = (action: string, info?: unknown) => audit(admin.email, action, familyId, info);
 
   switch (body!.action) {
@@ -321,20 +347,53 @@ export async function POST(req: Request) {
       return json({ ok: true });
     }
     case "delete": {
-      // Permanent, so the panel asks for one of the family's emails typed out, and never the admin's own.
+      // Locks the account and puts it in the delete queue. The panel asks for one of the family's emails typed out, and never the admin's own.
       if (familyId === admin.familyId) return error(400, "You can't delete your own account here.");
-      const confirm = typeof body!.confirm === "string" ? body!.confirm.trim().toLowerCase() : "";
-      if (!detail.parents.some((p) => p.email.toLowerCase() === confirm)) return error(400, "Type the account's email to confirm.");
-      if (detail.family.stripeCustomer && stripeCancellationConfigured()) {
-        try {
-          await cancelSubscriptions(String(detail.family.stripeCustomer));
-        } catch {
-          return error(502, "Stripe couldn't cancel the subscription, so nothing was deleted. Try again in a moment.");
-        }
+      if (!typedEmail()) return error(400, "Type the account's email to confirm.");
+      if (detail.family.deleteAt) return error(400, "This account is already waiting to be erased.");
+      try {
+        return json({ ok: true, eraseAt: await queueDeletion(familyId, admin.email, appOrigin(req), now) });
+      } catch {
+        return error(502, "Stripe couldn't stop the subscription, so nothing was deleted. Try again in a moment.");
       }
-      await deleteFamilyData(familyId);
-      // The record keeps no email: the account is gone, and so is what identified it.
-      await log("user.delete", { accounts: detail.parents.length });
+    }
+    case "restore": {
+      try {
+        const back = await restoreAccount(familyId, admin.email, appOrigin(req), now);
+        return back ? json({ ok: true, ...back }) : error(400, "This account isn't waiting to be erased.");
+      } catch {
+        return error(502, "Stripe couldn't turn the subscription's renewal back on, so nothing was changed. Try again in a moment.");
+      }
+    }
+    case "erase": {
+      // Permanent, and only for an account that is already in the queue.
+      if (!detail.family.deleteAt) return error(400, "Delete the account first. Only an account waiting to be erased can be erased now.");
+      if (!typedEmail()) return error(400, "Type the account's email to confirm.");
+      try {
+        return (await eraseAccount(familyId, admin.email, appOrigin(req))) ? json({ ok: true }) : error(409, "This account was restored in the meantime, so nothing was erased.");
+      } catch {
+        return error(502, "Stripe couldn't cancel the subscription, so nothing was erased. Try again in a moment.");
+      }
+    }
+    case "view-as": {
+      const reason = typeof body!.reason === "string" ? body!.reason.trim().slice(0, 200) : "";
+      if (reason.length < 3) return error(400, "Say why you're viewing this account. It's kept in the change log.");
+      const made = await createViewToken(familyId, admin.email, reason, now);
+      // After the #, so the token isn't sent to any server until the page uses it.
+      return "error" in made ? error(400, made.error) : json({ ok: true, url: `${appOrigin(req)}/account/view-as/#${made.token}` });
+    }
+    case "reset-progress": {
+      // Starts one child over. Parents can't do this themselves any more (owner, January 2, 2027), because it can't be undone.
+      const child = detail.children.find((c) => c.id === body!.profileId);
+      if (!child) return error(404, "No such child in this family.");
+      if (body!.confirm !== RESET_WORD) return error(400, `Type ${RESET_WORD} to confirm.`);
+      // The newer time makes every device take the reset, after which it leaves out the practice from before it.
+      await batch([
+        { sql: "UPDATE profiles SET data = json_set(data, '$.resetAt', ?, '$.updatedAt', MAX(?, updated_at + 1)), updated_at = MAX(?, updated_at + 1) WHERE id = ? AND family_id = ?", args: [now, now, now, child.id, familyId] },
+        { sql: "DELETE FROM events WHERE profile_id = ? AND family_id = ? AND t <= ?", args: [child.id, familyId, now] },
+        { sql: "DELETE FROM family_event_counts WHERE family_id = ?", args: [familyId] },
+      ]);
+      await log("child.reset", { profileId: child.id, events: child.events });
       return json({ ok: true });
     }
     default:

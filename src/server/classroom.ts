@@ -343,7 +343,8 @@ export async function classProgress(classId: string): Promise<StudentProgress[]>
 
 /** `classProgress`, plus the questions several students missed on each assigned unit (only answers that carry the question's text). */
 export async function classProgressAndMisses(classId: string, now = Date.now()): Promise<{ students: StudentProgress[]; missed: Record<string, MissedQuestion[]> }> {
-  const members = await query<{ profile_id: string; family_id: string; grade: string | null }>("SELECT profile_id, family_id, grade FROM class_members WHERE class_id = ? ORDER BY joined_at", [classId]);
+  const members = await query<{ profile_id: string; family_id: string; grade: string | null }>(// A linked child whose family deleted its account is not shown while the account waits to be erased.
+    "SELECT profile_id, family_id, grade FROM class_members WHERE class_id = ? AND family_id NOT IN (SELECT id FROM families WHERE delete_at IS NOT NULL) ORDER BY joined_at", [classId]);
   const cls = (await query<{ grade: GradeId; grade2: GradeId | null }>("SELECT grade, grade2 FROM classes WHERE id = ?", [classId]))[0];
   const keys = await assignmentKeys(classId);
   const audience = await assignmentAudience(classId);
@@ -400,6 +401,20 @@ export async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (it
 
 /** What a student or family is told when the teacher hasn't confirmed their email yet, so nobody can join their class. */
 export const CLASS_NOT_OPEN_YET = "This class isn’t open yet. Your teacher needs to confirm their email first. Ask them to check their inbox.";
+
+/** What they are told when the teacher deleted their account and nobody else teaches the class. */
+export const CLASS_CLOSED = "This class is closed. Ask your teacher about it.";
+
+/** Why nobody can sign in to or join a class right now, or null when they can. */
+export async function classShutReason(classId: string): Promise<string | null> {
+  const gone = await query(
+    `SELECT 1 FROM classes c JOIN parents p ON p.id = c.owner_parent_id JOIN families f ON f.id = p.family_id
+     WHERE c.id = ? AND f.delete_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM class_teachers t WHERE t.class_id = c.id)`,
+    [classId],
+  );
+  if (gone.length) return CLASS_CLOSED;
+  return (await classOpenForJoining(classId)) ? null : CLASS_NOT_OPEN_YET;
+}
 
 /** A teacher can set a class up straight away, but students and families can join only once the class owner's email is confirmed. */
 export async function classOpenForJoining(classId: string): Promise<boolean> {

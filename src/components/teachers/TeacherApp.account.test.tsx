@@ -229,16 +229,18 @@ describe("account page", () => {
     expect(mocks.call).toHaveBeenCalledWith("/api/auth/sessions/", "DELETE");
   });
 
-  it("explains what deleting does to classes, then asks for the password before deleting", async () => {
+  it("explains what deleting does to classes, then asks for the phrase and the password before deleting", async () => {
     const user = await open();
     expect(screen.getByText(/passes to the co-teacher who has been there longest/)).toBeInTheDocument();
-    expect(screen.getByText(/Any children, progress or subscription on it are deleted too/)).toBeInTheDocument();
+    expect(screen.getByText(/Any children and progress on it are deleted too/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Delete my account…" }));
     const dialog = await screen.findByRole("dialog", { name: "Delete your account?" });
     expect(mocks.call).not.toHaveBeenCalledWith("/api/account/", "DELETE", expect.anything());
     await user.type(within(dialog).getByLabelText("Password"), "my-password");
+    expect(within(dialog).getByRole("button", { name: "Delete my account" })).toBeDisabled();
+    await user.type(within(dialog).getByLabelText("Type “delete my account” to confirm"), "delete my account");
     await user.click(within(dialog).getByRole("button", { name: "Delete my account" }));
-    await waitFor(() => expect(mocks.call).toHaveBeenCalledWith("/api/account/", "DELETE", { password: "my-password" }));
+    await waitFor(() => expect(mocks.call).toHaveBeenCalledWith("/api/account/", "DELETE", { phrase: "delete my account", password: "my-password" }));
     await screen.findByRole("heading", { name: "Teacher sign in" });
   });
 

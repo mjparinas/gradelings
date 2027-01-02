@@ -1,3 +1,4 @@
+import { recordActivity } from "@/server/activity";
 import { clientIp, error, json, rateLimited } from "@/server/auth";
 import { familyForConsentToken, revokeConsent } from "@/server/consent";
 
@@ -10,6 +11,6 @@ export async function POST(req: Request) {
   if (await rateLimited(`consent-withdraw:${clientIp(req)}`, 30)) return error(429, "Too many attempts. Try again later.");
   const familyId = await familyForConsentToken(new URL(req.url).searchParams.get("token") ?? "");
   if (!familyId) return error(400, "This link isn’t valid.");
-  await revokeConsent(familyId);
+  if (await revokeConsent(familyId)) await recordActivity(req, { familyId, parentId: null }, "consent-withdrawn", { how: "the link in an email" });
   return json({ ok: true });
 }

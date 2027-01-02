@@ -21,7 +21,7 @@ export async function GET(req: Request) {
   if (!state || !code || code.length > 2000 || !secretsMatch(params.get("state") ?? "", state.state)) return fail("failed");
   // The same teacher who started it, still signed in.
   const session = await getSession(req);
-  if (!session || session.parentId !== state.parentId || !session.verified) return fail("failed");
+  if (!session || session.parentId !== state.parentId || !session.verified || session.viewer) return fail("failed");
   const access = await rosterAccessFor(session.familyId);
   if (access === "plan") return fail("plan");
   if (access === "off") return fail("off");

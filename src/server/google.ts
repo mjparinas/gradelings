@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { GOOGLE_RETURNS, type GoogleError, type GoogleFrom } from "@/lib/googleSignIn";
 import { TRIAL_DAYS, normalizeReferralCode } from "@/lib/plan";
 import { staffEmails } from "./admin";
+import { deletionDate } from "./deletionQueue";
 import { appOrigin, newId } from "./auth";
 import { batch, query, run } from "./db";
 import { isFlagOn } from "./flags";
@@ -177,6 +178,7 @@ export async function accountForGoogle(profile: GoogleProfile, opts: { trialEnds
   const bySub = (await query<ParentRow>(`SELECT ${COLUMNS} FROM parents WHERE google_sub = ?`, [profile.sub]))[0];
   if (bySub) {
     if (bySub.role === "student" || admins.has(bySub.email.toLowerCase())) return { ok: false, reason: "admin" };
+    if (await deletionDate(bySub.family_id)) return { ok: false, reason: "deleted" };
     return { ok: true, parentId: bySub.id, familyId: bySub.family_id, email: bySub.email, created: false, linked: false, verifiedNow: false };
   }
 
@@ -185,6 +187,7 @@ export async function accountForGoogle(profile: GoogleProfile, opts: { trialEnds
     if ((byEmail.role ?? "parent") !== "parent") return { ok: false, reason: "failed" };
     // Already joined to a different Google person: that is somebody else's sign-in, not a way in.
     if (byEmail.google_sub) return { ok: false, reason: "other_google" };
+    if (await deletionDate(byEmail.family_id)) return { ok: false, reason: "deleted" };
     const unconfirmed = byEmail.email_verified_at == null;
     if (unconfirmed) {
       // Somebody may have signed up with this address and a password without owning it. Google has just shown

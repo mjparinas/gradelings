@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const local = vi.hoisted(() => ({ kv: new Map<string, unknown>(), events: [] as unknown[], cleared: 0 }));
+const local = vi.hoisted(() => ({ kv: new Map<string, unknown>(), events: [] as unknown[], cleared: 0, lateOpen: null as (() => void) | null }));
 vi.mock("./localdb", () => ({
   setKV: vi.fn(async (k: string, v: unknown) => void local.kv.set(k, v)),
   getKV: vi.fn(async (k: string) => local.kv.get(k)),
@@ -8,6 +8,7 @@ vi.mock("./localdb", () => ({
   putEvents: vi.fn(),
   deleteProfileEvents: vi.fn(),
   clearAll: vi.fn(async () => void local.cleared++),
+  onLateOpen: vi.fn((fn: () => void) => void (local.lateOpen = fn)),
 }));
 
 import { DEFAULT_FRAMEWORK } from "@/content/frameworks";
@@ -111,6 +112,16 @@ describe("loading the device", () => {
     await st().init();
     expect(st().deviceId).toBe(s.deviceId);
   });
+
+  it("reads the device again when its database opens late, so the blank start is never saved over it", async () => {
+    await st().init();
+    local.kv.set("family", { plan: "premium", trialEndsAt: 1, updatedAt: 1, account: { email: "a@b.ca", familyId: "f", verified: true } });
+    local.kv.set("profiles", [{ id: "p1", name: "Maya", grade: "3", framework: "ca-bc", updatedAt: 1 }]);
+    local.lateOpen!();
+    await vi.waitFor(() => expect(st().profiles).toHaveLength(1));
+    expect(st().family.plan).toBe("premium");
+    expect(st().sync.status).toBe("idle");
+  });
 });
 
 describe("changing a child", () => {
@@ -188,7 +199,10 @@ describe("changing a child", () => {
     expect(derivedFor(st(), id).totals.answers).toBe(2);
     // Trophies are stamped up to ~150 ms after the answers that earned them.
     await new Promise((r) => setTimeout(r, 200));
-    st().resetProgress(id);
+    // An admin resets it on the server (src/app/api/admin/users/route.ts), and the next sync brings that here.
+    const p = st().profiles[0];
+    const now = Date.now();
+    st().mergeRemote({ events: [], settings: [], profiles: [{ ...p, resetAt: now, updatedAt: Math.max(now, p.updatedAt + 1) }] });
     expect(eventsFor(st().events, st().profiles[0])).toEqual([]);
     expect(derivedFor(st(), id).totals.answers).toBe(0);
     // The events themselves stay, so other devices can't bring them back.
@@ -250,10 +264,10 @@ describe("logging practice", () => {
     expect(st().events.find((e) => e.type === "answer")?.profileId).toBe(first);
   });
 
-  it.each(["removeProfile", "resetProgress"] as const)("drops queued answers and saved lessons on %s", (action) => {
+  it("drops queued answers and saved lessons when a child is removed", () => {
     const id = st().addProfile(child);
     st().logSoon([answer()]);
-    st()[action](id);
+    st().removeProfile(id);
     st().log([]);
     expect(st().events).toEqual([]);
     expect(clearUnfinished).toHaveBeenCalledWith(id);

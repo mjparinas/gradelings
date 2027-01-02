@@ -1,8 +1,10 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { CONSENT_FOLLOWUP_DELAY_MS, CONSENT_NOTICE_VERSION } from "@/lib/coppa";
+import { audit } from "./admin";
 import { query, run } from "./db";
 import { deleteChildData } from "./deleteFamily";
+import { SELF } from "./deletionQueue";
 import { sendEmail } from "./email";
 import { consentEmail } from "./emailTemplates";
 
@@ -50,6 +52,7 @@ export async function revokeConsent(familyId: string, now = Date.now()): Promise
   ]);
   if (!changed) return false;
   await deleteChildData(familyId);
+  await audit(SELF, "account.consent-withdrawn", familyId);
   return true;
 }
 
