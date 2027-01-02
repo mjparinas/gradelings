@@ -13,12 +13,20 @@ describe("privacy page", () => {
     render(await PrivacyPage());
     const page = screen.getByRole("article");
     expect(page).toHaveTextContent("Vercel Web Analytics and Speed Insights");
-    // Cloudflare only answers DNS for the domain (proxy off since October 2026), so it counts no visits.
-    expect(page).not.toHaveTextContent("Cloudflare");
+    // Site traffic still goes directly to Vercel. R2 holds encrypted backups.
+    expect(page).not.toHaveTextContent(/Cloudflare (?:Web )?Analytics/i);
     expect(page).toHaveTextContent("It also records when an email is opened and which links are clicked");
     expect(page).toHaveTextContent("assistant token");
     expect(page).toHaveTextContent("We do not send that information to Anthropic");
     expect(page).not.toHaveTextContent(/don’t track|no tracking|tracking pixels/i);
+  });
+
+  it("discloses who processes and stores backups, encryption and the retention limit", async () => {
+    render(await PrivacyPage());
+    const backup = screen.getByText("GitHub Actions and Cloudflare R2").closest("li");
+    expect(backup).toHaveTextContent("encrypts the backup before storing it in a private Cloudflare bucket");
+    expect(backup).toHaveTextContent("We keep the recovery key separately");
+    expect(backup).toHaveTextContent("Backup copies expire within 90 days");
   });
 });
 
