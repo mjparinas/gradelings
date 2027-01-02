@@ -86,3 +86,8 @@ scripts/help-videos/shots/
 
 # Voice practice speech recognition files, written by scripts/fetch-whisper.mjs
 /public/whisper/
+
+# Encrypted database exports and local Cloudflare tooling
+*.glbk
+gradelings-backup-private.pem
+/scripts/backup-worker/.wrangler/

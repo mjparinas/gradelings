@@ -23,7 +23,7 @@ beforeAll(async () => {
     import("@/app/api/classes/students/route"),
     import("@/app/api/classes/teachers/route"),
     import("@/app/api/classes/invites/route"),
-    import("@/app/api/account/route"),
+    import("@/server/testing/deleteForGood"),
     import("@/app/api/classes/hidden/route"),
   ])) as unknown as Mod[];
   dbm = await import("@/server/db");

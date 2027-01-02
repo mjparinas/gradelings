@@ -17,6 +17,8 @@ import { cancelComebackEmail, classDigestEmail, inactiveClassEmail, reminderEmai
 import { sendDigest } from "@/server/alerts";
 import { runAutomations } from "@/server/automations";
 import { runFeatureSeries, type SeriesRun } from "@/server/featureSeries";
+import { pruneActivity } from "@/server/activity";
+import { eraseDue } from "@/server/deletionQueue";
 import { sendConsentFollowUps } from "@/server/consent";
 import { getSetting, setSetting } from "@/server/payments";
 import { deleteInactiveClass, pruneOldCodes } from "@/server/students";
@@ -60,7 +62,7 @@ const WEEKLY_CATCH_UP_DAYS = 2;
 /** After this many runs in one day that still left work undone, the admins are told. */
 export const STUCK_AFTER_RUNS = 4;
 
-export const PHASES = ["cleanup", "recaps", "trial-notices", "trial-ended", "cancel-comeback", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
+export const PHASES = ["cleanup", "delete-queue", "recaps", "trial-notices", "trial-ended", "cancel-comeback", "reminders", "weekly", "push", "year-review", "class-digest", "consent", "automations", "feature-tips", "digest"] as const;
 export type Phase = (typeof PHASES)[number];
 
 export interface DailyState {
@@ -113,6 +115,8 @@ export interface DailyResult {
   inactiveClassWarnings: number;
   inactiveClassesDeleted: number;
   studentsDeleted: number;
+  /** Accounts erased for good because their time in the delete queue was up. */
+  accountsErased: number;
   consentFollowUps: number;
   automations: Record<string, { sent: number; failed: number }>;
   featureTips: SeriesRun;
@@ -166,6 +170,7 @@ export async function runDaily(opts: DailyOptions): Promise<DailyResult> {
     inactiveClassWarnings: 0,
     inactiveClassesDeleted: 0,
     studentsDeleted: 0,
+    accountsErased: 0,
     consentFollowUps: 0,
     automations: {},
     featureTips: { sent: 0, failed: 0, finished: 0 },
@@ -207,6 +212,12 @@ export async function runDaily(opts: DailyOptions): Promise<DailyResult> {
 
 const PHASE_RUNNERS: Record<Phase, (ctx: Ctx) => Promise<boolean>> = {
   cleanup,
+  "delete-queue": async (ctx) => {
+    const { erased, done } = await eraseDue(ctx.origin, ctx.now, ctx.over);
+    ctx.result.accountsErased += erased;
+    ctx.worked += erased;
+    return done;
+  },
   recaps: trialRecaps,
   "trial-notices": trialNotices,
   "trial-ended": trialEndedEmails,
@@ -271,6 +282,8 @@ async function cleanup(ctx: Ctx): Promise<boolean> {
       for (const t of others) await sendEmail(inactiveClassEmail(t.email, origin, cls.name, deleteDate)).catch(() => {});
     }
   }
+
+  await pruneActivity(now);
 
   // Only delete after a warning was successfully sent and the full 12-month period has elapsed.
   const inactiveToDelete = await query<{ id: string }>(

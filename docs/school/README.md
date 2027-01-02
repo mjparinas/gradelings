@@ -19,7 +19,7 @@ Public pages that go with this: `/privacy/` (with a "Schools and classes" sectio
 - **Two ways to get students in.** A parent can link their own child with the class code (the parent decides, and can unlink). Or the teacher adds students by first name or nickname, and each gets a login code. There is no email or password for a student.
 - A student account holds a first name or nickname, the class's grade, an avatar and practice results. It has no parent area, no billing and no way to see anything but its own play.
 - The teacher sees first name, grade, avatar and results on the units they assigned, plus a "what to look at next" list.
-- Removing a student, closing a class and deleting a teacher account each delete the students' data at once.
+- Removing a student and closing a class each delete the students' data at once. Deleting a teacher account locks it and its classes at once, and erases them 10 days later (a class with a co-teacher passes to them).
 
 ## Schools in the United States
 
@@ -33,7 +33,7 @@ Classes can follow any US state we offer (`TEACHER_FRAMEWORK_IDS` in `src/compon
 ## Still to do before a district can say yes
 
 1. **Real legal entity** in `src/lib/brand.ts` (`LEGAL_NAME`, if incorporating; `CONTACT_EMAIL` and `MAILING_ADDRESS` are already set), then a lawyer's review of the privacy policy, terms and the agreement.
-2. **Signed vendor DPAs** (if a district asks for written sub-processor commitments beyond the published docs in [pia-pack.md](pia-pack.md)) for Vercel, Turso, Resend and Sentry.
+2. **Signed vendor DPAs** (if a district asks for written sub-processor commitments beyond the published docs in [pia-pack.md](pia-pack.md)) for Vercel, Turso, GitHub, Cloudflare, Resend and Sentry.
 3. **Screen reader testing** (VoiceOver, TalkBack, NVDA) and a keyboard run-through by a person, then update the conformance report.
 4. **Decisions for the owner**, listed at the end of the PIA pack: whether a school plan exists (needs the owner's pricing decision) and whether co-teachers should be able to delete students or a school office role is needed. Co-teaching itself is built.
 5. **A pilot** with one friendly school or district, which will show their actual process.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/PublicLink";
 import { LegalPage, Section } from "@/components/site/Legal";
+import { DELETE_GRACE_DAYS } from "@/lib/accountDeletion";
+import { ACTIVITY_DAYS } from "@/lib/accountActivity";
 import { APP_NAME, CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from "@/lib/brand";
 import { CONSENT_NOTICE } from "@/lib/coppa";
 import { REGISTRY } from "@/content/registry";
@@ -50,6 +52,7 @@ export default async function PrivacyPage() {
           <li>Which kind of app your family uses (the website, the Android app or the iPhone and iPad app), as the last time each one synced, and whether the app showed a locked part to you or your child (a unit the free plan keeps closed, or a members-only part of the reports), as a count of days for each of the two kinds. We use it to see how the apps are used and where the plan is unclear. It names no child, unit or answer, and is deleted with your account.</li>
           <li>How your family signed up (the email form after a lesson, the sign-up form or Google), as one word kept with your family. We use it to see which way of signing up works. It names no child, unit or answer, and is deleted with your account.</li>
           <li>Referrals: a referral code for your family, and, if you signed up through a friend’s link, which family’s code you used. A parent can’t see who used their code, only how many families joined and how many free months that earned.</li>
+          <li>A record of important changes on your account: signing in and out, a new password, adding, changing or removing a child, inviting or removing another adult, US permission, and deleting the account. Each entry has the date, which adult was signed in and the kind of device (such as “iPad”), never where you were. We use it to answer “who changed this?” and keep it for {ACTIVITY_DAYS} days. It is deleted with your account.</li>
           <li>If you make an assistant token (Parent area, teacher account or admin panel), we keep a one-way scramble of that token, which kind of account it is for, whether it can make changes (only our own staff can make one that does), when it was made and last used, and when it expires (90 days). We never keep the token itself. It is deleted when you stop it, when you delete the account, and, for a parent token, when a US parent withdraws consent.</li>
         </ul>
         <p>
@@ -92,7 +95,7 @@ export default async function PrivacyPage() {
           <strong>Who sees it:</strong> the teacher who owns the class sees each student’s first name, avatar, grade and practice results on the units they assigned. The owner can invite other teachers by email to co-teach the class, and each invited teacher has to accept first. Co-teachers see the same information and can assign units, add students and print login cards; only the owner can close the class, delete a student or manage co-teachers, and a co-teacher can leave at any time. Teachers can also ask the class a live multiple-choice question; we keep which answer each student tapped for one day, so the teacher can see the answers come in, and it never counts toward practice results. A teacher can also turn on a Monday email about their classes, sent only to their own confirmed address: the same first names and results on the assigned units, as homework done and not started and students to check in with. If a teacher makes an assistant token, the assistant they connect can read those same class results. Class join codes and student login codes are never included. Nobody else, including other teachers and other students, sees it. We send no email to student accounts, show no ads and never use their information for anything but running {APP_NAME}.
         </p>
         <p>
-          <strong>Deleting it:</strong> when a teacher removes a student or closes a class, the related students’ accounts and practice history are deleted from our live systems straight away. When the owner of a class deletes their account, the class and its students are deleted straight away too, unless the class has a co-teacher: then the class passes to the co-teacher who has taught it longest, who could already see everything in it, and the students keep their accounts. A student’s device is cleared when they sign out.
+          <strong>Deleting it:</strong> when a teacher removes a student or closes a class, the related students’ accounts and practice history are deleted from our live systems straight away. When the owner of a class deletes their account, the account is locked straight away, the class’s students can’t sign in, and the class and its students are erased {DELETE_GRACE_DAYS} days later, unless the class has a co-teacher: then the class passes to the co-teacher who has taught it longest, who could already see everything in it, and the students keep their accounts. A student’s device is cleared when they sign out.
         </p>
         <p>
           Classes with no sign-in by the owner, a co-teacher, a linked family or a class student for 11 months receive a warning email to the owner and co-teachers. After 12 months without a sign-in, we delete the class, its assignments and class-account student data (and the co-teacher links) automatically. A parent-linked child is unlinked, but their family account and practice history stay. Backups expire on the database provider’s schedule.
@@ -115,6 +118,9 @@ export default async function PrivacyPage() {
         </p>
         <p>
           Once your email is confirmed, we may now and then send you news and tips: new features, ideas to try at home, or an offer. These can greet your child by first name, are sent only to you, and you can turn them off at any time under Account &amp; sync or with the unsubscribe link in each one. For each email we send to your account we keep a short record of which kind it was, when it went and whether it was delivered, bounced or marked as spam (reported to us by our email provider), never its contents, so we can stop emailing an address that doesn’t work. Our email provider also records whether each email was opened and which links in it were clicked (it adds a tiny image to the email and sends links through its own address first), and we use that to see which emails are useful. Turning off images in your email app stops the open count. If you email us, our email provider keeps your message and we keep only whether we have answered it.
+        </p>
+        <p>
+          When you ask us for help, or something looks broken, one of the few people who run {APP_NAME} may open your account to see what you see, including your children’s progress. They can only look: nothing can be changed that way. They have to write down why, each time is recorded, and while it is open it shows in your list of signed-in devices as “Our support team (view only)”.
         </p>
         <p>We don’t use children’s information for advertising or to build profiles for any other purpose.</p>
       </Section>
@@ -143,6 +149,9 @@ export default async function PrivacyPage() {
           <li>
             <strong>Our hosting and database providers</strong>, which store the account and progress data described above on our behalf. Our servers and our database are in Virginia, United States. Some other service providers above, such as Stripe, Resend, Anthropic and Sentry, may also process limited information outside Canada.
           </li>
+          <li>
+            <strong>GitHub Actions and Cloudflare R2</strong> help us recover lost data. A temporary GitHub runner reads account and practice records and encrypts the backup before storing it in a private Cloudflare bucket in North America. We keep the recovery key separately. Backup copies expire within 90 days.
+          </li>
         </ul>
         <p>
           We may also disclose information if the law requires it, or to protect the safety of a child or our service. If {APP_NAME} is ever sold or merged, your information would stay protected by this policy unless you agree to a change.
@@ -163,7 +172,7 @@ export default async function PrivacyPage() {
           <strong>How you give consent.</strong> Before your children’s information is synced to our servers, the Parent area shows you this notice and asks you to tick that you agree. Until you do, their progress stays on your device only. When you agree, we email you a confirmation, and we email you again a day or more later, each time with a link to withdraw (the “email plus” method). If you subscribe to a paid plan, the payment also counts as your consent.
         </p>
         <p>
-          <strong>How long we keep it.</strong> We keep a child’s information while your account is open and it is needed to run the app for your family. When you delete a child, delete your account or withdraw consent, we delete the children’s information from our live systems straight away. Read-only report links you create expire after 30 days. Classes with no sign-in for 12 months are deleted, as described under “Schools and classes”. Backups expire on our database provider’s schedule.
+          <strong>How long we keep it.</strong> We keep a child’s information while your account is open and it is needed to run the app for your family. When you delete a child or withdraw consent, we delete the children’s information from our live systems straight away. When you delete your account, we lock it straight away and erase it {DELETE_GRACE_DAYS} days later. Read-only report links you create expire after 30 days. Classes with no sign-in for 12 months are deleted, as described under “Schools and classes”. Copies in our backups are gone within 90 days.
         </p>
         <p>
           <strong>Your rights as a parent.</strong> You can review your children’s information (download it as a file from the Parent area under Account), have it deleted (delete a child, or your account), and refuse further collection or use at any time by withdrawing consent in the Parent area or with the link in our confirmation emails. Withdrawing deletes the children’s information from our servers and stops syncing; the app keeps working on your device. You can also email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
@@ -203,7 +212,7 @@ export default async function PrivacyPage() {
             <strong>Erase this device:</strong> remove everything saved on the device you’re using.
           </li>
           <li>
-            <strong>Delete your account:</strong> permanently delete your account, your children’s profiles and all of their progress from our servers.
+            <strong>Delete your account:</strong> we lock your account straight away, and {DELETE_GRACE_DAYS} days later we permanently erase it, your children’s profiles and all of their progress from our servers. If you change your mind within those {DELETE_GRACE_DAYS} days, write to us and we’ll bring it back. To have it erased sooner, write to us too.
           </li>
         </ul>
         <p>
@@ -213,7 +222,7 @@ export default async function PrivacyPage() {
 
       <Section title="How long we keep it">
         <p>
-          We keep account and progress data while your account is open, and we don’t keep a child’s information once it is no longer needed for that purpose. When you delete your account, we delete your family’s data from our live systems straight away. Attempt counters for sign-in expire within minutes, and error reports are kept by Sentry for a short period under its own settings. Stripe keeps its payment records under its own policy, and deleting your account here does not cancel a paid subscription, so cancel it first under Subscription. Copies in backups are removed on a regular cycle, and billing records may be kept for as long as tax and accounting law requires.
+          We keep account and progress data while your account is open, and we don’t keep a child’s information once it is no longer needed for that purpose. When you delete your account, we lock it straight away, so nobody can sign in and nothing is synced or shared, and we erase your family’s data from our live systems {DELETE_GRACE_DAYS} days later. The wait is there so an account deleted by mistake, or by someone else, can be brought back. Attempt counters for sign-in expire within minutes, and error reports are kept by Sentry for a short period under its own settings. Stripe keeps its payment records under its own policy, and deleting your account stops a paid subscription from renewing. Copies in our backups are gone within 90 days, and billing records may be kept for as long as tax and accounting law requires.
         </p>
       </Section>
 

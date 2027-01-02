@@ -258,10 +258,16 @@ describe("AdminApp users", () => {
     expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "override", key: "shop", enabled: null });
   });
 
-  it("deletes an account only after the email is typed, then goes back to the list", async () => {
-    asAdmin((url) => {
+  it("deletes an account only after the email is typed, then offers to restore it or erase it now", async () => {
+    let deleteAt: number | null = null;
+    asAdmin((url, method, body) => {
+      if (url === "/api/admin/users/" && method === "POST") {
+        const { action } = body as { action: string };
+        deleteAt = action === "delete" ? Date.UTC(2027, 0, 12, 12) : action === "restore" ? null : deleteAt;
+        return { ok: true };
+      }
       if (url === "/api/admin/users/?q=") return { users: [{ familyId: "fam-1", email: "pat@example.com", createdAt: 1, plan: "trial", trialEndsAt: 1, accessUntil: null, subscriptionStatus: null }] };
-      if (url === "/api/admin/users/?id=fam-1") return family({ family: { ...family().family, accessUntil: null, subscriptionStatus: null, discountCode: null }, children: [], redemptions: [], experiments: {}, sees: { premium: false, paid: false, trialDaysLeft: 0, flags: [] }, notes: [] });
+      if (url === "/api/admin/users/?id=fam-1") return family({ family: { ...family().family, deleteAt, accessUntil: null, subscriptionStatus: null, discountCode: null }, children: [], redemptions: [], experiments: {}, sees: { premium: false, paid: false, trialDaysLeft: 0, flags: [] }, notes: [] });
     });
     const user = await openTab("Users");
     await user.click(await screen.findByRole("button", { name: "pat@example.com" }));
@@ -273,7 +279,20 @@ describe("AdminApp users", () => {
     await user.type(screen.getByLabelText("Type the account's email to confirm"), "pat@example.com");
     await user.click(del);
     expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "delete", confirm: "pat@example.com" });
-    expect(await screen.findByText("The account and all its data were deleted.")).toBeInTheDocument();
+    expect(await screen.findByText("Deleted. You can restore it until it is erased.")).toBeInTheDocument();
+    expect(await screen.findByText(/Nobody can sign in, and everything is erased on/)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "View as This Family" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Restore Account" }));
+    expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "restore" });
+    expect(await screen.findByText("Restored. They can sign in again.")).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Type the account's email to confirm"), "pat@example.com");
+    await user.click(await screen.findByRole("button", { name: "Delete Account" }));
+    await user.type(screen.getByLabelText("Type the account's email to confirm"), "pat@example.com");
+    await user.click(await screen.findByRole("button", { name: "Erase Now" }));
+    expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "erase", confirm: "pat@example.com" });
+    expect(await screen.findByText("The account and all its data were erased.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Back to Users" }));
     expect(await screen.findByRole("heading", { name: "Users" })).toBeInTheDocument();
   });
@@ -290,7 +309,47 @@ describe("AdminApp users", () => {
     await user.type(await screen.findByLabelText("Type the account's email to confirm"), "wrong@example.com");
     await user.click(screen.getByRole("button", { name: "Delete Account" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("The email doesn't match.");
-    expect(screen.queryByText("The account and all its data were deleted.")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Deleted\./)).not.toBeInTheDocument();
+  });
+
+  it("resets one child's progress only with RESET typed", async () => {
+    asAdmin((url) => {
+      if (url === "/api/admin/users/?q=") return { users: [{ familyId: "fam-1", email: "pat@example.com", createdAt: 1, plan: "trial", trialEndsAt: 1, accessUntil: null, subscriptionStatus: null }] };
+      if (url === "/api/admin/users/?id=fam-1") return family();
+    });
+    const user = await openTab("Users");
+    await user.click(await screen.findByRole("button", { name: "pat@example.com" }));
+    await user.click(await screen.findByRole("button", { name: "Danger" }));
+    await user.selectOptions(screen.getByLabelText("Child"), "kid-b");
+    expect(screen.getByRole("button", { name: "Reset Progress" })).toBeDisabled();
+    await user.type(screen.getByLabelText("Type RESET to confirm"), "RESET");
+    await user.click(screen.getByRole("button", { name: "Reset Progress" }));
+    expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "reset-progress", profileId: "kid-b", confirm: "RESET" });
+    expect(await screen.findByText(/Progress reset\./)).toBeInTheDocument();
+  });
+
+  it("shows who did what on the account, and makes a view-only link with a reason", async () => {
+    asAdmin((url, method) => {
+      if (url === "/api/admin/users/" && method === "POST") return { ok: true, url: "https://example.com/account/view-as/#abc" };
+      if (url === "/api/admin/users/?q=") return { users: [{ familyId: "fam-1", email: "pat@example.com", createdAt: 1, plan: "trial", trialEndsAt: 1, accessUntil: null, subscriptionStatus: null }] };
+      if (url === "/api/admin/users/?id=fam-1") return family({ accountActivity: [
+        { at: 2, action: "child-removed", who: "sam@example.com", staff: false, device: "iPad", session: "ab12", child: "Maya", detail: { profileId: "kid-a" } },
+        { at: 1, action: "account.restore", who: "owner@example.com", staff: true, device: null, session: null, child: null, detail: null },
+      ] });
+    });
+    const user = await openTab("Users");
+    await user.click(await screen.findByRole("button", { name: "pat@example.com" }));
+    const list = await screen.findByRole("list", { name: "Account activity" });
+    const [removed, restored] = within(list).getAllByRole("listitem");
+    expect(removed).toHaveTextContent(/Removed Maya.*sam@example\.com · iPad · sign-in ab12/);
+    expect(restored).toHaveTextContent(/Restored the account.*owner@example\.com \(our staff\)/);
+
+    const make = screen.getByRole("button", { name: "Make Link" });
+    expect(make).toBeDisabled();
+    await user.type(screen.getByLabelText("Why are you viewing it?"), "reports look empty");
+    await user.click(make);
+    expect(sent("/api/admin/users/", "POST")).toEqual({ familyId: "fam-1", action: "view-as", reason: "reports look empty" });
+    expect(await screen.findByLabelText(/Open this in a private window/)).toHaveValue("https://example.com/account/view-as/#abc");
   });
 
   it("shows why a family couldn't be loaded", async () => {

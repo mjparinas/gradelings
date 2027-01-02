@@ -68,9 +68,17 @@ function open(): Promise<IDBDatabase | null> {
         const db = req.result;
         if (timedOut) {
           // Open finished after we gave up: wire the real database back in and flush anything written to memory.
-          attach(db);
-          dbPromise = Promise.resolve(db);
-          void withTimeout(copyLegacyDatabase(db), LEGACY_COPY_TIMEOUT_MS).then(() => flushMemoryToDb(db));
+          // Memory stays in use until everything in it has been merged, so nothing written meanwhile is lost.
+          void withTimeout(copyLegacyDatabase(db), LEGACY_COPY_TIMEOUT_MS)
+            .then(() => flushMemoryToDb(db))
+            .then(
+              () => {
+                attach(db);
+                dbPromise = Promise.resolve(db);
+                lateOpen?.();
+              },
+              () => db.close(), // Couldn't merge: carry on in memory rather than risk what is saved.
+            );
           return;
         }
         clearTimeout(timer);
@@ -196,36 +204,89 @@ async function copyLegacyDatabase(db: IDBDatabase): Promise<void> {
   if (readyToDrop) indexedDB.deleteDatabase(LEGACY_DB_NAME);
 }
 
-/** Best-effort copy of in-memory fallbacks into IndexedDB after a late open succeeds. */
+let lateOpen: (() => void) | null = null;
+/** Called once the database has opened late and holds everything from memory: what the app read at the start was empty, so it must read again. */
+export function onLateOpen(fn: () => void): void {
+  lateOpen = fn;
+}
+
+interface Dated {
+  updatedAt?: number;
+}
+const newer = <T extends Dated>(saved: T | undefined, mine: T): T => (saved && (saved.updatedAt ?? 0) >= (mine.updatedAt ?? 0) ? saved : mine);
+
+/**
+ * What to keep when a value is both on the device and in the memory the app fell back to. The app started empty, so its
+ * family, PIN and device id are blanks made up for this visit: what was saved wins, except for children and settings
+ * added since (merged one by one) and a sign-in made since.
+ */
+export function mergeLateKV(saved: ReadonlyMap<string, unknown>, mine: ReadonlyMap<string, unknown>): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  const signedIn = Boolean((mine.get("family") as { account?: unknown } | undefined)?.account);
+  for (const [key, value] of mine) {
+    const old = saved.get(key);
+    if (old === undefined || old === null) {
+      out.set(key, value);
+    } else if (key === "profiles") {
+      const byId = new Map((old as (Dated & { id: string })[]).map((p) => [p.id, p]));
+      for (const p of value as (Dated & { id: string })[]) byId.set(p.id, newer(byId.get(p.id), p));
+      out.set(key, [...byId.values()]);
+    } else if (key === "settings") {
+      const merged = { ...(old as Record<string, Dated>) };
+      for (const [id, s] of Object.entries(value as Record<string, Dated>)) merged[id] = newer(merged[id], s);
+      out.set(key, merged);
+    } else if (key === "sync") {
+      const dirty = (v: unknown) => (v as { dirtyProfiles?: string[] }).dirtyProfiles ?? [];
+      out.set(key, { ...(signedIn ? (value as object) : (old as object)), dirtyProfiles: [...new Set([...dirty(old), ...dirty(value)])] });
+    } else if (key === "family" && signedIn) {
+      out.set(key, value);
+    }
+  }
+  return out;
+}
+
+/** Moves the in-memory fallback into IndexedDB after a late open, adding to what is saved there and never replacing it. */
 async function flushMemoryToDb(db: IDBDatabase): Promise<void> {
-  if (!memory.kv.size && !memory.events.size) return;
-  const kv = [...memory.kv.entries()];
-  const events = [...memory.events.values()];
   try {
-    if (kv.length) {
-      await run(db, ["kv"], "readwrite", (t) => {
-        const store = t.objectStore("kv");
-        for (const [key, value] of kv) store.put(value, key);
-      });
-    }
-    if (events.length) {
-      await run(db, ["events"], "readwrite", (t) => {
-        const store = t.objectStore("events");
-        for (const row of events) {
-          const get = store.get(row.id);
-          get.onsuccess = () => {
-            const existing = get.result as StoredEvent | undefined;
-            if (!existing) store.put(row);
-            else if (!existing.synced && row.synced) store.put(row);
+    // Again until it is empty: the app may save something while the last round is being written.
+    while (memory.kv.size || memory.events.size) {
+      const kv = new Map(memory.kv);
+      const events = [...memory.events.values()];
+      if (kv.size) {
+        await run(db, ["kv"], "readwrite", (t) => {
+          const store = t.objectStore("kv");
+          const saved = new Map<string, unknown>();
+          const keys = [...kv.keys()];
+          const read = (i: number) => {
+            const get = store.get(keys[i]);
+            get.onsuccess = () => {
+              saved.set(keys[i], get.result);
+              if (i + 1 < keys.length) return read(i + 1);
+              for (const [key, value] of mergeLateKV(saved, kv)) store.put(value, key);
+            };
           };
-        }
-      });
+          read(0);
+        });
+      }
+      if (events.length) {
+        await run(db, ["events"], "readwrite", (t) => {
+          const store = t.objectStore("events");
+          for (const row of events) {
+            const get = store.get(row.id);
+            get.onsuccess = () => {
+              const existing = get.result as StoredEvent | undefined;
+              if (!existing) store.put(row);
+              else if (!existing.synced && row.synced) store.put(row);
+            };
+          }
+        });
+      }
+      for (const [key, value] of kv) if (memory.kv.get(key) === value) memory.kv.delete(key);
+      for (const row of events) if (memory.events.get(row.id) === row) memory.events.delete(row.id);
     }
-    memory.kv.clear();
-    memory.events.clear();
   } catch (err) {
-    if (!isStorageFull(err)) throw err;
-    reportStorageFull();
+    if (isStorageFull(err)) reportStorageFull();
+    throw err;
   }
 }
 

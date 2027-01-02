@@ -326,10 +326,57 @@ describe("users", () => {
     await dbm.run("INSERT INTO flag_overrides (key, family_id, enabled, created_at) VALUES ('shop', ?, 0, 1)", [doomed.familyId]);
     expect((await act({ familyId: doomed.familyId, action: "delete", confirm: "parent@example.com" })).status).toBe(400);
     expect((await act({ familyId: admin.familyId, action: "delete", confirm: ADMIN_EMAIL })).status).toBe(400);
+    // Nothing can be erased that wasn't deleted first.
+    expect((await act({ familyId: doomed.familyId, action: "erase", confirm: "doomed@example.com" })).status).toBe(400);
     expect((await act({ familyId: doomed.familyId, action: "delete", confirm: " Doomed@Example.com " })).status).toBe(200);
+    // Locked, with everything kept until the wait is over.
+    expect((await me.GET(req("/api/auth/me/", "GET", undefined, doomed.cookie))).status).toBe(401);
+    expect(await dbm.query("SELECT id FROM parents WHERE family_id = ?", [doomed.familyId])).toHaveLength(1);
+    expect((await act({ familyId: doomed.familyId, action: "delete", confirm: "doomed@example.com" })).status).toBe(400);
+    const listed = (await (await as(admin.cookie).get(users, "/api/admin/users/?type=deleted")).json()).users as { familyId: string; deleteAt: number }[];
+    expect(listed.map((u) => u.familyId)).toEqual([doomed.familyId]);
+    expect(Math.round((listed[0].deleteAt - Date.now()) / 86_400_000)).toBe(10);
+
+    expect((await act({ familyId: doomed.familyId, action: "erase", confirm: "parent@example.com" })).status).toBe(400);
+    expect((await act({ familyId: doomed.familyId, action: "erase", confirm: "doomed@example.com" })).status).toBe(200);
     expect(await dbm.query("SELECT id FROM parents WHERE family_id = ?", [doomed.familyId])).toEqual([]);
     expect(await dbm.query("SELECT key FROM flag_overrides WHERE family_id = ?", [doomed.familyId])).toEqual([]);
-    expect((await me.GET(req("/api/auth/me/", "GET", undefined, doomed.cookie))).status).toBe(401);
+  });
+
+  it("restores a deleted account as it was", async () => {
+    const back = await account("back@example.com");
+    expect((await act({ familyId: back.familyId, action: "restore" })).status).toBe(400);
+    expect((await act({ familyId: back.familyId, action: "delete", confirm: "back@example.com" })).status).toBe(200);
+    expect((await login.POST(req("/api/auth/login/", "POST", { email: "back@example.com", password: "correct horse" }))).status).not.toBe(200);
+    expect((await act({ familyId: back.familyId, action: "restore" })).status).toBe(200);
+    expect((await login.POST(req("/api/auth/login/", "POST", { email: "back@example.com", password: "correct horse" }))).status).toBe(200);
+    expect((await detail(back.familyId)).family.deleteAt).toBeNull();
+    // Gone again so the counts in later tests stay as they were.
+    await act({ familyId: back.familyId, action: "delete", confirm: "back@example.com" });
+    await act({ familyId: back.familyId, action: "erase", confirm: "back@example.com" });
+  });
+
+  it("resets one child's practice only with the word typed, and leaves a brother or sister alone", async () => {
+    const t = Date.now() - 60_000;
+    for (const id of ["reset-me", "leave-me"]) {
+      await dbm.run("INSERT INTO profiles (id, family_id, data, updated_at) VALUES (?, ?, ?, ?)", [id, parent.familyId, JSON.stringify({ id, name: "Kid", grade: "3", updatedAt: t }), t]);
+      await dbm.run("INSERT INTO events (id, family_id, profile_id, t, data) VALUES (?, ?, ?, ?, '{}')", [`ev-${id}`, parent.familyId, id, t]);
+    }
+    expect((await act({ familyId: parent.familyId, action: "reset-progress", profileId: "reset-me" })).status).toBe(400);
+    expect((await act({ familyId: parent.familyId, action: "reset-progress", profileId: "someone-elses", confirm: "RESET" })).status).toBe(404);
+    expect((await act({ familyId: parent.familyId, action: "reset-progress", profileId: "reset-me", confirm: "RESET" })).status).toBe(200);
+    expect((await dbm.query<{ id: string }>("SELECT id FROM events WHERE family_id = ? AND profile_id IN ('reset-me', 'leave-me')", [parent.familyId])).map((r) => r.id)).toEqual(["ev-leave-me"]);
+    const row = (await dbm.query<{ data: string; updated_at: number }>("SELECT data, updated_at FROM profiles WHERE id = 'reset-me'"))[0];
+    const stored = JSON.parse(row.data) as { resetAt: number; updatedAt: number; name: string };
+    // A device takes the reset because the record is newer than its own.
+    expect(stored.name).toBe("Kid");
+    expect(stored.resetAt).toBeGreaterThan(t);
+    expect(stored.updatedAt).toBe(Number(row.updated_at));
+    expect(stored.updatedAt).toBeGreaterThan(t);
+    for (const id of ["reset-me", "leave-me"]) {
+      await dbm.run("DELETE FROM events WHERE profile_id = ?", [id]);
+      await dbm.run("DELETE FROM profiles WHERE id = ?", [id]);
+    }
   });
 });
 
@@ -487,6 +534,7 @@ describe("codes, reports, stats and the change log", () => {
 
     // Deleting the family keeps the money in the totals but unlinks it.
     expect((await as(admin.cookie).send(users, "POST", "/api/admin/users/", { familyId: payer.familyId, action: "delete", confirm: "payer@example.com" })).status).toBe(200);
+    expect((await as(admin.cookie).send(users, "POST", "/api/admin/users/", { familyId: payer.familyId, action: "erase", confirm: "payer@example.com" })).status).toBe(200);
     expect(await dbm.query("SELECT family_id FROM payments")).toEqual([{ family_id: null }]);
     s = await (await as(admin.cookie).get(stats, "/api/admin/stats/")).json();
     expect(s.revenue.thisMonth).toBe(999);
@@ -638,11 +686,11 @@ describe("codes, reports, stats and the change log", () => {
   it("records every change with who made it", async () => {
     const entries = (await (await as(admin.cookie).get(auditLog, "/api/admin/audit/")).json()).entries as { admin: string; action: string; detail: string | null }[];
     const actions = new Set(entries.map((e) => e.action));
-    for (const a of ["flag.set", "user.override", "experiment.create", "experiment.start", "experiment.stop", "experiment.delete", "user.extend-trial", "user.grant-access", "user.remove-access", "user.grant-school", "user.remove-school", "user.verify-email", "user.sign-out", "user.delete", "code.create", "code.disable", "reports.clear", "stats.costs"]) {
+    for (const a of ["flag.set", "user.override", "experiment.create", "experiment.start", "experiment.stop", "experiment.delete", "user.extend-trial", "user.grant-access", "user.remove-access", "user.grant-school", "user.remove-school", "user.verify-email", "user.sign-out", "account.delete", "account.restore", "account.erase", "child.reset", "code.create", "code.disable", "reports.clear", "stats.costs"]) {
       expect(actions.has(a), a).toBe(true);
     }
     expect(entries.every((e) => e.admin === ADMIN_EMAIL)).toBe(true);
-    expect(entries.find((e) => e.action === "user.delete")!.detail).not.toContain("doomed");
+    expect(JSON.stringify(entries.filter((e) => e.action.startsWith("account.")))).not.toContain("doomed");
   });
 });
 
@@ -704,6 +752,7 @@ describe("support role", () => {
     const logged = await dbm.query<{ detail: string | null }>("SELECT detail FROM admin_audit WHERE action = 'user.add-note'");
     expect(JSON.stringify(logged)).not.toContain("secret detail");
     await as(admin.cookie).send(users, "POST", "/api/admin/users/", { familyId: gone.familyId, action: "delete", confirm: "notes-gone@example.com" });
+    await as(admin.cookie).send(users, "POST", "/api/admin/users/", { familyId: gone.familyId, action: "erase", confirm: "notes-gone@example.com" });
     expect((await dbm.query("SELECT 1 FROM family_notes WHERE family_id = ?", [gone.familyId])).length).toBe(0);
   });
 });

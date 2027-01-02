@@ -1,3 +1,4 @@
+import { recordActivity } from "@/server/activity";
 import { appOrigin, clearCookie, error, getSession, json, rateLimited, readJson, sameOrigin } from "@/server/auth";
 import { sendEmail } from "@/server/email";
 import { familyInviteEmail } from "@/server/emailTemplates";
@@ -26,6 +27,7 @@ export async function POST(req: Request) {
   if (email === session.email.toLowerCase()) return error(400, "That's your own email address.");
   const made = await createAdultInvite(session.familyId, session.parentId, email);
   if ("error" in made) return error(409, made.error);
+  await recordActivity(req, session, "adult-invited");
   await sendEmail(familyInviteEmail(email, appOrigin(req), made.token, session.email));
   return json({ ok: true, ...(await listAdults(session.familyId)) });
 }
@@ -50,6 +52,7 @@ export async function DELETE(req: Request) {
   const gone = await removeAdult(session.familyId, id);
   if (!gone) return error(404, "That adult isn't in this family.");
   if (id === session.parentId) return json({ ok: true }, { cookie: clearCookie() });
+  await recordActivity(req, session, "adult-removed");
   return json({ ok: true, ...(await listAdults(session.familyId)) });
 }
 

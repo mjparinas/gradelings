@@ -31,7 +31,7 @@ export async function GET(req: Request) {
   const account = await accountForGoogle(profile, { trialEndsAt: state.trialEndsAt, referral: state.referral, teacher: state.from === "teachers" });
   if (!account.ok) return fail(account.reason);
 
-  const { token, maxAge } = await createSession(account.parentId, account.familyId, req);
+  const { token, maxAge } = await createSession(account.parentId, account.familyId, req, { how: "Google" });
   // A heads-up for the parent; a failed email never blocks signing in.
   const origin = appOrigin(req);
   if (account.linked) await sendEmail(googleLinkedEmail(account.email, origin));

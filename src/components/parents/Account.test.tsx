@@ -377,16 +377,18 @@ describe("AccountPage signed in", () => {
       JSON.parse(String(init!.body)).password === "right-password" ? json({}) : json({ error: "That password isn't right." }, 403);
     render(<AccountPage onBilling={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Delete my account…" }));
-    const dialog = screen.getByRole("dialog", { name: "Delete everything?" });
-    expect(dialog).toHaveTextContent("This can't be undone.");
+    expect(screen.getByRole("dialog", { name: "Delete your account?" })).toHaveTextContent("We keep the account locked for 10 days");
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "wrong" } });
-    await userEvent.click(screen.getByRole("button", { name: "Yes, delete my account" }));
+    // The password alone isn't enough.
+    expect(screen.getByRole("button", { name: "Delete my account" })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Type “delete my account” to confirm"), { target: { value: "delete my account" } });
+    await userEvent.click(screen.getByRole("button", { name: "Delete my account" }));
     expect(await screen.findByText("That password isn't right.")).toBeInTheDocument();
     expect(h.push).not.toHaveBeenCalled();
     expect(useStore.getState().family.account).toBeDefined();
 
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "right-password" } });
-    await userEvent.click(screen.getByRole("button", { name: "Yes, delete my account" }));
+    await userEvent.click(screen.getByRole("button", { name: "Delete my account" }));
     await waitFor(() => expect(h.push).toHaveBeenCalledWith("/play/"));
     expect(useStore.getState().family.account).toBeUndefined();
   });
@@ -403,11 +405,30 @@ describe("AccountPage signed in", () => {
     expect(bodyOf("POST", "/api/auth/forgot/")).toEqual({ email: "parent@example.com" });
 
     await userEvent.click(screen.getByRole("button", { name: "Delete my account…" }));
-    expect(screen.getByRole("dialog", { name: "Delete everything?" })).toHaveTextContent("Type your email address to confirm.");
-    fireEvent.change(screen.getByLabelText("Email address"), { target: { value: "parent@example.com" } });
-    await userEvent.click(screen.getByRole("button", { name: "Yes, delete my account" }));
+    fireEvent.change(await screen.findByLabelText("Email address"), { target: { value: "parent@example.com" } });
+    fireEvent.change(screen.getByLabelText("Type “delete my account” to confirm"), { target: { value: "delete my account" } });
+    await userEvent.click(screen.getByRole("button", { name: "Delete my account" }));
     await waitFor(() => expect(h.push).toHaveBeenCalledWith("/play/"));
-    expect(bodyOf("DELETE", "/api/account/")).toEqual({ email: "parent@example.com" });
+    expect(bodyOf("DELETE", "/api/account/")).toEqual({ phrase: "delete my account", email: "parent@example.com" });
+  });
+
+  it("says whose practice goes, and that it is only on this device for a US family that hasn't given permission", async () => {
+    useStore.setState((s) => ({ family: { ...s.family, country: "US", consentAt: undefined } }));
+    useStore.getState().addProfile({ name: "Maya", avatar: "ollie", colour: "#fff", grade: "3", framework: "us-fl" });
+    useStore.getState().addProfile({ name: "Ben", avatar: "ollie", colour: "#fff", grade: "3", framework: "us-fl" });
+    render(<AccountPage onBilling={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Delete my account…" }));
+    const dialog = screen.getByRole("dialog", { name: "Delete your account?" });
+    expect(dialog).toHaveTextContent("This deletes Maya and Ben’s practice");
+    expect(dialog).toHaveTextContent("saved only on this device");
+    expect(dialog).not.toHaveTextContent("10 days");
+  });
+
+  it("tells a second adult that only their own sign-in goes", async () => {
+    useStore.setState((s) => ({ family: { ...s.family, account: { ...s.family.account!, adult: true } } }));
+    render(<AccountPage onBilling={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Delete my account…" }));
+    expect(screen.getByRole("dialog", { name: "Leave this family?" })).toHaveTextContent("The children and their progress stay");
   });
 
   it("closes the delete dialog on Cancel without calling the server", async () => {

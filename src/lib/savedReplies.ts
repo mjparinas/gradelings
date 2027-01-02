@@ -1,3 +1,4 @@
+import { DELETE_GRACE_DAYS } from "./accountDeletion";
 import { APP_NAME } from "./brand";
 import { FREE_UNITS_PER_COURSE, MAX_CHILDREN, REFUND_DAYS } from "./plan";
 
@@ -24,7 +25,7 @@ export const DEFAULT_REPLIES: SavedReply[] = [
   {
     id: "delete-account",
     title: "Deleting an account",
-    body: "You can delete your account and everything in it any time: Parent area, Account, then Delete account. It removes every child's progress for good and cancels any subscription.\n\nIf you'd rather I do it for you, just reply to confirm and I'll take care of it.",
+    body: `You can delete your account any time: Parent area, Account, then Delete my account. It locks straight away and any subscription stops renewing. Everything in it, every child's progress included, is erased for good ${DELETE_GRACE_DAYS} days later, so if you change your mind before then, just tell me and I'll bring it back.\n\nIf you'd rather I do it for you, reply to confirm and I'll take care of it.`,
   },
   {
     id: "thanks",

@@ -72,6 +72,40 @@ export async function cancelSubscriptions(customer: string): Promise<number> {
   return cancelled;
 }
 
+/** Statuses that will charge again and can be told to end with the time already paid for. */
+const RENEWS = new Set(["active", "trialing"]);
+
+/**
+ * Makes sure nothing more is charged while an account waits in the delete queue. A running subscription is set to end
+ * with its paid time; its id is returned so restoring the account can undo that. One the parent had already cancelled
+ * is left alone, and one in trouble (a failed payment, paused) ends now. If a call fails, the ones already changed are
+ * put back and this throws.
+ */
+export async function stopRenewals(customer: string): Promise<string[]> {
+  const subs: { id: string; status: string; cancel_at_period_end?: boolean; cancel_at?: number | null }[] = [];
+  for (;;) {
+    const params = new URLSearchParams({ customer, status: "all", limit: "100" });
+    if (subs.length) params.set("starting_after", subs[subs.length - 1].id);
+    const page = await stripeGet<{ data?: typeof subs; has_more?: boolean }>(`subscriptions?${params}`);
+    subs.push(...(page.data ?? []));
+    if (!page.has_more || !page.data?.length) break;
+  }
+  const live = subs.filter((s) => s.status !== "canceled" && s.status !== "incomplete_expired");
+  const stopped: string[] = [];
+  try {
+    for (const s of live.filter((x) => RENEWS.has(x.status) && !x.cancel_at_period_end && !x.cancel_at)) {
+      await setCancelAtPeriodEnd(s.id, true);
+      stopped.push(s.id);
+    }
+    // Last, because this can't be undone.
+    for (const s of live.filter((x) => !RENEWS.has(x.status))) await cancelSubscriptionNow(s.id);
+  } catch (e) {
+    for (const id of stopped) await setCancelAtPeriodEnd(id, false).catch((x: Error) => console.error("[stripe] could not turn renewal back on", x.message));
+    throw e;
+  }
+  return stopped;
+}
+
 export interface CheckoutOptions {
   interval: "month" | "year";
   familyId: string;

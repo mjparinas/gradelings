@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { changePassword, deleteAccount, emailSignInLink, forgotPassword, loadSecurity, signOutDevices, type DeviceSession, refreshAccount, resendVerification, signIn, signOut, signUp, type BillingInfo } from "@/lib/account";
+import { changePassword, emailSignInLink, forgotPassword, loadSecurity, signOutDevices, type DeviceSession, refreshAccount, resendVerification, signIn, signOut, signUp, type BillingInfo } from "@/lib/account";
+import { DELETE_GRACE_DAYS } from "@/lib/accountDeletion";
 import * as localdb from "@/lib/localdb";
 import { go, useRoute } from "@/lib/router";
 import { useLocale } from "@/lib/say";
@@ -11,10 +11,10 @@ import { useMagicLinkOn } from "@/lib/magicLink";
 import { savedReferralCode } from "@/lib/referral";
 import { knownParent } from "@/lib/parentHint";
 import { syncNow } from "@/lib/sync";
-import { Dialog } from "../ui";
 import { GoogleButton, useGoogleError } from "../GoogleButton";
 import { emailChoice, emailPatch, type EmailChoice, type EmailPrefs } from "@/lib/settingChoices";
 import { AdultsPanel } from "./Adults";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
 import { Choice, PageTitle, Panel } from "./common";
 import { FirstChild } from "./FirstChild";
 import { ParentPin } from "./ParentPin";
@@ -330,16 +330,6 @@ export function AccountPage({ onBilling }: { onBilling: (b: BillingInfo | null) 
   const [returning] = useState(() => query.get("mode") === "signin" || knownParent());
   const [pending, setPending] = useState<number | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [error, setError] = useState("");
-  // An account made with Google has no password, so deleting it asks for the email address instead.
-  const [passwordSet, setPasswordSet] = useState(true);
-  const router = useRouter();
-
-  const signedIn = Boolean(account);
-  useEffect(() => {
-    if (signedIn) void loadSecurity().then((d) => setPasswordSet(d.hasPassword), () => undefined);
-  }, [signedIn]);
 
   useEffect(() => {
     void localdb.unsyncedEvents(5000).then((e) => setPending(e.length));
@@ -406,7 +396,7 @@ export function AccountPage({ onBilling }: { onBilling: (b: BillingInfo | null) 
               <p className="mb-3 font-read text-ink-soft">
                 {account.adult
                   ? "Deletes your own sign-in and clears this device. The family's children and their progress stay with the person who made the account."
-                  : "Permanently deletes your account and all progress stored on our servers, and clears this device."}
+                  : `Locks your account and clears this device. We erase everything on our servers ${DELETE_GRACE_DAYS} days later.`}
               </p>
               <button type="button" className="rounded-xl border border-[#e57a12] px-4 py-2 font-semibold text-nudge-dark" onClick={() => setConfirmDelete(true)}>
                 Delete my account…
@@ -428,27 +418,7 @@ export function AccountPage({ onBilling }: { onBilling: (b: BillingInfo | null) 
           </details>
         </div>
       </div>
-      <Dialog open={confirmDelete} title="Delete everything?" onClose={() => setConfirmDelete(false)}>
-        <p className="mb-3 font-read text-ink-soft">This can&apos;t be undone. {passwordSet ? "Type your password to confirm." : "Type your email address to confirm."}</p>
-        <input type={passwordSet ? "password" : "email"} autoComplete={passwordSet ? "current-password" : "email"} aria-label={passwordSet ? "Password" : "Email address"} value={deletePassword} onChange={(e) => setDeletePassword(e.target.value)} className="mb-4 w-full rounded-xl border-2 border-line px-3 py-2 text-lg" />
-        {error && <p className="mb-2 text-nudge-dark">{error}</p>}
-        <div className="flex flex-col gap-3">
-          <button
-            type="button"
-            className="btn btn-nudge min-h-14 text-xl"
-            onClick={() =>
-              void deleteAccount(deletePassword, !passwordSet)
-                .then(() => router.push("/play/"))
-                .catch((e: Error) => setError(e.message))
-            }
-          >
-            Yes, delete my account
-          </button>
-          <button type="button" className="btn min-h-14 text-xl" onClick={() => setConfirmDelete(false)}>
-            Cancel
-          </button>
-        </div>
-      </Dialog>
+      {confirmDelete && <DeleteAccountDialog onClose={() => setConfirmDelete(false)} />}
     </>
   );
 }

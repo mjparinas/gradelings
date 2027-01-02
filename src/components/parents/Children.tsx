@@ -121,7 +121,6 @@ export function ChildrenPage() {
   const addProfile = useStore((s) => s.addProfile);
   const updateProfile = useStore((s) => s.updateProfile);
   const removeProfile = useStore((s) => s.removeProfile);
-  const resetProgress = useStore((s) => s.resetProgress);
   const activeId = useStore((s) => s.activeId);
   const setActive = useStore((s) => s.setActive);
   const [editing, setEditing] = useState<Profile | "new" | null>(null);
@@ -129,7 +128,7 @@ export function ChildrenPage() {
   /** Set when this page was opened from the email confirmation page: after the first child is saved, the next step is a first session. */
   const [firstStart, setFirstStart] = useState(false);
   const [started, setStarted] = useState<string | null>(null);
-  const [confirm, setConfirm] = useState<{ kind: "remove" | "reset"; p: Profile } | null>(null);
+  const [confirm, setConfirm] = useState<Profile | null>(null);
 
   // Coming from the email confirmation page (`?addchild=1`) with nobody added yet: open the form at once, because a
   // confirmed family with no child was the funnel's biggest drop.
@@ -211,10 +210,7 @@ export function ChildrenPage() {
               <a className="rounded-xl border border-line px-3 py-2 text-sm font-semibold" href={`#/settings/${p.id}`}>
                 ⚙️ Settings
               </a>
-              <button type="button" className="rounded-xl border border-line px-3 py-2 text-sm font-semibold" onClick={() => setConfirm({ kind: "reset", p })}>
-                ↺ Reset progress
-              </button>
-              <button type="button" className="rounded-xl border border-[#e57a12] px-3 py-2 text-sm font-semibold text-nudge-dark" onClick={() => setConfirm({ kind: "remove", p })}>
+              <button type="button" className="rounded-xl border border-[#e57a12] px-3 py-2 text-sm font-semibold text-nudge-dark" onClick={() => setConfirm(p)}>
                 Remove
               </button>
             </div>
@@ -235,24 +231,19 @@ export function ChildrenPage() {
         )}
       </Dialog>
 
-      <Dialog open={!!confirm} title={confirm?.kind === "reset" ? `Reset ${confirm.p.name}'s progress?` : `Remove ${confirm?.p.name}?`} onClose={() => setConfirm(null)}>
-        <p className="mb-5 font-read text-ink-soft">
-          {confirm?.kind === "reset"
-            ? "Levels, stars, trophies, coins and streaks start over. Their name and settings stay. This also applies on your other devices when they sync."
-            : "This deletes the child and all their progress, here and (after syncing) on our servers."}
-        </p>
+      <Dialog open={!!confirm} title={`Remove ${confirm?.name}?`} onClose={() => setConfirm(null)}>
+        <p className="mb-5 font-read text-ink-soft">This deletes the child and all their progress, here and (after syncing) on our servers. It can&apos;t be undone.</p>
         <div className="flex flex-col gap-3">
           <button
             type="button"
             className="btn btn-nudge min-h-14 text-xl"
             onClick={() => {
               if (!confirm) return;
-              if (confirm.kind === "reset") resetProgress(confirm.p.id);
-              else removeProfile(confirm.p.id);
+              removeProfile(confirm.id);
               setConfirm(null);
             }}
           >
-            Yes, {confirm?.kind === "reset" ? "reset" : "remove"}
+            Yes, remove
           </button>
           <button type="button" className="btn min-h-14 text-xl" onClick={() => setConfirm(null)}>
             Cancel

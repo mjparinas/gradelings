@@ -1,7 +1,9 @@
 import { countryOf, toCountryCode } from "@/lib/country";
 import type { InValue } from "@libsql/client";
 import type { AppEvent, ChildSettings, Profile } from "@/lib/model";
+import type { ActivityAction, ActivityDetail } from "@/lib/accountActivity";
 import { MAX_CHILDREN } from "@/lib/plan";
+import { activityStatement } from "@/server/activity";
 import { APP_COLUMN, appOf, recordApp } from "@/server/appSignals";
 import { error, getSession, json, rateLimited, readJson, sameOrigin, SYNC_BODY_LIMIT } from "@/server/auth";
 import { batch, query, run } from "@/server/db";
@@ -54,9 +56,28 @@ function cleanProfile(p: Profile): Profile | null {
   return { ...p, name, framework: known ? p.framework : (undefined as unknown as Profile["framework"]) };
 }
 
+/** What changed about a child, for the account's activity: added, removed, or a new name, grade or region. Null for anything else, such as a new buddy. */
+function childChange(before: string | null, p: Profile): { action: ActivityAction; detail: ActivityDetail } | null {
+  if (!before) return p.deleted ? null : { action: "child-added", detail: { profileId: p.id } };
+  let old: Profile;
+  try {
+    old = JSON.parse(before) as Profile;
+  } catch {
+    return null;
+  }
+  if (p.deleted) return old.deleted ? null : { action: "child-removed", detail: { profileId: p.id } };
+  const detail: ActivityDetail = {
+    profileId: p.id,
+    ...(old.grade !== p.grade ? { grade: [old.grade, p.grade] } : {}),
+    ...(old.framework && p.framework && old.framework !== p.framework ? { framework: [old.framework, p.framework] } : {}),
+    ...(old.name !== p.name ? { renamed: true } : {}),
+  };
+  return Object.keys(detail).length > 1 ? { action: "child-changed", detail } : null;
+}
+
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return error(403, "Bad origin");
-  const session = await getSession(req, { student: true });
+  const session = await getSession(req, { student: true, viewer: true });
   if (!session) return error(401, "Not signed in");
   const family = session.familyId;
   // The app syncs every couple of minutes and after changes; this is far above that.
@@ -67,6 +88,14 @@ export async function POST(req: Request) {
   let incomingEvents = list<AppEvent>(body.events).slice(0, MAX_EVENTS);
   let incomingProfiles = list<Profile>(body.profiles).slice(0, 20);
   let incomingSettings = list<ChildSettings>(body.settings).slice(0, 20);
+
+  // An admin viewing as the family only downloads. Their taps are acknowledged, so the window stops resending them, and dropped.
+  const dropped = session.viewer ? incomingEvents.map((e) => e?.id).filter(isId) : [];
+  if (session.viewer) {
+    incomingEvents = [];
+    incomingProfiles = [];
+    incomingSettings = [];
+  }
 
   // Which profiles belong to this family (and which belong to someone else), and the family itself: two
   // independent reads, so one round trip's wait instead of two.
@@ -81,7 +110,7 @@ export async function POST(req: Request) {
   // The family's country comes from the first child added (src/lib/coppa.ts). It can change only while the
   // server holds no child of this family, so once a child is stored the country stays put.
   let famRow = firstFamRow;
-  if (famRow && !session.student && !existing.some((r) => r.family_id === family)) {
+  if (famRow && !session.student && !session.viewer && !existing.some((r) => r.family_id === family)) {
     const country = familyCountry(incomingProfiles.filter((p) => p && typeof p === "object" && isId(p.id)));
     if (country !== toCountryCode(famRow.country)) {
       await run("UPDATE families SET country = ?, updated_at = ? WHERE id = ?", [country, Date.now(), family]);
@@ -99,7 +128,7 @@ export async function POST(req: Request) {
   const writes: { sql: string; args: InValue[] }[] = [];
   // Whether this request changes any child record, so the download can reuse the rows already read when it doesn't.
   let profilesChanged = false;
-  // Whether this request deletes events (a child deleted or reset), which makes the stored event count stale.
+  // Whether this request deletes events (a child deleted), which makes the stored event count stale.
   let eventsRemoved = false;
   const mine = new Set(existing.filter((r) => r.family_id === family).map((r) => r.id));
   // Children who were deleted or reset: events they still hold from before must not come back.
@@ -136,6 +165,12 @@ export async function POST(req: Request) {
     const clean = cleanProfile(p);
     if (!clean) continue;
     p = clean;
+    // Only an admin can reset a child's practice (owner, January 2, 2027). A device never changes the stored reset, so an
+    // older saved copy of the app that still has the button can't erase anything; the newer time makes it take the child back as stored.
+    const keptReset = gone.get(p.id)?.resetAt ?? 0;
+    if ((p.resetAt ?? 0) !== keptReset && (!row || p.updatedAt > Number(row.updated_at))) {
+      p = { ...p, resetAt: keptReset || undefined, updatedAt: p.updatedAt + 1 };
+    }
     const wasActive = Boolean(row && row.family_id === family && !gone.get(p.id)?.deleted);
     // Families already over the limit keep those children. A new or restored child needs a free place.
     if (!p.deleted && !wasActive && activeChildren >= MAX_CHILDREN) continue;
@@ -155,6 +190,9 @@ export async function POST(req: Request) {
               WHERE profiles.family_id = excluded.family_id AND excluded.updated_at > profiles.updated_at`,
         args: [p.id, family, data, p.updatedAt],
       });
+      // Who changed what about a child. The first device to send a change is the one it was made on.
+      const happened = session.student ? null : childChange(row ? String(row.data) : null, p);
+      if (happened) writes.push(activityStatement(req, session, happened.action, happened.detail, happened.action === "child-added" ? p.createdAt : p.updatedAt));
       // Deleting a child removes their history from the server too.
       if (p.deleted) {
         eventsRemoved = true;
@@ -163,10 +201,8 @@ export async function POST(req: Request) {
         writes.push({ sql: "DELETE FROM class_members WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
         writes.push({ sql: "DELETE FROM report_shares WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
         writes.push({ sql: "DELETE FROM push_devices WHERE profile_id = ? AND family_id = ?", args: [p.id, family] });
-      }
-      else if (p.resetAt) {
-        eventsRemoved = true;
-        writes.push({ sql: "DELETE FROM events WHERE profile_id = ? AND family_id = ? AND t <= ?", args: [p.id, family, p.resetAt] });
+        // So "my child disappeared" can be answered. The id only, never a name.
+        if (wasActive) writes.push({ sql: "INSERT INTO admin_audit (at, admin, action, target, detail) VALUES (?, 'a parent''s device', 'child.delete', ?, ?)", args: [now, family, JSON.stringify({ profileId: p.id })] });
       }
     }
   }
@@ -183,7 +219,7 @@ export async function POST(req: Request) {
     });
   }
 
-  const accepted: string[] = [];
+  const accepted: string[] = dropped;
   // A family at its storage cap can still read and sync its profiles, just not add more events.
   // The family's event count is kept in a small row (one read) instead of counting the whole table on every
   // push, which Turso bills by the row. It is trusted for a day and while far from the cap; otherwise recounted.
@@ -246,7 +282,7 @@ export async function POST(req: Request) {
     familyClasswork(family),
     // Which kind of app this family syncs from, for the admin panel (class students are not families to count).
     // Skipped unless the last note is more than half a day old, which the family row already tells us.
-    session.student ? undefined : recordApp(family, appOf(req), Date.now(), famRow?.[APP_COLUMN[appOf(req)]]),
+    session.student || session.viewer ? undefined : recordApp(family, appOf(req), Date.now(), famRow?.[APP_COLUMN[appOf(req)]]),
   ]);
 
   return json({
@@ -258,6 +294,6 @@ export async function POST(req: Request) {
     profiles: profiles.map((r) => JSON.parse(r.data)),
     settings: settings.map((r) => JSON.parse(r.data)),
     classwork,
-    family: famRow ? toFamilyInfo(famRow, session.email, session.verified, session.student, !session.owner) : undefined,
+    family: famRow ? toFamilyInfo(famRow, session.email, session.verified, session.student, !session.owner, Boolean(session.viewer)) : undefined,
   });
 }

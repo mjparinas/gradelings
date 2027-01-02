@@ -57,12 +57,13 @@ page.on("console", (m) => {
   errors.push(`console: ${t}`);
 });
 const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
-async function scan(name) {
-  await page.waitForTimeout(300);
-  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+async function scanOn(target, name) {
+  await target.waitForTimeout(300);
+  const { violations } = await new AxeBuilder({ page: target }).withTags(TAGS).analyze();
   for (const v of violations) fail(`${name}: ${v.id} (${v.impact}) ${v.help}, e.g. ${v.nodes[0]?.target.join(" ")}`);
   if (!violations.length) console.log(`ok   ${name} has no automated accessibility problems`);
 }
+const scan = (name) => scanOn(page, name);
 /** Which area owns each tab after the nav was grouped (AdminApp NAV_GROUPS). */
 const TAB_AREA = {
   "To Do": "Work",
@@ -249,6 +250,85 @@ check(await vis(page.getByText(/Stripe isn.t set up/)), "billing says when Strip
 await shot("user");
 await scan("user");
 
+// Seed a child with practice on the parent's account, then check Account Activity, View as, Reset Progress, Delete and Restore.
+const jsonHeaders = { "content-type": "application/json", origin: BASE, "user-agent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)" };
+const parentLogin = await fetch(`${BASE}/api/auth/login/`, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ email: parentEmail, password: PASSWORD }) });
+check(parentLogin.status === 200, "the parent signs in before deletion");
+const parentCookie = (parentLogin.headers.get("set-cookie") ?? "").split(";")[0];
+const kidId = `maya-${Date.now()}`;
+const synced = await fetch(`${BASE}/api/sync/`, {
+  method: "POST",
+  headers: { ...jsonHeaders, cookie: parentCookie },
+  body: JSON.stringify({
+    profiles: [{ id: kidId, name: "Maya", grade: "3", framework: "ca-bc", avatar: "ollie", colour: "#fff", createdAt: 1, updatedAt: 1000 }],
+    events: [{
+      id: `ev-${kidId}`, profileId: kidId, type: "answer", t: Date.now() - 1000,
+      unit: "3/math/fractions", correct: true, attempts: 1, revealed: false, ms: 3000, mode: "practice",
+    }],
+  }),
+});
+check(synced.status === 200, "the parent syncs a child and an answer");
+
+await page.getByRole("button", { name: "← All Users" }).click();
+await page.getByRole("button", { name: parentEmail }).click();
+check(await page.getByText("Added Maya").waitFor({ timeout: 8000 }).then(() => true, () => false), "Account Activity shows who added the child");
+await page.getByLabel("Why are you viewing it?").fill("e2e check");
+await page.getByRole("button", { name: "Make Link" }).click();
+const linkInput = page.getByLabel(/Open this in a private window/);
+await linkInput.waitFor({ timeout: 8000 });
+const viewUrl = await linkInput.inputValue();
+check(viewUrl.includes("/account/view-as/#"), "the admin makes a one-time view-as link");
+await scan("user with activity and view-as link");
+
+const viewerCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+const viewer = await viewerCtx.newPage();
+viewer.on("pageerror", (e) => errors.push(`viewer pageerror: ${e.message}`));
+await viewer.goto(viewUrl);
+await viewer.getByRole("heading", { name: "View as a family" }).waitFor();
+await scanOn(viewer, "view-as start");
+await viewer.getByRole("button", { name: "Start viewing" }).click();
+check(await viewer.getByRole("heading", { name: /You.re viewing as a family/ }).waitFor({ timeout: 10000 }).then(() => true, () => false), "the view-as link starts a view-only session");
+await scanOn(viewer, "view-as ready");
+await viewer.getByRole("link", { name: /Open the kids. app/ }).click();
+const viewBanner = viewer.getByRole("region", { name: "Viewing as a family" });
+check(await viewBanner.getByText(/View only: nothing you do here is saved/).waitFor({ timeout: 10000 }).then(() => true, () => false), "the kids' app shows the view-only banner");
+const mayaTile = viewer.getByRole("button", { name: /Maya/ });
+check(await mayaTile.waitFor({ timeout: 10000 }).then(() => true, () => false), "the view-only session loads the family's child");
+await mayaTile.click();
+check(await viewer.getByRole("button", { name: /Adventure/ }).waitFor({ timeout: 10000 }).then(() => true, () => false), "the view-only session opens the child's hub");
+await scanOn(viewer, "kids' app while viewing as a family");
+await viewBanner.getByRole("button", { name: "Stop viewing" }).click();
+check(await viewer.getByRole("heading", { name: "Viewing ended" }).waitFor({ timeout: 10000 }).then(() => true, () => false), "stopping viewing returns to the end screen");
+check((await viewerCtx.request.get(`${BASE}/api/auth/me/`)).status() === 401, "stopping viewing signs the browser out");
+await viewer.goto(`${BASE}/play/`);
+await viewer.getByRole("button", { name: /Let.s go/ }).waitFor({ timeout: 10000 });
+check(!(await viewBanner.count()) && !(await mayaTile.count()), "reopening the app after viewing shows no family or banner");
+await viewerCtx.close();
+
+await familyNav().getByRole("button", { name: "Danger" }).click();
+await scan("user danger");
+await page.getByLabel("Child").selectOption(kidId);
+await page.getByLabel("Type RESET to confirm").fill("RESET");
+await page.getByRole("button", { name: "Reset Progress" }).click();
+check(await page.getByText(/Progress reset/).waitFor({ timeout: 8000 }).then(() => true, () => false), "the admin resets a child's progress");
+
+await page.getByLabel(/Type the account.s email to confirm/).fill(parentEmail);
+await page.getByRole("button", { name: "Delete Account" }).click();
+check(await page.getByText("Deleted. You can restore it until it is erased.").waitFor({ timeout: 8000 }).then(() => true, () => false), "the admin puts an account in the delete queue");
+check(await vis(page.getByRole("button", { name: "Restore Account" })), "a deleted account offers Restore Account");
+await scan("user deleted");
+const lockedLogin = await fetch(`${BASE}/api/auth/login/`, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ email: parentEmail, password: PASSWORD }) });
+check(lockedLogin.status === 403, "a deleted account cannot sign in while waiting to be erased");
+
+await page.getByRole("button", { name: "Restore Account" }).click();
+check(await page.getByText("Restored. They can sign in again.").waitFor({ timeout: 8000 }).then(() => true, () => false), "the admin restores a deleted account");
+const restoredLogin = await fetch(`${BASE}/api/auth/login/`, { method: "POST", headers: jsonHeaders, body: JSON.stringify({ email: parentEmail, password: PASSWORD }) });
+check(restoredLogin.status === 200, "a restored account can sign in again");
+
+await familyNav().getByRole("button", { name: "Summary" }).click();
+check(await vis(page.getByText("Viewed the account as the family")), "Account Activity records the view-as session");
+check(await vis(page.getByText("Restored the account")), "Account Activity records restoring the account");
+
 // The CSV downloads hold accounts, never children.
 const csv = await page.evaluate(async () => (await fetch("/api/admin/export/?type=users")).text());
 check(csv.startsWith("family_id,email,signed_up") && csv.includes(parentEmail) && !csv.includes("Sam"), "the accounts CSV lists the parent and no child's name");
@@ -329,6 +409,10 @@ for (const name of ["Reports", "Log"]) {
   await scan(name.toLowerCase());
 }
 check(await vis(page.getByText("user.grant-access")), "the change log records the change");
+check(await vis(page.getByText("user.view-as")), "the change log records viewing as a family");
+check(await vis(page.getByText("child.reset")), "the change log records resetting a child's progress");
+check(await vis(page.getByText("account.delete")), "the change log records deleting an account");
+check(await vis(page.getByText("account.restore")), "the change log records restoring an account");
 check(await vis(page.getByText("maintenance.on")), "the change log records maintenance mode");
 
 await browser.close();

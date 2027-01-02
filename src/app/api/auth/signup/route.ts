@@ -1,7 +1,8 @@
 import { appOrigin, clientIp, createAuthToken, error, hashPassword, json, newId, newSignupMark, rateLimited, readJson, sameOrigin } from "@/server/auth";
 import { batch, query } from "@/server/db";
 import { sendEmail } from "@/server/email";
-import { accountExistsEmail, verifyEmail } from "@/server/emailTemplates";
+import { deletionDateFor } from "@/server/deletionQueue";
+import { accountExistsEmail, accountLockedEmail, verifyEmail } from "@/server/emailTemplates";
 import { isFlagOn } from "@/server/flags";
 import { normalizeReferralCode, TRIAL_DAYS } from "@/lib/plan";
 import { referrerFor } from "@/server/referral";
@@ -35,7 +36,8 @@ export async function POST(req: Request) {
   const hash = passwordless ? null : await hashPassword(password);
 
   if ((await query("SELECT id FROM parents WHERE email = ?", [email])).length) {
-    await sendEmail(accountExistsEmail(email, origin));
+    const eraseAt = await deletionDateFor(email);
+    await sendEmail(eraseAt ? accountLockedEmail(email, origin, eraseAt) : accountExistsEmail(email, origin));
     return reply();
   }
 

@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, missingSocialPlatforms } from "@/lib/brand";
 
 const DAY = 86_400_000;
 const NOT_TEACHER = "NOT EXISTS (SELECT 1 FROM parents tp WHERE tp.family_id = f.id AND tp.account_type = 'teacher' AND NOT EXISTS (SELECT 1 FROM profiles pr WHERE pr.family_id = f.id AND COALESCE(json_extract(pr.data, '$.deleted'), 0) = 0))";
-const REAL = "NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')";
+const REAL = "f.delete_at IS NULL AND NOT EXISTS (SELECT 1 FROM parents s WHERE s.family_id = f.id AND s.role = 'student')";
 const EMAIL = "(SELECT p.email FROM parents p WHERE p.family_id = f.id ORDER BY p.created_at LIMIT 1)";
 const VERIFIED = "EXISTS (SELECT 1 FROM parents p WHERE p.family_id = f.id AND p.email_verified_at IS NOT NULL)";
 /** First parent's news-and-tips preference, the same account the panel would email. */

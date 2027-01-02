@@ -1,5 +1,6 @@
 import { appOrigin, clientIp, error, getSession, hashPassword, json, rateLimited, readCookieToken, readJson, sameOrigin, verifyPassword } from "@/server/auth";
 import { query, run } from "@/server/db";
+import { recordActivity } from "@/server/activity";
 import { sendEmail } from "@/server/email";
 import { passwordChangedEmail } from "@/server/emailTemplates";
 
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
   await run("UPDATE parents SET password_hash = ? WHERE id = ?", [await hashPassword(password), session.parentId]);
   await run("DELETE FROM sessions WHERE parent_id = ? AND token_hash != ?", [session.parentId, readCookieToken(req)]);
   await run("DELETE FROM auth_tokens WHERE parent_id = ?", [session.parentId]);
+  await recordActivity(req, session, "password-changed");
   await sendEmail(passwordChangedEmail(session.email, appOrigin(req)));
   return json({ ok: true });
 }

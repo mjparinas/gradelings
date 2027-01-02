@@ -1,5 +1,7 @@
 import { clientIp, consumeAuthToken, createSession, error, getSession, isSignupBrowser, json, rateLimited, readJson, sameOrigin, sessionCookie } from "@/server/auth";
 import { query, run } from "@/server/db";
+import { lockedMessage } from "@/lib/accountDeletion";
+import { deletionDate } from "@/server/deletionQueue";
 import { rewardReferrer } from "@/server/referral";
 
 export async function POST(req: Request) {
@@ -14,6 +16,8 @@ export async function POST(req: Request) {
   );
   const parent = rows[0];
   if (!parent) return error(400, "This link has expired or was already used. You can ask for a new one in the Parent area, under Account.");
+  const eraseAt = await deletionDate(parent.family_id);
+  if (eraseAt) return error(403, lockedMessage(eraseAt));
   let cookie: string | undefined;
   let signedIn = false;
   let passwordSet = false;
@@ -31,7 +35,7 @@ export async function POST(req: Request) {
         [Date.now(), passwordSet ? parent.pending_password_hash : "!", parentId],
       );
       await run("DELETE FROM sessions WHERE parent_id = ?", [parentId]);
-      const made = await createSession(parentId, parent.family_id, req);
+      const made = await createSession(parentId, parent.family_id, req, { how: "the email confirmation link" });
       cookie = sessionCookie(made.token, made.maxAge);
       signedIn = true;
     }

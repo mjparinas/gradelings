@@ -29,7 +29,7 @@ beforeAll(async () => {
     import("@/app/api/auth/login/route"),
     import("@/app/api/auth/sessions/route"),
     import("@/app/api/auth/password/route"),
-    import("@/app/api/account/route"),
+    import("@/server/testing/deleteForGood"),
   ])) as unknown as Mod[];
   google = await import("@/server/google");
   auth = await import("@/server/auth");

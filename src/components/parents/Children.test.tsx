@@ -224,14 +224,10 @@ describe("ChildrenPage", () => {
     expect(screen.queryByText("Ava")).not.toBeInTheDocument();
   });
 
-  it("resets a child's progress but keeps the child", async () => {
+  it("offers no way to reset a child's progress", () => {
     useStore.setState({ profiles: [kid("a", "Ava")] });
     render(<ChildrenPage />);
-    await userEvent.click(screen.getByRole("button", { name: "↺ Reset progress" }));
-    const dialog = screen.getByRole("dialog", { name: "Reset Ava's progress?" });
-    expect(dialog).toHaveTextContent("Their name and settings stay.");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Yes, reset" }));
-    expect(live()).toHaveLength(1);
-    expect(live()[0].resetAt).toBeGreaterThan(0);
+    expect(screen.getByText("Ava")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /reset/i })).not.toBeInTheDocument();
   });
 });

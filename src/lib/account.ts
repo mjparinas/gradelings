@@ -201,9 +201,13 @@ export async function redeemCode(code: string): Promise<RedeemResult> {
   return result;
 }
 
-/** Deletes the account. A Google-only account has no password, so it confirms with its email address instead. */
-export async function deleteAccount(confirm: string, withEmail = false) {
-  await post("/api/account/", withEmail ? { email: confirm } : { password: confirm }, "DELETE");
+/**
+ * Deletes the account, with the phrase the parent typed. A Google-only account has no password, so it confirms with its
+ * email address instead. This device's practice is uploaded first, so it is there if the account is restored.
+ */
+export async function deleteAccount(phrase: string, confirm: string, withEmail = false) {
+  await syncNow();
+  await post("/api/account/", { phrase, ...(withEmail ? { email: confirm } : { password: confirm }) }, "DELETE");
   await useStore.getState().wipeDevice();
 }
 

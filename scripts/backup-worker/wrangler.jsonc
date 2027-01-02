@@ -1,0 +1,9 @@
+{
+  "name": "gradelings-backup-ingest",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "gradelings-backups" }]
+}
